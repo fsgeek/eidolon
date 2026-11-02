@@ -213,7 +213,7 @@ the *continuous capture cost* of achieving it. Walking up the ladder becomes
 a curve: each rung needs faster detection to pay for itself, and faster
 detection costs more capture. That is the netting nobody does.
 
-**Steward's recommendation (gardener's call):** Arariwa plus the
+**Decision (corrected 2026-11-02; it is not the gardener's call):** Eidolon owns the failure model, with extraction farmed out to agents or a workflow, and does **not** host Arariwa. Where Arariwa lives is tupay's steward's decision (asked: `docs/requests/2026-11-02-to-tupay-arariwa-and-failure-model.md`). Earlier recommendation, kept for the record: Arariwa plus the
 postmortem-derived failure model as one new project with its own steward.
 tupay consumes the failure model and Eidolon consumes D and capture costs.
 Candidate real project: the ayllu's own services (khipumaq, qhaway, apacheta).
