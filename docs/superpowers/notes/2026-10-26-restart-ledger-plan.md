@@ -135,6 +135,31 @@ fixed measures (T_regain, safety, stale reads, break-even D). Caerus's
 `run_restart.sh` was one-off. From libDSE onward, I'll extract the shared part
 first. A row that costs an afternoon is one other people will actually run.
 
+## Revision 2026-11-02: the recovery ladder, and two measures where there was one
+
+Source: `docs/inputs/2026-11-02-failure-models-postmortem-handoff.md` (§8A, §9.4).
+
+- **The ladder.** For each row, the comparison is the mechanism against the
+  **next simpler viable rung**, not always a full restart. Restart is often
+  that rung, but not always: the rung below Raft leader election may be a
+  restart of the leader's process, not of the cluster. Before measuring a
+  row, write down its ladder (each rung, and whether it exists and is viable
+  in the artifact). Every rung is reported. A design that **removes** a rung
+  (Episode vs FFS) is compared on time to a usable system.
+- **Two measures.** "Time to throughput" (what I called T_regain) and **time
+  to correct useful service** are separate columns, and acknowledged
+  work or data lost is a third. They are never merged into one number. The
+  Caerus row is corrected accordingly. Its restart reaches throughput in
+  32-36 s, but correct service never returns, because no data is reloaded.
+  The old wording "restart regains in 32-36 s" credited restart with
+  throughput from an empty database.
+- **Not Eidolon's lane:** mining the postmortem corpus. HotOS needs GitLab as
+  its motivating case. **Open with cloudflare:** its seed files GitLab in the
+  "residual bucket" (beyond the failure domain), while the handoff makes it
+  the ladder's motivating case. It fails as an authority case and fits as a
+  ladder case, and the paper needs one framing. Check GitLab's figures (about
+  18 h, about 5,000 projects) against the primary postmortem before citing.
+
 ## What this plan deliberately leaves out
 
 - **Authority loci, fence taxonomies, the layered statement.** Those belong

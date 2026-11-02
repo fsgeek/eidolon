@@ -31,6 +31,16 @@ cross-region batching cost changing with the region count. It is not a
 stall, so per the registration (R4 fails alone -> report the throughput
 change) it is reported as a throughput change.
 
+## Correction (2026-11-02): throughput is not correct service
+
+"Time to regain" in the table below is **time to throughput**, cloudflare's
+T_regain. For the restart arms, that throughput comes from a fresh cluster with
+MovR's generated initial state. Every transaction since start-up is gone, so
+**correct useful service never returns** under either restart. Read the
+32-36 s as "the system is busy again", not as "the system is back". The
+scored predictions (R1-R4) are unchanged: they were registered as throughput
+predictions.
+
 ## The Caerus row
 
 | Arm | Time to regain | State kept | Source |
