@@ -188,6 +188,38 @@ resolved away.
 **Guardrail:** this thread feeds HotOS one motivating case (GitLab) and at
 most one sentence of field evidence. Its own paper, if any, is the full paper.
 
+## Arariwa and the cost column (Tony, 2026-11-02)
+
+Tony's missing piece: tupay lacks a real project with real requirements. Its
+inputs are (1) a service agreement and (2) a failure model, and the failure
+model is weak. Proposal: build a simple failure model from postmortems,
+combine it with a service contract, and run both through tupay. The
+detection layer is named **Arariwa** (deliberately not "observability"; it is
+anomaly detection). It is designed with a **training failure set and a
+held-out failure set**. While iterating, look for what makes a failure visible
+*before* its class is added to the failure model, then measure how detection
+changes after the model changes. The hard question is what information to
+capture so that failures of a kind never seen before become visible.
+
+Steward's notes, offered: split by **mechanism class**, sealed by someone not
+building Arariwa; prefer post-cutoff or never-public incidents for the
+hold-out (contamination); measure false alarms on no-fault controls from the
+start. Codex's failed Caerus control is a worked example: merger throughput
+looked healthy, and an unwatched signal (region 4's own-origin share) drifted.
+
+**How it feeds this plan:** the cost column. Every rung starts with
+detection. Arariwa supplies the break-even detection delay D *measured*, and
+the *continuous capture cost* of achieving it. Walking up the ladder becomes
+a curve: each rung needs faster detection to pay for itself, and faster
+detection costs more capture. That is the netting nobody does.
+
+**Steward's recommendation (gardener's call):** Arariwa plus the
+postmortem-derived failure model as one new project with its own steward.
+tupay consumes the failure model and Eidolon consumes D and capture costs.
+Candidate real project: the ayllu's own services (khipumaq, qhaway, apacheta).
+They have real users and requirements, and real incidents this week (WSL VM
+stalls, ArangoDB memory, a harness `pipefail` slip).
+
 ## Papers, not a paper (2026-11-02)
 
 | Paper | Question | Home |
