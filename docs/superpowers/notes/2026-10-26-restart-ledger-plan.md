@@ -161,7 +161,9 @@ Source: `docs/inputs/2026-11-02-failure-models-postmortem-handoff.md` (§8A, §9
   HotOS needs GitLab as its motivating case. **Open with cloudflare:** its seed files GitLab in the
   "residual bucket" (beyond the failure domain), while the handoff makes it
   the ladder's motivating case. It fails as an authority case and fits as a
-  ladder case, and the paper needs one framing. Check GitLab's figures (about
+  ladder case. *(Corrected: there is no single paper. Residual in the
+  authority paper and motivating in the HotOS ladder paper are compatible.
+  The papers are mapped below.)* Check GitLab's figures (about
   18 h, about 5,000 projects) against the primary postmortem before citing.
 
 ## Failure-model thread (2026-11-02)
@@ -185,6 +187,20 @@ resolved away.
 
 **Guardrail:** this thread feeds HotOS one motivating case (GitLab) and at
 most one sentence of field evidence. Its own paper, if any, is the full paper.
+
+## Papers, not a paper (2026-11-02)
+
+| Paper | Question | Home |
+|---|---|---|
+| HotOS provocation | Why don't you measure the rung below? | Eidolon (proposed) |
+| Full method paper | How to measure a recovery ladder cheaply and honestly (rows + shared harness) | Eidolon |
+| Failure-model paper | Which recovery rungs exist in the field when needed? | Eidolon |
+| Authority paper | Where do authority transitions go unfenced? | cloudflare |
+| Tupay | Building against an explicit failure model | tupay |
+| Possible short note | Caerus normal-case origin starvation, if the leak holds | Eidolon |
+
+One case can play different roles in different papers. Where it does, note
+the role in each paper, not one global classification.
 
 ## Where HotOS lives (open, 2026-11-02)
 

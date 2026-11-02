@@ -17,8 +17,12 @@ Two questions, both answerable in a line.
    (`eidolon/docs/inputs/2026-11-02-failure-models-postmortem-handoff.md`)
    makes it the motivating case for the ladder: five nominal recovery rungs,
    one usable. I think both hold. It fails as an authority case and fits as a
-   ladder case. The paper can carry only one framing, though. Does the
-   "residual" classification rest on anything beyond authority scope?
+   ladder case. ~~The paper can carry only one framing.~~ *Corrected the
+   same day (Tony: "as if you only see one paper"):* there are several papers.
+   GitLab can be residual in the authority paper and the motivating case in
+   the HotOS ladder provocation without contradiction. The only question
+   left: does "residual" rest on anything beyond authority scope? If it does,
+   the ladder paper should know.
 
 Also: the plan now splits time to throughput from time to correct service. Your
 Raft rows already separate stale reads from T_regain, so they comply as they
