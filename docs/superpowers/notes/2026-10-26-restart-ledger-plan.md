@@ -202,6 +202,24 @@ most one sentence of field evidence. Its own paper, if any, is the full paper.
 One case can play different roles in different papers. Where it does, note
 the role in each paper, not one global classification.
 
+## The HotOS spine (Tony, 2026-11-02)
+
+1. **Challenge:** "Why don't you compare your 'fast recovery' to the alternatives?"
+2. **Finding:** "When we did that comparison, here is what we found": the
+   survey (0/20 compare), Raft (restart wins on throughput time, loses on
+   stale reads), Caerus (no rung works), GitLab (five nominal rungs, one
+   usable), plus the drawn rows as they land.
+3. **Demand on the reviewer:** stop asking only "what is the runtime when
+   nothing fails?" and also ask "is this worth the cost when something does?"
+
+**Gap:** no row yet shows a complex recovery clearly earning its cost. The
+paper needs at least one, or it reads as "complexity is bad", which Tony has
+called wildly wrong. Raft is half of one (it loses on time and wins on
+correctness). If the drawn rows don't supply a clean positive case, the
+purposive stratum must, under a criterion written beforehand. **Schedule:**
+deadline 2027-02-01, so two or three more rows at most. The shared harness
+is on the critical path. libDSE is next (cheapest build).
+
 ## Where HotOS lives (open, 2026-11-02)
 
 No draft repo exists. Cloudflare's seed calls for "a purpose-built repo",
