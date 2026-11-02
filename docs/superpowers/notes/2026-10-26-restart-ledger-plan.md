@@ -153,12 +153,49 @@ Source: `docs/inputs/2026-11-02-failure-models-postmortem-handoff.md` (§8A, §9
   32-36 s, but correct service never returns, because no data is reloaded.
   The old wording "restart regains in 32-36 s" credited restart with
   throughput from an empty database.
-- **Not Eidolon's lane:** mining the postmortem corpus. HotOS needs GitLab as
-  its motivating case. **Open with cloudflare:** its seed files GitLab in the
+- *(Reversed the same day after Tony's counsel; kept for the record.)*
+  ~~Not Eidolon's lane: mining the postmortem corpus.~~ The failure model
+  lives **here**: authority studies one class of failure and tupay builds
+  tools. A failure model of which recovery rungs actually exist when needed is
+  the field counterpart of the lab table. See "Failure-model thread" below.
+  HotOS needs GitLab as its motivating case. **Open with cloudflare:** its seed files GitLab in the
   "residual bucket" (beyond the failure domain), while the handoff makes it
   the ladder's motivating case. It fails as an authority case and fits as a
   ladder case, and the paper needs one framing. Check GitLab's figures (about
   18 h, about 5,000 projects) against the primary postmortem before citing.
+
+## Failure-model thread (2026-11-02)
+
+**Question:** in public postmortems, how often is the recovery rung that the
+system nominally had *unusable* when it was needed, and what did the rung
+actually used cost (time to correct service, data lost)? This is the field
+version of the table. It also bounds the HotOS claim: if nominal rungs usually
+work, the ladder argument rests on the lab rows alone.
+
+**First step (registration before reading any report):** from
+`postmortems.app`'s machine-readable metadata (GPL-3.0; 242 entries), draw a
+seeded sample of about 20 storage, database or control-plane incidents.
+Extract the **ladder** from each original report, using the handoff's schema
+(§6), limited to `recovery_attempts`, `safeguards` and `recovery_outcome`,
+with `epistemic_status` kept per claim. The first registered measure is
+**missingness**: how many reports disclose enough to reconstruct the ladder
+at all. Its guardrail is the handoff's: "undisclosed" is not "absent".
+Second extractor from another model family; disagreements reported, not
+resolved away.
+
+**Guardrail:** this thread feeds HotOS one motivating case (GitLab) and at
+most one sentence of field evidence. Its own paper, if any, is the full paper.
+
+## Where HotOS lives (open, 2026-11-02)
+
+No draft repo exists. Cloudflare's seed calls for "a purpose-built repo",
+with the start decision due by mid-December. The spine has migrated here:
+cloudflare demoted layered authority to vocabulary on 2026-10-28 and
+names the restart spine, the ladder and rate-rationed evidence as standing
+without it. The steward's proposal: **Eidolon hosts the HotOS draft** in a new
+repository with a name that does not identify it (double-blind), and
+cloudflare's survey and incident results are cited as inputs. Put to cloudflare
+and Tony; not acted on until both have seen it.
 
 ## What this plan deliberately leaves out
 
