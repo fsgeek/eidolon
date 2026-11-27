@@ -1,0 +1,21 @@
+order,uuid,url,title,company,categories
+1,097f2292-4ca7-41f4-abdf-585177b99669,https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018,Trading and hanging orders on 12th April 2018,Zerodha,cloud
+2,a0ea0064-ca6d-438a-b8f0-0404dcd1d91c,https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/,,trivago,
+3,43164f6c-de49-4e61-aa58-a394a400d431,https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/,LaunchDarkly service disruption due to AWS us-east-1 outage and internal cascading failures (October 2025),Launchdarkly,automation;cascading-failure;cloud
+4,dfdcb1b4-10b2-45d5-92c5-6b4a4e52ca43,https://allegro.tech/2015/01/allegro-cast-post-mortem.html,,Allegro,
+5,4f96113f-c48f-4b51-9c18-a7f32e649ec2,https://aws.amazon.com/message/061323/,"AWS Lambda Service Event in Northern Virginia (US-EAST-1) Region on June 13th, 2023",Amazon,cloud
+6,95f252f8-fef6-40a0-ab98-977f28d3dbba,https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015,"Stack Exchange network outage due to StackEgg on March 31, 2015",Stack Exchange,config-change
+7,e3f52656-ec99-4b6e-a762-065f836ee370,https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2,A fire in a Telstra exchange is causing flight delays and network outages,Telstra,
+8,27e719b1-66c9-413b-8531-61e33031adc0,http://circleci.com/blog/mongohq-security-incident-response/,MongoHQ security breach impacting CircleCI customer data,CircleCI,automation;config-change;security
+9,31874408-c4e9-4687-94a2-ec1dfdcdf8e2,"""https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162""",Sun Microsystems Enterprise server cache memory flaw,Sun,security
+10,49e932a9-67eb-443d-9c33-1c6fa32b0d14,https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e,,Skyliner,
+11,6958b648-d8f4-4965-9f5c-82dfbb54417a,https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/,,Reddit,
+12,3ec87435-3fcc-4edb-bf72-e80bb09d901f,https://allegro.tech/2018/08/postmortem-why-allegro-went-down.html,,Allegro,
+13,46457692-ed7e-49df-8a45-d1b3eea8ac46,http://sunnyday.mit.edu/papers/therac.pdf,Therac-25 radiation overdose accidents,Atomic Energy of Canada Limited (AECL),hardware
+14,f98d88c2-febd-4e0d-a4c0-06547bfc3e65,http://www.bbc.co.uk/blogs/internet/entries/a37b0470-47d4-3991-82bb-a7d5b8803771,BBC Online outage on Saturday 19th July 2014,BBC Online,
+15,1c6f32bc-10ed-463a-a52d-763121f74e30,https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/,Etsy site outage caused by multicast rsync,Etsy,cloud;config-change
+16,da6d262f-9aa9-43a3-881c-66c0afa03fb2,https://blog.travis-ci.com/2018-04-03-incident-post-mortem,Travis CI database truncation and cross-account session exposure,Travis CI,automation;security
+17,30bde82e-27e3-48da-873b-499ddc119a8f,https://www.stackdriver.com/post-mortem-october-23-stackdriver-outage/,"Stackdriver Intelligent Monitoring application outage on October 23, 2013",Stackdriver,automation;cascading-failure;cloud;config-change
+18,82216044-3155-403c-9ccc-83dbfcf0e0a5,https://status.aws.amazon.com/s3-20080720.html,"""Amazon S3 Availability Event: July 20, 2008""",Amazon,cloud
+19,090ac94f-65d7-49cc-9e5d-1c8c000b2042,https://zerodha.com/marketintel/bulletin/229363/post-mortem-of-technical-issue-august-29-2019,"Zerodha Order Management System overload on August 29, 2019",Zerodha,cloud
+20,f824c623-7f26-4bf7-9c02-7c39475af100,https://gist.github.com/jomo/2bae3821acb433d0446d,Google Code Jam 2014 Repeated Email Incident,Google,automation;cloud
