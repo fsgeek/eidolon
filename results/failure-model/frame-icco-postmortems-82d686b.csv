@@ -1,0 +1,243 @@
+uuid,url,title,company,categories
+00b7f759-21f8-4767-8803-f09d863005cd,https://aws.amazon.com/message/65649/,Amazon SimpleDB US East Region Disruption on June 13,Amazon,cloud
+01494547-7ee9-4169-a0c0-d921fa309d83,http://community.eveonline.com/news/dev-blogs/about-the-boot.ini-issue/,"""EVE Online: Trinity installer deletes boot.ini""",CCP Games,cloud
+018edf27-f738-448d-8c46-947cd3b6d5b0,https://brew.sh/2018/08/05/security-incident-disclosure/,Homebrew GitHub token leak from Jenkins,Homebrew,security
+019eb098-9da5-4d2c-a64c-c6498933f165,https://www.honeycomb.io/blog/incident-review-designed-failing/,Honeycomb query performance and alerting incident (August 2022),Honeycomb,cloud
+029b4a8e-0332-4b91-abc3-5f84bdf70094,https://incident.io/blog/intermittent-downtime,Intermittent downtime from repeated crashes,incident.io,automation;cloud;config-change
+04f5afd8-09fc-4314-9c60-7f942faca125,https://blog.rust-lang.org/inside-rust/2023/07/21/crates-io-postmortem.html,,rust-lang,
+06ceee47-94f1-400b-bf58-7482d740d5e6,"""https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf""",,Gitlab,automation
+0787bc22-cd28-42d0-a0b2-71610a38a78f,https://github.blog/news-insights/the-library/downtime-last-saturday/,GitHub.com outage of December 2012,GitHub,automation;config-change;security
+090ac94f-65d7-49cc-9e5d-1c8c000b2042,https://zerodha.com/marketintel/bulletin/229363/post-mortem-of-technical-issue-august-29-2019,"Zerodha Order Management System overload on August 29, 2019",Zerodha,cloud
+097f2292-4ca7-41f4-abdf-585177b99669,https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018,Trading and hanging orders on 12th April 2018,Zerodha,cloud
+0afb9162-9810-4b29-b5f3-d2f41508aede,https://status.heroku.com/incidents/1042,,Heroku,
+0b69e012-c539-485c-a2c7-b59c50d0650a,https://www.elastic.co/blog/elastic-cloud-incident-report-feburary-4-2019,Elastic Cloud AWS us-east-1 outage of February 2019,Elastic,automation;cascading-failure;cloud;config-change;security
+0b9c79f2-c9f6-4b88-a5b7-400973716d9a,https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf,India NEW grid blackouts,Indian Electricity Grid (POSOCO / CERC),cascading-failure;hardware
+0d052dd0-b663-4a9d-afc6-d7dd3f424b7a,https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh,Google Cloud Networking and Load Balancing outage of November 2021,Google,automation;cloud;config-change;time
+0d5441d3-c69a-4a0a-ab5f-c5ef6e7cc774,https://razorpay.com/blog/day-of-rds-multi-az-failover/,Razorpay RDS Multi-AZ Failover and Data Loss in December 2019,Razorpay,cloud;hardware;security
+0df4b886-70fc-4365-a7a3-1d93f4936dd0,https://datatracker.ietf.org/doc/html/rfc789.html,ARPANET network-wide outage of October 1980,ARPANET,
+0dfe934b-9234-4383-9d1c-de9b860a43d1,https://digital.ai/catalyst-blog/subversion-sha1-collision-problem-statement-prevention-and-remediation-options,Subversion SHA1 Collision Affects WebKit Repository,WebKit code repository,automation;config-change
+0fb2bbd9-2967-43be-86f8-dec01edc6707,https://googleblog.blogspot.com/2014/01/todays-outage-for-several-google.html,Google logged-in services outage due to incorrect configuration,Google,cloud
+118fcca7-cf5d-4b6d-924a-3cb6cf976f18,https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf,Flowdock outage and cross-organization data leak,Broadcom (CA Technologies),cloud;cascading-failure
+14024599-5ca4-479d-a537-d36c393f97a6,https://discuss.circleci.com/t/postmortem-march-26-april-10-workflow-delay-incidents/30060,"""CircleCI Workflow Delay Incidents March 26 - April 10, 2019""",CircleCI,config-change
+14b8603f-f0be-4a1e-999c-2e1be929bccd,https://status.twilio.com/incidents/wdrlk4qps0z1,High Filtering On SMS Towards AT&T Network In United States,Twilio,time
+160d35a4-38ac-49da-a261-97d12c86203c,https://www.joyent.com/blog/manta-postmortem-7-27-2015,,Joyent,
+1c6f32bc-10ed-463a-a52d-763121f74e30,https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/,Etsy site outage caused by multicast rsync,Etsy,cloud;config-change
+1f3d306d-cb11-4acb-8118-2733b8acb635,https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/,Cloudflare API and dashboard availability incident on 2020-11-02,Cloudflare,automation;cascading-failure;security
+20834b0c-3811-4447-bcfe-2e60eeeb6251,https://www.fastly.com/blog/summary-of-june-8-outage,"Fastly global outage of June 8, 2021",Fastly,automation;config-change
+217ee689-0975-41e9-9080-0d89838812d7,https://aws.amazon.com/message/073024/,Amazon Kinesis Data Streams US-EAST-1 Degradation July 2024,Amazon,cloud;config-change
+22e646c4-198c-4985-bb8e-e64e8a13d68e,https://discuss.circleci.com/t/postmortem-may-21-2021-delay-in-starting-docker-jobs-machine-remote-docker-environments-blocked/40274,Delay in starting Docker Jobs. Machine & remote Docker environments blocked,CircleCI,automation;cloud;config-change
+2349ef07-ccb1-421c-94f8-68952f1a4058,https://blog.turso.tech/incident-2023-12-04-data-leak-and-loss-in-some-free-tier-databases-7cba5bc7,Turso free tier data leak and loss,Turso,cloud;config-change
+23713fc8-675d-4de9-9127-7950f10c6131,https://status.pagerduty.com/incidents/vbp7ht2647l8,,PagerDuty,
+24049f4d-af54-4622-b0fd-a291117c7bc9,https://openai.com/blog/march-20-chatgpt-outage,,OpenAI,
+2487d400-146b-4eba-a72a-9d715fc2128f,https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014,"Stack Exchange Network outage due to HAProxy iptables misconfiguration on August 25, 2014",Stack Overflow,
+24be1eec-6da2-4825-853c-4b2561bdd422,https://blog.cloudflare.com/18-november-2025-outage/,"Cloudflare systemwide outage, November 18, 2025",Cloudflare,automation;config-change
+2552ccf5-4e03-40b1-a1fa-354a34bfa5fe,https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/,,Basecamp,
+2590ea48-9ceb-4cb4-a034-49bffacd7b33,http://yellerapp.com/posts/2014-08-04-postmortem1.html,Yeller network partition causes processing delays,Yeller,cloud
+27672984-d1e8-4a31-b08c-75c8c54e6314,https://help.salesforce.com/s/articleView?id=000396429&type=1,"Salesforce Service Disruption September 20, 2023",Salesforce,
+27a23dcd-6fc8-4990-8982-88bc2f6f03d4,https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/,Roblox 73-hour outage due to Consul and BoltDB issues (October 2021),Roblox,automation;config-change;hardware;time
+27ad61bb-5843-4164-bb8f-3c8def55d77c,https://github.blog/news-insights/company-news/github-availability-report-october-2020/,GitHub background job system degraded availability October 2020,GitHub,automation;config-change;security
+27e719b1-66c9-413b-8531-61e33031adc0,http://circleci.com/blog/mongohq-security-incident-response/,MongoHQ security breach impacting CircleCI customer data,CircleCI,automation;config-change;security
+2b542525-e08c-4eef-a987-bc355c64bda6,https://www.pri.org/stories/2012-02-23/new-clues-emerge-centuries-old-swedish-shipwreck,Swedish warship Vasa sinks on maiden voyage,Sweden,hardware
+2dcd8790-c8f7-4371-a0ac-849413aa4166,https://www.doneyles.com/LM/Tales.html,Apollo 11 Lunar Landing Computer Overload,NASA,
+300cba9e-d50d-45c4-86fd-0142c6cb9101,https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5,Netflix's response to October 2012 AWS EBS degradation,Netflix,automation;cloud;config-change
+30bde82e-27e3-48da-873b-499ddc119a8f,https://www.stackdriver.com/post-mortem-october-23-stackdriver-outage/,"Stackdriver Intelligent Monitoring application outage on October 23, 2013",Stackdriver,automation;cascading-failure;cloud;config-change
+31874408-c4e9-4687-94a2-ec1dfdcdf8e2,"""https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162""",Sun Microsystems Enterprise server cache memory flaw,Sun,security
+31abfad1-00e1-4a22-8236-eff74c4e5d3e,https://blogs.dropbox.com/tech/2014/01/outage-post-mortem/,,Dropbox,automation;time
+32b081c5-bfd7-4986-82e6-9e9cd7740c95,https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/,"Partial Cloudflare outage on October 25, 2022",Cloudflare,
+32d4756d-4a53-475d-bfc5-3a028c6192b8,https://incident.io/blog/service-disruption-october-20th-2025,"incident.io service disruption during AWS us-east-1 outage on October 20, 2025",incident.io,automation;cascading-failure;cloud;config-change
+33d85b0f-0cc7-4b23-89b5-4521347f25c5,https://status.cloud.google.com/incident/cloud-networking/19009,"Google Cloud Network Outage in Eastern USA, June 2019",Google,automation;cloud
+3435a88e-1b33-447e-9b4e-fda0625db87f,https://en.wikipedia.org/wiki/Northeast_blackout_of_2003,Northeast blackout of 2003,FirstEnergy / General Electric,cascading-failure;hardware;security
+34721eea-9a6a-469f-8865-48286476cf29,https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/,"Cloudflare outage on June 21, 2022",Cloudflare,automation;config-change
+34b4a47b-a3d6-4bda-acc9-57b621f53468,https://incident.io/blog/database-performance,Incident.io intermittent database connection pool timeouts,incident.io,cloud;config-change
+36450ae5-3427-4ebb-ae57-16409643a473,https://status.discordapp.com/incidents/dj3l6lw926kl,Discord Connectivity Issues (March 2017),Discord,cascading-failure;cloud;config-change
+36858814-a276-4723-8bd2-ce1d46236417,https://aws.amazon.com/message/101925/,Amazon DynamoDB US-EAST-1 outage of October 2025,Amazon,automation;cloud
+3aac3a45-0815-432e-8057-f8a02132cd36,https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017,Stack Exchange SQL Server bugcheck outage January 2017,Stack Exchange,
+3c389d32-40ff-464d-ae81-655e85250aa2,https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7,"Google Cloud Networking issues in Europe and other regions on November 12, 2021",Google,automation;cloud;config-change;security;time
+3ca9020c-e384-4964-98b6-68268d9e42ec,https://blog.heroku.com/how-i-broke-git-push-heroku-main,How I Broke `git push heroku main`,Heroku,cloud;config-change
+3d2adf6c-a887-4db4-badf-92987c613a46,https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu,"Fortnite service outages of February 3-4, 2018",Epic Games,automation;cloud;config-change
+3e19eb5a-6ce8-4245-943e-63492587f294,https://github.blog/news-insights/the-library/network-problems-last-friday/,"GitHub network problems on November 30, 2012",GitHub,automation;config-change;security
+3e3b9cb1-49a4-40cc-b353-b1cc3ddd0f98,https://www.reddit.com/r/announcements/comments/4y0m56/why_reddit_was_down_on_aug_11/,"Reddit outage and degraded performance on August 11, 2016",Reddit,automation;cloud;config-change;security;time
+3e8b0d65-84e5-4a4f-bd28-81a2693432d4,https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/,GoCardless API and Dashboard outage on 10 October 2017,GoCardless,automation;cloud;config-change;hardware
+3ea986e0-f370-4308-a884-20040cd74914,https://eslint.org/blog/2018/07/postmortem-for-malicious-package-publishes,Malicious Packages Published to npm,ESLint,security
+3ec87435-3fcc-4edb-bf72-e80bb09d901f,https://allegro.tech/2018/08/postmortem-why-allegro-went-down.html,,Allegro,
+3f376b77-6063-48a6-8ee2-92ca365194e4,http://azure.microsoft.com/blog/2014/11/19/update-on-azure-storage-service-interruption/,Azure Storage service interruption,Microsoft,cloud;config-change
+402733d3-31ee-4ca3-b769-0a9cdf7dd59f,https://github.blog/news-insights/company-news/github-availability-report-february-2026/,GitHub Actions and Codespaces outage of February 2026,GitHub,automation;cascading-failure;config-change;security
+402b4363-40e1-497c-8e58-67d6b27ca37c,https://github.blog/news-insights/the-library/github-availability-this-week/,GitHub.com availability issues in September 2012,GitHub,automation;config-change;security
+414194f9-fb2c-48b4-a239-eead81523b5d,https://www.okta.com/blog/2022/03/oktas-investigation-of-the-january-2022-compromise/,Okta third-party support engineer laptop compromise,Okta,security
+41f95c9f-d248-4a6c-802d-3648022a03dd,https://blog.heroku.com/april-2022-incident-review,Heroku April 2022 security incident,Heroku,automation;config-change
+43164f6c-de49-4e61-aa58-a394a400d431,https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/,LaunchDarkly service disruption due to AWS us-east-1 outage and internal cascading failures (October 2025),Launchdarkly,automation;cascading-failure;cloud
+44ce12a8-20dd-43fe-914a-c9a0747baf52,https://lists.ubuntu.com/archives/xubuntu-users/2025-November/012210.html,Xubuntu.org download page compromised via WordPress vulnerability,Xubuntu,security
+46457692-ed7e-49df-8a45-d1b3eea8ac46,http://sunnyday.mit.edu/papers/therac.pdf,Therac-25 radiation overdose accidents,Atomic Energy of Canada Limited (AECL),hardware
+465ab32f-57ed-43b2-8430-c2ec691b0d1d,https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/,"Cloudflare 1.1.1.1 lookup failures on October 4, 2023",Cloudflare,automation;cloud
+4836907a-f5bb-4d2e-8090-fff332465eb0,https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/,GitHub February 2020 mysql1 service disruptions,GitHub,automation;config-change;security
+49335989-cc3b-4f16-bdc6-df79b7f632ea,https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/,Datadog US region infrastructure connectivity issue,DataDog,automation;cascading-failure;cloud;security
+49e932a9-67eb-443d-9c33-1c6fa32b0d14,https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e,,Skyliner,
+4a4e2060-38cb-4ced-9788-3c4e305a3c3c,http://users.csc.calpoly.edu/~jdalbey/SWE/Papers/att_collapse.html,1990 AT&T Long Distance Network Collapse,AT&T,cascading-failure
+4ad169d7-0a29-4e67-8900-87b593d18d18,http://support.gliffy.com/entries/98911057--Gliffy-Online-System-Outage,,Gliffy,automation;config-change
+4be45ad5-5e02-45c6-8e5c-c81709005e47,https://blog.sentry.io/2015/07/23/transaction-id-wraparound-in-postgres,Sentry hosted Postgres XID wraparound outage,Sentry,automation
+4da4ac8a-fb93-426e-9ae7-eb088f115959,https://blog.github.com/2018-10-30-oct21-post-incident-analysis/,GitHub October 2018 Service Degradation due to MySQL Failover,GitHub,automation;cloud;config-change;hardware;security
+4f96113f-c48f-4b51-9c18-a7f32e649ec2,https://aws.amazon.com/message/061323/,"AWS Lambda Service Event in Northern Virginia (US-EAST-1) Region on June 13th, 2023",Amazon,cloud
+4fc691c5-2853-49c7-8797-a63249067ade,https://www.twilio.com/blog/2013/07/billing-incident-post-mortem-breakdown-analysis-and-root-cause.html,Twilio billing system incident of July 2013,Twilio,cloud
+50a576ca-3171-417a-b001-50093be2d910,https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/,15 seconds of API downtime during PostgreSQL migration,GoCardless,config-change
+512bf5f1-1c75-400d-a899-87fc9f28f014,https://indyweek.com/news/archives/human-error-caused-owasa-fluoride-overdose-owasa-sorry/,"OWASA fluoride overfeed and water main break in Orange County, February 2017",OWASA,
+513195e1-adfd-4d8d-ad19-2e723988356d,https://status.cloud.google.com/incidents/X8SNkK2BPyCrc1sveeiu,Cloud Filestore ListInstances API failed with error code 429 globally,Google,automation;cloud;time
+54e5ebdd-70a7-475a-bff4-a1e8e45367f2,https://slackhq.com/this-was-not-normal-really-230c2fd23bdc,,Slack,
+55f106c4-1b4e-4d02-bae9-ccf07ff223c2,https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/,PagerDuty notification dispatch system outage of April 2013,Pagerduty,automation;cloud;config-change;security
+5a1083d6-e8cd-410a-b8de-90967b967ac7,https://regmedia.co.uk/2017/02/23/kcl_external_review.pdf,King's College London Strand Data Centre storage failure,King's College London,hardware
+5a99836e-bbde-4dfc-9621-054eac5c5c50,https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/,"Windows Azure Service Disruption on Feb 29th, 2012",Azure,cascading-failure;cloud;config-change
+5b3c17cb-40a7-46dd-bbd0-233fa37a0fd5,https://www3.epa.gov/region1/npdes/merrimackstation/pdfs/ar/AR-1165.pdf,Northeast blackout,U.S.-Canada Power System Outage Task Force,cascading-failure;hardware
+5b73c1c1-8ec4-4901-91f3-0d993f582dd4,https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/,Firefox Add-ons Outage due to Certificate Expiration,Mozilla,config-change
+5bce5ed8-a675-4b38-8825-5ec0e41e0d1b,https://lkml.org/lkml/2012/7/1/203,Linux kernel leap second futex timer issue,Linux,cloud;time
+5cbc4e4d-d491-4576-a9fe-6f60ca05c9d8,https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/,Leap second affected Cloudflare DNS,Cloudflare,cascading-failure;time
+5d74f4e6-c6d3-4566-9526-7abc1fed0db0,https://mailchimp.com/what-we-learned-from-the-recent-mandrill-outage/,Mandrill Postgres XID Wraparound Outage February 2019,Mandrill,automation;time
+5d85d316-f0c4-4c1a-81a2-5f89aaad6148,https://github.com/blog/2106-january-28th-incident-report,"GitHub January 28th, 2016 datacenter power disruption",GitHub,automation;cascading-failure;cloud;config-change;hardware;security
+5f045844-3327-436f-8e82-e0bab4c3af5f,https://engineering.strava.com/the-upload-outage-of-july-29-2014/,Strava upload outage,Strava,automation
+61617271-54e4-4f99-9ade-86428b8fe4c3,https://slackhq.com/this-was-not-normal-really,Multiple Slack service disruptions in October 2014,Slack,automation;cascading-failure;security
+61a94672-b57c-4aaf-8f8e-9004d5a533d2,https://support.stripe.com/questions/outage-postmortem-2015-10-08-utc,,Stripe,cloud
+62dd1eda-63e8-4bf5-a5f8-46a222121474,https://circleci.statuspage.io/incidents/hr0mm9xmm3x6,CircleCI DB performance issue,CircleCI,cascading-failure;config-change
+6330a9a4-38ab-43cb-b34d-aba1bddb66bc,https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ,"Google Cloud Networking, Storage, and BigQuery reduced capacity for lower priority traffic",Google,automation;cloud;config-change;time
+655ee350-a86f-424b-89c5-f80cc0fe527e,https://medium.com/@florian_7764/technical-post-mortem-of-the-august-incident-82ab4c3d6547,Platform.sh EU region outage of August 2016,Platform.sh,automation;config-change
+65c669af-6430-4bea-90e0-16d536798892,https://github.blog/news-insights/the-library/dns-outage-post-mortem/,"GitHub DNS Outage on January 8, 2014",GitHub,automation;cascading-failure;config-change;security
+65ef2aac-4cc6-4592-af9b-999694efc917,https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/,Firefox HTTP/3 network stack outage,Firefox,cloud;config-change
+6958b648-d8f4-4965-9f5c-82dfbb54417a,https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/,,Reddit,
+6b02808c-2659-407b-9feb-9fc3860635ff,https://github.blog/news-insights/company-news/github-availability-report-august-2024/,GitHub.com database configuration change causes 36-minute outage,GitHub,automation;config-change;security
+6bc6cd0c-5bbd-4278-a7bf-c42cd8174b50,https://slack.engineering/slacks-outage-on-january-4th-2021/,Slack Outage on January 4th 2021,Slack,automation;cloud;config-change
+6c7c05d1-637f-49a9-bc6d-120eacad0b46,http://aws.amazon.com/message/2329B7/,"Amazon EC2, EBS, and RDS EU West Region Service Event",Amazon,automation;cloud;config-change;hardware
+"""6d1c63bd-3529-4120-8a00-18ee6647f3f0""","""http://allegro.tech/allegro-cast-post-mortem.html""",,"""Allegro""",
+7102ef9a-a7ae-4215-a8fe-167a4a8c1de3,https://en.wikipedia.org/wiki/Mars_Climate_Orbiter,Mars Climate Orbiter unit conversion failure,NASA,
+7562d257-0f9d-4f6a-b7e0-69c3649f79f4,https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307,,AppNexus,
+759650ec-d3c6-41d9-97d5-5a11b0eb6dcf,"""https://status.cloud.google.com/incident/compute/15056#5719570367119360""",Google Compute Engine Persistent Disk issue in europe-west1-b,Google,cloud;hardware;security
+76a3bbe4-ed5a-4c4a-a851-01d77e3ae63f,https://aws.amazon.com/message/17908/,"AWS Direct Connect disruption in Tokyo (AP-NORTHEAST-1) on September 2, 2021",Amazon,cloud
+76f27cf3-b204-40e4-942e-19657614f658,https://aws.amazon.com/message/680342/,"AWS US-East Region Service Event of October 22, 2012",Amazon,automation;cloud;config-change;hardware
+785c5618-a34e-4dfc-bd04-559fc0635b3b,https://www.chef.io/blog/2014/07/10/supermarket-intermittent-unresponsiveness-postmortem/,Supermarket Intermittent Unresponsiveness,Chef.io,automation;cascading-failure;cloud;config-change
+79613fc4-6dc8-4496-a3fd-f4ce96c5b950,https://www.elastic.co/blog/elastic-cloud-january-18-2019-incident-report,,Elastic,automation;cascading-failure;cloud;config-change;security
+7ba9335c-25db-4dfc-b0f6-3e6a2aff2244,https://www.honeycomb.io/blog/incident-review-shepherd-cache-delays/,"""Honeycomb Ingest System Outage: Shepherd Cache Delays""",Honeycomb,cascading-failure;cloud;config-change
+7c9f5931-6497-43cd-b72a-a3f4a5e42e3d,https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/,,Metrist,
+7d5ab17c-e367-4135-9c88-53f0f2df0073,https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong,,Healthcare.gov,
+7e14860a-fced-4a66-9fdf-40f702ceeccd,https://status.heroku.com/incidents/642?postmortem,,Heroku,
+7f0cc221-46c7-485e-bf6c-1719dc4c4e49,https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html,NPM Fastly VCL misconfiguration outage on 2014-01-28,NPM,cascading-failure
+7fd85322-e91f-49f6-95b8-a4f0058ada74,https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf,GLONASS broadcast ephemerides corruption,Roscosmos / GLONASS,hardware
+80919009-d534-486c-9142-284d27690da0,https://github.blog/2021-12-01-github-availability-report-november-2021/,GitHub November 2021 Availability Incident due to MySQL Schema Migration,Github,automation;cascading-failure;cloud;config-change;security
+82216044-3155-403c-9ccc-83dbfcf0e0a5,https://status.aws.amazon.com/s3-20080720.html,"""Amazon S3 Availability Event: July 20, 2008""",Amazon,cloud
+848f9263-fe81-4bbc-b0d2-cc1671bb88a5,https://help.salesforce.com/apex/HTViewSolution?urlname=Root-Cause-Message-for-Disruption-of-Service-on-NA14-May-2016&language=en_US,,Salesforce,cloud
+852f277c-afc3-4e42-97e3-05b71652b36b,https://blog.cloudflare.com/todays-outage-post-mortem-82515/,Cloudflare global outage due to router configuration error,Cloudflare,automation
+86780dab-14b8-4d08-bc8f-b2f6f4a63226,http://www.indyweek.com/news/archives/2017/02/10/human-error-caused-owasa-fluoride-overdose-owasa-very-sorry-about-that,,OWASA,
+86beec9d-3cf5-4cbd-8379-9a04b614f3e4,https://engineering.heroku.com/blogs/2017-02-15-filesystem-corruption-on-heroku-dynos/,Engineering Archives,Heroku,cloud;config-change;security
+874ed11e-fa23-4e90-b306-febd62f27a1d,https://status.circleci.com/incidents/dcqb3fykhgvg,CircleCI jobs not starting due to Kubernetes networking failure,CircleCI,cloud
+877d5b8a-e9d5-4186-a8b6-26406e9499d9,https://paritytech.io/the-multi-sig-hack-a-postmortem/,,Parity,
+89343366-6546-45b3-89c1-f04466e4cb05,"https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/), [see also](https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",,Basecamp,
+8aab8820-3db3-4827-b1b9-9702bddbafb1,https://status.heroku.com/incidents/1091,,Heroku,
+8afe308d-b0aa-4792-b2f1-170cd8428d8e,https://discuss.circleci.com/t/post-incident-report-april-4-2025-delays-in-starting-workflows/53113,"CircleCI workflows latency and failures on April 4, 2025",CircleCI,automation;config-change
+8d520e9f-0316-4a36-9891-21a3e2918d6c,https://aws.amazon.com/message/11201/,Amazon Kinesis US-EAST-1 outage November 2020,Amazon,automation;cloud;config-change
+8d9c6ffe-67d1-4a6b-8363-7c69182b4199,https://blog.thousandeyes.com/facebook-outage-deep-dive/,,Facebook,
+8f92b6a5-b6d4-4a0f-be02-28242069f691,https://www.traviscistatus.com/incidents/z2b3lz2kwcfp,Travis CI production database truncation,TravisCI,automation;cloud;security
+909573e3-5677-481d-beb6-3c5c09bf8867,http://blogs.collab.net/subversion/subversion-sha1-collision-problem-statement-prevention-remediation-options,,WebKit code repository,automation;cloud;config-change
+912b30f3-43b7-4d6d-a03d-322983048e5c,https://blog.pythonanywhere.com/189/,PythonAnywhere storage volume failure on 7 July 2020,PythonAnywhere,cloud;hardware
+91f1928a-c9cd-4473-a761-dc0b07914b2e,https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/,Cloudflare parser bug causes memory leak,Cloudflare,config-change;security
+91fb1613-e01a-4a07-ba82-928839bc9272,http://code.google.com/p/chromium/issues/detail?id=165171,Chrome SyncDataType parsing crash,Google,config-change
+922e216e-efe1-4687-a3e7-2398fbdd8dbe,https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f,Instapaper AWS RDS MySQL 2TB File Size Limit Outage,Instapaper,automation;cloud;config-change
+9332c0d7-bec4-427c-8689-267bdc5840fa,https://www.joyent.com/blog/postmortem-for-outage-of-us-east-1-may-27-2014,,Joyent,
+938b8012-7768-4847-b108-4bd1eb61a931,http://pythonsweetness.tumblr.com/post/64740079543/how-to-lose-172222-a-second-for-45-minutes,Knight Capital SMARS deployment incident,Knight Capital,config-change;automation
+95f252f8-fef6-40a0-ab98-977f28d3dbba,https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015,"Stack Exchange network outage due to StackEgg on March 31, 2015",Stack Exchange,config-change
+965912ea-d272-4080-b4e8-ec62155d6cdb,https://circleci.com/blog/jan-4-2023-incident-report/,CircleCI security incident and data exfiltration (December 2022),CircleCI,cloud;security
+96e1c327-d6aa-49b9-870a-07f63dded6c6,https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident,Google Cloud GCVE deletion incident impacting UniSuper,Google,automation;cloud;config-change
+98374d95-2925-48bc-b585-1c8e6f952921,https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html,,Google,automation
+99d5650b-6c18-4c33-b5e5-683b10054a7d,https://aws.amazon.com/message/4372T8/,AWS Sydney Region EC2 and EBS power disruption,Amazon,automation;cloud;config-change;hardware
+9abb2c8e-c33c-45ea-8699-4ae61f00830e,https://aws.amazon.com/message/5467D2/,Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region,Amazon,automation;cloud;config-change
+9dbf5bb5-79ba-4d1f-8d14-d6f0ca264fd6,https://incident.io/blog/one-two-skip-a-few,incident.io incident ID sequence jump,incident.io,config-change
+9de8424e-a58a-4c21-857d-4244d8675dcf,https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem.html,,rust-lang,
+9deb5a9a-d55a-47fc-845f-a7fe3ebdb673,https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW,Global Google Cloud API outage due to Service Control null pointer exception,Google,automation;cloud;config-change
+9e37c7fa-26e9-4154-8e12-1d8688906edf,https://www.bungie.net/en/News/Article/48723,,Bungie,
+9f912643-516f-4592-8d71-f70c68984c73,https://blog.etsy.com/news/2012/demystifying-site-outages/,,Etsy,cloud
+a089d03f-cb1b-41fc-be88-cb8a36c13190,https://github.blog/news-insights/company-news/github-availability-report-october-2024/,"GitHub DNS infrastructure failure and service degradation on October 11, 2024",GitHub,automation;cascading-failure;config-change;security
+a0e252d3-10a6-4345-84c3-f271124e2d7b,https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/,"Cloudflare global outage on July 2, 2019",Cloudflare,cascading-failure;config-change;security
+a0ea0064-ca6d-438a-b8f0-0404dcd1d91c,https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/,,trivago,
+a0f08b74-a805-417d-84a8-d0948e80476c,https://aws.amazon.com/message/65648/,Amazon EC2 and Amazon RDS Service Disruption in US East Region,Amazon,automation;cloud;config-change
+a130b649-66de-4e16-bf41-8b84bb0a8e48,https://github.blog/news-insights/company-news/github-availability-report-july-2024/,"GitHub Copilot degradation on July 13, 2024",GitHub,automation;config-change;security
+a416646e-c970-4111-9ed0-370eecd286fc,"https://signalvnoise.com/posts/3729-basecamp-network-attack-postmortem), [see also](https://signalvnoise.com/posts/3728-basecamp-was-under-network-attack-this-morning",,Basecamp,
+a46ebba4-2d7c-49e6-aa71-0ce989fbff97,https://status.discordapp.com/incidents/qk9cdgnqnhcn,Unavailable Guilds & Connection Issues,Discord,cascading-failure;cloud;config-change
+a50e7b06-2f2c-4d13-a340-9a1e7eed59d7,https://slack.engineering/slacks-incident-on-2-22-22/,Slack’s Incident on 2-22-22,Slack,automation;cascading-failure;cloud;config-change
+a532970a-0625-4ac3-8d3d-852108d2eb6b,https://status.heroku.com/incidents/2558,,Heroku,
+a54b2ace-5fdf-452e-bdb2-cd8a48a94e56,https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/,Facebook global backbone network outage of October 2021,Facebook,
+a551724f-9c21-472c-9901-d74081d75ae4,https://status.duo.com/incidents/4w07bmvnt359,Authentication Latency on DUO1 Deployment,Duo,cascading-failure;config-change
+a85a5f3e-1830-4e94-a8bf-b277e4990b07,"""https://status.cloud.google.com/incident/compute/17003#5660850647990272""","Google Compute Engine, Cloud VPN, and Network Load Balancer connectivity issues",Google,cloud;config-change
+a9c1fb57-921d-4362-806a-2d6de86afba7,https://githubengineering.com/ddos-incident-report/,,GitHub,
+aa0709c9-90b6-4b4b-9d6e-1a70fcc27ce3,https://github.blog/news-insights/company-news/addressing-githubs-recent-availability-issues/,"GitHub availability incidents May 9-11, 2023",GitHub,automation;config-change;security
+ab8222cd-d25f-4ad7-8ab4-c06412d4aac6,https://status.pagerduty.com/incidents/70m30bh7qfmx,,PagerDuty,automation
+ac43196d-9cca-4310-b1a5-916322e2a469,https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2,Google Cloud europe-west2 outage due to cooling system failure,Google,automation;cloud;time
+adc3b69d-9cb8-40d7-941c-f63316a72eb6,https://aws.amazon.com/message/12721/,"AWS US-EAST-1 Internal Network Congestion on December 7, 2021",Amazon,automation;cloud;config-change
+aeca111b-f5bf-4056-b717-ab9159dc24e0,https://www.traviscistatus.com/incidents/khzk8bg4p9sy,High queue times on OS X builds (.com and .org),TravisCI,config-change
+b1b44424-63b6-4e26-8654-b1bfb77ac481,https://github.blog/2022-03-23-an-update-on-recent-service-disruptions/,GitHub mysql1 cluster repeated service disruptions (March 2022),GitHub,automation;config-change;security
+b20ad40a-51c0-494c-89bc-e01290d46b5f,https://www.google.com/appsstatus/dashboard/incidents/k71P8nHp32hgcMSsC3mR,Google Meet Livestream degraded quality,Google,config-change;time
+b29ba3ed-e3be-48f0-95b4-979e69ced0ab,https://news.ycombinator.com/item?id=1769761,Foursquare MongoDB memory exhaustion outage,Foursquare,automation;cloud;config-change
+b3ecf309-d821-44e9-9755-b49540b6a90c,https://www.honeycomb.io/blog/incident-review-what-comes-up-must-first-go-down/,"Honeycomb total outage on July 25th, 2023",Honeycomb,cloud;config-change
+b4b5957d-2c5f-4db4-b866-8d82da25bd93,https://keepthescore.co/blog/posts/deleting_the_production_database/,Leaderboarded production database accidental deletion,Keepthescore,config-change
+b79bbd0b-b4d9-459e-90b6-15cbf95857b2,https://www.atlassian.com/engineering/post-incident-review-april-2022-outage,Atlassian April 2022 customer site deletion outage,Atlassian,automation;cloud;config-change
+bb1d9c14-e8d8-4aa4-a806-31f31f3d96fe,https://stackstatus.net/post/147710624694/outage-postmortem-july-20-2016,"Stack Exchange Network outage of July 20, 2016",Stack Exchange,
+be03bbc3-6bee-4fca-9e5a-08d78b9a6402,https://github.blog/news-insights/the-library/denial-of-service-attacks/,GitHub DDoS attack of March 2014,GitHub,automation;config-change;security;time
+be40b5ba-c37f-46d0-8891-febc43941fd0,https://community.eveonline.com/news/dev-blogs/behind-the-scenes-of-a-long-eve-online-downtime/,"EVE Online long downtime on July 15th, 2015",CCP Games,cloud;config-change;hardware;security
+c1645aed-bfb6-4da6-82ef-4302d2b44ef7,http://status.mailgun.com/incidents/p9nxxql8g9rh,Mailgun Website Intermittent Timeouts,Mailgun,config-change
+c1672351-4518-4efa-9773-db11f0cc424b,https://blog.sentry.io/2016/06/14/security-incident-june-12-2016,Sentry security incident,Sentry,security
+c1ebc88f-48ec-4ffc-896d-085dc548bbff,https://blog.thousandeyes.com/steam-outage-monitor-data-center-connectivity/,,Valve,
+c26d0f00-13ef-48be-9ee1-b554624b59e8,http://42gems.com/blog/?p=735,Intel Pentium FDIV Bug,Intel,
+c3fab524-b7a3-42e6-b623-47921035df27,https://discuss.circleci.com/t/post-incident-report-april-4-2025-circleci-ui-loading-build-triggering-issues/53208,"CircleCI UI and build capabilities disruption on April 4, 2025",CircleCI,automation;config-change
+c50f19f8-6289-405c-a459-1ac32dbd6955,https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public,ShapeShift Cyberattack,Shapeshift,config-change;security
+c67e3d46-6829-4524-a849-751464295b74,https://www.honeycomb.io/blog/incident-resolution-september-retrospective/,Honeycomb operational burden and scaling issues in September and October,Honeycomb,automation;cloud;config-change
+c6f9fe9d-a682-428c-8e2c-7b06fb47cc70,https://status.cloud.google.com/incident/storage/19002,Google Cloud internal blob storage disruption March 2019,Google,cascading-failure;cloud;config-change
+c73b27f9-5b62-43ee-b89d-734977ab68d0,https://status.cloud.google.com/incidents/eo76pxZiDgWVz4z3kmUv,Google Cloud Networking packet loss May 2022,Google,automation;cloud;hardware;time
+c8c96619-9c15-40a7-8087-5b1ecf345adc,http://www.faqs.org/rfcs/rfc789.html,ARPANET network-wide outage due to corrupted routing updates,ARPANET,
+c990285e-31b4-48e1-b535-bf18869268ad,https://building.buildkite.com/outage-post-mortem-for-august-23rd-82b619a3679b,"Buildkite outage of August 22nd, 2016",Buildkite,automation;cascading-failure;cloud;config-change
+ca5bc718-5852-4355-97df-90def0209e53,"""https://status.cloud.google.com/incident/compute/17007#5659118702428160""","Google Cloud HTTP(S) Load Balancer 502 errors on April 5, 2017",Google,cloud
+ca82c550-402b-4abd-942a-163c1b084e52,https://assets.publishing.service.gov.uk/media/604f423be90e077fdf88493f/Boeing_737-8K5_G-TAWG_04-21.pdf,TUI reservation system miscalculates G-TAWG takeoff weight,TUI,cloud
+cc1e5d23-573c-450c-9e61-ce71ffc91318,https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/,Datadog Infrastructure Connectivity Issue March 2023,Datadog,automation;cascading-failure;cloud;security
+cc87682c-1689-4b23-82e1-aaf3dff8728f,https://status.cloud.google.com/incidents/mREMLwZFe3FuLLn3zfTw,BigQuery Storage WriteAPI elevated error rates in US Multi-Region,Google,automation;cascading-failure;cloud;time
+cd8e3b5f-7b97-4af5-8986-28e2bf663805,https://wiki.gentoo.org/wiki/Github/2018-06-28,Gentoo GitHub Organization compromise of June 2018,Gentoo,automation;security
+cdaefaac-7057-4389-989d-4ef123aa5e20,"""https://code.google.com/p/chromium/issues/detail?id=165171#c27""",,Google,
+cee00e02-03d4-4354-a5a6-ad10b48c812e,https://aws.amazon.com/message/680587/,"Amazon ELB Service Event in US-East Region on December 24, 2012",Amazon,automation;cloud;config-change
+cf16d8bc-b4cd-469d-94e4-e39fcec5aec9,https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df,Medium editor bug preventing Polish 'Ś' character input,Medium,
+d17fe136-eb00-44f8-8147-e3dc22358cba,https://labs.spotify.com/2013/06/04/incident-management-at-spotify/,Spotify Popcount service outage of April 2013,Spotify,
+d3aadf01-9b38-47a1-95c2-399391827dc0,http://techblog.netflix.com/2012/10/post-mortem-of-october-222012-aws.html,,Netflix,
+d44e5d9b-5c18-4cbe-b624-46bb9a311b84,https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262,Kickstarter MySQL replication failure,Kickstarter,cloud
+d5b64671-0716-4332-ba81-cec110c5baec,https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890,"CircleCI jobs stuck in ""not running"" state on November 8, 2021",CircleCI,cascading-failure;config-change
+d5e1bfaf-a442-4fe5-badc-5ea209aef533,https://aws.amazon.com/message/656481/,"AWS SA-EAST-1 Availability Zone Power and Network Incident, December 2013",Amazon,automation;cloud;config-change;hardware
+d6db1e76-af37-435c-83e9-e7c7cabfaf0f,https://medium.com/square-corner-blog/incident-summary-2017-03-16-2f65be39297,"Square service disruption of March 16, 2017",Square,cloud;config-change;security
+d6fb9bc9-fcc9-4e7b-b2bf-67bcb5286496,https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/,Cloudflare Control Plane and Analytics Outage due to Flexential Power Failure,Cloudflare,cascading-failure;hardware
+d9ae38c1-c5da-4138-9919-5fc5e21a70a9,https://status.cloud.google.com/incident/compute/16007,Google Compute Engine global connectivity loss April 2016,Google,automation;cloud;config-change
+da6d262f-9aa9-43a3-881c-66c0afa03fb2,https://blog.travis-ci.com/2018-04-03-incident-post-mortem,Travis CI database truncation and cross-account session exposure,Travis CI,automation;security
+db126e26-be84-4286-a778-975bbe87df0d,https://community.eveonline.com/news/dev-blogs/sleeping-beauty/,EVE Online Stackless Python tasklet memory reuse bug,CCP Games,cloud
+dc2df2ab-1c9d-4e02-9368-31be29f747bf,https://github.com/valvesoftware/steam-for-linux/issues/3671,Steam client recursively deleted user files on Linux,Valve,cloud;config-change
+dc34b433-0ddd-45dd-85bf-cfa6d8cce764,https://status.circleci.com/incidents/8rklh3qqckp1,CircleCI Linux build queue backing up October 2015,CircleCI,config-change
+dca56c0e-0148-416a-bed5-0b43fe7ce3d5,https://www.browserstack.com/attack-and-downtime-on-9-November,BrowserStack security incident due to Shellshock vulnerability on prototype machine,BrowserStack,automation;cloud;security
+dfca998b-0d9b-4f99-b03b-6a6d72175421,https://en.wikipedia.org/wiki/Cluster_%28spacecraft%29?oldid=217305667,Ariane 5 Flight 501 launch failure of June 1996,European Space Agency,automation;cascading-failure
+dfdcb1b4-10b2-45d5-92c5-6b4a4e52ca43,https://allegro.tech/2015/01/allegro-cast-post-mortem.html,,Allegro,
+e0a66df6-a56a-4082-9f0e-60755cbb8191,https://www.traviscistatus.com/incidents/sxrh0l46czqn,Travis CI container-based Linux builds outage due to worker rollback failure,TravisCI,cloud;config-change
+e16b28f3-b6d4-449b-ae93-cc8a4d074163,https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/,"Cloudflare outage on July 17, 2020",Cloudflare,config-change;security
+e21166ff-b35a-4309-99cd-4a8bf5e22305,http://research.microsoft.com/en-us/um/people/mbj/Mars_Pathfinder/Authoritative_Account.html,Mars Pathfinder system resets due to priority inversion,NASA,
+e242d62d-32f3-4bc0-b4e9-5a0a15a82863,https://github.blog/news-insights/company-news/github-availability-report-may-2021/,GitHub Actions and Pages impacted by scoped token INT32 overflow,GitHub,automation;config-change;security
+e3f52656-ec99-4b6e-a762-065f836ee370,https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2,A fire in a Telstra exchange is causing flight delays and network outages,Telstra,
+e44dd5d3-5105-45ed-9582-f9041a7cfdb9,https://aws.amazon.com/message/56489/,"Amazon EC2 and EBS Issues in Tokyo (AP-NORTHEAST-1) on August 23, 2019",Amazon,automation;cloud
+e696c413-9af6-4e51-b073-51edbdb1ed2a,https://github.blog/news-insights/company-news/addressing-githubs-recent-availability-issues-2/,GitHub availability incidents in February and March 2026,GitHub,automation;cascading-failure;cloud;config-change;security
+e78185fe-c16e-4f5f-9c44-785b99850ff5,https://blog.bitly.com/post/85260908544/more-detail,,Bitly,
+e7d7aa93-81f7-4338-9c0b-6e6c0dcefdcb,http://mail.tarsnap.com/tarsnap-announce/msg00035.html,Tarsnap outage 2016-07-24,Tarsnap,cloud
+e81a4a73-8808-42da-9841-9bd4fcc8b9be,https://blog.cloudflare.com/cloudflare-incident-on-january-24th-2023/,"Cloudflare service token incident on January 24, 2023",Cloudflare,automation;cloud;config-change;hardware;security
+e83c06be-7df9-484d-8de6-342ae21d87c4,https://meta.stackoverflow.com/q/340960/2422776,,Stack Exchange,
+e9248be4-2e55-481e-bde1-f53f60667e21,https://aws.amazon.com/message/74876-2/,Amazon EC2 DNS Resolution Issues in AP-NORTHEAST-2,Amazon,cloud
+eb95646f-90c2-4efe-b89e-060debafa0fc,https://incident.io/blog/clouds-caches-and-connection-conundrums,incident.io GKE Dataplane V2 `anetd` CPU saturation causes connection timeouts,incident.io,cloud;config-change
+ecd98ce8-09ec-47d7-be67-d3edfad9fead,https://vzaar.com/blog/2017/02/22/mondays-outage-what-happened-how-well-prevent-it-from-happening-again/,,VZaar,
+edaa981d-2a23-4aab-8c09-1c20c899fb2f,https://www.kickstarter.com/backing-and-hacking/the-day-the-replication-died,,Kickstarter,
+edc911ec-e179-408a-b4f5-d3d6b0767069,https://status.bintray.com/incidents/w4dfr0rpznkt,Malicious packages reported in JCenter,Bintray,
+ef3cc3e0-c51c-4f5d-8dd0-cc8a8dfdcbb2,https://dougseven.com/2014/04/17/knightmare-a-devops-cautionary-tale/,Knight Capital SMARS algorithmic trading incident of August 2012,Knight Capital,automation;cloud;config-change
+ef8b15b8-356a-4927-891f-f600a338324d,https://status.launchdarkly.com/incidents/yltrp45vtxm2,Rule attribute selector causing flag targeting web interface to crash,Launchdarkly,
+f1af2841-ed19-40c6-a4f8-df69885253ef,https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/,Travis CI GCE base image deletion,Travis CI,automation;config-change
+f1d19832-6dec-4470-8bba-1f83e3313243,https://enomstatus.com/incidents/03q064h6rb7x,.COM/.NET SRS Production Environment Planned Outage,Enom,
+f4458caf-d848-419a-966e-07c9020cfc48,https://azure.microsoft.com/en-us/blog/update-on-azure-storage-service-interruption/,Azure Storage service interruption November 2014,Microsoft,automation;cloud;config-change
+f4d13c23-5dca-4deb-8ddb-c4bdfc4fea4c,https://lkml.org/lkml/2009/1/2/373,Linux kernel leap second deadlock crash on New Year's 2008-2009,Linux,cloud;time
+f4db61bf-cdd6-4dff-9777-5185c3f5e24b,https://aws.amazon.com/message/67457/,AWS US East-1 power failure and service disruption in June 2012,Amazon,automation;cloud;config-change;hardware
+f6bbc0ef-8355-46ba-aba6-86fd4f312bd7,https://status.heroku.com/incidents/2451,,Heroku,
+f70ce67c-0944-422e-b0bd-be38f0edb0cd,https://about.gitlab.com/2017/02/10/postmortem-of-database-outage-of-january-31/,"GitLab.com database outage of January 31, 2017",Gitlab,automation;cloud;config-change;hardware
+f824c623-7f26-4bf7-9c02-7c39475af100,https://gist.github.com/jomo/2bae3821acb433d0446d,Google Code Jam 2014 Repeated Email Incident,Google,automation;cloud
+f89b8bcd-6742-4fd9-b8ab-c1c6e21691ec,https://www.linkedin.com/pulse/copy-lessons-from-healthcaregov-launch-disaster-david-shergilashvili-dr2hf/,Healthcare.gov launch failure,Centers for Medicare & Medicaid Services (CMS),cloud;automation
+f98d88c2-febd-4e0d-a4c0-06547bfc3e65,http://www.bbc.co.uk/blogs/internet/entries/a37b0470-47d4-3991-82bb-a7d5b8803771,BBC Online outage on Saturday 19th July 2014,BBC Online,
+f9f4ba4c-686c-46a4-982c-8dc21bd8a448,https://status.incident.io/incidents/01JRDFKAGE07YYDY0KZR137BX3/write-up,incident.io database outage due to PGAudit,incident.io,cascading-failure
+fccb0ca5-3db5-4481-98ba-af8f26528a93,https://www.crowdstrike.com/falcon-content-update-remediation-and-guidance-hub/,CrowdStrike Falcon Content Update Incident of July 2024,CrowdStrike,automation;config-change;security
+fde04641-ac3a-499a-887e-fb5d26184c09,https://aws.amazon.com/message/41926/,Amazon S3 US-EAST-1 outage of February 2017,Amazon,automation;cloud;config-change
