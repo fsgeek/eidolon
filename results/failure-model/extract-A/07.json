@@ -1,0 +1,54 @@
+{
+  "order": 7,
+  "is_report": true,
+  "incident": "A fire at Telstra's Chatswood exchange in Sydney on 2017-02-02 disrupted Telstra mobile, landline, NBN and SMS services across Australia, misrouted SMS messages, and affected downstream services such as Jetstar check-in and NSW TrainLink operations.",
+  "recovery_attempts": [
+    {
+      "mechanism": "shut down the SMS system (hold messages) until the situation was under control",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "The fire also meant thousands of text messages were sent to random numbers rather than the intended recipients, so the telco shut down its SMS system until it had the situation under control.",
+      "location": "article body, after NSW TrainLink tweets",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Jetstar manual check-in at some ports (downstream customer fallback)",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "The problems also hit discount airline Jetstar, forcing them to manually check in customers, with at least nine flights delayed.",
+      "location": "article body, Jetstar paragraph",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "NSW TrainLink buses on standby to supplement train services (downstream customer fallback)",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "#HunterLine Buses remain on standby and may supplement some services.",
+      "location": "embedded NSW TrainLink North tweet",
+      "epistemic_status": "unknown"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "backup route to bypass the Chatswood exchange for mobile services",
+      "worked_when_needed": "no",
+      "quote": "#Telstra No backup route to bypass Chatswood Exchange for mobile services!! Bad form Telstra, bad form.",
+      "location": "embedded customer tweet (@dclnmurray), near end of article",
+      "epistemic_status": "unknown"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "thousands of SMS messages sent to wrong recipients; some SMS messages corrupted",
+      "quote": "“Some SMS messages were corrupted, which resulted in potentially some of those going to the incorrect address.”"
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The snapshot is a Business Insider news article with embedded tweets, not an operator postmortem. I kept is_report=true because it is a substantive account of the incident. If the adjudication protocol treats press coverage as 'not the incident report', reclassify as source-unavailable. Telstra's own restoration mechanism is never named. The CEO's tweet says only that the team 'got services back online following the exchange fire' with no mechanism or duration, so it is not coded as a rung. The SMS shutdown is containment (privacy), and its outcome is not stated. Manual check-in and standby buses belong to affected third parties, with no stated outcome. The only claim that a mechanism was missing (no backup route around Chatswood) comes from an unverified customer tweet the article quotes but does not endorse. So it is listed as a safeguard with epistemic_status unknown, and unusable_rung is left undeterminable rather than yes. SMS shutdown epistemic_status: the article states it as fact and Telstra's tweet ('Messages will be held while we resolve the issue') and CEO quote ('the system was shut to “safeguard our customers’ privacy”') corroborate it."
+}

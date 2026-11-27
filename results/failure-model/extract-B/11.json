@@ -1,0 +1,110 @@
+{
+  "order": 11,
+  "is_report": true,
+  "incident": "A Kubernetes upgrade disrupted networking on a critical Reddit cluster, causing the Pi Day outage.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Direct Kubernetes downgrade",
+      "outcome": "unavailable",
+      "duration": null,
+      "quote": "For a deployment failure, immediately reverting is always “Plan A”, and we definitely considered this right off. But, dear Redditor… Kubernetes has no supported downgrade procedure.",
+      "location": "For a deployment failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delete the stuck controller pod and let it recreate",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "The quick fix for this is to just delete the pod, and it gets recreated and we move on. No such luck, not the problem here.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart the Calico Typha pods",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "Next, we decided to restart calico-typha. This was one of the spots that got interesting. We deleted the pods, and waited for them to restart… and they didn’t.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rolling restart of the control plane components",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "In the interest of trying to get things unstuck, we issued a rolling restart of the control plane components. No change.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Full control plane restart",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "We also tried the classic option: We turned the whole control plane off, all of it, and turned it back on again. We didn’t have a lot of hope that this would turn things around, and it didn’t.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove the admission controller webhook configurations",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "Since it was down anyway, we took this opportunity to delete its webhook configurations. The timeouts disappeared instantly… But the cluster didn’t recover.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Downgrade and restore the first control plane node from backup",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "The restore for the first node was completed successfully, and we were back in business. Within moments, nodes began coming online as the cluster autoscaler sprung back to life.",
+      "location": "Let ‘Er Rip (Conquering Our Fear of Backup Restores)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Launch and join replacement control plane nodes using the existing restore procedure",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "The next hitch: The new nodes wouldn’t join. Every single time, they’d get stuck, with no error, due to being unable to connect to etcd on the first node.",
+      "location": "The next hitch",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Generate replacement certificates to join the nodes",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "With a bit of fumbling due to a lack of documentation, we were able to generate new certificates that worked. New members joined successfully. We had a working, high-availability control plane again.",
+      "location": "The next hitch",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bring traffic back incrementally and re-enable legacy services",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "From 1%, we took small increments: 5%, 10%, 20%, 35%, 55%, 80%, 100%. The site was (mostly) live, again. Some particularly touchy legacy services had been stopped manually to ensure they wouldn’t misbehave when traffic returned, and we carefully turned those back on.\nSuccess! The outage was over.",
+      "location": "In the meantime",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Standard pre-upgrade backup",
+      "worked_when_needed": "yes",
+      "quote": "Restoring from a backup is scary, and we hate it. The process we have for this is laden with pitfalls and must be improved. Fortunately, it worked!",
+      "location": "TL;DR",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "314-minute outage",
+      "quote": "during the 314-minute outage Reddit faced (on Pi day no less!)"
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "For a deployment failure, immediately reverting is always “Plan A”, and we definitely considered this right off. But, dear Redditor… Kubernetes has no supported downgrade procedure.",
+  "notes": "The backup restored networking on one node. Building back a highly available control plane required fixing the certificate mismatch before the full recovery was complete."
+}

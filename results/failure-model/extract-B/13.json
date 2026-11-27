@@ -1,0 +1,62 @@
+{
+  "order": 13,
+  "is_report": true,
+  "incident": "The Therac-25 radiation therapy machine overdosed six patients between 1985 and 1987.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Modify recalled machines after the Hamilton accident",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "The subsequent recall of the multiple microswitch logic network\ndid not really solve the problem.",
+      "location": "Accident analysis following the first Yakima discussion",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "Test and check calibration before returning the East Texas machine to service",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "The ETCC physicist checked the calibration of\nthe Therac-25 and found it to be satisfactory. He put the machine back into\nservice on April 7, 1986, convinced that it was performing properly.",
+      "location": "3.4.1 User and Manufacturer Response and 3.5 East Texas Cancer Center, April 1986",
+      "epistemic_status": "inferred"
+    },
+    {
+      "mechanism": "Take the East Texas machine out of service after the second accident",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "After this second Tyler accident, the ETCC physicist immediately took the\nmachine out of service and called AECL to alert them to this second apparent\noverexposure.",
+      "location": "3.5.1 User and Manufacturer Response",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "Implement final corrective action plan modifications",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "Figure 5 shows a typical Therac-25 installation after the CAP changes\nwere made.",
+      "location": "Final corrective action plan",
+      "epistemic_status": "unknown"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Software interlock for unsafe machine settings",
+      "worked_when_needed": "no",
+      "quote": "the device to be activated in an error\nsetting (a “failure” of a software interlock).",
+      "location": "Second Yakima accident analysis",
+      "epistemic_status": "unknown"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The subsequent recall of the multiple microswitch logic network\ndid not really solve the problem.",
+  "notes": "This is a retrospective accident investigation spanning several sites. Recovery here means return to safe operation. Quotes were transcribed from rendered PDF pages because the embedded text was garbled. The author describes the responses, so operator provenance is coded unknown. The report gives no common service recovery time."
+}

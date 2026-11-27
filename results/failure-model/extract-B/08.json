@@ -1,0 +1,78 @@
+{
+  "order": 8,
+  "is_report": true,
+  "incident": "After unauthorized access to its database at MongoHQ, CircleCI halted builds and rotated or revoked credentials.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Shut down the site and builds and redirect to the status page to contain exposure",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "At 7:13pm, we began moving forward with our plan. We shut down the CircleCI website and redirected it to our status page, normally located at https://circleci.statuspage.io/. We then stopped all the builds running at that time and disabled all scheduled builds and GitHub hooks.\nAt 7:30pm we had completed these actions and posted an update to our status page.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revoke GitHub OAuth tokens and SSH keys",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "By 9:35pm GitHub had revoked all CircleCI OAuth tokens. We continued to work with GitHub, providing lists of affected customers and SSH keys. By 11:28pm all known SSH deploy keys were revoked, and all remaining SSH user keys were revoked by 11:43pm.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revoke affected Heroku API tokens and SSH keys",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "By 9:32pm, Heroku had revoked all their tokens.\nAt 9:37pm we contacted Amazon with a list of potentially affected IAM keys and requested that they initiate their process to revoke them. We additionally began notifying other potentially affected providers so they could take similar actions.\nAt 11:26pm we sent Heroku a list of all known SSH keys. We learned at 1:25pm today that those keys have all been revoked.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Request Amazon IAM key revocation",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "At 9:37pm we contacted Amazon with a list of potentially affected IAM keys and requested that they initiate their process to revoke them.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Clear CircleCI caches and rotate all CircleCI keys",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "At 11:44pm we completed the process of deleting all our caches and cycling all our keys.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart customer builds using the CircleCI guide",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "To restart your builds, sign into CircleCI, and follow our guide.",
+      "location": "To restart your builds",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Provider compromise notification",
+      "worked_when_needed": "yes",
+      "quote": "At 5:03pm, we learned from MongoHQ that our database was accessed by one of the IPs responsible for the intrusion.",
+      "location": "Incident details",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Credential revocations and cache clearing restored trust prerequisites for safe service. The report directs customers to restart builds and gives no service-wide recovery time or confirmed loss of customer data."
+}

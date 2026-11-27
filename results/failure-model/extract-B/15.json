@@ -1,0 +1,21 @@
+{
+  "order": 15,
+  "is_report": false,
+  "incident": null,
+  "recovery_attempts": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "source-unavailable",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Etsy engineering article about search-index replication. It briefly describes a production outage caused by a multicast trial, as part of a broader project account."
+}

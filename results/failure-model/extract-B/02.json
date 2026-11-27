@@ -1,0 +1,107 @@
+{
+  "order": 2,
+  "is_report": true,
+  "incident": "Deletion of an Azure Active Directory security group removed synced users from trivago’s GitHub organization.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restore the deleted Azure Active Directory security group",
+      "outcome": "unavailable",
+      "duration": null,
+      "quote": "A quick Google search revealed that Azure Active Directory security groups could not be restored.",
+      "location": "Restoring the Azure Active Directory security group",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recreate and reassign the directory security group",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "A new Azure Active Directory security group was created and assigned to the GitHub Enterprise Application in Azure Active Directory.",
+      "location": "Restoring the Azure Active Directory security group",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use the surviving bot owner account to reinstate GitHub administrators",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "The GitHub user account we use for syncing users between Azure Active Directory and GitHub was still part of the organization, had the owner role, and we could log in and restore organization administrative access for previous GitHub admins.",
+      "location": "Where we got lucky",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Repopulate the group and restart SCIM to re-invite users",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "This list of users was then re-added to the new Azure Active Directory security group, and provisioning via SCIM was restarted.\nGitHub started to send out invitation emails to our GitHub organization github.com/trivago again.",
+      "location": "Restoring all Users",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually remove, re-add, and re-provision users with failed invitations",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "Some GitHub invite emails were not sent, and some invitation links did not work (Invite not found), resulting in manual work on our side and removing, re-adding, and re-provisioning via SCIM to re-trigger the invitation for those (5-10 out of 430 cases).",
+      "location": "What did not go well",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatic reinstatement of team and repository permissions on rejoin",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "Assigning members that rejoined the organization to the teams that they were part of before leaving didn’t work in all cases. Some manual assignments had to be done.",
+      "location": "What did not go well",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restore remaining team assignments",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "Some manual assignments had to be done.",
+      "location": "What did not go well",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Directly assigned synchronization account with organization owner access",
+      "worked_when_needed": "yes",
+      "quote": "The GitHub user account we use for syncing users between Azure Active Directory and GitHub was still part of the organization, had the owner role, and we could log in and restore organization administrative access for previous GitHub admins.",
+      "location": "Where we got lucky",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Azure Active Directory deprovisioning log",
+      "worked_when_needed": "yes",
+      "quote": "We also gathered a list of de-provisioned people from the Azure GitHub Enterprise Application integration from the Azure Active Directory log.",
+      "location": "Where we got lucky",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Exchange email trace of removal notices",
+      "worked_when_needed": "yes",
+      "quote": "We were able to gather a list of affected Azure Active Directory accounts and their email addresses by searching for the “You’ve been removed from the “trivago N.V.” organization” email on our Microsoft Exchange server.",
+      "location": "Where we got lucky",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Automatic restoration of prior GitHub permissions",
+      "worked_when_needed": "no",
+      "quote": "Assigning members that rejoined the organization to the teams that they were part of before leaving didn’t work in all cases. Some manual assignments had to be done.",
+      "location": "What did not go well",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1h 19min",
+      "quote": "The incident lasted 1h 19min."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "A quick Google search revealed that Azure Active Directory security groups could not be restored.",
+  "notes": "The timeline ends when all users had been re-invited. Individual access required invite acceptance and re-enabling credentials. Public membership visibility did not return automatically."
+}

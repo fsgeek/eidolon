@@ -1,0 +1,21 @@
+{
+  "order": 16,
+  "is_report": false,
+  "incident": null,
+  "recovery_attempts": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "source-unavailable",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Snapshot is the Travis CI 'Official Blog' index page (posts from Sep 2022 to Jan 2024: webinars, GPU support, security articles). No incident report content is present."
+}

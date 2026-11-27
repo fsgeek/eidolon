@@ -1,0 +1,76 @@
+{
+  "order": 5,
+  "is_report": true,
+  "incident": "Latent defect triggered when a Lambda Frontend cell crossed a never-before-reached capacity threshold caused elevated Lambda invocation errors/latency in us-east-1 on 2023-06-13, cascading to STS, Console, EKS, Connect, EventBridge and Support Center.",
+  "recovery_attempts": [
+    {
+      "mechanism": "scale down the Lambda Frontend fleet below the threshold that triggered the defect",
+      "outcome": "worked",
+      "duration": "initiated after 12:26 PM; recovery seen 1:30 PM; synchronous fully recovered 1:45 PM",
+      "quote": "As an immediate mitigation, engineers were able to confirm that traffic levels had subsided, and initiated a scale down of the Lambda Frontend fleet to a level that no longer triggered the latent software defect.",
+      "location": "Issue Summary, paragraph beginning 'Engineering teams were immediately engaged'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "process backlog of asynchronous events per event-source retry policies",
+      "outcome": "worked",
+      "duration": "1:45 PM to 3:37 PM PDT",
+      "quote": "Between 1:45 PM and 3:37 PM PDT, Lambda completed processing the backlog of asynchronous events from various event sources, consistent with customer specified event source specific retry policies.",
+      "location": "Issue Summary, paragraph beginning 'Engineering teams were immediately engaged'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore access to support cases",
+      "outcome": "worked",
+      "duration": "by 12:00 PM",
+      "quote": "By 12:00 PM we had restored access to support cases.",
+      "location": "AWS Service Impact, Support Center paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disable Frontend scaling activities that triggered the event",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "We immediately disabled the scaling activities for the Lambda Frontend fleet activities that triggered the event, while we worked to address the latent bug that caused the issue",
+      "location": "Issue Summary, paragraph beginning 'We have taken several actions'",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "cellular architecture isolating impact to one cell",
+      "worked_when_needed": "yes",
+      "quote": "Lambda function invocations within other Lambda cells were not affected by this event.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "throttles in Amazon STS",
+      "worked_when_needed": "unknown",
+      "quote": "Customers using AWS Sign-in to federate from external identity providers (IDP) using SAML, experienced elevated error rates when throttles were put in place within Amazon STS.",
+      "location": "AWS Service Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "regional isolation of AWS Management Console",
+      "worked_when_needed": "yes",
+      "quote": "AWS Management Consoles outside of the Northern Virginia (US-EAST-1) Region were not affected by this event.",
+      "location": "AWS Service Impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "synchronous invocations fully recovered 1:45 PM; all affected services recovered 3:37 PM PDT (start 11:49 AM)",
+      "quote": "Lambda function invocations began to return to normal levels at 1:45 PM PDT, and all affected services had fully recovered by 3:37 PM PDT."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "All named rungs are reported as working. The 'disable scaling activities' item is framed by AWS as a recurrence-prevention action, so it is marked inferred and may be excluded as preventive; the ladder class does not depend on it. Support call/chat channels 'remained impaired' until dependencies recovered; that is impact, not a recovery rung. The report notes a 'gap in our Lambda cellular architecture' for frontend scaling; cells still isolated impact. STS throttles: whether they helped is not stated. Snapshot duplicates the report body twice (page render artifact); content identical."
+}

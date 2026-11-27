@@ -1,0 +1,52 @@
+{
+  "order": 10,
+  "is_report": true,
+  "incident": "Skyliner's deployment service was unavailable twice (2017-01-19 and 2017-01-23) because an unbounded memoize cache in a third-party library (Amazonica) leaked AWS SDK client objects and exhausted the JVM heap.",
+  "recovery_attempts": [
+    {
+      "mechanism": "reboot some application instances",
+      "outcome": "worked",
+      "duration": "alarm at 12:54 PST, service restored by 12:56 PST (outage 12:49 to 12:56 PST)",
+      "quote": "Given our working hypothesis, we rebooted some of the instances and service was restored by 12:56 PST.",
+      "location": "second outage, 1/23/17 paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "external monitoring alerting",
+      "worked_when_needed": "yes",
+      "quote": "Our external monitoring triggered an alert, and by 01:13 we were actively responding.",
+      "location": "first outage, 1/19/17 paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "automated exception reports indicating heap exhaustion",
+      "worked_when_needed": "yes",
+      "quote": "by 12:49 PST we began receiving automated exception reports indicating heap exhaustion on some of our application instances. Our external monitoring triggered an alarm at 12:54 PST.",
+      "location": "second outage, 1/23/17 paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "forensic capability to take a full JVM heap dump",
+      "worked_when_needed": "no",
+      "quote": "The GC logging indicated our application’s heap was exhausted, but we were unable to secure a full heap dump which would allow us to examine the heap’s contents in detail.",
+      "location": "second outage, 1/23/17 paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "27 minutes on 1/19 (00:59 to 01:26 PST); 7 minutes on 1/23 (12:49 to 12:56 PST)",
+      "quote": "Skyliner was unavailable from 00:59 to 01:26 PST on January 19th and from 12:49 PST to 12:56 PST on January 23rd due to a memory leak in our application."
+    },
+    "data_or_work_lost": {
+      "value": "customers unable to deploy during outages; no customer infrastructure or applications affected",
+      "quote": "During those times, customers were unable to deploy using Skyliner, but no customer infrastructure or applications were affected."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "For the first outage the report says 'Service was fully restored at 01:26' but does not name the mechanism, so it is not coded as a rung. The only named rung is the reboot on 1/23, and it worked. The library patch ('By 09:35 PST 1/24/17, our application was patched, deployed, and confirmed to have a stable heap size') came after service was already restored, so I treated it as a permanent fix, not a rung. Counting it would make this a ladder. The steps taken after 1/19 (SSH enablement, slow-query logging, GC logging, JVM metrics) and the heap-dump tooling work are diagnostic or preventive changes, not rungs. The failed heap dump is a forensic capability that was unavailable when needed, coded as a safeguard with worked_when_needed=no. It did not block restoring service, so unusable_rung=no. If the adjudicator counts forensic tooling as a rung, this becomes yes. 'Improved our ability to enable SSH on application instances during an incident' hints that SSH access was hard to get during the 1/19 incident, but the report does not say so; not coded. Customer communication on 1/23 is described as poor (Twitter announcement at 13:36 PST); not a rung or safeguard."
+}

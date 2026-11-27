@@ -1,0 +1,38 @@
+{
+  "order": 20,
+  "is_report": true,
+  "incident": "Google Code Jam's custom mail system re-sent a registration email more than 20 times to many 2013 registrants because a cron job re-picked notifications not marked 'Sending'.",
+  "recovery_attempts": [
+    {
+      "mechanism": "manually stop the mail system",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "That process repeated several dozen times before we were alerted by a contestant, and manually stopped the system.",
+      "location": "So what was the bug?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "smaller-scale tests of the mail system",
+      "worked_when_needed": "no",
+      "quote": "We had run smaller-scale tests of the mail system, but they all finished within a minute; so the MailCheckWorker just saw a \"Sent\" notification and didn't start it again.",
+      "location": "So what was the bug?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The only rung is manually stopping the system after a contestant reported the problem. Its success is implied by the wording 'manually stopped the system' rather than stated as a separate outcome. Detection came from a contestant, not internal monitoring, but the report does not say monitoring existed and failed. Duration not stated beyond 'A few hours ago' and 'several dozen times'. No data loss applies; the harm was duplicate emails."
+}

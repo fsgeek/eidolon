@@ -1,0 +1,85 @@
+{
+  "order": 8,
+  "is_report": true,
+  "incident": "CircleCI's hosted database provider (MongoHQ) was compromised and CircleCI's database was accessed by an intruder; CircleCI shut down its site and builds and revoked credentials it held (October 2013).",
+  "recovery_attempts": [
+    {
+      "mechanism": "shut down CircleCI website (redirect to status page), stop running builds, disable scheduled builds and GitHub hooks",
+      "outcome": "worked",
+      "duration": "7:13pm to 7:30pm",
+      "quote": "At 7:13pm, we began moving forward with our plan. We shut down the CircleCI website and redirected it to our status page, normally located at https://circleci.statuspage.io/. We then stopped all the builds running at that time and disabled all scheduled builds and GitHub hooks.\n\nAt 7:30pm we had completed these actions and posted an update to our status page.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "revoke CircleCI OAuth tokens and SSH keys via GitHub security",
+      "outcome": "worked",
+      "duration": "7:20pm request; OAuth tokens revoked by 9:35pm; SSH user keys revoked by 11:43pm",
+      "quote": "By 9:35pm GitHub had revoked all CircleCI OAuth tokens. We continued to work with GitHub, providing lists of affected customers and SSH keys. By 11:28pm all known SSH deploy keys were revoked, and all remaining SSH user keys were revoked by 11:43pm.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "revoke Heroku API tokens and SSH keys via Heroku",
+      "outcome": "worked",
+      "duration": "API tokens 9:05pm to 9:32pm; SSH keys sent 11:26pm, confirmed revoked by 1:25pm next day",
+      "quote": "At 9:05pm we sent Heroku a list of all potentially affected Heroku API tokens. By 9:32pm, Heroku had revoked all their tokens.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "request Amazon revoke potentially affected IAM keys; notify other providers",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "At 9:37pm we contacted Amazon with a list of potentially affected IAM keys and requested that they initiate their process to revoke them.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "delete all caches and cycle all CircleCI keys",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "At 11:44pm we completed the process of deleting all our caches and cycling all our keys.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart builds (user-driven, per guide)",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "To restart your builds, sign into CircleCI, and follow our guide.",
+      "location": "introductory section, before Incident details",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "database provider (MongoHQ) intrusion notification/alerting to customers",
+      "worked_when_needed": "no",
+      "quote": "In the announcement, we were told that there was no evidence that our DB was accessed by an unauthorized user, as we had not been alerted to it.",
+      "location": "Incident details",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "CircleCI's own noticing of anomalous IAM key deletion, triggering precautionary key cycling",
+      "worked_when_needed": "unknown",
+      "quote": "On Monday, October 28th, at 3:46pm Pacific, we noticed an IAM key had been deleted. We immediately searched for any evidence that our systems had been compromised, and to discover the source of the key deletion. As a precaution, we began cycling our keys and security credentials.",
+      "location": "Incident details",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "database accessed by attackers; no evidence that keys and tokens were exploited",
+      "quote": "We have no evidence that these keys and tokens were exploited, and shut down the service as a preventative measure to protect your data."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "This is a security incident, not an availability failure. The 'rungs' are containment and credential-revocation actions (a form of manual repair) plus the planned service restart. Whether credential revocation counts as a recovery mechanism under the brief's definition is an adjudication question. If it does not, the only rung is the build restart, whose outcome is unknown, so the class would be no-ladder. Every rung with a stated outcome worked. The one failing element is a safeguard, not a rung: MongoHQ's notification first told CircleCI there was no evidence of access, 'as we had not been alerted to it', and CircleCI learned at 5:03pm that its database had in fact been accessed about two days earlier. Whether this counts as an unusable rung depends on whether detection or notification is treated as a rung. I treated it as a safeguard, so unusable_rung=no. The time at which service was restored is not stated. Amazon IAM revocation outcome is not stated."
+}

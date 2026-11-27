@@ -1,0 +1,76 @@
+{
+  "order": 12,
+  "is_report": true,
+  "incident": "A promotional traffic surge and resource reservation misconfiguration took Allegro offline on July 18, 2018.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Autoscale services under increased traffic",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "During the outage, autoscaler did not\nrespond quickly enough to rising traffic and we had to scale up manually.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually scale up Search instances",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "We manually added even more instances, but the resource reservations created\npreviously prevented us from scaling up as far as to decrease response times significantly.",
+      "location": "Outage timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Add resources to the cluster and shut down non-critical services to free capacity",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "While automated and manual scaling efforts continued,\nbefore 12:15 we started adding more resources to the cluster. At the same time, we started shutting down some non-critical\nservices in order to free CPU and memory. Around 12:20, the situation was fully under control and Allegro became\nresponsive again.",
+      "location": "Outage timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Retry timed-out service requests",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "if the whole cluster is maxed out, retries only increase the load while the whole request\nfails anyway.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Autoscaling in response to higher latency",
+      "worked_when_needed": "no",
+      "quote": "During the outage, autoscaler did not\nrespond quickly enough to rising traffic and we had to scale up manually.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Circuit breaker between services",
+      "worked_when_needed": "no",
+      "quote": "one of the circuit breakers between\nour services was not correctly configured: the failure threshold for triggering it was set to a high value which\nwe didn’t reach even during such a serious surge in traffic.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Rate limiters for unusual incoming traffic",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, the coverage of the site by rate limiters was not complete,\nso while some pages were protected very well, others were not.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "twenty minutes",
+      "quote": "On July 18th, 2018, at noon, Allegro went down and was unavailable for twenty minutes."
+    },
+    "data_or_work_lost": {
+      "value": "Some purchases were aborted, and eligible buyers could complete them later.",
+      "quote": "buyers who managed to buy the phone at the low price but whose transactions were aborted as the system went down."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "During the outage, autoscaler did not\nrespond quickly enough to rising traffic and we had to scale up manually.",
+  "notes": "Adding capacity and freeing resources overlapped. The report does not isolate their respective effects. Aborted purchases were eligible for later completion in the cases described."
+}

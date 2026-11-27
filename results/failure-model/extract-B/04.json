@@ -1,0 +1,85 @@
+{
+  "order": 4,
+  "is_report": true,
+  "incident": "An unintended server restart disrupted Allegro’s asynchronous task processing on October 23–24, 2014.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Relaunch daemons and rely on automatic subsystem startup",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "After re-launching daemons, the system did not start automatically, due\nto loss of settings.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resume processing tasks already queued",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "At 9:20 AM, we managed to start processing queued tasks. However,\nwe could not retrieve any new tasks from a database.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resume retrieving new tasks from the database",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "At 10:04 AM, task retrieving was working, but we found another problem – several\nmillion tasks waiting to be processed, which would take roughly 84 hours.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Increase task processing throughput",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "We started with increasing the efficiency of task processing.\nAs a result, we were able to establish new efficiency limits of the system,\nwhich are now about twice as high.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cancel a release and scheduled alerts and discard unprocessable work to limit the backlog",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "In order to prevent further delay and\ndecrease the number of tasks to be processed, we decided to cancel the release\nscheduled on 23rd October as well as subscribed offer alerts that were supposed\nto be sent on the night of 23rd October.\nBesides, we wanted to reduce the number of tasks waiting to be retrieved. We\ndecided to remove those that could not be processed, i.e. cart purchases and\noverdue subscription.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reset task counter to the first task submitted October 23",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "When we noticed it, we set\nthe task counter to the first task submitted on 23rd October 2014. As a result,\nthe queue displayed only most recent tasks waiting to be processed. Moreover,\nthis modification also fixed the administration panel of task retrieving\ndaemons.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Automatic restart after relaunching daemons",
+      "worked_when_needed": "no",
+      "quote": "After re-launching daemons, the system did not start automatically, due\nto loss of settings.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Monitoring of the task processing subsystem",
+      "worked_when_needed": "no",
+      "quote": "Because the mechanism was poorly monitored, we had no idea about the problem\nuntil 8:40 AM.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "24th October about 7:00 PM",
+      "quote": "The processing delay ended on 24th October about 7:00 PM."
+    },
+    "data_or_work_lost": {
+      "value": "Cart purchase tasks and overdue subscription tasks were selected for removal.",
+      "quote": "We\ndecided to remove those that could not be processed, i.e. cart purchases and\noverdue subscription."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "After re-launching daemons, the system did not start automatically, due\nto loss of settings.",
+  "notes": "The approximately 84 hours were a backlog processing estimate. The report gives the end of the processing delay separately."
+}

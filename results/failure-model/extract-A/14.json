@@ -1,0 +1,77 @@
+{
+  "order": 14,
+  "is_report": true,
+  "incident": "BBC Online incident on 19 July 2014: database overload in the programme metadata system and a failed caching-layer pool made BBC iPlayer and other products unavailable or degraded over the weekend.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restore the failed caching layer pool",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "Our first priority was to restore the caching layer. The failure was a complex one (we’re still doing the forensics on it), and it has repeated a number of times.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Switch BBC homepage to emergency (simplified) mode",
+      "outcome": "worked",
+      "duration": "used a number of times during the weekend",
+      "quote": "We used the emergency page a number of times during the weekend, eventually leaving it up until we were confident that we had completely stabilised the cache.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot of the metadata service",
+      "outcome": "unavailable",
+      "duration": null,
+      "quote": "restoring the service itself is not as simple as rebooting it (turning it off and on again is the ultimate solution to most problems).",
+      "location": "body",
+      "epistemic_status": "inferred"
+    },
+    {
+      "mechanism": "Significant remedial work on the metadata system",
+      "outcome": "partial",
+      "duration": "Saturday afternoon until the evening",
+      "quote": "After that work was complete we were in a walking wounded state that allowed close to normal operation for much of the site, though BBC iPlayer remained down on a number of devices.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Full restoration of the service, deferred to Monday morning",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "By the time we were ready to do that we were entering the peak period on Sunday evening, so rather than risk the service further, we chose instead to do it on Monday morning.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Product-level caching of metadata",
+      "worked_when_needed": "yes",
+      "quote": "In many cases the metadata is cached at the product level, and can continue to serve content while attempting to revalidate. In some cases (mostly older applications), the metadata is used directly, and so those products started to fail.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Hot-hot configuration across two data centres",
+      "worked_when_needed": "unknown",
+      "quote": "This system is split across two data centres in a \"hot-hot\" configuration (both running at the same time), with the expectation that we can run at any time from either one of those data centres.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "not stated precisely; from 09:30 Saturday 19 July, partial restoration Saturday evening, full restoration planned for Monday morning",
+      "quote": "we chose instead to do it on Monday morning."
+    },
+    "data_or_work_lost": {
+      "value": "reduced catch-up availability: programmes aired 12-13 July were not available that weekend for some users",
+      "quote": "Essentially programmes aired on Saturday 12th July and Sunday 13th July were not available this last weekend for some users."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "restoring the service itself is not as simple as rebooting it (turning it off and on again is the ultimate solution to most problems).",
+  "notes": "Source is a BBC blog post by Richard Cooper (22 July 2014); navigation chrome ignored. The unusable-rung 'yes' is borderline: the report says a reboot would not restore the metadata service, but does not say a reboot was attempted (hence 'inferred'). The caching-layer restore repeatedly failed before stabilising. The hot-hot two-data-centre design is described, but the report does not say whether failover was attempted or helped; marked unknown. Outcome of the Monday full restoration is not explicitly stated (the post says this weekend's programmes 'are available now', which suggests service was restored). Isolating the source of the extra load is diagnosis, not a rung."
+}

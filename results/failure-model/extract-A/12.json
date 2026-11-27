@@ -1,0 +1,91 @@
+{
+  "order": 12,
+  "is_report": true,
+  "incident": "Allegro site unavailable for about twenty minutes on 18 July 2018 when traffic for a PLN 1 phone offer exceeded scaling capacity because misconfigured resource reservations blocked new service instances.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Autoscaler scaling out services",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "During the outage, autoscaler did not respond quickly enough to rising traffic and we had to scale up manually.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manual scale-out of Search/Listing and other services",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "We manually added even more instances, but the resource reservations created previously prevented us from scaling up as far as to decrease response times significantly.",
+      "location": "Outage timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Adding more resources to the cluster",
+      "outcome": "worked",
+      "duration": "about 12:15 to 12:20",
+      "quote": "before 12:15 we started adding more resources to the cluster.",
+      "location": "Outage timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shutting down non-critical services to free CPU and memory",
+      "outcome": "worked",
+      "duration": "about 12:15 to 12:20",
+      "quote": "At the same time, we started shutting down some non-critical services in order to free CPU and memory. Around 12:20, the situation was fully under control and Allegro became responsive again.",
+      "location": "Outage timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Allowing buyers whose transactions were aborted to complete them afterwards",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "we made it possible to finish the transaction afterwards to buyers who managed to buy the phone at the low price but whose transactions were aborted as the system went down.",
+      "location": "Introduction",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Spare cluster capacity (CPU/RAM) for scaling out",
+      "worked_when_needed": "no",
+      "quote": "This prevented more instances from starting despite resources being there.",
+      "location": "Outage timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Circuit breaker between services",
+      "worked_when_needed": "no",
+      "quote": "one of the circuit breakers between our services was not correctly configured: the failure threshold for triggering it was set to a high value which we didn’t reach even during such a serious surge in traffic.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Rate limiters on incoming traffic",
+      "worked_when_needed": "no",
+      "quote": "Such rate limiters did in fact kick in and were the cause of many “blank pages” seen by our users during the outage. Unfortunately, the coverage of the site by rate limiters was not complete, so while some pages were protected very well, others were not.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Proactive manual scale-out of Listing service before the offer",
+      "worked_when_needed": "no",
+      "quote": "At 11:15 we manually scaled out Listing service in order to be prepared for increased incoming traffic.",
+      "location": "Outage timeline",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "twenty minutes",
+      "quote": "On July 18th, 2018, at noon, Allegro went down and was unavailable for twenty minutes."
+    },
+    "data_or_work_lost": {
+      "value": "aborted purchase transactions (later allowed to be completed)",
+      "quote": "whose transactions were aborted as the system went down"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We manually added even more instances, but the resource reservations created previously prevented us from scaling up as far as to decrease response times significantly.",
+  "notes": "Scaling out (automatic and manual) was the expected rung and was blocked by over-reservation of cluster resources despite idle capacity. Rate limiters marked 'no' though they partially worked (incomplete coverage, blank-page retry added load); adjudicator may prefer 'unknown'. The pre-noon Listing scale-out precedes the failure, so it is a safeguard, and its effectiveness ('no') is inferred from the outage itself, not stated. Health-check killing of unresponsive Opbox instances is a cluster behavior that worsened the incident, not a rung. Resolution is attributed jointly to continued scaling, added resources, and shutdown of non-critical services; the report does not separate their effects."
+}

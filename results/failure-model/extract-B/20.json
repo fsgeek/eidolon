@@ -1,0 +1,45 @@
+{
+  "order": 20,
+  "is_report": true,
+  "incident": "Google Code Jam’s automated mail system repeatedly sent a registration announcement to prior registrants.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Manually stop the automated mail system",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "That process repeated several dozen times before we were alerted by a contestant, and manually stopped the system.",
+      "location": "So what was the bug?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Notification state used to prevent duplicate sends",
+      "worked_when_needed": "no",
+      "quote": "The MailCheckWorker should start sending the notifications and mark them as \"Sending\". So a minute after we started sending the email to everyone for the first time, the MailCheckWorker started sending it to everyone for the second time.",
+      "location": "So what was the bug?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Pre-release small-scale tests of the mail system",
+      "worked_when_needed": "no",
+      "quote": "We had run smaller-scale tests of the mail system, but they all finished within a minute; so the MailCheckWorker just saw a \"Sent\" notification and didn't start it again.",
+      "location": "So what was the bug?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The report describes stopping the sender. It does not give a clock time or report when ordinary mailing resumed."
+}

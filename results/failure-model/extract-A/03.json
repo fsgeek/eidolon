@@ -1,0 +1,77 @@
+{
+  "order": 3,
+  "is_report": true,
+  "incident": "AWS us-east-1 outage on 2025-10-19/20 degraded LaunchDarkly's US web app, API, flag delivery and event ingestion; a recovery-time change to a legacy routing path then overwhelmed the streaming service, extending the outage.",
+  "recovery_attempts": [
+    {
+      "mechanism": "autoscale web application/API out to absorb traffic",
+      "outcome": "unavailable",
+      "duration": null,
+      "quote": "The LaunchDarkly web application and API in our US commercial environment became increasingly unstable, unable to autoscale out in response to increasing traffic, leading to gradual degradation and non-availability.",
+      "location": "What Happened and What Caused It (first phase)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "internal change to reduce web-app load: revert to legacy routing path for flag delivery",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "At 11:48 AM, while we were stabilizing our systems, an internal change intended to reduce load on our web application triggered an unexpected failure in our flag delivery network, which distributes flag updates to SDKs. Specifically, we reverted to a legacy routing path with cold caches.",
+      "location": "What Happened and What Caused It (second phase)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "scale out streaming infrastructure",
+      "outcome": "unavailable",
+      "duration": null,
+      "quote": "Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+      "location": "What Happened and What Caused It (second phase)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "new fault-tolerant delivery architecture keeping server-side streaming stable",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "we’re accelerating our ongoing migration to a new fault-tolerant delivery architecture, which initially kept server-side streaming stable before we turned it off.",
+      "location": "How We’re Improving > 1. Making Flag Delivery More Resilient",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "recovery of Federal-environment event data",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "Our Federal environment only experienced moderate delays in flag delivery and some data loss that was later recovered.",
+      "location": "What Happened and What Caused It (summary)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "multi-region deployment (EU/APAC and polling SDKs unaffected in first phase)",
+      "worked_when_needed": "yes",
+      "quote": "Client-side streaming SDKs in the EU and APAC regions, server-side streaming SDKs globally, and all polling SDKs globally were operational with error rates at typical levels.",
+      "location": "What Happened and What Caused It (first phase)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "disaster recovery orchestration located in us-east-1",
+      "worked_when_needed": "unknown",
+      "quote": "We are relocating all disaster recovery orchestration systems out of us-east-1.",
+      "location": "How We’re Improving > 3. Strengthening Multi-region availability and Disaster Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "web app/API normal by 11:40 AM Oct 20; all streaming fully recovered by 12:05 AM Oct 21; public incident resolved 2:45 AM Oct 21 (PT)",
+      "quote": "By 12:05 AM on October 21, all streaming services had fully recovered, and by 2:45 AM, we resolved the public incident on our status page."
+    },
+    "data_or_work_lost": {
+      "value": "event data loss in US and EU environments until 3:00 PM; Federal environment data loss later recovered",
+      "quote": "Event ingestion gradually degraded and resulted in data loss for both US and EU environments until 3:00 PM after which data loss stopped due to recovery."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+  "notes": "Report is high-level; most rung outcomes are stated but mechanisms are not described in detail. The 'new fault-tolerant delivery architecture' rung: report says it initially kept streaming stable before 'we turned it off' — whether turning it off was part of the incident response is not explicit; marked partial. Whether DR orchestration in us-east-1 was actually needed/unavailable is not stated, so 'unknown'. The report states EU environment 'remained unaffected' yet also says data loss for EU environments; both quoted as-is. Planned SDK streaming-to-polling failover is future work, not a rung."
+}

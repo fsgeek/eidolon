@@ -1,0 +1,69 @@
+{
+  "order": 3,
+  "is_report": true,
+  "incident": "An AWS regional outage and a later routing change disrupted LaunchDarkly flag management, streaming, and event ingestion.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Rely on upstream AWS recovery for the web application and API",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "By 11:40 AM, as AWS’s own recovery progressed, LaunchDarkly’s web application and API returned to normal operation.",
+      "location": "What Happened and What Caused It",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revert to the legacy routing path to reduce load",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "Specifically, we reverted to a legacy routing path with cold caches. This caused excessive retries from SDKs. The resulting traffic overwhelmed the streaming service and its load balancer, which then became unresponsive.",
+      "location": "What Happened and What Caused It",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale out streaming infrastructure during the second phase",
+      "outcome": "unavailable",
+      "duration": null,
+      "quote": "Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+      "location": "What Happened and What Caused It",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use the new fault-tolerant delivery architecture",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "Finally, we’re accelerating our ongoing migration to a new fault-tolerant delivery architecture, which initially kept server-side streaming stable before we turned it off.",
+      "location": "Making Flag Delivery More Resilient",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Infrastructure scaling to cope with elevated load",
+      "worked_when_needed": "no",
+      "quote": "Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+      "location": "What Happened and What Caused It",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "New fault-tolerant flag delivery architecture",
+      "worked_when_needed": "yes",
+      "quote": "Finally, we’re accelerating our ongoing migration to a new fault-tolerant delivery architecture, which initially kept server-side streaming stable before we turned it off.",
+      "location": "Making Flag Delivery More Resilient",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "By 12:05 AM on October 21 (PT) for all streaming services",
+      "quote": "By 12:05 AM on October 21, all streaming services had fully recovered, and by 2:45 AM, we resolved the public incident on our status page."
+    },
+    "data_or_work_lost": {
+      "value": "US and EU event ingestion data loss until 3:00 PM PT",
+      "quote": "Event ingestion gradually degraded and resulted in data loss for both US and EU environments until 3:00 PM after which data loss stopped due to recovery."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+  "notes": "The report gives separate restoration milestones for the application, ingestion, and streaming. It reports EU event ingestion loss but describes the EU environment as unaffected in its overall summary."
+}

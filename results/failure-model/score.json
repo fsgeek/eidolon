@@ -1,0 +1,286 @@
+{
+ "n_scored": 20,
+ "missing_outputs": [],
+ "agreement": {
+  "ladder_class": "15/20",
+  "unusable_rung": "17/20",
+  "ladder_class_pct": 75.0
+ },
+ "M1_agreed_classes": {
+  "ladder": 13,
+  "source-unavailable": 1,
+  "single-rung": 1
+ },
+ "class_disagreements": [
+  [
+   7,
+   "no-ladder",
+   "source-unavailable"
+  ],
+  [
+   9,
+   "ladder",
+   "source-unavailable"
+  ],
+  [
+   10,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   15,
+   "no-ladder",
+   "source-unavailable"
+  ],
+  [
+   19,
+   "no-ladder",
+   "single-rung"
+  ]
+ ],
+ "P1": {
+  "verdict": "fails",
+  "ladder_agreed": 13,
+  "ladder_upper_bound": 15
+ },
+ "M2": {
+  "rung_bearing_agreed": 15,
+  "unusable_yes_agreed": 11,
+  "unusable_yes_disputed": 0,
+  "fraction_bounds": [
+   0.7333333333333333,
+   0.7333333333333333
+  ]
+ },
+ "P2": "holds",
+ "M3": {
+  "time_disclosed_agreed": 12,
+  "time_disclosed_either": 15,
+  "data_disclosed_agreed": 6,
+  "data_disclosed_either": 11
+ },
+ "P3": "holds",
+ "schema_ambiguity_flag": false,
+ "rows": [
+  {
+   "order": 1,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": false,
+   "time_b": false,
+   "data_a": true,
+   "data_b": true
+  },
+  {
+   "order": 2,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": true,
+   "data_b": false
+  },
+  {
+   "order": 3,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": true,
+   "data_b": true
+  },
+  {
+   "order": 4,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": true,
+   "data_b": true
+  },
+  {
+   "order": 5,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "no",
+   "unusable_b": "no",
+   "time_a": true,
+   "time_b": true,
+   "data_a": false,
+   "data_b": false
+  },
+  {
+   "order": 6,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": false,
+   "data_b": false
+  },
+  {
+   "order": 7,
+   "class_a": "no-ladder",
+   "class_b": "source-unavailable",
+   "unusable_a": "undeterminable",
+   "unusable_b": "undeterminable",
+   "time_a": false,
+   "time_b": false,
+   "data_a": true,
+   "data_b": false
+  },
+  {
+   "order": 8,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "no",
+   "unusable_b": "undeterminable",
+   "time_a": false,
+   "time_b": false,
+   "data_a": true,
+   "data_b": false
+  },
+  {
+   "order": 9,
+   "class_a": "ladder",
+   "class_b": "source-unavailable",
+   "unusable_a": "yes",
+   "unusable_b": "undeterminable",
+   "time_a": true,
+   "time_b": false,
+   "data_a": true,
+   "data_b": false
+  },
+  {
+   "order": 10,
+   "class_a": "single-rung",
+   "class_b": "ladder",
+   "unusable_a": "no",
+   "unusable_b": "no",
+   "time_a": true,
+   "time_b": true,
+   "data_a": true,
+   "data_b": false
+  },
+  {
+   "order": 11,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": false,
+   "data_b": false
+  },
+  {
+   "order": 12,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": true,
+   "data_b": true
+  },
+  {
+   "order": 13,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": false,
+   "data_a": false,
+   "data_b": false
+  },
+  {
+   "order": 14,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": true,
+   "data_b": true
+  },
+  {
+   "order": 15,
+   "class_a": "no-ladder",
+   "class_b": "source-unavailable",
+   "unusable_a": "undeterminable",
+   "unusable_b": "undeterminable",
+   "time_a": true,
+   "time_b": false,
+   "data_a": false,
+   "data_b": false
+  },
+  {
+   "order": 16,
+   "class_a": "source-unavailable",
+   "class_b": "source-unavailable",
+   "unusable_a": "undeterminable",
+   "unusable_b": "undeterminable",
+   "time_a": false,
+   "time_b": false,
+   "data_a": false,
+   "data_b": false
+  },
+  {
+   "order": 17,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": true,
+   "data_b": true
+  },
+  {
+   "order": 18,
+   "class_a": "ladder",
+   "class_b": "ladder",
+   "unusable_a": "yes",
+   "unusable_b": "yes",
+   "time_a": true,
+   "time_b": true,
+   "data_a": false,
+   "data_b": false
+  },
+  {
+   "order": 19,
+   "class_a": "no-ladder",
+   "class_b": "single-rung",
+   "unusable_a": "undeterminable",
+   "unusable_b": "no",
+   "time_a": true,
+   "time_b": true,
+   "data_a": false,
+   "data_b": false
+  },
+  {
+   "order": 20,
+   "class_a": "single-rung",
+   "class_b": "single-rung",
+   "unusable_a": "no",
+   "unusable_b": "no",
+   "time_a": false,
+   "time_b": false,
+   "data_a": false,
+   "data_b": false
+  }
+ ]
+}

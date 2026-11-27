@@ -1,0 +1,60 @@
+{
+  "order": 18,
+  "is_report": true,
+  "incident": "Corrupted internal state messages disrupted inter-server communication and request processing across Amazon S3 on July 20, 2008.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reduce system load in several stages",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "We reduced system load in several stages, but it had no impact on restoring system health.",
+      "location": "At 8:40am PDT",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shut down communication and request processing, clear system state, and reactivate both regions",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "By 11:05am PDT, all server-to-server communication was stopped, request processing components shut down, and the system's state cleared. By 2:20pm PDT, we'd restored internal communication between all Amazon S3 servers and began reactivating request processing components concurrently in both the US and EU.",
+      "location": "At 10:32am PDT",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Alarm on rising error rates",
+      "worked_when_needed": "yes",
+      "quote": "At 8:40am PDT, error rates in all Amazon S3 datacenters began to quickly climb and our alarms went off.",
+      "location": "At 8:40am PDT",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Gossip-based routing around failed servers",
+      "worked_when_needed": "no",
+      "quote": "With a large number of servers gossiping and failing while gossiping, Amazon S3 wasn't able to successfully process many customer requests.",
+      "location": "At 9:41am PDT",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Integrity checks for internal state messages",
+      "worked_when_needed": "no",
+      "quote": "However, we didn't have the same protection in place to detect whether this particular internal state information had been corrupted.",
+      "location": "We’ve now determined",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "by 4:58pm PDT",
+      "quote": "At 4:02pm PDT, Amazon S3's US location began successfully completing customer requests, and request rates and error rates had returned to normal by 4:58pm PDT."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We reduced system load in several stages, but it had no impact on restoring system health.",
+  "notes": "EU request and error rates normalized at 3:10pm PDT, ahead of the US endpoint. The report describes internal message corruption without specifying customer object loss."
+}

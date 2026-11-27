@@ -1,0 +1,30 @@
+{
+  "order": 19,
+  "is_report": true,
+  "incident": "Zerodha order management system overloaded from 10.00 to 10.40 AM on August 29, 2019 after a single penny-stock order executed as 1+ lakh trades; clients saw extra margin blocks until positions were reconciled.",
+  "recovery_attempts": [
+    {
+      "mechanism": "reconcile overall positions with the exchanges (to clear additional margin blocks)",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "clients who had open orders from before 10.00 AM that got executed at the exchanges during the affected period, faced issues with additional margin blocks until we could reconcile the overall positions with the exchanges.",
+      "location": "first paragraph",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "order placement resumed after about 40 minutes (10.00 to 10.40 AM)",
+      "quote": "Between 10.00 and 10.40 AM today, we faced technical issues with our order management system (OMS). Order placements resumed after that"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report does not say how OMS service was restored ('Order placements resumed after that'). The one recovery action named is reconciling positions with the exchanges. 'until we could reconcile' implies it eventually happened, but no outcome or time is stated, so it is recorded as outcome unknown/inferred and the case is classed no-ladder. An adjudicator could read it as single-rung (worked, inferred). The 20,000-quantity order limit and the vendor fix are preventive changes made after the incident, not rungs."
+}

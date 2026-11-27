@@ -1,0 +1,159 @@
+{
+  "order": 11,
+  "is_report": true,
+  "incident": "Reddit outage of 314 minutes on 14 March (Pi Day) after a Kubernetes 1.23 to 1.24 upgrade of the legacy cluster broke Calico route reflectors that selected on the removed 'master' node label.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Immediate revert / downgrade of the Kubernetes upgrade",
+      "outcome": "unavailable",
+      "duration": null,
+      "quote": "For a deployment failure, immediately reverting is always “Plan A”, and we definitely considered this right off. But, dear Redditor… Kubernetes has no supported downgrade procedure.",
+      "location": "It Begins",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fix forward by investigation (decision to defer the backup restore)",
+      "outcome": "failed",
+      "duration": "over two hours",
+      "quote": "The decision was made to continue investigating and attempt to fix forward.",
+      "location": "It Begins / Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delete stuck calico-kube-controllers pod (known CRI-O quick fix)",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "The quick fix for this is to just delete the pod, and it gets recreated and we move on. No such luck, not the problem here.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart calico-typha by deleting its pods",
+      "outcome": "failed",
+      "duration": "a couple minutes",
+      "quote": "We deleted the pods, and waited for them to restart… and they didn’t.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rolling restart of control plane components",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "we issued a rolling restart of the control plane components. No change.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Power-cycle the entire control plane",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "We turned the whole control plane off, all of it, and turned it back on again. We didn’t have a lot of hope that this would turn things around, and it didn’t.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delete OPA admission webhook configurations",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "we took this opportunity to delete its webhook configurations. The timeouts disappeared instantly… But the cluster didn’t recover.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore control plane from backup (procedure rewritten live; outdated for CRI-O and EOL Kubernetes version)",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "Restoring from a backup is scary, and we hate it. The process we have for this is laden with pitfalls and must be improved. Fortunately, it worked!",
+      "location": "TL;DR; Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rejoin replacement control plane nodes (blocked by TLS hostname mismatch; new certificates generated)",
+      "outcome": "worked",
+      "duration": "a few minutes (to discover the problem)",
+      "quote": "With a bit of fumbling due to a lack of documentation, we were able to generate new certificates that worked. New members joined successfully.",
+      "location": "Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Gradual traffic restoration from 1% to 100%",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "From 1%, we took small increments: 5%, 10%, 20%, 35%, 55%, 80%, 100%. The site was (mostly) live, again.",
+      "location": "Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Backup taken as standard during the upgrade procedure",
+      "worked_when_needed": "yes",
+      "quote": "We are sufficiently paranoid, so of course our upgrade procedure includes taking a backup as standard.",
+      "location": "It Begins",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Restore procedure tested in pilot clusters",
+      "worked_when_needed": "no",
+      "quote": "While the restore had been tested repeatedly and extensively in our pilot clusters, it hadn’t been kept fully up to date with changes in our environment, and we’d never had to use it against a production cluster",
+      "location": "It Begins",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "In-cluster metrics",
+      "worked_when_needed": "no",
+      "quote": "The first thing we realized was that the affected cluster had completely lost all metrics",
+      "location": "It Begins",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "CDN edge metrics intentionally separated from the cluster",
+      "worked_when_needed": "yes",
+      "quote": "the above graph shows stats at our CDN edge, which is intentionally separated",
+      "location": "It Begins",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Low-level logging agent independent of k8s",
+      "worked_when_needed": "yes",
+      "quote": "For once though, a historical decision worked in our favor… our logging agent was unaffected.",
+      "location": "A little self-reflection",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Pre-production upgrade testing",
+      "worked_when_needed": "no",
+      "quote": "This was a problem we had never seen before, in previous upgrades anywhere else in our fleet, or our tests performing upgrades in non-production environments.",
+      "location": "It Begins",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Modern service API layers isolated from legacy cluster",
+      "worked_when_needed": "yes",
+      "quote": "Our modern service API layers all remained up and resilient, but this impacted the most critical legacy node in our dependency graph",
+      "location": "TL;DR",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "AWS capacity for replacement control plane instances",
+      "worked_when_needed": "no",
+      "quote": "AWS capacity was exhausted for our control plane instance type. This further delayed our response",
+      "location": "Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "314 minutes",
+      "quote": "during the 314-minute outage Reddit faced (on Pi day no less!)"
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Kubernetes has no supported downgrade procedure. Because a number of schema and data migrations are performed automatically by Kubernetes during an upgrade, there’s no reverse path defined.",
+  "notes": "Source is a Reddit r/RedditEng post; page chrome and reader comments ignored. Multiple rungs failed before the backup restore worked. The restore itself worked but was degraded: procedure out of date (Docker-era, EOL k8s), and backup/restore node mismatch caused TLS certificate failures that required live remediation. Additional unusable-rung candidates: restore procedure not kept current; AWS capacity exhausted for control plane instance type. Worker node termination (~20 min) was a preparatory step, not listed as a rung. Cluster autoscaler was deliberately shut off after restore. No data loss is mentioned."
+}

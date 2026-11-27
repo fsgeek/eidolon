@@ -1,0 +1,76 @@
+{
+  "order": 14,
+  "is_report": true,
+  "incident": "A metadata overload and a caching pool failure disrupted BBC Online and iPlayer in July 2014.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Switch the BBC homepage to emergency mode",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "We used the emergency page a number of times during the weekend, eventually leaving it up until we were confident that we had completely stabilised the cache.",
+      "location": "Our first priority was to restore the caching layer",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore and stabilize the failed caching layer",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "The failure was a complex one (we’re still doing the forensics on it), and it has repeated a number of times.",
+      "location": "Our first priority was to restore the caching layer",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Perform remedial work on the metadata service and operate in a degraded state",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "After that work was complete we were in a walking wounded state that allowed close to normal operation for much of the site, though BBC iPlayer remained down on a number of devices.",
+      "location": "After that work was complete",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Perform the planned full restoration of the metadata service",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "By the time we were ready to do that we were entering the peak period on Sunday evening, so rather than risk the service further, we chose instead to do it on Monday morning.",
+      "location": "After that work was complete",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Hot-hot metadata service deployment across two data centres",
+      "worked_when_needed": "unknown",
+      "quote": "This system is split across two data centres in a \"hot-hot\" configuration (both running at the same time), with the expectation that we can run at any time from either one of those data centres.",
+      "location": "Here’s what happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Product-level metadata caching during revalidation",
+      "worked_when_needed": "unknown",
+      "quote": "In many cases the metadata is cached at the product level, and can continue to serve content while attempting to revalidate.",
+      "location": "The immediate impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Emergency homepage",
+      "worked_when_needed": "yes",
+      "quote": "We used the emergency page a number of times during the weekend, eventually leaving it up until we were confident that we had completely stabilised the cache.",
+      "location": "Our first priority was to restore the caching layer",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Monday morning (full restoration work)",
+      "quote": "By the time we were ready to do that we were entering the peak period on Sunday evening, so rather than risk the service further, we chose instead to do it on Monday morning."
+    },
+    "data_or_work_lost": {
+      "value": "Some viewers lost part of their seven-day catch-up window.",
+      "quote": "Essentially programmes aired on Saturday 12th July and Sunday 13th July were not available this last weekend for some users."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The failure was a complex one (we’re still doing the forensics on it), and it has repeated a number of times.",
+  "notes": "The report points to Monday morning for the full restoration work. It does not provide an exact completion time or confirm a data-centre switchover."
+}

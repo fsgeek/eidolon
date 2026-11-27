@@ -1,0 +1,53 @@
+{
+  "order": 10,
+  "is_report": true,
+  "incident": "A memory leak caused two Skyliner outages during which customers could not deploy.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reboot affected application instances",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "Given our working hypothesis, we rebooted some of the instances and service was restored by 12:56 PST.",
+      "location": "At 12:25 PST on 1/23/17",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy a patch for the confirmed memory leak",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "By 09:35 PST 1/24/17, our application was patched, deployed, and confirmed to have a stable heap size.",
+      "location": "Analysis of the heap dump",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "External availability monitoring",
+      "worked_when_needed": "yes",
+      "quote": "Our external monitoring triggered an alert, and by 01:13 we were actively responding.",
+      "location": "At 00:59 PST on 1/19/17",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Automated exception reporting and GC logs",
+      "worked_when_needed": "yes",
+      "quote": "At 12:25 PST on 1/23/17, response times for skyliner.io again began to rise, and by 12:49 PST we began receiving automated exception reports indicating heap exhaustion on some of our application instances.",
+      "location": "At 12:25 PST on 1/23/17",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "00:59 to 01:26 PST on January 19th and 12:49 PST to 12:56 PST on January 23rd",
+      "quote": "Skyliner was unavailable from 00:59 to 01:26 PST on January 19th and from 12:49 PST to 12:56 PST on January 23rd due to a memory leak in our application."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The first restoration mechanism is unspecified. Reboots restored availability during the second outage, and the deployed patch then stabilized heap use. Heap dump difficulties affected diagnosis."
+}

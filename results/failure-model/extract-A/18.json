@@ -1,0 +1,53 @@
+{
+  "order": 18,
+  "is_report": true,
+  "incident": "Amazon S3 outage across US and EU on July 20, 2008, caused by single-bit corruption in gossip-protocol state messages that spread through the system and blocked request processing.",
+  "recovery_attempts": [
+    {
+      "mechanism": "reduce system load in stages",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "we tried to restore system health by taking several actions to reduce system load. We reduced system load in several stages, but it had no impact on restoring system health.",
+      "location": "timeline paragraph beginning 'At 8:40am PDT'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "shut down all server-to-server communication and request processing, clear system state, then reactivate",
+      "outcome": "worked",
+      "duration": "decided 10:32am PDT; state cleared by 11:05am; communication restored by 2:20pm; EU normal by 3:10pm; US normal by 4:58pm PDT",
+      "quote": "we determined that we needed to shut down all communication between Amazon S3 servers, shut down all components used for request processing, clear the system's state, and then reactivate the request processing components.  By 11:05am PDT, all server-to-server communication was stopped, request processing components shut down, and the system's state cleared.  By 2:20pm PDT, we'd restored internal communication between all Amazon S3 servers and began reactivating request processing components concurrently in both the US and EU.",
+      "location": "paragraph beginning 'At 10:32am PDT'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "alarms on error rates",
+      "worked_when_needed": "yes",
+      "quote": "At 8:40am PDT, error rates in all Amazon S3 datacenters began to quickly climb and our alarms went off.",
+      "location": "paragraph beginning 'At 8:40am PDT'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "MD5 checksums to detect corruption (not applied to internal state information)",
+      "worked_when_needed": "no",
+      "quote": "We use MD5 checksums throughout the system, for example, to prevent, detect, and recover from corruption that can occur during receipt, storage, and retrieval of customers' objects. However, we didn't have the same protection in place to detect whether this particular internal state information had been corrupted.",
+      "location": "paragraph beginning 'We've now determined that message corruption'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "request and error rates normal in EU by 3:10pm PDT and in US by 4:58pm PDT (onset 8:40am PDT)",
+      "quote": "By 3:10pm PDT, request rates and error rates in the EU had returned to normal. At 4:02pm PDT, Amazon S3's US location began successfully completing customer requests, and request rates and error rates had returned to normal by 4:58pm PDT."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We reduced system load in several stages, but it had no impact on restoring system health.",
+  "notes": "Two rungs: load reduction (failed) then a full stop/clear-state/restart (worked, about 6 hours from decision to US normal). unusable_rung=yes rests on load reduction being tried and having no effect. It is an ad hoc action, so an adjudicator could read it as a failed attempt rather than a mechanism expected to exist. The checksum gap is a missing safeguard, not a rung. The gossip protocol's role of routing around failed servers is described but not presented as a recovery mechanism, so it is not listed. Data loss is not discussed."
+}

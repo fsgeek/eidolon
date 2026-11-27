@@ -1,0 +1,106 @@
+{
+  "order": 17,
+  "is_report": true,
+  "incident": "Stackdriver's 36-node Cassandra time-series cluster crashed from memory exhaustion; gateway backpressure handling stalled healthy pipelines (alerting, archiving), causing delayed alerts and chart data gaps (October 23, 2013).",
+  "recovery_attempts": [
+    {
+      "mechanism": "complete restart of the existing Cassandra cluster (repeated)",
+      "outcome": "failed",
+      "duration": "approximately 90 minutes",
+      "quote": "We instead attempted a complete restart of the cluster, hoping that all the nodes would bootstrap and agree on the configuration of the cluster.  We have previously used this approach successfully. The cluster did not converge to a single view of the system. We repeated the procedure with similar results. We spent approximately 90 minutes trying to restore the existing cluster unsuccessfully.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "leave inconsistent cluster running to serve reads (append-only data)",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "We left the cluster running, even with the inconsistent view of state, to serve reads. Because we only append data in Cassandra (i.e. there are no updates), data returned from the cluster was valid, if incomplete.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "break dependency between the Cassandra queue and other subsystems so traffic flows to alerting/archiving",
+      "outcome": "worked",
+      "duration": "traffic flowing at approximately 11:00 AM",
+      "quote": "we broke the dependency between the queue feeding Cassandra and other subsystems. At approximately 11:00 AM, traffic began flowing through all other subsystems. This restored our ability to generate alerting notifications for new measurements.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "flush data buffered at gateways through all subsystems except Cassandra",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "We also began to flush the older data that was buffered at the gateways through all subsystems except to Cassandra. As this buffered data–some of which was more than an hour old–was pushed through the alerting pipeline, we generated some alerts in error.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disaster recovery: deploy and bootstrap a new 36-node Cassandra cluster with automated tooling",
+      "outcome": "worked",
+      "duration": "from about 11:30 AM to 1:30 PM",
+      "quote": "At about 11:30 AM attempts to restore the existing Cassandra cluster were abandoned. We began our disaster recovery strategy of building a new Cassandra cluster. By 1:30 PM, a new 36-node Cassandra cluster was deployed and bootstrapped.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore historical data to new cluster from archive of all received data",
+      "outcome": "worked",
+      "duration": "completed by 9am on October 26th",
+      "quote": "we began the process of restoring historical data from an archive that we maintain that records all data we receive. Data restoration was completed for all users by 9am on October 26th.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "spill data to disk at gateways when queues reach a threshold",
+      "worked_when_needed": "no",
+      "quote": "When the queues reach a threshold, the system is designed to spill data to disk at the gateways instead of adding to the already congested queues. This has successfully protected the system against transient failures in the past.  When spilling data to disk, messages are not published to any queues, even if some downstream consumers are keeping the backlog of messages on some queues small.  In this case, the Cassandra failure prevented messages from flowing to the archiving and alerting subsystems that were still operational. Clearly, this is a flaw in the system",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cassandra 3-way replication across three AZs",
+      "worked_when_needed": "no",
+      "quote": "The cluster runs in three AZs in AWS’s US-East region.  It uses 3-way replication, a write consistency level of 1, and a read consistency level of 1.  Around 8:45 AM, we discovered that many of the nodes in the cluster had been leaking memory for several days (see below).  At 9:45 AM, nearly simultaneously, most nodes in the cluster exhausted their memory and crashed.",
+      "location": "Postmortem",
+      "epistemic_status": "inferred"
+    },
+    {
+      "protection": "alerting pipeline handling of out-of-order data",
+      "worked_when_needed": "no",
+      "quote": "The alerting pipeline is designed to handle data that is out of order on small time scales. Those mechanisms failed when presented with data that was an hour or more old.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "archive of all received data (archival pipeline to S3)",
+      "worked_when_needed": "yes",
+      "quote": "restoring historical data from an archive that we maintain that records all data we receive. Data restoration was completed for all users by 9am on October 26th. It should be noted that no data was lost during this incident",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "self-monitoring of infrastructure metrics with Stackdriver",
+      "worked_when_needed": "unknown",
+      "quote": "the Stackdriver service, which we use to monitor our own infrastructure, identified the trends leading to the outage. Still, a failure like this caught us by surprise",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "alerting restored at approximately 11:00 AM; new cluster serving new data from 1:30 PM; historical data restoration completed by 9am on October 26th",
+      "quote": "Data restoration was completed for all users by 9am on October 26th."
+    },
+    "data_or_work_lost": {
+      "value": "none stated (data for 9:45 am to 1:30 pm on October 23 was unavailable, not reported lost)",
+      "quote": "It should be noted that no data was lost during this incident and that during this restore process, we were able to show both data from before the outage window as well as the ongoing and current data from when we brought the new cluster online.  The only data that was consistently unavailable was for the time between 9:45 am and 1:30 pm on October 23."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We have previously used this approach successfully. The cluster did not converge to a single view of the system. We repeated the procedure with similar results.",
+  "notes": "Clear multi-rung ladder: restart (failed twice) -> decouple queues (worked for alerting) -> new cluster (worked) -> restore from archive (worked, ~2.5 days). Cluster restart was a previously successful mechanism that did not work when needed. Replication safeguard listed as inferred: the report does not explicitly say replication failed, only that most nodes crashed nearly simultaneously. Erroneous alerts were generated during the buffered-data flush. Root cause of the memory leak not yet understood per the report. Delayed alerting stated as 'approximately one hour'."
+}

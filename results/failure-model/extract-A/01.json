@@ -1,0 +1,69 @@
+{
+  "order": 1,
+  "is_report": true,
+  "incident": "Primary and backup NSE leased lines on one of Zerodha's exchange connections (CTCL) failed/flapped, leaving orders pending and bracket/cover positions hanging (12 April 2018).",
+  "recovery_attempts": [
+    {
+      "mechanism": "automatic failover to backup leased line",
+      "outcome": "failed",
+      "duration": "over the next 60 minutes",
+      "quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+      "location": "Postmortem body, paragraph beginning 'Yesterday, around 12.12 pm'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "shut the affected CTCL entirely (remove it from round-robin)",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "We eventually shut this CTCL completely, so no new orders could get affected.",
+      "location": "Postmortem body, paragraph beginning 'During this period when the lines were flapping'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "lapse pending orders and reconcile with exchange",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "Once the CTCL was shut off, the orders which were showing any of the pending states were lapsed and reconciled with the exchange.",
+      "location": "Postmortem body, paragraph beginning 'Once the CTCL was shut off'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "client-side manual exit of hanging BO/CO positions by taking opposite MIS/NRML position (normal exit path unavailable)",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "What this means is a hanging BO/CO position which can’t be exited in the normal way. We advise clients to take opposite position using MIS/NRML when this happens if they intend to exit such hanging position.",
+      "location": "Postmortem body, paragraph beginning 'Once the CTCL was shut off'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "primary + backup leased line per CTCL",
+      "worked_when_needed": "no",
+      "quote": "Each CTCL has a primary and backup leased line.",
+      "location": "Postmortem body, paragraph beginning 'We connect to the exchanges'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "multiple CTCLs used in round robin (limits blast radius to one CTCL)",
+      "worked_when_needed": "yes",
+      "quote": "We have multiple such CTCLs and two leased lines for each CTCL. All orders that come through our trading platforms get placed on the exchange through these CTCL’s in round robin.",
+      "location": "Postmortem body, paragraph beginning 'We connect to the exchanges'",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "orders lapsed (<0.3% of orders, ~1.5% of trading clients affected); BO/CO counter-leg orders never placed, leaving hanging positions",
+      "quote": "This affected less than 0.3% of our orders yesterday and around 1.5% of our clients who traded yesterday. The issue when this happens though is with bracket and cover orders (BO, CO). In a bracket and cover order, there are counter leg square off orders which never gets placed when the primary orders are lapsed."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+  "notes": "Backup leased line existed and engaged but flapped, so it did not provide service. 'Partial' for lapse/reconcile because it cleared pending states but BO/CO counter legs were never placed. Time to restore service not stated; flapping lasted ~60 minutes but end of impact not given. Second safeguard (round robin across CTCLs limiting impact) is inferred from the architecture description and the small affected fraction. The 'exit from open position' release is a post-incident change, not a rung. Snapshot is a Zerodha bulletin page with site chrome; an embedded vendor email screenshot is not in the text."
+}

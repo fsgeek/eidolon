@@ -1,0 +1,70 @@
+{
+  "order": 1,
+  "is_report": true,
+  "incident": "A leased-line failure affected Zerodha trading and left orders and positions hanging.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatic failover to the backup leased line",
+      "outcome": "failed",
+      "duration": "over the next 60 minutes",
+      "quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+      "location": "Yesterday, around 12.12 pm",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shut down the affected CTCL",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "We eventually shut this CTCL completely, so no new orders could get affected.",
+      "location": "During this period when the lines were flapping",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Lapse pending orders and reconcile with the exchange",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "Once the CTCL was shut off, the orders which were showing any of the pending states were lapsed and reconciled with the exchange.",
+      "location": "Once the CTCL was shut off",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Normal exit for bracket and cover orders",
+      "outcome": "unavailable",
+      "duration": null,
+      "quote": "What this means is a hanging BO/CO position which can’t be exited in the normal way.",
+      "location": "Once the CTCL was shut off",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Take an opposite position using MIS/NRML",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "We advise clients to take opposite position using MIS/NRML when this happens if they intend to exit such hanging position.",
+      "location": "Once the CTCL was shut off",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Backup leased line for the affected CTCL",
+      "worked_when_needed": "no",
+      "quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+      "location": "Yesterday, around 12.12 pm",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Pending orders were lapsed and reconciled with the exchange.",
+      "quote": "Once the CTCL was shut off, the orders which were showing any of the pending states were lapsed and reconciled with the exchange."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+  "notes": "The 60 minutes describe backup-line flapping. The report gives no end-to-end recovery time or uptake for the suggested client workaround."
+}

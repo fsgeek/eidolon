@@ -1,0 +1,78 @@
+{
+  "order": 6,
+  "is_report": true,
+  "incident": "StackEgg traffic saturated load balancer session capacity, causing a public Stack Overflow outage.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Raise the HAProxy frontend session limit",
+      "outcome": "partial",
+      "duration": null,
+      "quote": "Upon identifying the bottleneck, we raised the concurrent sessions limit to relieve immediate pressure and began working to reduce the number of HTTP requests from StackEgg.",
+      "location": "Upon identifying the bottleneck",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable StackEgg externally and try employee-only operation",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "13:42:19 StackEgg disabled on Stack Overflow externally due to load\n13:44:30 Flipping StackEgg into Employee overloads the web tier",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Turn StackEgg fully off manually in the database",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "13:46:13 StackEgg is turned fully off manually in database\n13:47:00 Pingdom reports Stack Overflow online",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce StackEgg HTTP requests by embedding initial data and relying more on websockets",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "Eliminating the initial AJAX request by embedding the needed data directly in the page\nReducing the occurrences we called for fresh data and increase dependence on websockets to feed game data.\nThese simultaneous adjustments greatly reduced load on the load balancers but still kept us around 60,000 sessions at times of peak traffic. However, this was enough to address the issue on 2015-03-31 (UTC).",
+      "location": "Reducing StackEgg requests had 2 pieces",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Kill the old JavaScript route and shift the StackEgg data route before re-enabling",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "14:30:25 Old JavaScript route is hard-killed in HAProxy\n14:38:54 StackEgg data route shifted to differentiate traffic\n14:50:32 StackEgg rollout to Stack Overflow begins\n14:56:29 StackEgg re-enabled on all sites\n15:02:39 All systems green - high but stable request load",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Temporarily shorten HTTP Keep-Alive from 15 to 5 seconds",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "The decision was made to temporarily lower HTTP Keep-Alive for the duration of StackEgg from 15s to 5s. This lowers the initial concurrent session load we began with as well as StackEgg - possibly with consequences of reduced performance (which we will be measuring and testing). This dropped our sessions from about 59,500 down to ~19,000 where we remain stable.",
+      "location": "On the morning of 2015-04-01",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "External availability monitoring",
+      "worked_when_needed": "yes",
+      "quote": "13:41:15 Pingdom reports Stack Overflow offline",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "6 minute public outage on Stack Overflow",
+      "quote": "This resulted in a 6 minute public outage on Stack Overflow."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "13:42:19 StackEgg disabled on Stack Overflow externally due to load\n13:44:30 Flipping StackEgg into Employee overloads the web tier",
+  "notes": "The public outage duration and the later all-green milestone describe different stages. The April 1 adjustment addressed renewed pressure."
+}

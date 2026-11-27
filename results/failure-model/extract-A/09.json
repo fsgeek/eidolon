@@ -1,0 +1,70 @@
+{
+  "order": 9,
+  "is_report": true,
+  "incident": "Sun Microsystems Enterprise servers crashed at dozens of customer sites (1999-2000) because faulty S-RAM chips in cache modules, lacking ECC, suffered radiation-induced bit flips; Sun was slow to disclose and repair the flaw.",
+  "recovery_attempts": [
+    {
+      "mechanism": "automatic shutdown and reboot on detected memory error",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "When the computer detects an error in memory, it shuts down and reboots itself.",
+      "location": "paragraph on faulty chips and cosmic rays",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "install special software that finds and corrects memory errors",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "In the meantime some customers have fixed the problem by installing special software that can find and correct memory errors.",
+      "location": "paragraph on mirrored cache replacement",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "field replacement of defective cache modules with new mirrored cache modules",
+      "outcome": "partial",
+      "duration": "a few months to work through the customer list, per Sun",
+      "quote": "For now Sun is racing to deliver a new \"mirrored\" cache to replace defective modules in the field, although only where needed. The mirrored cache has two modules. If one fails, the other backs it up. The new modules begin shipping this month. Sun will install them, free, for customers whose machines have crashed.",
+      "location": "paragraph on mirrored cache replacement",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "vendor repair for a dot-com customer's crashing Sun 6500 server",
+      "outcome": "unavailable",
+      "duration": "waiting weeks",
+      "quote": "But a dot-com in San Francisco has been waiting weeks for a repair. It bought a Sun 6500 server to run the database that is core to its business. The server crashed and rebooted four times over a few months.",
+      "location": "BellSouth / dot-com paragraph",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "module replacement at BellSouth on servers that crashed",
+      "outcome": "unknown",
+      "duration": null,
+      "quote": "At BellSouth Technology Service Sun has already replaced modules on servers that crashed, says Richard Liddell, a BellSouth vice president.",
+      "location": "BellSouth / dot-com paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "error-correcting code (ECC) on cache memory",
+      "worked_when_needed": "no",
+      "quote": "Sun servers lack ECC protection. \"Frankly, we just missed it. It's something we regret at this point,\" Shoemaker says.",
+      "location": "paragraph on ECC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Verisign registry down for two hours after a Sun box crashed; fleet-wide repair 'a few months away'",
+      "quote": "Last November Verisign Global Registry Services, a domain name registry, was down for two hours after a crucial Sun box crashed."
+    },
+    "data_or_work_lost": {
+      "value": "no consequential data loss reported",
+      "quote": "While no one has reported a consequential data loss from a crash, one Sun customer claims to have spent $3 million trying to diagnose and fix the problem, according to Gartner Group."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "But a dot-com in San Francisco has been waiting weeks for a repair.",
+  "notes": "The snapshot is a Forbes magazine article from 2000, not an operator postmortem. It describes a recurring hardware fault across many customer sites rather than a single incident. I kept is_report=true, but an adjudicator may reclassify it as source-unavailable if press coverage is excluded. epistemic_status 'unknown' marks statements made by the journalist rather than by Sun (the vendor) or the affected operator. 'reported_by_operator' marks statements attributed to Sun's executive (Shoemaker) or to BellSouth's VP. Unusable_rung=yes: the vendor repair (cache replacement) was expected but not available for weeks to at least one customer, and Sun says it 'won't fix all of the servers it has sold; instead it will make repairs when it deems them necessary.' The missing ECC is coded as a safeguard (prevention/correction) and not a rung, but it also supports the finding that an expected protection was absent: HP and IBM use ECC and Sun did not. The mirrored-cache rung is coded partial because modules were only beginning to ship and are installed only where Sun deems it needed. The outcome of automatic reboot is not stated directly. The dot-com's server 'crashed and rebooted four times', which suggests reboot restored service temporarily, but that is inference."
+}

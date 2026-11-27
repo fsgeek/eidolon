@@ -1,0 +1,30 @@
+{
+  "order": 19,
+  "is_report": true,
+  "incident": "A single large equity order split into more than a lakh trades and overloaded Zerodha’s order management system.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reconcile open positions with the exchanges to resolve extra margin blocks",
+      "outcome": "worked",
+      "duration": null,
+      "quote": "Order placements resumed after that, but clients who had open orders from before 10.00 AM that got executed at the exchanges during the affected period, faced issues with additional margin blocks until we could reconcile the overall positions with the exchanges.",
+      "location": "Between 10.00 and 10.40 AM",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Order placements resumed after 10.40 AM",
+      "quote": "Between 10.00 and 10.40 AM today, we faced technical issues with our order management system (OMS). Order placements resumed after that, but clients who had open orders from before 10.00 AM that got executed at the exchanges during the affected period, faced issues with additional margin blocks until we could reconcile the overall positions with the exchanges."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The mechanism that restored order placement is unspecified. Position reconciliation addressed lingering margin blocks, whose end time is not given. The quantity cap was an interim recurrence prevention measure."
+}

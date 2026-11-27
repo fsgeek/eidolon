@@ -1,0 +1,96 @@
+{
+  "order": 13,
+  "is_report": true,
+  "incident": "Therac-25 radiation therapy machine massively overdosed six patients between June 1985 and January 1987 due to software race conditions and an overflow, with hardware interlocks replaced by software checks.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Treatment pause followed by operator 'proceed' (P key) to resume treatment",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "The operator repeated this process four times after the original attempt—the display showing NO DOSE delivered to the patient each time.",
+      "location": "3.2 Ontario Cancer Foundation, July 1985",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Calling a service technician after treatment suspend",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "a hospital service technician was called. The technician found nothing wrong with the machine.",
+      "location": "3.2 Ontario Cancer Foundation, July 1985",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Physicist calibration check and return of machine to service (Tyler, after first accident)",
+      "outcome": "failed",
+      "duration": null,
+      "quote": "The ETCC physicist checked the calibration of the Therac-25 and found it to be satisfactory. He put the machine back into service on April 7, 1986, convinced that it was performing properly.",
+      "location": "3.4.1 User and Manufacturer Response",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Hardware interlocks (as in Therac-20), largely replaced by software checks",
+      "worked_when_needed": "no",
+      "quote": "In the Therac-25, software checks were substituted for many of the traditional hardware interlocks.",
+      "location": "2 Background",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Ion chamber dose monitoring",
+      "worked_when_needed": "no",
+      "quote": "The ion chambers on the Therac-25 could not handle the high density of ionization from the unscanned electron beam at high beam current; they thus became saturated and gave an indication of a low dosage.",
+      "location": "4 Causal Factors / Lack of Defensive Design",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Software upper collimator position check (Class3/Chkcol)",
+      "worked_when_needed": "no",
+      "quote": "That means that on every 256th pass through Set Up Test, the upper collimator will not be checked and an upper collimator fault will not be detected.",
+      "location": "3.6.1 The Yakima Software “Bug”",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Audio and video monitoring of patient",
+      "worked_when_needed": "no",
+      "quote": "On this day, the video display was unplugged and the audio monitor was broken.",
+      "location": "3.4 East Texas Cancer Center, March 1986",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Treatment prescription printout (hardcopy record)",
+      "worked_when_needed": "no",
+      "quote": "The treatment prescription printout feature of the computer was disabled at the time of the accident, so there was no hardcopy of the treatment data.",
+      "location": "3.1 Kennestone Regional Oncology Center, June 1985",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Microswitch fix after Hamilton accident",
+      "worked_when_needed": "no",
+      "quote": "The subsequent recall of the multiple microswitch logic network did not really solve the problem.",
+      "location": "3.6.1 The Yakima Software “Bug”",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Independent hardware protective circuits on the Therac-20 (same software bug)",
+      "worked_when_needed": "yes",
+      "quote": "The protective circuits do not allow the beam to turn on, so there is no danger of radiation exposure to a patient.",
+      "location": "3.5.2 Related Therac-20 Problems",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "more than two years after the Tyler accidents (full CAP implementation)",
+      "quote": "The full CAP implementation, including an extensive safety analysis, was not complete until more than two years after the Tyler accidents."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the machine itself was not capable of detecting that a massive overdose had occurred. The ion chambers on the Therac-25 could not handle the high density of ionization from the unscanned electron beam at high beam current; they thus became saturated and gave an indication of a low dosage.",
+  "notes": "Snapshot is a PDF (Leveson, Safeware Appendix A, 'Medical Devices: The Therac-25'). pdftotext produced garbled text (Type 3 fonts, custom encoding), so the text was obtained by OCR (tesseract at 200 dpi); quotes are from the OCR output and may contain OCR artefacts. Line-break hyphenation was avoided in quotes. Domain mismatch: this is a safety accident series (patient harm), not a service outage, so 'rung' mapping is strained; the rungs listed are operator/technician actions to resume or restore treatment after a malfunction, and each 'failed' in the sense that the fault persisted or recurred. The report is an independent investigator's account (Leveson) drawn from depositions, FDA records and correspondence, not the operator's own postmortem; 'reported_by_operator' is used for items the report states directly. Most corrective actions (microswitch redesign, cursor-key disabling, CAP) are post-incident preventive changes and are not listed as rungs. Data/work loss not applicable; harm was patient overdoses (deaths and injuries). The unusable-rung finding rests on safeguards (dose monitoring, interlocks) that existed but did not work; an adjudicator might instead classify these rungs as no-ladder if resuming treatment is not considered recovery."
+}

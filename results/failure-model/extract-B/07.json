@@ -1,0 +1,21 @@
+{
+  "order": 7,
+  "is_report": false,
+  "incident": null,
+  "recovery_attempts": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "source-unavailable",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Business Insider news coverage quotes affected parties and Telstra. The snapshot does not contain the incident report."
+}

@@ -1,0 +1,21 @@
+{
+  "order": 15,
+  "is_report": true,
+  "incident": "During a production test of multicast rsync for Solr index replication, multicast traffic saturated the CPU of Etsy's core switches, making the entire site unreachable for several minutes.",
+  "recovery_attempts": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "several minutes",
+      "quote": "Multicast rsync caused an epic failure for our network, killing the entire site for several minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The snapshot is an Etsy Code as Craft engineering post ('Turbocharging Solr Index Replication with BitTorrent', Jan 2012), not a dedicated postmortem. The incident is a short paragraph within it (section 'Multicast Rsync?'). No recovery mechanism is described for the outage (how service was restored is not stated). Marked is_report true because the incident is reported in the article; an adjudicator may consider source-unavailable if the criterion is 'is this the incident report'. Cookie banner and page chrome ignored."
+}
