@@ -90,3 +90,16 @@ the corpus can carry a failure model at all. Measure it before building on it.
 The extractions (both extractors), the agreement table and this file, as one
 archive with its sha256. Tupay's steward checks it against D1's residue rule
 before any tupay author or judge reads it.
+
+## Run log (not an amendment; before any extraction)
+
+- 2026-11-27: so both extractors read **identical bytes**, the steward fetched
+  each sampled URL once into `results/failure-model/snapshots/NN.raw` with
+  sha256 in `fetch-log.json`. The steward checked only HTTP status, size and
+  `<title>`, never report text. Following "a dead link is tried once through
+  the Internet Archive", the archive was used where the original failed, was
+  a stub, or redirected away from the report (2, 4, 6, 7, 8, 10, 11, 12, 13,
+  15, 16, 17, 18). For 17, the first archive attempts also landed on the
+  product page, and the 2013-11 snapshot titled "Report on October 23
+  Stackdriver Outage" was used. Whether each snapshot actually contains the
+  report is for the extractors to judge (`source-unavailable`).

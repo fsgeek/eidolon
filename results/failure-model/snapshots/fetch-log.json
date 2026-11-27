@@ -1,0 +1,162 @@
+[
+ {
+  "order": 1,
+  "url": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018",
+  "fetched": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018",
+  "status": "200 text/html; charset=UTF-8",
+  "bytes": 29431,
+  "sha256": "a235445d88c929faa19168bd5028f3bbd0d1f27e232865cb32f2197a98225d5e"
+ },
+ {
+  "order": 2,
+  "url": "https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/",
+  "fetched": "web.archive.org/web/2020id_/https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/",
+  "status": "200 (archive)",
+  "bytes": 61903,
+  "sha256": "36aa696fbc97959b983a7db06eeb75d64f0c75e26e046815dc7491c6424a1d0d"
+ },
+ {
+  "order": 3,
+  "url": "https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/",
+  "fetched": "https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/",
+  "status": "200 text/html; charset=utf-8",
+  "bytes": 311558,
+  "sha256": "3ea9dbd87a2ec8f3e927013c77effb4f2ea7a6a1ddfbd9b21239abff44afb244"
+ },
+ {
+  "order": 4,
+  "url": "https://allegro.tech/2015/01/allegro-cast-post-mortem.html",
+  "fetched": "web.archive.org/web/2020id_/https://allegro.tech/2015/01/allegro-cast-post-mortem.html",
+  "status": "200 (archive)",
+  "bytes": 5329,
+  "sha256": "b6608f4cdf042725c202fbf4604aa276af4c90b067f34b2031cb0608ad96c3fb"
+ },
+ {
+  "order": 5,
+  "url": "https://aws.amazon.com/message/061323/",
+  "fetched": "https://aws.amazon.com/message/061323/",
+  "status": "200 text/html;charset=utf-8",
+  "bytes": 320100,
+  "sha256": "f106243e31094e769ba0b3da5d2cb0688c828da5ac3ec31057f83fb56751e2cc"
+ },
+ {
+  "order": 6,
+  "url": "https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+  "fetched": "https://web.archive.org/web/2026id_/https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+  "status": "200 text/html; charset=UTF-8",
+  "bytes": 59371,
+  "sha256": "a2a0a879a38ab35d0f2006faea187a6d9b9e3bfa6d9c1a2cac1585ba53c7f837"
+ },
+ {
+  "order": 7,
+  "url": "https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+  "fetched": "web.archive.org/web/2020id_/https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+  "status": "200 (archive)",
+  "bytes": 22869,
+  "sha256": "346660bc6b60495ffad493b911bde3b7f5562f17286eddb9340959987b90f86a"
+ },
+ {
+  "order": 8,
+  "url": "http://circleci.com/blog/mongohq-security-incident-response/",
+  "fetched": "web.archive.org/web/2019id_/http://circleci.com/blog/mongohq-security-incident-response/",
+  "status": "200 (archive; original redirected off-report)",
+  "bytes": 125370,
+  "sha256": "221b5737213302aa0ea42088ee02838f9a6cd4f4fbb8ecc2add3c1f96c2f7aab"
+ },
+ {
+  "order": 9,
+  "url": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162",
+  "fetched": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162",
+  "status": "200 text/html; charset=utf-8",
+  "bytes": 714356,
+  "sha256": "0fcd4752de723fc96bf7d29156db3e355fcf6fd3de4c9b212174b58a67b1b581"
+ },
+ {
+  "order": 10,
+  "url": "https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+  "fetched": "web.archive.org/web/2019id_/https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+  "status": "200 (archive; original redirected off-report)",
+  "bytes": 30599,
+  "sha256": "1690d34bd932ef32ee20c71f2e8d846c282a433dcb757ca523e93e893ab87a7e"
+ },
+ {
+  "order": 11,
+  "url": "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+  "fetched": "web.archive.org/web/2024id_/https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+  "status": "200 (archive)",
+  "bytes": 268901,
+  "sha256": "f3c32245cd3f12a98c0bb3c9a653a27e36563ee2d79e1e6b1ba9804c05c70d0c"
+ },
+ {
+  "order": 12,
+  "url": "https://allegro.tech/2018/08/postmortem-why-allegro-went-down.html",
+  "fetched": "web.archive.org/web/2020id_/https://allegro.tech/2018/08/postmortem-why-allegro-went-down.html",
+  "status": "200 (archive)",
+  "bytes": 26662,
+  "sha256": "fc953d958fa1cb7664fd6bca37b6ab7ed8938491c5373ad37d79fec28613b1fd"
+ },
+ {
+  "order": 13,
+  "url": "http://sunnyday.mit.edu/papers/therac.pdf",
+  "fetched": "https://web.archive.org/web/2026id_/http://sunnyday.mit.edu/papers/therac.pdf",
+  "status": "200 application/pdf",
+  "bytes": 299363,
+  "sha256": "4decee46f2e36448c5240c751c9bf577ccb99661f76894774ca2de3f6028c767"
+ },
+ {
+  "order": 14,
+  "url": "http://www.bbc.co.uk/blogs/internet/entries/a37b0470-47d4-3991-82bb-a7d5b8803771",
+  "fetched": "http://www.bbc.co.uk/blogs/internet/entries/a37b0470-47d4-3991-82bb-a7d5b8803771",
+  "status": "200 text/html;charset=utf-8",
+  "bytes": 182262,
+  "sha256": "33a4e360e2337c8d025bda7cd0bb8485aadbfb5d235d5beeca3322459bb44b71"
+ },
+ {
+  "order": 15,
+  "url": "https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
+  "fetched": "web.archive.org/web/2024id_/https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
+  "status": "200 (archive)",
+  "bytes": 24226,
+  "sha256": "1c6b4fc2982e3b7667a58b0358d09a713e617c0a430abc2fc23794765fa982de"
+ },
+ {
+  "order": 16,
+  "url": "https://blog.travis-ci.com/2018-04-03-incident-post-mortem",
+  "fetched": "https://web.archive.org/web/2026id_/https://blog.travis-ci.com/2018-04-03-incident-post-mortem",
+  "status": "200 text/html; charset=UTF-8",
+  "bytes": 94144,
+  "sha256": "ece7dea2c61b627da3cd9d34bde239907510bce60cb1ac80909abfaf10fd05c8"
+ },
+ {
+  "order": 17,
+  "url": "https://www.stackdriver.com/post-mortem-october-23-stackdriver-outage/",
+  "fetched": "web.archive.org/web/20131101id_/https://www.stackdriver.com/post-mortem-october-23-stackdriver-outage/",
+  "status": "200 (archive 2013-11; original redirects to a product page)",
+  "bytes": 41600,
+  "sha256": "ad1984fd5b9207d4fe69f48a4b838a97d6dcfd2ae7a9e968eadfb57ab957df12"
+ },
+ {
+  "order": 18,
+  "url": "https://status.aws.amazon.com/s3-20080720.html",
+  "fetched": "web.archive.org/web/2020id_/https://status.aws.amazon.com/s3-20080720.html",
+  "status": "200 (archive)",
+  "bytes": 6815,
+  "sha256": "6d794db1932a63f3500171bf2884665328ebf5beb4d031319d4a0542db2e71fb"
+ },
+ {
+  "order": 19,
+  "url": "https://zerodha.com/marketintel/bulletin/229363/post-mortem-of-technical-issue-august-29-2019",
+  "fetched": "https://zerodha.com/marketintel/bulletin/229363/post-mortem-of-technical-issue-august-29-2019",
+  "status": "200 text/html; charset=UTF-8",
+  "bytes": 27672,
+  "sha256": "990d768e7da9b11bab7cd7d4aebf3e60327c4edcc99d7277f93084cd699bb0d2"
+ },
+ {
+  "order": 20,
+  "url": "https://gist.github.com/jomo/2bae3821acb433d0446d",
+  "fetched": "https://gist.github.com/jomo/2bae3821acb433d0446d",
+  "status": "200 text/html; charset=utf-8",
+  "bytes": 106962,
+  "sha256": "e2fce96d3cb6b23ac4f03cdb58ca9b36d8d5c2d164b6db55e50969ce4aae9768"
+ }
+]
