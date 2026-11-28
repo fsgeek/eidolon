@@ -1,0 +1,6 @@
+{
+ "order": 15,
+ "source_type": "not-incident",
+ "quote": "Multicast rsync caused an epic failure for our network, killing the entire site for several minutes.",
+ "notes": "Etsy engineering post about BitTorrent-based Solr replication. The multicast rsync outage takes up a few lines, well under a quarter of the substantive text. Gzip-compressed HTML."
+}

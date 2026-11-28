@@ -1,0 +1,6 @@
+{
+ "order": 13,
+ "source_type": "investigation",
+ "quote": "What is included below has been gleaned from law suits and depositions, government records, and copies of correspondence and other material obtained from the U.S. Food and Drug Administration (FDA), which regulates these devices.",
+ "notes": "Leveson's Therac-25 accident analysis (Safeware appendix), by a third party working from primary documents. The PDF text layer was unreadable, so the pages were OCR'd with tesseract. Borderline with secondary because it uses documents rather than its own fieldwork, but it is a formal accident analysis built on primary evidence. The quote is from the OCR text, with line breaks joined."
+}

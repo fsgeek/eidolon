@@ -1,0 +1,1 @@
+{"order": 15, "source_type": "not-incident", "quote": "At Etsy, we use BitTorrent in our production systems for search replication.", "notes": "The post explains Etsy’s search index replication redesign. The multicast outage occupies a small part of the article."}

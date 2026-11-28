@@ -1,0 +1,1 @@
+{"order": 6, "source_type": "operator", "quote": "Upon identifying the bottleneck, we raised the concurrent sessions limit to relieve immediate pressure and began working to reduce the number of HTTP requests from StackEgg.", "notes": "Stack Exchange’s status blog reports the operator’s response to the Stack Overflow outage."}

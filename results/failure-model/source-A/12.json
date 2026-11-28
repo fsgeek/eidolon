@@ -1,0 +1,6 @@
+{
+ "order": 12,
+ "source_type": "operator",
+ "quote": "At 11:55, further traffic increase caused response times of major services to rise, forcing us to scale out these services.",
+ "notes": "allegro.tech 'Postmortem — why Allegro went down', written by Allegro staff."
+}

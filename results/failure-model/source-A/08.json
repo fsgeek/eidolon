@@ -1,0 +1,6 @@
+{
+ "order": 8,
+ "source_type": "operator",
+ "quote": "On October 29th, we received a notification email from our database provider telling us that they had been compromised. We later learned that our database was among those accessed by the attackers.",
+ "notes": "CircleCI's own incident response post about the MongoHQ compromise."
+}

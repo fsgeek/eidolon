@@ -1,0 +1,138 @@
+{
+ "label": "outcome-informed descriptive re-score; P1-P3 verdicts unchanged",
+ "source_type_kappa": [
+  1.0,
+  0.58,
+  1.0
+ ],
+ "source_types": {
+  "1": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "2": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "3": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "4": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "5": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "6": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "7": [
+   "secondary",
+   "secondary",
+   "excluded"
+  ],
+  "8": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "9": [
+   "secondary",
+   "secondary",
+   "excluded"
+  ],
+  "10": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "11": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "12": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "13": [
+   "investigation",
+   "investigation",
+   "included"
+  ],
+  "14": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "15": [
+   "not-incident",
+   "not-incident",
+   "excluded"
+  ],
+  "16": [
+   "not-incident",
+   "not-incident",
+   "excluded"
+  ],
+  "17": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "18": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "19": [
+   "operator",
+   "operator",
+   "included"
+  ],
+  "20": [
+   "operator",
+   "operator",
+   "included"
+  ]
+ },
+ "counts": {
+  "included": 16,
+  "excluded": 4
+ },
+ "included_n": 16,
+ "ladder_class_kappa_included": [
+  0.88,
+  0.73,
+  0.54
+ ],
+ "M1_ladder_agreed": [
+  13,
+  16,
+  [
+   0.57,
+   0.93
+  ]
+ ],
+ "M2_unusable_yes": [
+  11,
+  15,
+  [
+   0.48,
+   0.89
+  ]
+ ],
+ "M3_time_agreed": 12,
+ "M3_data_agreed": 6
+}

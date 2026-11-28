@@ -1,0 +1,6 @@
+{
+ "order": 4,
+ "source_type": "operator",
+ "quote": "On 23rd and 24th October, the Allegro platform suffered a failure of a subsystem responsible for asynchronous distributed task processing.",
+ "notes": "allegro.tech post-mortem by Allegro staff. Gzip-compressed HTML."
+}

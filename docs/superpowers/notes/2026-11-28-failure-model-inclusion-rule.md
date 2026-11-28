@@ -46,3 +46,23 @@ verdicts. The re-score is descriptive.
 
 The same rule, the same two-classifier procedure, run before extraction.
 Only included reports go to ladder extraction.
+
+## Result (2026-11-28; outcome-informed, descriptive; `results/failure-model/rescore-inclusion.json`)
+
+- **Source type:** two blind classifiers (Claude subagent; Codex, sandboxed)
+  agreed 20/20, kappa = 1.0. The rule is unambiguous on this sample.
+- **Excluded:** 7 (Telstra, press, `secondary`); 9 (Sun/Forbes, press,
+  `secondary`); 15 (Etsy, `not-incident`); 16 (Travis blog index,
+  `not-incident`). **Included: 16**, of which 13 (Therac-25) is `investigation`.
+- **Re-scored (included only):** M1 ladder 13/16 [0.57, 0.93]; M2 unusable
+  rung 11/15 [0.48, 0.89], unchanged; M3 time 12, data 6, unchanged.
+  Ladder-class kappa 0.54 (raw 0.88, chance 0.73), up from 0.49.
+- **What's left:** the rule resolved 3 of the 5 original disagreements (7, 9
+  and 15, all about inclusion). The other two (10 Skyliner, 19 Zerodha 2019)
+  are about **what counts as a rung**: whether a fix applied after service
+  returned counts, and whether a vague "until we could reconcile" states an
+  outcome. Because `ladder` dominates, chance agreement is high and each such
+  disagreement costs a lot of kappa. **Before the 240, tighten the rung
+  definition:** a rung must act before correct service returns, and its
+  outcome must be stated, not implied.
+- P1-P3 verdicts are unchanged, as registered.

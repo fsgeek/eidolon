@@ -1,0 +1,6 @@
+{
+ "order": 18,
+ "source_type": "operator",
+ "quote": "At 8:40am PDT, error rates in all Amazon S3 datacenters began to quickly climb and our alarms went off.",
+ "notes": "AWS Service Health Dashboard post on the July 20, 2008 Amazon S3 event."
+}

@@ -1,0 +1,6 @@
+{
+ "order": 2,
+ "source_type": "operator",
+ "quote": "In this post, we’re sharing one of our recent internal post mortems related to our source code management platform of choice, github.com/trivago.",
+ "notes": "trivago tech blog publishing its own internal postmortem."
+}
