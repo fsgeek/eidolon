@@ -58,11 +58,23 @@ Only included reports go to ladder extraction.
   rung 11/15 [0.48, 0.89], unchanged; M3 time 12, data 6, unchanged.
   Ladder-class kappa 0.54 (raw 0.88, chance 0.73), up from 0.49.
 - **What's left:** the rule resolved 3 of the 5 original disagreements (7, 9
-  and 15, all about inclusion). The other two (10 Skyliner, 19 Zerodha 2019)
-  are about **what counts as a rung**: whether a fix applied after service
-  returned counts, and whether a vague "until we could reconcile" states an
-  outcome. Because `ladder` dominates, chance agreement is high and each such
-  disagreement costs a lot of kappa. **Before the 240, tighten the rung
-  definition:** a rung must act before correct service returns, and its
-  outcome must be stated, not implied.
+  and 15, all about inclusion). *Corrected the same day, after reading both
+  extractions with Tony:* the other two are **different kinds of problem**,
+  not two edges of one definition.
+  - **10 (Skyliner): mitigation versus remediation.** A reboot restored
+    service from a memory leak (12:56 PST). A library patch the next day
+    removed the cause ("stable heap size"). A counted only the reboot; B also
+    counted the patch. Rule for the 240: **a rung is a mitigation (it restores
+    service); a remediation that removes the cause is recorded separately.**
+    New field: whether the recovery **held**. A reboot that resets a leak's
+    clock wins on time but has to be repeated, and that repeat rate belongs
+    in the cost column.
+  - **19 (Zerodha 2019): an unclear report and an extractor error.** The
+    report never says how service resumed or whether reconciliation worked.
+    A coded the outcome `unknown` (correct under the brief). B coded it
+    `worked` / `reported_by_operator` from a quote that doesn't say so. The
+    fix is to enforce the existing rule, not change the definition: **no
+    outcome without a quote that states it.** The scorer for the 240 checks
+    this automatically: the outcome word or its synonym must appear in the
+    quote, or the item is flagged.
 - P1-P3 verdicts are unchanged, as registered.
