@@ -63,3 +63,38 @@ not the problem.
   for 13 is in its run log.
 - In snapshot 03 the report contradicts itself (EU "remained unaffected"
   but also reports data loss for "US and EU"). Both readings are quoted in A's notes.
+
+## Added after scoring (not registered; from an outside review, 2026-11-27)
+
+A Claude Desktop instance reviewed the results through Tony. Computed on `score.json`:
+
+| | Observed | Chance | Cohen's kappa |
+|---|---|---|---|
+| Ladder class | 0.75 | 0.51 | **0.49** (moderate) |
+| Unusable rung | 0.85 | 0.42 | **0.74** (substantial) |
+
+Raw agreement overstated ladder-class reliability. The registered 70% threshold
+was on raw agreement, so the schema "passes" as registered, but kappa says the
+denominator is the weak point. Most disagreements are about inclusion.
+
+Wilson 95% intervals: M2 11/15 = 0.73 [0.48, 0.89]; without Therac-25, 10/14 =
+0.71 [0.45, 0.88]; M1 13/20 = 0.65 [0.43, 0.82]. **HotOS must state the
+interval with the 11-of-15 figure.**
+
+Also noticed: the sample has three organisations with two reports each
+(Zerodha 1 and 19, Allegro 4 and 12, AWS 5 and 18).
+
+## Changes for the 240-report run (to be registered before it)
+
+1. **An inclusion rule** (what counts as a postmortem: operator-authored or
+   operator-sourced incident account vs press article, engineering post or
+   index page), registered and timestamped. The 20 pilot reports are re-scored
+   under it as a labelled, outcome-informed amendment. The original scores stand.
+2. **The split is grouped by organisation and stratified by mechanism class**,
+   so Arariwa cannot learn house style. A `mechanism_class` field is added,
+   pending tupay's answer.
+3. **Report kappa and Wilson intervals** for every headline count.
+4. **P3 replication:** register in advance that data or work lost is disclosed
+   less often than time to service in the 240. This tests the reading that the
+   reporting genre favours availability over durability. At n=20 it is a
+   hypothesis, not a finding.
