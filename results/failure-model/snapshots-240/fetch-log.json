@@ -7,7 +7,9 @@
   "status": "404",
   "bytes": 9379,
   "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
-  "title": "Page not found &middot; GitHub Pages"
+  "title": "Page not found &middot; GitHub Pages",
+  "use": "unrecoverable",
+  "unrecoverable_note": "Tony, 2026-12-03: original removed; not in the Wayback Machine"
  },
  {
   "idx": 2,
@@ -1284,7 +1286,15 @@
   "status": "",
   "bytes": 0,
   "sha256": null,
-  "title": ""
+  "title": "",
+  "manual": {
+   "path": "manual/126.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "126 Postmortem on the read-only outage of Basecamp on November 9th, 2018 - Signal v. Noise.pdf",
+   "sha256": "57b72eb2cfda4869ef2ce6b6b7c8ac3fb1bf5a48972be39c19c444040e25a5ca",
+   "bytes": 316061
+  },
+  "use": "manual"
  },
  {
   "idx": 127,
@@ -1394,7 +1404,15 @@
   "status": "404",
   "bytes": 124,
   "sha256": "63dbd91afa3b81fce4529b6516f85628d82dd9246da1c991792b03591be01e2b",
-  "title": "404 Not Found"
+  "title": "404 Not Found",
+  "manual": {
+   "path": "manual/137.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "137 Joyent _ Postmortem for outage of us-east-1.pdf",
+   "sha256": "880e007e4dd7af6d286ddd78160f97f6f82c631af6ed299e9f9a16d7121b4b6c",
+   "bytes": 90810
+  },
+  "use": "manual"
  },
  {
   "idx": 138,
@@ -1404,7 +1422,15 @@
   "status": "301",
   "bytes": 0,
   "sha256": null,
-  "title": ""
+  "title": "",
+  "manual": {
+   "path": "manual/138.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "138 python sweetness.pdf",
+   "sha256": "c911ec9e11567b324d249a4beee9d019d0fa0aa5bbb41fe55c692571a1944841",
+   "bytes": 381588
+  },
+  "use": "manual"
  },
  {
   "order": 6,
@@ -1506,7 +1532,15 @@
   "status": "200",
   "bytes": 940,
   "sha256": "a4e7292934774da4a6f98b05564d2362e7bf983c9648551f02b158862caed327",
-  "title": "Bungie.net"
+  "title": "Bungie.net",
+  "manual": {
+   "path": "manual/148.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "148 - Destiny 2 Outage and Rollback _ Bungie.net.pdf",
+   "sha256": "a650e3a05f3ae990121dd81d19fc7f56d08ee82d6710eb2405b509fb16b241e8",
+   "bytes": 373619
+  },
+  "use": "manual"
  },
  {
   "idx": 149,
@@ -1516,7 +1550,9 @@
   "status": "403",
   "bytes": 776,
   "sha256": "add4b5d9c89be2097abb954ee017545e44bca9bb16ff98d719f55c8ebe22a29e",
-  "title": "etsy.com"
+  "title": "etsy.com",
+  "use": "unrecoverable",
+  "unrecoverable_note": "Tony, 2026-12-03: original removed; not in the Wayback Machine"
  },
  {
   "idx": 150,
@@ -1578,7 +1614,15 @@
   "status": "",
   "bytes": 0,
   "sha256": null,
-  "title": ""
+  "title": "",
+  "manual": {
+   "path": "manual/155.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "155 Basecamp network attack postmortem \u2013 Signal v. Noise.pdf",
+   "sha256": "3f14333b96e6736f51d645aa3688e8b601113d89cd6df8c4421e03e97b8093a7",
+   "bytes": 220325
+  },
+  "use": "manual"
  },
  {
   "idx": 156,
@@ -1648,7 +1692,15 @@
   "status": "200",
   "bytes": 553,
   "sha256": "dbd75d076b55c43fc083d6e9eef759a292d1b3b7b8577e801d3ec5a4b120bc02",
-  "title": "Redirecting&hellip;"
+  "title": "Redirecting&hellip;",
+  "manual": {
+   "path": "manual/162.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "162 February 28th DDoS Incident Report - The GitHub Blog.pdf",
+   "sha256": "860a8bcd2c6184a3f9a426de82282779fc887c035ec9c56090e95cc1056f2413",
+   "bytes": 674763
+  },
+  "use": "manual"
  },
  {
   "idx": 163,
@@ -1808,7 +1860,15 @@
   "status": "404",
   "bytes": 153186,
   "sha256": "771b7ff9e3ebfcfa61b1e12a2eed09fa6aa318c0b4c4bc8308ac140e980d6138",
-  "title": "Page Not Found | Sentry Blog"
+  "title": "Page Not Found | Sentry Blog",
+  "manual": {
+   "path": "manual/178.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "178 Security Incident (June 12 2016) _ Sentry Blog.pdf",
+   "sha256": "3830a948a9cd9aac3a59c58041a143f84bcfcb54e979a864eedaa85d1924d1f3",
+   "bytes": 960904
+  },
+  "use": "manual"
  },
  {
   "idx": 179,
@@ -1818,7 +1878,15 @@
   "status": "403",
   "bytes": 453,
   "sha256": "8d5825ec6aaa25e17fd55ce4c84a4f6a587dc8825756b43a4aa23935535e037b",
-  "title": "Access Denied"
+  "title": "Access Denied",
+  "manual": {
+   "path": "manual/179.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "179 Steam Outage_ How to Monitor Data Center Connectivity.pdf",
+   "sha256": "f58674b02b79fc4c2055e319cd4f0809fc5e7b841315f45c9690c713682d0859",
+   "bytes": 766626
+  },
+  "use": "manual"
  },
  {
   "idx": 180,
@@ -1958,7 +2026,15 @@
   "status": "200",
   "bytes": 572,
   "sha256": "01d5455e150099e9bea48914b8b517f90699bffbcf3404a97792988293a1847a",
-  "title": "(no title)"
+  "title": "(no title)",
+  "manual": {
+   "path": "manual/193.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "193 Incorrect SyncDataType parsing for throttled types causes chrome to crash [40296292] - Chromium.pdf",
+   "sha256": "51fabb3bf462bf2cd3e6776339abffd6160666f1aa9919ff5568dfe39d13a694",
+   "bytes": 460916
+  },
+  "use": "manual"
  },
  {
   "idx": 194,
@@ -1978,7 +2054,15 @@
   "status": "403",
   "bytes": 5649,
   "sha256": "a20cc40a05bf9effdbe6ba272509fe8a549bec24dc29b497b4e575827f718064",
-  "title": "Just a moment..."
+  "title": "Just a moment...",
+  "manual": {
+   "path": "manual/195.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "195 The curious case of the disappearing Polish S \u2013\u00a0Aresluna.pdf",
+   "sha256": "97784503e2b5b5875843ecefab31ffb3c3fb7d2a3904a87558a51d2383ab2544",
+   "bytes": 3021226
+  },
+  "use": "manual"
  },
  {
   "idx": 196,
@@ -1998,7 +2082,15 @@
   "status": "403",
   "bytes": 5682,
   "sha256": "879e985c0487b3be5eb6a287a3915b7a0e02c3651765da1591c8102d4072f79d",
-  "title": "Just a moment..."
+  "title": "Just a moment...",
+  "manual": {
+   "path": "manual/197.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "197 Medium.pdf",
+   "sha256": "143553b87e2cfd05520c6f2004115cc2a08ef6c533668c93623b80d373ec3e26",
+   "bytes": 184791
+  },
+  "use": "manual"
  },
  {
   "idx": 198,
@@ -2214,7 +2306,15 @@
   "status": "404",
   "bytes": 6075,
   "sha256": "68e1a9a31d7db07c7b7732b1562359911be6a089d5602fca0740eca7ac48346f",
-  "title": "Bitly | Page Not Found | 404"
+  "title": "Bitly | Page Not Found | 404",
+  "manual": {
+   "path": "manual/218.pdf",
+   "supplied_by": "Tony (browser capture to PDF, 2026-12-03)",
+   "original_filename": "218 bitly blog \u2014 More Detail.pdf",
+   "sha256": "0816a9811dd45bbaff888a57f90baa17adfb6b71e6deb166c6cb3fcf8c2ad6eb",
+   "bytes": 421594
+  },
+  "use": "manual"
  },
  {
   "idx": 219,
