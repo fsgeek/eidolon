@@ -98,3 +98,4 @@ across both families, in batches of 10-20 reports, run over one to two days.
 - Tranche 1 (001-030), measured for cost. Claude: about 93k tokens
   (classification) plus about 321k (extraction). Codex: about 89k plus about
   123k. Kappa improved with brief v2: ladder class 0.76, unusable rung 0.93.
+- 2026-12-03: **174** captured by Tony (a different browser saved it elsewhere); ingested with provenance. 13 manual captures in total; 2 unrecoverable.

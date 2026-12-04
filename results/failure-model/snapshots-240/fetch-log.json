@@ -1820,7 +1820,15 @@
   "status": "403",
   "bytes": 5910,
   "sha256": "7cc2bb194df44c0a2144b9d8d36c162e376a1ef51672d2b4bc03456d37d32ec1",
-  "title": "Just a moment..."
+  "title": "Just a moment...",
+  "manual": {
+   "path": "manual/174.pdf",
+   "supplied_by": "Tony (browser capture, 2026-12-03)",
+   "original_filename": "174 Stack Exchange Network Status \u2014 Outage Postmortem - July 20, 2016.pdf",
+   "sha256": "2552ae87cea6f545526ff8115f4de224137997cbad29e089d73ee6354bf90ab4",
+   "bytes": 240269
+  },
+  "use": "manual"
  },
  {
   "idx": 175,
