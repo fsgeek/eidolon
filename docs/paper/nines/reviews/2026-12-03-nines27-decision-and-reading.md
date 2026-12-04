@@ -32,4 +32,10 @@
   rewrite), and **rewrite for a distributed-systems venue** rather than
   resubmit. HotOS stays the recovery-ladder paper and cites this one. No
   merge.
-- Tony's position (co-author): *pending*.
+- **Correction (2026-12-03):** the arXiv decision was already made. The paper
+  was submitted to arXiv about three months ago and is still in moderation.
+  Eidolon's memory said "on hold", which was wrong. Nothing further is
+  possible except, optionally, an inquiry to arXiv about the hold.
+- Tony's position (co-author): "It just means we didn't write a good paper."
+  No venue has been chosen. The rewrite follows the reading above whenever
+  it happens. HotOS (2027-02-01) comes first.
