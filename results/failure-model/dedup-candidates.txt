@@ -1,0 +1,22 @@
+006 146 url=diff titlesim=1.00 |  || 
+011 115 url=diff titlesim=1.00 |  || 
+011 127 url=diff titlesim=1.00 |  || 
+011 158 url=diff titlesim=1.00 |  || 
+011 234 url=diff titlesim=1.00 |  || 
+022 137 url=diff titlesim=1.00 |  || 
+029 164 url=diff titlesim=1.00 |  || 
+033 126 url=diff titlesim=1.00 |  || 
+033 155 url=diff titlesim=1.00 |  || 
+049 212 url=diff titlesim=0.88 | Cloudflare outage on June 21, 2022 || Cloudflare outage on July 17, 2020
+061 210 url=diff titlesim=1.00 |  || 
+062 231 url=diff titlesim=0.83 | Azure Storage service interruption || Azure Storage service interruption November 2014
+115 127 url=diff titlesim=1.00 |  || 
+115 158 url=diff titlesim=1.00 |  || 
+115 234 url=diff titlesim=1.00 |  || 
+126 155 url=diff titlesim=1.00 |  || 
+127 158 url=diff titlesim=1.00 |  || 
+127 234 url=diff titlesim=1.00 |  || 
+135 193 url=same titlesim=0.00 | Chrome SyncDataType parsing crash || 
+142 193 url=diff titlesim=1.00 |  || 
+151 212 url=diff titlesim=0.81 | Cloudflare global outage on July 2, 2019 || Cloudflare outage on July 17, 2020
+158 234 url=diff titlesim=1.00 |  || 
