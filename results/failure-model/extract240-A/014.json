@@ -1,0 +1,32 @@
+{
+  "idx": 14,
+  "is_report": true,
+  "incident": "Google Cloud External Proxy Load Balancing served 404s globally after a race condition pushed a corrupted configuration (16 November 2021)",
+  "recovery_attempts": [
+    {"mechanism": "roll back to last known good load balancer configuration", "outcome": "worked", "duration": "09:50 alert to 10:08 PT completion", "held": "unknown",
+     "quote": "A rollback to the last known good configuration completed at 10:08 PT, which resolved the 404 errors.", "location": "Incident Report, Incident Summary", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "suspend customer-initiated GCLB configuration changes to avoid recurrence", "outcome": "unknown", "duration": "10:04 to 11:28 PT", "held": null,
+     "quote": "To avoid the risk of a recurrence, our engineers suspended customer-initiated configuration changes in GCLB.", "location": "Incident Report, Incident Summary", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "validate the fix, add proctoring/monitoring, and resume customer configuration pushes", "outcome": "worked", "duration": null, "held": "unknown",
+     "quote": "By 11:28 PT, customer configuration pushes resumed, and normal service was restored.", "location": "Incident Report, Incident Summary", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [
+    {"action": "fixed the underlying configuration-pipeline race condition bug", "quote": "We have fixed the underlying bug and are taking the following actions to prevent recurrence:", "location": "Remediation and Prevention"}
+  ],
+  "safeguards": [
+    {"protection": "patch B input validation on the binary receiving configuration (rolled out before the incident)", "worked_when_needed": "no",
+     "quote": "Additionally, even though patch B did protect against the kind of input errors observed during testing, the actual race condition produced a different form of error in the configuration, which the completed rollout of patch B did not prevent from being accepted.", "location": "Root Cause", "epistemic_status": "reported_by_operator"},
+    {"protection": "extensive validation checks in the GCLB update pipeline", "worked_when_needed": "no",
+     "quote": "The GCLB update pipeline contains extensive validation checks to prevent corrupt configurations, but the race condition was one that could corrupt the file near the end of the pipeline.", "location": "Root Cause", "epistemic_status": "reported_by_operator"},
+    {"protection": "automated alerting", "worked_when_needed": "yes",
+     "quote": "Google engineers were alerted to the issue via automated alerting at 09:50 PT", "location": "Incident Summary", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "1 hour and 53 minutes (09:35 to 11:28 PT)", "quote": "The total duration of impact was 1 hour and 53 minutes."},
+    "data_or_work_lost": {"value": null, "quote": null}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Both rungs with stated outcomes worked. The config-change suspension is a protective measure with no stated outcome, so it is coded unknown. Two pre-existing safeguards failed (patch B and the pipeline validation checks). They were preventive, not recovery mechanisms, so unusable_rung=no. If an adjudicator counts safeguards as mechanisms, this becomes yes. A reader could treat the config-push resumption as part of the rollback rung rather than a separate rung, which would make this single-rung. 'Workaround(s): None.' refers to customers. The report says nothing about data loss."
+}

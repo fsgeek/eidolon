@@ -1,0 +1,109 @@
+{
+  "idx": 20,
+  "is_report": true,
+  "incident": "CircleCI experienced repeated workflow and API disruptions during MongoDB replica-set degradation from March 26 to April 10, 2019.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Scale production services during the March 26 delays",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As we were attempting to resolve the incident, we scaled up many of our services in an effort to minimize the impact of slow query responses on the overall build throughput of the system.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable JVM Docker detection, tune connection and thread pools, and scale service instances",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Starting the following day (UTC) we disabled Docker detection while tuning our services to ensure our thread and connection pools were appropriately sized. In the meantime, we scaled the number of service instances to compensate. By the end of that week, we had a 40% increase in the number of threads per service instance.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale subsystems and restart unresponsive services on April 2",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We scaled some of our sub-systems and restarted several services that were non-responsive. Once we had processed enough jobs and workflows to return our queues to healthy levels, we declared the incident over.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale up API service containers on April 3",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We scaled up the number of API service containers to little effect.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart read-only MongoDB replicas on April 4",
+      "outcome": "worked",
+      "duration": "nearly an hour for the job queue to drain",
+      "held": "unknown",
+      "quote": "Once we restarted the replicas, traffic began to flow again. The job queue began to drain, but because the length of the backlog was much larger than normal, it took nearly an hour to complete.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Move MongoDB to a local SSD-backed volume on April 5",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "One of our attempts to remediate the MongoDB cluster saturation was to change to a local SSD backed volume, but that did not help with the issue.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove unnecessary index creation and increase MongoDB capacity",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We quickly removed the unnecessary index creation and continued with increasing the hardware capacity of our MongoDB instances.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over the MongoDB primary to a secondary on April 10",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At approximately 15:00 UTC, we failed over to a secondary instance, which instantly began processing twice as many database operations and eventually grew to process twice that number again.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Apply the recommended MongoDB allocator tuning settings",
+      "quote": "MongoDB support recommended two TCMalloc-related tuning parameter settings which we have subsequently applied. The first was to set the MongoDB parameter tcmallocEnableMarkThreadIdle to false. The second was to set the TCMalloc environment variable TCMALLOC_AGGRESSIVE_DECOMMIT to y.",
+      "location": "What We Learned"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Application-level metrics for MongoDB degradation",
+      "worked_when_needed": "no",
+      "quote": "Our application-level metrics did not reveal that the MongoDB primary remained degraded.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We scaled up the number of API service containers to little effect.",
+  "notes": "The timeline covers multiple episodes. It reports improvement after the final failover and over two weeks of later stability, without a precise time for full service restoration."
+}

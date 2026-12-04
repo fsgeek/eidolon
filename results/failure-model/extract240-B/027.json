@@ -1,0 +1,173 @@
+{
+  "idx": 27,
+  "is_report": true,
+  "incident": "CircleCI Docker and VM-backed jobs were delayed or blocked after VM destroy queues lost consumers and provisioning ran into quota and database limits.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart VM service Kubernetes pods after the first queue-consumer alert",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "the relevant VM service Kubernetes pods were restarted. The appropriate team was notified of the restart and all systems returned to normal. At 03:10, the VM destroyer service once again began to drop consumers from its queue",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove suspected cryptomining jobs",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Believing this caused the observed impact, we focused efforts on removing the jobs associated with mining. This did not visibly mitigate customer impact",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Block incoming Linux machine jobs",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 14:13, we manually blocked further Linux machine jobs from entering the work queue entirely.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Increase GCP quotas",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 14:37, GCP increased our quotas, but the system was unable to recover on its own.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delete old VMs manually",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As this manual deletion progressed, we investigated other ways to manually shed load.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reset the VM services deployment to reconnect queue consumers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "In an effort to re-establish connectivity to the queues we reset the VM services deployment and the queues began to drain. This continued to work well until approximately 18:05, at which time our RDS-based databases had exhausted the allocated Burst Balance the result of which was a substantial decrease in IO and ultimately connections to the database began to time out and dropped.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cancel some workflows to shed load",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 17:22 we chose to cancel some workflows in an effort to free up resources and “unwedge” the platform as we worked to return things to an operational state.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot the RDS database",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The database reboot did not have the desired effect as connections and IO were quickly exhausted due to the volume of DB queries.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resize RDS and turn down VM provisioning during the resize",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 18:20, our Infrastructure team scaled one of our RDS databases for the first time. As the database scaled, we had to turn down the VM provisioning service such that it did not flood the database with connections as it returned to service. As the database returned to service, we observed a rapid decrease in our job queues which was an encouraging sign. The increase in database resources coupled with some load-shedding had shown positive results. We continued to observe a drop in our queues until we had exhausted our GP2 credits which once again led to the RDS instance running out of resources.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Block remote Docker jobs during the first RDS recovery",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As the database began to recover our engineers took steps to block remote-docker jobs from running as these jobs were causing our vm-create queues to increase.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale down parts of provisioning at 19:00",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 19:00, we began to scale down some of our provisioning services in order to provide the database and downstream services room to process the backlog of transactions without adding any further pressure to the system. This did not have the expected impact and we continued to burn through our RDS burst balance - to give some context we used up approximately 30% of our balance inside of 15 minutes.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resize the RDS database again at 19:15",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 19:15 the decision was made to scale the database as the increase in memory and CPU would give us additional resources to process transactions as well as increased burst protection. At 19:45 our burst balance and database resources had stabilized, however VM provisioning times were once again on the rise.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale down VM creation and destruction pods at 21:00",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In order to break out of this cycle, the team scaled down all the pods which scaled new VMs and destroyed old ones. This occurred at 21:00.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy a distribution backend that blocks remote Docker and scale down provisioning",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The revised distribution backend was deployed at 21:57 which blocked remote-docker jobs from entering our provisioning queues. At 22:21, our engineers scaled down our provisioning system as the removal of remote-docker jobs afforded the system some room to begin flushing queues.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bring provisioning and distribution components back in stages",
+      "outcome": "worked",
+      "duration": "Over the course of the next two hours",
+      "held": "yes",
+      "quote": "At 22:36, the decision was made to slowly bring pieces of the system back online. Over the course of the next two hours, our engineers brought provisioning and distribution systems back online one component at a time, ensuring the stability of each before moving to the next. By 00:39 all pieces of the infrastructure had been brought back online and any code changes that were made to mitigate the outage were reversed. At 01:00, the incident was moved to a monitoring state and resolved at 01:18 At this time there was confidence that the system was in a stable state",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "VM destroy queue backlog alert and paging",
+      "worked_when_needed": "no",
+      "quote": "At 10:11, an alert was triggered informing us that one of the queues used to destroy VMs was backing up. Unfortunately, this alert was misconfigured and only set to notify once a threshold was reached and not if the queue continued to rise. It also did not cause one of the engineers to be paged.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Automatic recovery of disconnected RabbitMQ consumers",
+      "worked_when_needed": "no",
+      "quote": "the ones which do continually saw their consumers drop and not restart.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "May 21, 2021, at 13:30, UTC to May 22, 2021, at 01:18 UTC",
+      "quote": "Starting on May 21, 2021, at 13:30, UTC CircleCI customers running Docker, Machine executor (which includes Windows, Mac, Arm, and GPU) and remote Docker jobs experienced delayed or blocked pipelines. This incident lasted until May 22, 2021, at 01:18 UTC."
+    },
+    "data_or_work_lost": {
+      "value": "Some workflows canceled during mitigation; permanence not stated",
+      "quote": "At 17:22 we chose to cancel some workflows"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At 14:37, GCP increased our quotas, but the system was unable to recover on its own.",
+  "notes": "The timeline starts with an overnight precursor before the stated customer-impact window. Some load-shedding actions have only combined or unstated outcomes. The report does not quantify permanently lost work."
+}

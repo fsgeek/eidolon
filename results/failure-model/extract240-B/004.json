@@ -1,0 +1,55 @@
+{
+  "idx": 4,
+  "is_report": true,
+  "incident": "Honeycomb query performance and alerting degraded as triggers and SLO backfills competed for Lambda capacity.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Tune query timeouts and internal flags",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We tweaked query timeouts and other internal flags to bring it all under control.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Correct the customer SLO driving repeated backfills",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "To stop the bleeding, we fixed the SLO on behalf of the customer, who was looped in.",
+      "location": "A resurgence, then resolution",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Add ingest constraints that limit trigger dependence on Lambda",
+      "quote": "As a solution, we added constraints at ingest time to restrict how much triggers may depend on Lambda.",
+      "location": "Complex interactions"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "SLO alert for trigger runs",
+      "worked_when_needed": "yes",
+      "quote": "During the first week of August, our SLO measuring trigger runs started blaring.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The reported nine hours includes investigation and four hours covers the worst impact. Neither is given as the exact time to correct service."
+}

@@ -1,0 +1,63 @@
+{
+  "idx": 14,
+  "is_report": true,
+  "incident": "A configuration race caused Google Cloud external load balancers to return 404 errors and interrupted customer configuration updates.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back to the last known good load-balancer configuration",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "A rollback to the last known good configuration completed at 10:08 PT, which resolved the 404 errors.",
+      "location": "Incident Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Suspend customer configuration pushes, validate the fix, and then resume pushes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "To avoid the risk of a recurrence, our engineers suspended customer-initiated configuration changes in GCLB. As a result, GCLB service customers were unable to make changes to their load balancing configuration between 10:04 and 11:28 PT. During the change suspension period, we validated the fix to safeguard against recurrence and deployed additional proctoring and monitoring to ensure safe resumption of service. By 11:28 PT, customer configuration pushes resumed, and normal service was restored.",
+      "location": "Incident Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Configuration pipeline validation checks",
+      "worked_when_needed": "no",
+      "quote": "The GCLB update pipeline contains extensive validation checks to prevent corrupt configurations, but the race condition was one that could corrupt the file near the end of the pipeline.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Patch B input validation on receiving binary",
+      "worked_when_needed": "no",
+      "quote": "Additionally, even though patch B did protect against the kind of input errors observed during testing, the actual race condition produced a different form of error in the configuration, which the completed rollout of patch B did not prevent from being accepted.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Automated service alerting",
+      "worked_when_needed": "yes",
+      "quote": "Google engineers were alerted to the issue via automated alerting at 09:50 PT",
+      "location": "Incident Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1 hour and 53 minutes",
+      "quote": "By 11:28 PT, customer configuration pushes resumed, and normal service was restored. The total duration of impact was 1 hour and 53 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Rollback restored serving traffic first. The existing pipeline checks and patch B were preventive safeguards. The report describes completing the race-condition fix during the response but does not place it after full restoration."
+}

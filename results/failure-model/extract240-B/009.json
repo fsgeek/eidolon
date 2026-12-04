@@ -1,0 +1,32 @@
+{
+  "idx": 9,
+  "is_report": true,
+  "incident": "An unusually fragmented trade overloaded Zerodha’s order management system and caused order placement and margin issues.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reconcile positions with the exchanges",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Order placements resumed after that, but clients who had open orders from before 10.00 AM that got executed at the exchanges during the affected period, faced issues with additional margin blocks until we could reconcile the overall positions with the exchanges.",
+      "location": "Post-mortem of technical issue – August 29, 2019",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Order placements resumed at 10.40 AM, but margin issues continued. Reconciliation has no stated outcome or completion time. A quantity cap is described as an interim precaution and the vendor fix was pending."
+}

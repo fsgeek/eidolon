@@ -1,0 +1,32 @@
+{
+  "idx": 21,
+  "is_report": true,
+  "incident": "Twilio status page incident: high filtering of SMS toward the AT&T network in the United States, Oct 27, 2021",
+  "recovery_attempts": [
+    {
+      "mechanism": "engineers worked with carrier partner to resolve filtering",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our engineers are continuing to work with our carrier partner to resolve the issue.",
+      "location": "Update, Posted Oct 27, 2021 - 06:46 PDT",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "first posted 05:47 PDT, resolved posted 14:24 PDT Oct 27, 2021",
+      "quote": "We are no longer experiencing high filtering on SMS towards AT&T network in the United States for all senders. This incident has been resolved."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Status-page incident log rather than a postmortem; treated as a report since it documents the incident. Only mitigation named is working with the carrier partner; no outcome is attributed to it. Partial recovery reported ('We have seen recovery for short codes and long codes, but are continuing to see some increased filtering for toll-free.') without a named mechanism. Time to correct service value derived from post timestamps."
+}

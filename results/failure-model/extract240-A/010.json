@@ -1,0 +1,28 @@
+{
+  "idx": 10,
+  "is_report": true,
+  "incident": "Zerodha: primary NSE leased line on one CTCL failed and the backup line flapped for about an hour, leaving orders pending and bracket/cover positions hanging (12 April 2018)",
+  "recovery_attempts": [
+    {"mechanism": "automatic failover to backup leased line on the affected CTCL", "outcome": "failed", "duration": "over the next 60 minutes (flapping period)", "held": null,
+     "quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.", "location": "Postmortem body, paragraph on 12.12 pm events", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "shut down the affected CTCL entirely", "outcome": "unknown", "duration": null, "held": null,
+     "quote": "We eventually shut this CTCL completely, so no new orders could get affected.", "location": "Postmortem body, paragraph on pending order states", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "lapse pending orders and reconcile with the exchange", "outcome": "worked", "duration": null, "held": "unknown",
+     "quote": "Once the CTCL was shut off, the orders which were showing any of the pending states were lapsed and reconciled with the exchange.", "location": "Postmortem body, paragraph on affected orders", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "clients advised to take an opposite MIS/NRML position to exit hanging BO/CO positions", "outcome": "unknown", "duration": null, "held": null,
+     "quote": "What this means is a hanging BO/CO position which can’t be exited in the normal way. We advise clients to take opposite position using MIS/NRML when this happens if they intend to exit such hanging position.", "location": "Postmortem body, paragraph on bracket and cover orders", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [],
+  "safeguards": [
+    {"protection": "primary plus backup leased line per CTCL; orders spread round robin across multiple CTCLs", "worked_when_needed": "no",
+     "quote": "But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.", "location": "Postmortem body", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": null, "quote": null},
+    "data_or_work_lost": {"value": null, "quote": null}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+  "notes": "Backup line coded failed: the quote says it went live but then flapped repeatedly, and orders through the CTCL were not placed during the flapping; an adjudicator could code it 'partial' or 'worked, held no'. The CTCL shutdown is coded unknown because the quote gives its purpose ('so no new orders could get affected'), not a stated result. The normal exit path for BO/CO positions was unavailable ('can’t be exited in the normal way'), which is a second unavailable mechanism. The planned release letting clients exit BO/CO from the position view is a preventive change, so it is not listed as a remediation. The report gives no time to correct service; 'over the next 60 minutes' covers only the flapping. It says <0.3% of orders and ~1.5% of trading clients were affected but reports no data loss."
+}

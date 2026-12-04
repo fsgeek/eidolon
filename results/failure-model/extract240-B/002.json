@@ -1,0 +1,68 @@
+{
+  "idx": 2,
+  "is_report": true,
+  "incident": "The EVE Online Trinity graphics upgrade deleted the Windows boot.ini file on some players' computers.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Windows startup recovery after boot.ini deletion",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In some cases the computer was not able to recover on the next startup and would not start until the file had been fixed.",
+      "location": "About the boot.ini issue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Repair the deleted boot.ini file on affected computers",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In some cases the computer was not able to recover on the next startup and would not start until the file had been fixed.",
+      "location": "About the boot.ini issue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pull the faulty installer from Tranquility",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The faulty upgrade had been pulled from Tranquility a few hours after the problem was discovered, at around 03:40 GMT.",
+      "location": "About the boot.ini issue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Issue a corrected graphics content upgrade",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The fix we made to the installer script was not to explicitly delete these two files but rather implicitly overwrite them. That fix was made in the early morning after the release, on 6 December at 06:08 GMT, and a fixed graphics content upgrade was released shortly thereafter.",
+      "location": "About the boot.ini issue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Provide direct and third-party customer support for affected machines",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Since then we have been working hard around the clock helping our customers that were affected by this problem, quickly establishing phone support and even making arrangements for external support technicians, such as Geek Squad, to assist our customers when necessary.",
+      "location": "About the boot.ini issue",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Windows boot.ini deleted",
+      "quote": "Shortly after releasing EVE Online: Trinity at 22:04 GMT on Wednesday, 5 December, we started receiving reports that the Classic to Premium graphics content upgrade was causing problems to players by deleting the file C:\\boot.ini, which is a Windows system startup file."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In some cases the computer was not able to recover on the next startup and would not start until the file had been fixed.",
+  "notes": "Separate the availability of a corrected installer from the recovery of individual computers. The report does not give an overall recovery time or customer-support success count."
+}

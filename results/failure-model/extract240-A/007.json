@@ -1,0 +1,126 @@
+{
+  "idx": 7,
+  "is_report": true,
+  "incident": "GitLab.com down about 7-8 hours after a watchdog reboot of the DRBD master (monty); GitLab was then started on the root filesystem's staging data instead of the production filesystem (2014-07-08).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Starting GitLab with gitlab-ctl start",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "gitlab-ctl start starts the GitLab with the staging data in /var/opt/gitlab on the root filesystem that doesn’t have any production data.",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Promoting monty to DRBD master (gitlab-drbd master)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Why didn't it work when Job made it master?",
+      "location": "Why didn't it work when Job made it master?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restarting postgresql",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "rails console session shows the expected user count, we still have no idea why the system is not responding properly",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restarting unicorn",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "gitlab.com is mostly working again",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Stopping the db and rsyncing the database directory",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "9:02 CEST stopped the db and rsynced the database directory\n9:29 CEST back online",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restarting sidekiq (and later sidekiq and redis)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "10:52 CEST sidekiq restarted (was not connected to the DB before)",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "DRBD runbook/documentation for operators",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "We couldn’t find the drbd documentation.",
+      "location": "Why didn't Job and Sytse know what to do?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Changed gitlab-drbd script to use gitlab-ctl restart so GitLab cannot keep running on the wrong filesystem",
+      "quote": "gitlab-drbd script updated to use ‘gitlab-ctl restart’ in",
+      "location": "Why did we start GitLab on the wrong file system?"
+    },
+    {
+      "action": "Disabled PagerDuty auto-resolve timeout",
+      "quote": "Pagerduty timeout is now disabled for all services (cloud, pingdom, emergency):",
+      "location": "Why was the Pagerduty incident resolved by Sytse?"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "GitLab not auto-starting after reboot (manual assistance required) to prevent data corruption",
+      "worked_when_needed": "yes",
+      "quote": "Gitlab doesn’t start after reboot, this is to prevent any corruption of the data due to our setup. It requires manual assistance.",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "LVM snapshot backup on monty (last backup 6 hours before reboot)",
+      "worked_when_needed": "not-needed",
+      "quote": "Instead of restoring the LVM snapshot, at this point we restart postgresql.",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "PagerDuty paging of on-call staff",
+      "worked_when_needed": "no",
+      "quote": "It wasn’t. It was resolved by timeout.",
+      "location": "Why was the Pagerduty incident resolved by Sytse?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Monitoring (Munin database size)",
+      "worked_when_needed": "no",
+      "quote": "Munin reports that the db is 6mb in size which correct since it is reporting a running staging db instead of production.",
+      "location": "Recap of events",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "service restored around 9:28 (Pingdom reported 7 hours of downtime)",
+      "quote": "The pingdom incidents closed automatically when the GitLab.com service was restored around 9:28 CET."
+    },
+    "data_or_work_lost": {
+      "value": "some repositories corrupted; some sidekiq jobs possibly lost",
+      "quote": "Why did some repo's get corrupted?"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Why didn't it work when Job made it master?",
+  "notes": "Stripped text came from the Google Docs JSON model ('s' strings) embedded in the snapshot, since the visible HTML holds only the title; quotes verify against that extraction. Live-edited postmortem; timeline and recap differ (timeline: 9:02 stop db + rsync, 9:29 back online; recap: restart postgresql, restart unicorn, restart sidekiq/redis). Restoring from the 6-hour-old LVM snapshot was considered but not done. The failover script was not used ('Why did we use gitlab-ctl instead of the failover script?'). Munin safeguard coded 'no' as inferred: it reported correctly but misled responders. Repo corruption only referenced via a linked issue, extent not stated. Report says 'CET' for 9:28 though timeline uses CEST."
+}

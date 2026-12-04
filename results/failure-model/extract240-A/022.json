@@ -1,0 +1,64 @@
+{
+  "idx": 22,
+  "is_report": true,
+  "incident": "Joyent Manta outage July 27, 2015: one PostgreSQL metadata shard blocked by wraparound autovacuum lock interacting with a DROP TRIGGER exclusive-lock request; ~22% of requests failed",
+  "recovery_attempts": [
+    {
+      "mechanism": "restarted PostgreSQL",
+      "outcome": "worked",
+      "duration": "about 5-10 minutes of restored service",
+      "held": "no",
+      "quote": "This did restore service for about 5-10 minutes, but another autovacuum kicked off that shortly resulted in the same situation",
+      "location": "Root cause analysis / The problem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "sped up the wraparound autovacuum (manual prefetch of files, patched running process to skip vacuum delay) and let it complete",
+      "outcome": "worked",
+      "duration": "several hours",
+      "held": "no",
+      "quote": "After several hours, it successfully completed and updated the \"last_autovacuum_time\" metadata for the table. The blocked queries completed and service was restored. However, a few minutes later, another autovacuum kicked off for the same table, also \"to prevent wraparound\".",
+      "location": "Root cause analysis / The problem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "raised the PostgreSQL wraparound autovacuum threshold",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We made the change around 20:40, service was quickly restored, and the incident ended.",
+      "location": "Root cause analysis / The problem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "planned: stop dropping/recreating the trigger, manually VACUUM FREEZE the table, monitor autovacuum statistics",
+      "quote": "we will be prioritizing work to avoid the query that attempted to take the exclusive table lock, manually vacuum the table to deal with the wraparound threat, and monitor statistics that will tell us that autovacuum is proceeding regularly.",
+      "location": "Summary of Root Cause"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Manatee automatic failover for three-node synchronous-replication PostgreSQL shards",
+      "worked_when_needed": "unknown",
+      "quote": "Each shard of the Metadata tier is a three-node PostgreSQL cluster using synchronous replication and using our Manatee component to manage automatic failover.",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 10 hours 15 minutes (10:30 to 20:45 UTC)",
+      "quote": "This lasted until about 20:45 UTC (1:45PM US Pacific). By 20:45 UTC, the error rate returned back to zero."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We still do not understand why the first autovacuum did not work to clear this problem",
+  "notes": "Rung 2 'held' = no: report says another wraparound autovacuum started minutes later and the outage continued until 20:45; that the queries blocked again is implied by context rather than restated in the quote. unusable_rung = yes is a judgment: the completed autovacuum was expected to clear the wraparound condition and did not; restart also held only 5-10 minutes. Previously-used mitigation (cancelling autovacuum) mentioned as past practice, not used here. Remediations are stated as planned, not completed. Manatee failover not invoked/discussed during incident (single-shard lock problem), so coded unknown."
+}

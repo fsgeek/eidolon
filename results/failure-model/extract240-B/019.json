@@ -1,0 +1,58 @@
+{
+  "idx": 19,
+  "is_report": true,
+  "incident": "Flowdock suffered outages, data loss, and cross-organization access after a database failure corrupted user ID allocation.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart the application and database after the first outage",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The application was restarted including the database services. 2. Some customers started reporting issues citing strange behaviors in their collaboration flows (April 21, ~13:30 -21:30 UTC) ● Customers reported issues such as users missing from conversation flows, some users not being able to log in, some users found users from another organization in their flows, etc. Users with active sessions prior to the crash were not facing this problem.",
+      "location": "Timeline of the incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore a pre-crash database snapshot and restart the application",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "To remediate the problem, a stable snapshot of the database (pre-crash) was restored, which also repaired the corrupted table, and the application services were restarted. ○ Flowdock was brought back online for users. 4. A few users and internal teams still reported issues (April 22, ~4:30 -6:30 UTC) ○ A few internal users and customers still seemed to experience views of crossorganizational flows.",
+      "location": "Timeline of the incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore the snapshot again, invalidate active sessions, verify isolation, and reopen",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "A stable snapshot of the primary database (pre-crash) was restored again to remove erroneous transactions from the Incident Window. Due to the data restoration, user activities during the Incident Window could not be preserved. These activities included: ■ New flows added during the Incident Window ■ New users created or updated under an organization during the Incident Window ■ New users added to an existing collaboration flow, including 1-1 conversations, during the Incident Window 3 | Page Copyright © 2020 Broadcom. All Rights Reserved. The term “Broadcom” refers to Broadcom Inc. and/or its subsidiaries. All trademarks, trade names, service marks and logos referenced herein belong to their respective companies ■ The integration calls from external applications e.g. Rally to Flowdock that could not be completed during the Incident Window and resulted in the removal of the integration from their respective flows. ○ All active user sessions were invalidated. ○ A full verification was performed. It was established through the end-to-end tests that there is no cross-organizational access of flows for any user. 6. Flowdock was brought online (April 22, ~21.30 UTC) ○ Flowdock services were made live. Customers were notified. Customers were also notified about potential user activity loss during the IncidentWindow. Users would need to re-create those activities. ○ Failed Rally integration calls that resulted in the removal of the integration from their respective flows would need to be re-added by the flow admins. ○ No other issues were reported so far and the application has been stable since.",
+      "location": "Timeline of the incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Pre-crash database snapshots",
+      "worked_when_needed": "yes",
+      "quote": "To remediate the problem, a stable snapshot of the database (pre-crash) was restored, which also repaired the corrupted table",
+      "location": "Timeline of the incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "April 22, ~21.30 UTC",
+      "quote": "Flowdock was brought online (April 22, ~21.30 UTC)"
+    },
+    "data_or_work_lost": {
+      "value": "User activities performed during the Incident Window",
+      "quote": "The restoration of database resulted in the loss of user activities performed during the Incident Window"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "To remediate the problem, a stable snapshot of the database (pre-crash) was restored, which also repaired the corrupted table, and the application services were restarted. ○ Flowdock was brought back online for users. 4. A few users and internal teams still reported issues (April 22, ~4:30 -6:30 UTC) ○ A few internal users and customers still seemed to experience views of crossorganizational flows.",
+  "notes": "The report gives about 22 hours of unavailability across a roughly 32-hour incident, with intermittent incorrect operation. Step 6 supplies the final restoration time. No in-incident use or failure of secondary database failover is stated."
+}

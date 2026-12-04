@@ -1,0 +1,67 @@
+{
+  "idx": 10,
+  "is_report": true,
+  "incident": "A primary NSE leased line failed and the backup flapped, leaving some Zerodha orders and positions pending.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatic switch to backup NSE leased line",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+      "location": "Postmortem: Trading and hanging orders on 12th April 2018",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shut down the affected CTCL connection",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We eventually shut this CTCL completely, so no new orders could get affected.",
+      "location": "Postmortem: Trading and hanging orders on 12th April 2018",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Lapse and reconcile pending orders with the exchange",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Once the CTCL was shut off, the orders which were showing any of the pending states were lapsed and reconciled with the exchange. This affected less than 0.3% of our orders yesterday and around 1.5% of our clients who traded yesterday. The issue when this happens though is with bracket and cover orders (BO, CO). In a bracket and cover order, there are counter leg square off orders which never gets placed when the primary orders are lapsed. What this means is a hanging BO/CO position which can’t be exited in the normal way.",
+      "location": "Postmortem: Trading and hanging orders on 12th April 2018",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Take an opposite position using MIS/NRML",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We advise clients to take opposite position using MIS/NRML when this happens if they intend to exit such hanging position.",
+      "location": "Postmortem: Trading and hanging orders on 12th April 2018",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Backup leased line per CTCL",
+      "worked_when_needed": "no",
+      "quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+      "location": "Postmortem: Trading and hanging orders on 12th April 2018",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.",
+  "notes": "Shutdown protected new orders. Reconciliation lapsed affected orders, and bracket and cover positions could still need a workaround. No completion time for all affected positions is given."
+}

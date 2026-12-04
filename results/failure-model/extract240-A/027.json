@@ -1,0 +1,130 @@
+{
+  "idx": 27,
+  "is_report": true,
+  "incident": "CircleCI May 21-22, 2021: RabbitMQ upgrade's undocumented consumer ack timeout dropped VM-destroyer queue consumers, causing VM leaks, GCP quota exhaustion and delayed/blocked Docker, machine and remote Docker jobs",
+  "recovery_attempts": [
+    {
+      "mechanism": "restarted VM service Kubernetes pods",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "This occurred during off-peak hours; as such, the relevant VM service Kubernetes pods were restarted. The appropriate team was notified of the restart and all systems returned to normal.",
+      "location": "Timeline, 02:31 May 21",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "removed cryptomining jobs",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "This did not visibly mitigate customer impact, and in the meantime, we continued to hit GCP quotas which led to further slowdown of the system and prevented recovery.",
+      "location": "Timeline, 13:00-13:26",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "requested and received GCP quota increase",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 14:37, GCP increased our quotas, but the system was unable to recover on its own.",
+      "location": "Timeline, 14:37",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually blocked Linux machine jobs, deleted old VMs manually, cancelled some workflows",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 17:22 we chose to cancel some workflows in an effort to free up resources and “unwedge” the platform as we worked to return things to an operational state.",
+      "location": "Timeline, 14:13-17:22",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reset VM services deployment to re-establish queue consumers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "In an effort to re-establish connectivity to the queues we reset the VM services deployment and the queues began to drain. This continued to work well until approximately 18:05",
+      "location": "Timeline, 16:25",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rebooted RDS database instance",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The database reboot did not have the desired effect as connections and IO were quickly exhausted due to the volume of DB queries.",
+      "location": "Timeline, ~18:05",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "scaled RDS database instance up (first time) with load shedding",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "The increase in database resources coupled with some load-shedding had shown positive results. We continued to observe a drop in our queues until we had exhausted our GP2 credits which once again led to the RDS instance running out of resources.",
+      "location": "Timeline, 18:20",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "scaled down provisioning services",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "This did not have the expected impact and we continued to burn through our RDS burst balance",
+      "location": "Timeline, 19:00",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "scaled RDS database instance up again",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 19:45 our burst balance and database resources had stabilized, however VM provisioning times were once again on the rise.",
+      "location": "Timeline, 19:15-19:45",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "scaled down all VM create/destroy pods and deployed revised distribution backend blocking remote-docker jobs",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 22:21, our engineers scaled down our provisioning system as the removal of remote-docker jobs afforded the system some room to begin flushing queues.",
+      "location": "Timeline, 21:00-22:21",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "brought provisioning and distribution systems back online one component at a time",
+      "outcome": "worked",
+      "duration": "about two hours",
+      "held": "yes",
+      "quote": "By 00:39 all pieces of the infrastructure had been brought back online and any code changes that were made to mitigate the outage were reversed.",
+      "location": "Timeline, 22:36-00:39",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "queue backlog alert",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, this alert was misconfigured and only set to notify once a threshold was reached and not if the queue continued to rise. It also did not cause one of the engineers to be paged.",
+      "location": "Timeline, 10:11",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 11 hours 48 minutes (May 21 13:30 UTC to May 22 01:18 UTC)",
+      "quote": "This incident lasted until May 22, 2021, at 01:18 UTC."
+    },
+    "data_or_work_lost": {
+      "value": "some workflows cancelled to shed load",
+      "quote": "At 17:22 we chose to cancel some workflows in an effort to free up resources and “unwedge” the platform as we worked to return things to an operational state."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The database reboot did not have the desired effect as connections and IO were quickly exhausted due to the volume of DB queries.",
+  "notes": "Final rung 'held' = yes based on 'At this time there was confidence that the system was in a stable state'. First pod restart 'held' = no based on 'At 03:10, the VM destroyer service once again began to drop consumers from its queue'. Root cause (RabbitMQ 15-minute ack timeout applying to all queue types) was found May 24; no completed remediation for it is stated - RabbitMQ will apply a larger timeout in its next release; CircleCI's listed items are preventive. Other unusable-rung candidates: GCP quota increase did not let the system recover; scaling down provisioning 'did not have the expected impact'."
+}

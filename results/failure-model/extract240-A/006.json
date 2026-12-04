@@ -1,0 +1,60 @@
+{
+  "idx": 6,
+  "is_report": true,
+  "incident": "A crates.io deployment with a missing slash in download URL generation broke all crate downloads for about 13 minutes (2023-07-20).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Rollback to the previous deployment via Heroku UI",
+      "outcome": "worked",
+      "duration": "about one minute",
+      "held": "unknown",
+      "quote": "After rolling back to the previous deployment the system immediately recovered itself and produced correct redirect URLs again.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Fixed download URL generation with more tests; deployed to production after staging test at 14:10 UTC",
+      "quote": "A fix for the broken pull request was subsequently developed and merged, including more tests for the broken code path with more real-world values.",
+      "location": "Recovery"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Staging environment smoke test",
+      "worked_when_needed": "no",
+      "quote": "The crate download endpoint was not tested on the staging environment before promoting it to production.",
+      "location": "Root cause identification: The Five Whys",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Grafana monitoring of request rates during deployment",
+      "worked_when_needed": "yes",
+      "quote": "The developer triggering the production deployment was monitoring the crates.io Grafana dashboard during the deployment and noticed elevated levels of request-per-second numbers for the download endpoint.",
+      "location": "Detection",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Code review",
+      "worked_when_needed": "no",
+      "quote": "The pull request was not reviewed by another developer.",
+      "location": "Root cause identification: The Five Whys",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 13 minutes (12:17 to 12:30 UTC)",
+      "quote": "For about 13 minutes, between 12:17 and 12:30 UTC on 2023-07-20, our users experienced this incident."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "About 3.7M failed download requests are reported ('resulting in about 3.7M failed requests'), which is failed work by clients, not lost data; data_or_work_lost left null. Timeline says the rollback was 'temporarily fixing the issue' (until the code fix); no statement that service failed again, so held = unknown. Rollback duration 'This process took about one minute'."
+}

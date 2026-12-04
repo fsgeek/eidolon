@@ -1,0 +1,100 @@
+{
+  "idx": 24,
+  "is_report": true,
+  "incident": "A partially failed Cloudflare switch led to etcd read-only operation and database failovers that degraded the API and dashboard.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fail traffic over to the peer switch",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "This failure scenario is completely invisible to the connected nodes, as each server only sees an issue for some of its traffic due to the load-balancing nature of LACP. Had the switch failed fully, all traffic would have failed over to the peer switch, as the connected links would've simply gone down, and the ports would've dropped out of the forwarding LACP bundles.",
+      "location": "Initial Switch Failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Elect a reachable etcd leader through Raft",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "node 1 repeatedly initiated leader elections, voting for itself, while node 2 repeatedly voted for node 3, which it could still connect to. This resulted in ties that did not promote a leader node 1 could reach.",
+      "location": "2020-11-02 14:44 UTC: etcd Errors begin",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically promote synchronous database replica to primary",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "This triggered the automatic promotion of a synchronous database replica to become the new primary. This process happened automatically and without error or data loss. There was a defect in our cluster management system that requires a rebuild of all database replicas when a new primary database is promoted. So, although the new primary database was available instantly, the replicas would take considerable time to become available, depending on the size of the database. For one of the clusters, service was restored quickly. Synchronous and asynchronous database replicas were rebuilt and started replicating successfully from primary, and the impact was minimal. For the other cluster, however, performant operation of that database required a replica to be online. Because this database handles authentication for API calls and dashboard activities, it takes a lot of reads, and one replica was heavily utilized to spare the primary the load. When this failover happened and no replicas were available, the primary was overloaded, as it had to take all of the load.",
+      "location": "2020-11-02 14:45 UTC: Database system promotes a new primary database",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce certificate, email, and other load on the authentication primary",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We dialed back the rate at which we push SSL certificates to the edge, send emails, and other features, to give it space to handle the additional load.",
+      "location": "Reduce Load, Leverage Redundancy",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Divert eligible API reads to secondary data-center replicas",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we manually diverted API traffic that could leverage those read replicas to the secondary data center. This substantially improved our API availability. The Dashboard The Cloudflare dashboard, like most web applications, has the notion of a user session. When user sessions are created (each time a user logs in) we perform some database operations and keep data in a Redis cluster for the duration of that user’s session. Unlike our API calls, our user sessions cannot currently be moved across the ocean without disruption. As we took actions to improve the availability of our API calls, we were unfortunately making the user experience on the dashboard worse.",
+      "location": "Reduce Load, Leverage Redundancy / The Dashboard",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Move authentication calls back to the primary data center",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we failed the authentication calls fully back to our primary data center, and kept working on our primary database to ensure we could provide the best service levels possible in that degraded state.",
+      "location": "The Dashboard",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebuild and return an authentication database replica to service",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The instant the first database replica rebuilt, it put itself back into service, and performance resumed to normal levels.",
+      "location": "2020-11-02 21:20 UTC Database Replica Rebuilt",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Fix the cluster management defect that required replica rebuilds on promotion",
+      "quote": "We’ve since fixed the bug in our cluster management system",
+      "location": "Redundant Points of Failure"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Online read replicas in the secondary data center",
+      "worked_when_needed": "yes",
+      "quote": "Those replicas are not part of the local failover process, and were online and available throughout the incident. The process of steering read-queries to those replicas was not yet automated, so we manually diverted API traffic that could leverage those read replicas to the secondary data center. This substantially improved our API availability.",
+      "location": "Reduce Load, Leverage Redundancy",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "six hours and 33 minutes",
+      "quote": "On November 2, 2020, Cloudflare had an incident that impacted the availability of the API and dashboard for six hours and 33 minutes."
+    },
+    "data_or_work_lost": {
+      "value": "No data loss during automatic primary promotion",
+      "quote": "This triggered the automatic promotion of a synchronous database replica to become the new primary. This process happened automatically and without error or data loss."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "This failure scenario is completely invisible to the connected nodes, as each server only sees an issue for some of its traffic due to the load-balancing nature of LACP. Had the switch failed fully, all traffic would have failed over to the peer switch, as the connected links would've simply gone down, and the ports would've dropped out of the forwarding LACP bundles.",
+  "notes": "The switch recovered spontaneously. Automatic database promotion itself was lossless, but replica rebuilds left the authentication primary overloaded. Cross-region diversion helped API traffic and hurt dashboard sessions."
+}

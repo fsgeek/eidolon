@@ -1,0 +1,89 @@
+{
+  "idx": 15,
+  "is_report": true,
+  "incident": "A Razorpay RDS failover restored API connectivity but disrupted read replication and left recent transactions missing.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically fail over the RDS primary to its Multi-AZ standby",
+      "outcome": "partial",
+      "duration": "around 110 seconds",
+      "held": null,
+      "quote": "this was the reason our master instance automatically came back up after around 110 seconds and the application started working without any manual intervention. Replication failure The API master instance has a set of 5 replica instances which are used to query different sets of workloads in various applications. While the application stopped throwing errors and started working, we received another set of alerts stating that the replication on all the replicas had failed.",
+      "location": "The Day of the RDS Multi-AZ Failover / Replication failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Continue serving reads from existing replicas after primary failover",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "While the application stopped throwing errors and started working, we received another set of alerts stating that the replication on all the replicas had failed.",
+      "location": "Replication failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shift replica read traffic to the primary",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We immediately shifted all the traffic going to these replica instances to the master instance so that the application does not receive any stale data and display incorrect data to the users. The drawback of moving all the traffic to the master was that all the heavier selects were also moved to the master, and the CPU load on the master instance increased by 50%.",
+      "location": "Replication failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Create new read replicas from a full snapshot and redirect traffic back",
+      "outcome": "worked",
+      "duration": "six hours for the snapshot",
+      "held": "unknown",
+      "quote": "We waited six hours for the snapshot to complete and only then were we able to create the replicas and redirect the traffic back to them.",
+      "location": "Replication failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recover missing transactions using binary and application trace logs",
+      "outcome": "worked",
+      "duration": "an 8-hour marathon meeting",
+      "held": "unknown",
+      "quote": "Luckily, we could dig the exact queries from the binary logs, go through the sequence of events from the application trace logs and after an 8-hour marathon meeting, were able to correct the data stored in the RDS.",
+      "location": "Data loss",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Set innodb_flush_log_at_trx_commit to 1",
+      "quote": "Once our theory was proved, we immediately went to the master instance and changed the value of innodb_flush_log_at_trx_commit from 2 to 1; and closed the final loop.",
+      "location": "But, why did the replicas fail? And, why was the data found in the binary logs?"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Multi-AZ standby retains committed transactions at failover",
+      "worked_when_needed": "no",
+      "quote": "Since, we had set it to 2, the data was committed to the master instance but was not flushed to the primary EBS. Hence, the standby (new primary) never received this data; which is why we could not find it in the master instance after the failover.",
+      "location": "How Multi-AZ replication works",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Synchronous flushing of the MySQL binary log",
+      "worked_when_needed": "yes",
+      "quote": "As we had set it to 1 (which is correct), the data got written to the binary logs and replicas were able to read that data.",
+      "location": "But, why did the replicas fail? And, why was the data found in the binary logs?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "5 seconds of data missing after failover, later corrected",
+      "quote": "We finally figured out that the RDS database had been missing 5 seconds of data. Right after these 5 seconds, we had started receiving 5xx errors on our application logs. Luckily, we could dig the exact queries from the binary logs, go through the sequence of events from the application trace logs and after an 8-hour marathon meeting, were able to correct the data stored in the RDS."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "While the application stopped throwing errors and started working, we received another set of alerts stating that the replication on all the replicas had failed.",
+  "notes": "Primary connectivity returned in around 110 seconds. Replica restoration took a six-hour snapshot wait and data correction took an eight-hour meeting the next day. The report gives no total time to correct service across all three."
+}

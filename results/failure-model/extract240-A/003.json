@@ -1,0 +1,46 @@
+{
+  "idx": 3,
+  "is_report": true,
+  "incident": "A GitHub personal access token with elevated scopes leaked from Homebrew's Jenkins, giving push access to Homebrew/brew and Homebrew/homebrew-core (July 2018).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Revoking, replacing and sanitising the leaked credentials in Jenkins",
+      "outcome": "worked",
+      "duration": "Within a few hours",
+      "held": "unknown",
+      "quote": "Within a few hours the credentials had been revoked, replaced and sanitised within Jenkins so they would not be revealed in future.",
+      "location": "Opening paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Restricted direct pushes to master for non-administrators on Homebrew/brew and Homebrew/homebrew-core",
+      "quote": "Homebrew/brew and Homebrew/homebrew-core were updated so non-administrators on those repositories cannot push directly to master.",
+      "location": "Opening paragraph"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "2FA and third-party application restrictions for the Homebrew GitHub organisation",
+      "worked_when_needed": "unknown",
+      "quote": "We have for several years enabled 2FA and third-party application restrictions for the entire Homebrew GitHub organisation.",
+      "location": "What we’re doing about it",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "none stated (no packages compromised)",
+      "quote": "To be explicit: no packages were compromised and no action is required by users due to this incident."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Security incident with no service outage; the single rung is credential revocation (containment). Whether revocation counts as a recovery rung is debatable. 'Worked' coded because the quote states the credentials had been revoked/replaced; GitHub Support verified no pushes were made with the token. Branch-protection changes are arguably preventive rather than remediation."
+}

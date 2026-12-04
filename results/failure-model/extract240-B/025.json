@@ -1,0 +1,46 @@
+{
+  "idx": 25,
+  "is_report": true,
+  "incident": "A customer configuration triggered a latent software bug, causing errors across most of Fastly’s network.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Disable the triggering customer configuration",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We detected the disruption within one minute, then identified and isolated the cause, and disabled the configuration. Within 49 minutes, 95% of our network was operating as normal.",
+      "location": "Summary of June 8 outage",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Develop and start deploying the permanent bug fix",
+      "quote": "We created a permanent fix for the bug and began deploying it at 17:25.",
+      "location": "What happened?"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Fastly monitoring",
+      "worked_when_needed": "yes",
+      "quote": "09:47 Initial onset of global disruption 09:48 Global disruption identified by Fastly monitoring",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "12:35 UTC (incident mitigated)",
+      "quote": "Here’s a timeline of the day’s activity (all times are in UTC): 09:47 Initial onset of global disruption 09:48 Global disruption identified by Fastly monitoring 09:58 Status post is published 10:27 Fastly Engineering identified the customer configuration 10:36 Impacted services began to recover 11:00 Majority of services recovered 12:35 Incident mitigated"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The timeline gives a separate final mitigation milestone and status closure. The 49-minute figure is for 95% network recovery. Final mitigation is reported in the same timeline with no further mitigation mechanism named."
+}

@@ -1,0 +1,50 @@
+{
+  "idx": 30,
+  "is_report": true,
+  "incident": "A Redis client bug exposed some ChatGPT users’ chat history or subscription information and led to a service shutdown.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Take ChatGPT offline to contain the exposure",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We took ChatGPT offline earlier this week due to a bug in an open-source library which allowed some users to see titles from another active user’s chat history.",
+      "location": "March 20 ChatGPT outage: Here’s what happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Patch the Redis client bug and restore ChatGPT",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The bug is now patched. We were able to restore both the ChatGPT service and, later, its chat history feature, with the exception of a few hours of history.",
+      "location": "March 20 ChatGPT outage: Here’s what happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore the chat history feature",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We were able to restore both the ChatGPT service and, later, its chat history feature, with the exception of a few hours of history.",
+      "location": "March 20 ChatGPT outage: Here’s what happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "a few hours of history",
+      "quote": "We were able to restore both the ChatGPT service and, later, its chat history feature, with the exception of a few hours of history."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report gives the exposure window but no recovery time for correct service. The patch and service restoration are presented together, without a distinct later cause-removal step or a stated method for recovering chat history."
+}

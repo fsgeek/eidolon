@@ -1,0 +1,30 @@
+{
+  "idx": 16,
+  "is_report": true,
+  "incident": "ARPANET network-wide outage of 27 October 1980: bit-corrupted routing updates from IMP 50 circulated indefinitely, consuming IMP CPU and buffers (RFC 789)",
+  "recovery_attempts": [
+    {"mechanism": "manually restart individual IMPs (after taking dumps)", "outcome": "failed", "duration": null, "held": null,
+     "quote": "The IMPs which were restarted worked well until they were connected to the rest of the net, after which they exhibited the same complex of symptoms as the IMPs which had not been restarted.", "location": "Paragraph beginning 'We tried manually restarting a number of IMPs'", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "patch all IMPs to disregard updates from IMP 50, broadcast over the degraded network", "outcome": "worked", "duration": "as much as 3 or 4 hours to broadcast the patch", "held": "yes",
+     "quote": "This procedure was fully successful in bringing the network back up.", "location": "Paragraph beginning 'Let us return now to the discussion of the network outage'", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [
+    {"action": "planned change to the LATER sequence-number comparison ('<=' replaced by '<')", "quote": "A very simple and conservative fix to prevent this particular problem from recurring is to modify clause (a) of the definition of LATER so that the \"<=\" is replaced by \"<\" (strictly less than). We will implement this fix, but it cannot be guaranteed that no related problems will ever arise.", "location": "Paragraph beginning 'Pending the introduction of improved hardware'"}
+  ],
+  "safeguards": [
+    {"protection": "checksums on update packets and periodic table checksumming", "worked_when_needed": "no",
+     "quote": "Surely, the reader will object, there must be protection against dropped bits. Yes there is protection, but apparently not enough.", "location": "Discussion of dropped bits", "epistemic_status": "reported_by_operator"},
+    {"protection": "hardware parity checking (disabled)", "worked_when_needed": "no",
+     "quote": "Current hardware does have parity checking (which should detect single dropped bits), but this feature has had to be turned off", "location": "Discussion of C30 IMP hardware", "epistemic_status": "reported_by_operator"},
+    {"protection": "rate limits on routing update generation", "worked_when_needed": "no",
+     "quote": "As we have seen though, even our carefully designed mechanisms were unable to protect against every possible sort of hardware failure.", "location": "Closing discussion", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "several hours (no more than an hour to diagnose, several more to regain control of IMPs)", "quote": "It took us no more than an hour to figure out how to restore the network; several additional hours were required because it took so long for us to gain control of the misbehaving IMPs and get them back to normal."},
+    "data_or_work_lost": {"value": "none stated beyond the outage itself", "quote": "There was no damage other than the outage itself, and no residual problems once the network was restored."}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The IMPs which were restarted worked well until they were connected to the rest of the net, after which they exhibited the same complex of symptoms as the IMPs which had not been restarted.",
+  "notes": "held=yes for the patch rung rests on 'no residual problems once the network was restored'. The report also names a control-path limitation: IMPs can be controlled from the NCC only via the network itself, so broadcasting the patch took 3-4 hours instead of minutes ('this can take as much as 3 or 4 hours'). This is a further degraded mechanism. A simultaneous restart of all IMPs (via loader/dumper) would have worked, but that capability was not available ('we would have liked to have all the IMPs go into their loader/dumpers'). The LATER-definition fix is announced as future work."
+}

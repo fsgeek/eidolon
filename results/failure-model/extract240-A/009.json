@@ -1,0 +1,38 @@
+{
+  "idx": 9,
+  "is_report": true,
+  "incident": "Zerodha order management system overloaded for about 40 minutes when a single penny-stock order executed as 1+ lakh trades, causing order failures and extra margin blocks (29 Aug 2019).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reconciling overall positions with the exchanges to clear additional margin blocks",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "clients who had open orders from before 10.00 AM that got executed at the exchanges during the affected period, faced issues with additional margin blocks until we could reconcile the overall positions with the exchanges.",
+      "location": "Opening paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "OMS vendor (Refinitiv) working on a fix to handle orders filled in very many trades",
+      "quote": "Refinitiv is working on a fix to the OMS to handle cases like this.",
+      "location": "Third paragraph"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 40 minutes for order placement (10.00 to 10.40 AM)",
+      "quote": "Between 10.00 and 10.40 AM today, we faced technical issues with our order management system (OMS). Order placements resumed after that"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "How order placement was restored is not described. Reconciliation is implied by 'until we could reconcile', which the brief names as an unknown-outcome case. The 20,000-quantity per-order limit is an interim preventive measure (neither rung nor remediation). Refinitiv's fix is in progress, not deployed."
+}

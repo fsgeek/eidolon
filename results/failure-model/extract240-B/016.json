@@ -1,0 +1,63 @@
+{
+  "idx": 16,
+  "is_report": true,
+  "incident": "The ARPANET became broadly unusable after faulty routing updates overloaded network processors on October 27, 1980.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Manually restart individual IMPs",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The IMPs which were restarted worked well until they were connected to the rest of the net, after which they exhibited the same complex of symptoms as the IMPs which had not been restarted.",
+      "location": "The problem began suddenly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Distribute an emergency patch to filter faulty routing updates",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "All that was necessary was to patch the IMPs to disregard any updates from IMP 50, which after all was down anyway. When the network is operating normally, broadcasting a patch to all IMPs can be done in a matter of minutes. With the network operating as it was during the period of the outage, this can take as much as 3 or 4 hours. (Remember that the IMPs are generally unmanned, and that the only way of controlling them from the NCC is via the network itself. This is perfectly satisfactory when an outage affects only a small group of IMPs, but is an obvious problem when the outage has network-wide effects.) This procedure was fully successful in bringing the network back up.",
+      "location": "Let us return now to the discussion of the network outage",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Routing update resource limits",
+      "worked_when_needed": "no",
+      "quote": "By strictly controlling and limiting the rate at which updates can be generated, we tried to prevent any situation in which the routing process would make excessive demands on the system. As we have seen though, even our carefully designed mechanisms were unable to protect against every possible sort of hardware failure.",
+      "location": "Rate control and resource utilization",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Packet checksums for dropped bits",
+      "worked_when_needed": "no",
+      "quote": "Yes there is protection, but apparently not enough. The update packets themselves are checksummed, so a dropped bit in an update packet is readily detected. Remember though that if an update needs to be retransmitted, it is recreated from tabled information.",
+      "location": "Surely, the reader will object",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Hardware parity checking",
+      "worked_when_needed": "no",
+      "quote": "Current hardware does have parity checking (which should detect single dropped bits), but this feature has had to be turned off",
+      "location": "Current hardware does have parity checking",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "several hours",
+      "quote": "For a period of several hours, the network appeared to be unusable"
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": "There was no damage other than the outage itself, and no residual problems once the network was restored."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The IMPs which were restarted worked well until they were connected to the rest of the net, after which they exhibited the same complex of symptoms as the IMPs which had not been restarted.",
+  "notes": "Several hours is the stated outage length. Simultaneous restarting of all processors and changes to the routing algorithm are discussed as alternatives or future actions."
+}

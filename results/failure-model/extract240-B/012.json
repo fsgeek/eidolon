@@ -1,0 +1,112 @@
+{
+  "idx": 12,
+  "is_report": true,
+  "incident": "ZooKeeper instability during Elastic Cloud maintenance disrupted the customer control plane and access to Elasticsearch and Kibana in us-east-1.",
+  "recovery_attempts": [
+    {
+      "mechanism": "ZooKeeper leader election and automatic quorum recovery",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The ZooKeeper ensemble undertook a leader election. Logging indicated that the ensemble leader was overwhelmed by incoming connections and shut down. The ensemble wasn’t able to quickly re-establish and maintain a quorum due to the incoming request load.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart internal services to reduce ZooKeeper connection failures",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "2019-02-04 03:22: Sweeping restart of internal services to reduce client connection problems. 2019-02-04 03:31: Quorum stabilized",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll forward patching on the final ZooKeeper member",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "2019-02-04 04:07: Roll-forward began for the remaining ensemble member. 2019-02-04 04:15: System-level unresponsiveness was observed on the final ensemble member; troubleshooting began, but multiple issues cropped up.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll back unstable ensemble members",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "2019-02-04 04:46: Roll-back of the remaining ensemble member began after host instability was observed. 2019-02-04 05:25: Roll-back of the second ensemble member began due to host instability.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot unresponsive ZooKeeper hosts",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The hosts had to be rebooted to mitigate this bug.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce client load and debugging activity to restore quorum, then reintroduce traffic",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "2019-02-04 07:10: A stable quorum was established by reducing client load and reducing operator debugging actions on the impacted ZooKeeper hosts. 2019-02-04 07:17: Incoming traffic was reintroduced and the customer control plane was brought back online.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Raise the ZooKeeper observer initLimit",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The ZooKeeper observer layer utilized by the proxies was stabilized by increasing the initLimit setting. This setting controls the amount of time followers are allowed to connect and sync to a leader. Increasing this limit stabilized the observer layer, which flowed down to the proxy layer.",
+      "location": "Resolution",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale the proxy fleet up and out",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "2019-02-04 09:19: Once the ZooKeeper ensemble and observers were stable, the proxy fleet was scaled up and out to handle the increased traffic to ES clusters. A three-fold increase of requests to our proxy layer was noted. 2019-02-04 09:28: Availability to Elasticsearch deployments was restored. All proxies were now serving traffic and the error rate dropped to pre-incident levels.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart internal proxying containers and affected Kibana instances",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The extended availability issues with Kibana instances were resolved by restarting the internal proxying container and affected Kibana instances en masse.",
+      "location": "Resolution",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Maintenance service health metrics",
+      "worked_when_needed": "no",
+      "quote": "Service metrics had reported the hosts as healthy, thus signaling that it was safe to proceed with the maintenance; however, the metrics proved to be insufficient in conveying the state of individual hosts and of the coordination layer as a whole.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "02:50 UTC to 18:44 UTC (Kibana)",
+      "quote": "Kibana instances were impacted between 02:50 UTC and 18:44 UTC"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The ZooKeeper ensemble undertook a leader election. Logging indicated that the ensemble leader was overwhelmed by incoming connections and shut down. The ensemble wasn’t able to quickly re-establish and maintain a quorum due to the incoming request load.",
+  "notes": "The control plane, Elasticsearch, and Kibana returned at different times. The overall recovery time uses the last affected service, Kibana."
+}

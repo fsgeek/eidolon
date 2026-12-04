@@ -1,0 +1,53 @@
+{
+  "idx": 13,
+  "is_report": true,
+  "incident": "Indian grid disturbances of 30 July 2012 (Northern Region blackout) and 31 July 2012 (Northern, Eastern and North-Eastern grids), with restoration via inter-regional startup supply and hydro black starts",
+  "recovery_attempts": [
+    {"mechanism": "30 July: startup supply from intact Eastern and Western grids to thermal stations and essential loads", "outcome": "worked", "duration": "fully restored by 1600 Hrs (disturbance at 0233 hours)", "held": "unknown",
+     "quote": "The Northern Regional System was fully restored by 1600 Hrs.", "location": "Chapter 1, 1.1 Grid Disturbance on 30th July 2012", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "30 July: extend startup power from Vindhyachal HVDC AC bypass to Singrauli-Rihand complex", "outcome": "failed", "duration": null, "held": null,
+     "quote": "Attempt was made to extend power from Vindhyachal AC Bypass to SingrauliRihand Complex at 4:53 hrs. But VSTPP-HVDC feeder 1 tripped from NTPC – VSTPP end.", "location": "4.1.2 Extension of startup supply to Generating Stations, XVII", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "30 July: second attempt, startup power to Singrauli STPS via 400kV Singrauli-Anpara", "outcome": "worked", "duration": null, "held": "unknown",
+     "quote": "Second attempt to extend the start up power to Singrauli STPS through 400kV Singrauli-Anpara suceeded at 06:25 hrs.", "location": "4.1.2, XVIII", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "30 July: Bhakra(L) hydro black start and island operation", "outcome": "worked", "duration": null, "held": "no",
+     "quote": "Bhakra(L) blackstarted at 03:40 hrs and ran in island upto 03:57 hrs, again blackstart at 05:15 hrs and collapse at 06:29 hrs. Bhakra again blackstart at 07:05 hrs and extended Power Ganguwal-Dhulkote- Panipat TPS.", "location": "4.1.3 Black start by Hydro stations", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "30 July: Chamera-I black start island", "outcome": "worked", "duration": null, "held": "no",
+     "quote": "Chamera-I U#3 black-started at 05:38 hrs and power extended to 400kV Jallandar. & load at 220kV Jallandar (Punjab) of 160MW. Island collapse at 06:20Hrs.", "location": "4.1.3, Chamera-2 and Chamera-1", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "31 July: startup supply to Rihand STPS via Singrauli (twice), then via Allahabad-Rihand", "outcome": "failed", "duration": null, "held": null,
+     "quote": "Second time statup was again extended from Singrauli at 16:21 hrs but this again tripped.", "location": "Chapter 7, 7.1.2 Extension of startup supply to Power Stations, Rihand STPS", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "31 July: second startup supply attempt to Singrauli STPS", "outcome": "worked", "duration": null, "held": "unknown",
+     "quote": "Second time start up supply was successfully extended at 15:45 hrs.", "location": "7.1.2, Singrauli STPS", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "31 July: Teesta hydro black start to supply Binaguri / North Bengal", "outcome": "failed", "duration": null, "held": null,
+     "quote": "Again Unit #3 started at 14:28 hrs and power was extended to Binaguri at 14:32 hrs but the generator once again tripped on generator protection.", "location": "Restoration Process in Eastern Region, VI", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "31 July: Chukha and Tala (Bhutan) hydro black start", "outcome": "unavailable", "duration": null, "held": null,
+     "quote": "Chukha and Tala HPS of Bhutan could not bring their respective units through black start.", "location": "Restoration Process in Eastern Region, VI k", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "31 July: Indravati HPS black start", "outcome": "failed", "duration": null, "held": null,
+     "quote": "Indravati HPS was first brought into service with its black start facility and could extend power upto Therubali but tripped due to overvoltage.", "location": "Restoration Process in Eastern Region, II d", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "31 July: Startup supply from intact Western and Southern regions plus hydro self-starts", "outcome": "worked", "duration": "disturbance at 1300 hours; restored by about 2130 hrs", "held": "unknown",
+     "quote": "The system was restored fully by about 2130 hrs of 31st July 2012.", "location": "Chapter 1, 1.2 Grid Disturbance on 31st July 2012", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [
+    {"action": "765 kV Bina-Gwalior-Agra-II line (under shutdown during the disturbance) returned to service", "quote": "The line has since been restored on 7.8.2012.", "location": "Chapter 9, Actions taken after grid disturbances"},
+    {"action": "Zone-III relay setting on 400 kV Bina-Gwalior-Agra modified to reduce load encroachment", "quote": "Zone-III setting of 400 kV Bina-Gwalior-Agra has been modified to minimize load encroachment in case of low voltage conditions.", "location": "Chapter 9, Actions taken after grid disturbances"}
+  ],
+  "safeguards": [
+    {"protection": "UFR and df/dt load shedding and islanding schemes (defense mechanisms)", "worked_when_needed": "no",
+     "quote": "In both the grid disturbances, failure of defence mechanisms/safety net in the form of load shedding schemes through Under Frequency Relays, Rate of change of frequency relays and islanding schemes in the Northern and Eastern Region were observed.", "location": "9.5 Failure of Defense mechanisms", "epistemic_status": "reported_by_operator"},
+    {"protection": "System Protection Scheme for loss of 400 kV Gwalior-Agra (approved, not yet implemented)", "worked_when_needed": "no",
+     "quote": "The approved self-healing mechanisms in the form of System Protection Schemes envisaged to take care of the contingency of 400 kV Gwalior-Agra was yet to be implemented.", "location": "9.5 Failure of Defense mechanisms", "epistemic_status": "reported_by_operator"},
+    {"protection": "System Protection Scheme at Kolar", "worked_when_needed": "no",
+     "quote": "System Protection Scheme (SPS) at Kolar end did not operate.", "location": "Chapter 6 sequence-of-events table (31 July)", "epistemic_status": "reported_by_operator"},
+    {"protection": "CESC Kolkata islanding", "worked_when_needed": "yes",
+     "quote": "CESC system also could island itself from the system and Kolkata City load was not affected.", "location": "Restoration Process in Eastern Region, I", "epistemic_status": "reported_by_operator"},
+    {"protection": "SCADA/EMS real-time visibility at load despatch centres", "worked_when_needed": "no",
+     "quote": "The State Estimator and other EMS applications such as contingency evaluation etc. also could not be run due to SCADA related deficiencies.", "location": "9.7 Insufficient visibility and situational awareness", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "30 July: 0233 to 1600 Hrs; 31 July: 1300 to about 2130 hrs (NR-ER loop closed 03:59 on 1 August)", "quote": "The Northern Regional System was fully restored by 1600 Hrs."},
+    "data_or_work_lost": {"value": null, "quote": null}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Chukha and Tala HPS of Bhutan could not bring their respective units through black start.",
+  "notes": "This 129-page report covers two incidents, coded together because they share one snapshot. Only a representative subset of the many restoration steps is listed. The report also states 'difficulties in black start, load generation-imbalance, reactive energy imbalance, failure of built up subsystems/islands' (9.11), which supports unusable_rung=yes in general. On 31 July Rihand startup finally succeeded via Allahabad-Rihand ('Finally startup was extended via 400kV Allahabad-Rihand line at 18:33'). Hydro black-start islands that collapsed and were restarted are coded worked/held=no. Quotes from the PDF span line breaks, so they match after whitespace normalization. 'SingrauliRihand' and 'statup' are spelled as in the source. Several items in 'Actions taken' are preventive (SPS implementation, transfer-capability review, protection audit) and are not listed. Loss is in MW of load, not data."
+}

@@ -1,0 +1,40 @@
+{
+  "idx": 18,
+  "is_report": true,
+  "incident": "An incorrect configuration disrupted logged-in Google services such as Gmail, Calendar, and Documents.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically clear the generation error and distribute a correct configuration",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Engineers were still debugging 12 minutes later when the same system, having automatically cleared the original error, generated a new correct configuration at 11:14 a.m. and began sending it; errors subsided rapidly starting at this time. By 11:30 a.m. the correct configuration was live everywhere and almost all users’ service was restored.",
+      "location": "If you’re interested in the technical explanation",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Internal monitoring alerts Site Reliability",
+      "worked_when_needed": "yes",
+      "quote": "Users began seeing these errors on affected services at 11:02 a.m., and at that time our internal monitoring alerted Google’s Site Reliability Team.",
+      "location": "If you’re interested in the technical explanation",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approximately 25 minutes for most users, up to 30 minutes longer for about 10 percent",
+      "quote": "Earlier today, most Google users who use logged-in services like Gmail, Google+, Calendar and Documents found they were unable to access those services for approximately 25 minutes. For about 10 percent of users, the problem persisted for as much as 30 minutes longer."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The correct configuration was live everywhere at 11:30 a.m., with almost all service restored. The report gives a longer impact window for about 10 percent of users and does not give a single time for every user."
+}

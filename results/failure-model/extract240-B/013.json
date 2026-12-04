@@ -1,0 +1,229 @@
+{
+  "idx": 13,
+  "is_report": true,
+  "incident": "Power grid disturbances on 30 and 31 July 2012 cut electricity across parts of India’s Northern, Eastern, and North-Eastern regions.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Import startup power from neighboring grids on 30 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Supply to Rajwest TPS & Giral TPS within Rajasthan was restored from Western Region through 400kV Zerda-Bhinmal, 220kV Bhinmal-Dhaurimana-Rajwest, 220kV Rajwest – Barmer-Giral TPS. Power supply further extended to Wind farm at Akal (Jaisalmer)",
+      "location": "4.1.1 Extension of Power Supply to Subsystems",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Extend startup supply via the Vindhyachal AC bypass on 30 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "up supply to Northern Region through the AC bypass which was extended at 04:53 hrs. However, 400 kV NTPC/VSTPS – HVDC feeder 2 tripped at 06:07 hrs from VSTPP end.",
+      "location": "4.1.1 Extension of Power Supply to Subsystems",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use Eastern Region startup power to restart Anpara generation on 30 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Power Supply was extended from Sasaram in ER to 400kV Sarnath – AnparaTPS-1 at 04:53 hrs. Anpara Units start up at 06:47hrs.",
+      "location": "4.1.2 Extension of startup supply to Generating Stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use the AC bypass to energize the Singrauli-Rihand complex on 30 July",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Attempt was made to extend power from Vindhyachal AC Bypass to SingrauliRihand Complex at 4:53 hrs. But VSTPP-HVDC feeder 1 tripped from NTPC – VSTPP end.",
+      "location": "4.1.2 Extension of startup supply to Generating Stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use the Anpara route to restart and synchronize Singrauli on 30 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Second attempt to extend the start up power to Singrauli STPS through 400kV Singrauli-Anpara suceeded at 06:25 hrs. Singrauli Unit#3 lighted up at 08:00hrs and synchronized at 10:08 hrs.",
+      "location": "4.1.2 Extension of startup supply to Generating Stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Black-start Bhakra and operate an island on 30 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Bhakra(L) blackstarted at 03:40 hrs and ran in island upto 03:57 hrs, again blackstart at 05:15 hrs and collapse at 06:29 hrs. Bhakra again blackstart at 07:05 hrs and extended Power Ganguwal-Dhulkote- Panipat TPS.",
+      "location": "4.1.3 Black start by Hydro stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Black-start Pong and synchronize it on 30 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Pong U#1 blackstarted at 04:26 hrs and ran in island with Jallandhar (Punjab) load till 04:33 hrs. Again blackstarted at 04:50 hrs and ran in island with Dasuya(Punjab) load till 05:03 hrs. Pong U#1 finally started at 09:19 hrs and synchronized.",
+      "location": "4.1.3 Black start by Hydro stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Black-start Chamera-I to supply Jallandar on 30 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Chamera-I U#3 black-started at 05:38 hrs and power extended to 400kV Jallandar. & load at 220kV Jallandar (Punjab) of 160MW. Island collapse at 06:20Hrs.",
+      "location": "4.1.3 Black start by Hydro stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bring Chamera-I back using Jallandhar supply on 30 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 09:59Hrs power extended to Chamera-1 from Jallandhar through 400kV Chamera-1-Jallandhar Ckt-1. At 10:01 Hrs U#3 synchronized and loaded upto 180MW. At 10:17Hrs U#2 synchronized and loaded upto 180MW. 400kV",
+      "location": "4.1.3 Black start by Hydro stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore Delhi supply using the Western Region and Tehri subsystem on 31 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Supply to Delhi was restored from Western Region via Gwalior-Agra-Ballabgarh- Bamnauli-Mundka and from subsystem formed with Tehri HEP i.e., Tehri-Meerut-Mandola-Dadri-Maharanibagh.",
+      "location": "7.1 Restoration Process in Northern Region",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Black-start Salal to energize Jammu and Kishenpur on 31 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Salal HEP black started at 13:47 Hrs and power was extended to 220kV Jammu & 220kV Kishenpur which later collapsed.",
+      "location": "7.1 Black start by Hydro stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Black-start Chamera-I to energize Jalandhar on 31 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Chamera-I black-started at 14:05 hrs and power extended to 400kV Jalandhar. b. The Island collapsed at 15:53 hrs due to load – generation imbalance in subsystem formed. c. Chamera-1 HEP black started again at 16:17 hrs and power extended to Jallandhar(PG). d. Power from Jallandhar(PG) was also extended to 220kV Dasuya at 17:54 hrs. From 220kV Dasuya supply was extended to PONG Hydro station. e. Chamera-1 supply at Jallandhar(PG) was also extended to Ludhiana(PG) at 16:25 hrs and to 400kV Amritsar at 17:16 hrs",
+      "location": "7.1 Black start by Hydro stations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Synchronize the integrated northern hydro subsystem with the Western Region",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The integrated subsystem formed with Uri, Salal, Chamera-1, Nathpa Jhakri & AD hydro was synchronized at Bhiwani (PG) with western region supply available at Bahadurgarh through synchronization of 400kV Bhiwani(PG)Bahadurgarh line at 17:35 hrs.",
+      "location": "7.1 Synchronisation of Uri, Salal, Chamera-1, Nathpa Jhakri & AD hydro with Western Region Supply",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Black-start Indravati and extend supply on 31 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Indravati HPS was first brought into service with its black start facility and could extend power upto Therubali but tripped due to overvoltage.",
+      "location": "7.2 Extension of Power Supply from Southern Region",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart Indravati using Southern Region power and synchronize the island",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "Startup power was then extended to Indravati HPS from Theruballi and synchronized with the island connected to Southern source. This island was gradually developed up to a size of more than 600MW by around 14:30 hrs which remained connected with Southern grid.",
+      "location": "7.2 Extension of Power Supply from Southern Region",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Import Western Region power for Odisha restoration on 31 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Power was also availed at 400kV bus at Rourkela at 13: 40 Hrs by charging Tarkera-Rourkella 220kV and back charging ICT of Rourkela. Sterlite-Rourkela II was further closed at 13: 40 Hrs. Western supply source was thus strengthened from both 400kV (Rourkela) and 220kV (Budhipadar) side. b. Startup Power to Talcher STPP and TTPS: Startup power was extended to Talcher STPP and TTPS Through 220 kV Tarkera – Barkot – Rengali(O) – Rengali (PH) – TSTPP – TTPS, at 14:10 and 14:20 Hrs respectively. c. Rengali HPS was started at 14:10 Hrs. Thus Orissa system was ready with all its sources for restoring its load. By around 16:00 Hrs essential Orissa load with traction was almost fully recovered.",
+      "location": "7.2 Extension of Power Supply from Western Region (Route-I)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Build the DVC island and synchronize with Western Region supply",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "DVC started its system by availing power from Bokaro Steel at Panchet via 132kV Bokato-CTPS-Ramkanali-Panchet route and extended power to Maithon HPS and Chandrapura TPS by 13: 20 Hrs. b. The island so developed was synchronized with Western Region supply at Maithon system at 16: 39 Hrs through Maithon-Kalyaneswari 220kV system. Thus DVC started releasing its mines and traction load in a gradual manner.",
+      "location": "7.2 Building of DVC Subsystem and synchronization with Western Region Supply",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Black-start Teesta and build a North Bengal island on 31 July",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Teesta Unit #3 was black started at 13:43 hrs and supply was extended to Binaguri at 13:58 hrs through 400 kV Teesta-Binaguri-I. c. However, Unit #3 tripped on generator protection at 14:02 hrs. Again Unit #3 started at 14:28 hrs and power was extended to Binaguri at 14:32 hrs but the generator once again tripped on generator protection. d. Subsequent attempts were also made by Teesta with combination of Unit #3 & Unit #2 at 15:43hrs & 16:21 hrs e. Teesta supply was once again extended to Binaguri and loads of North Bengal was connected in consultation with WBSETCL but the island could not survive and collapsed/tripped immediately at 15:46 & 16:21 hrs.",
+      "location": "7.2 Extension of Power Supply from North Eastern Region",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use Tala, Teesta and Chukha black starts to supply Farakka and Kahalgaon via the shortest route",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Due to the above constraint in black start of Tala, Teesta and Chukha, the startup power was not extended to Farakka / Kahalgaon from the shortest route.",
+      "location": "7.2 Extension of Power Supply from North Eastern Region",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use North Eastern Region and Bhutan supply to energize Eastern Region loads",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Power was availed from NER at Birpara from 220kV Salakati at 15:58Hrs and extended power at Birpara. n. 132kV load at Birpara was released to control overvoltage and power extended to Chukha and Malbase of Bhutan. o. Basochu survived as an island with North Bhutan Load. Power from Chukha was also extended to Basochu and units at Basochu (Bhutan) could be started and Birpara started receiving power from Basochu to the tune of 22 MW. p. Power was then extended to Binaguri and load at Binaguri was released. q. Tala received power from Malbase and units of Tala HPS were brought at 17:27 Hrs r. Tala Unit #6 started generation at 17:40hrs. s. 400kV Malbase-Binaguri charged at 17:49hrs. t. 400kV Tala-Binaguri charged at 19:46hrs. u. The power was extended to NJP and then to Gangtok of Sikkim as well as Rangit HPS of NHPC at 18: 30 Hrs. Sikkim demand of around 100MW was fully released. v. The 220kV CTS system was thereafter charged and power was extended upto Malda by 18:39 Hrs. The loads of North Bengal were gradually released also.",
+      "location": "7.2 Extension of Power Supply from North Eastern Region",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Black-start local generation and extend supply through North Eastern Region islands",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "AGTPP black started unit # 2 at 1302 hrs. Extension of Startup Power to Tripura: AGTPP extended power to Tripura at 1308 hrs though 132 kV AGTPP – Agartala-I. AGTPP power was extended to Mizoram & south Assam at 1315 hrs & 1323 hrs respectively. Then, power was extended to Khliehriat (Meghalaya), Khandong (PH) & Kopili (PH) at 1334 hrs, 1326 hrs, and 1337 hrs respectively. Kopili & Khandong synchronized their units at 1408 hrs & 1412 hrs respectively. LTPS (Assam) received start up power from NTPS at 1312 hrs. At 1402 hrs 132 kV NTPS – Tinsukia was charged. LTPS extended its power to Mariani (Assam) at 1413 hrs. Meghalaya black started Umiam Stage -1 unit # 2 at 1350 hrs. Extension of Startup Power to Loktak: AGTPP system extended power to Loktak at 1355 hrs through 132 kV Jiribam – Loktak II. Loktak synchronised unit # 3 at 1402 hrs. Extension of Power to Manipur: Loktak extended power to Manipur at 1403 hrs through 132 kV Loktak – Imphal(PG)-Imphal(S). Extension of Power to Nagaland: Then, power was extended to Nagaland at 1418 hrs through 132 kV Imphal – Dimapur(PG) – Dimapur(s). Kopili extended power to Misa at 1413 hrs. Misa extended power to Samaguri(Assam) & Dimapur(PG) at 1422 hrs & 1427 hrs respectively. Samaguri extended power to Balipara (PG) at 1429 hrs. Again, Samaguri extended power to Sarusajai through 220 kV Samaguri – Sarusajai -I 1426 hrs.Then power was extended to Guwahati (Assam) & Langpi at 1428 hrs & 1435 hrs respectively. Langpi Unit # 1 synchronized at 1456 hrs. Balipara extended power to Gohpur (Assam) & Itanagar (Arunachal) through 132 kV Balipara – Gohpur – Nirjuli at 1458 hrs & 1500 hrs respectively. With this 75 % of NER load was restored.",
+      "location": "7.3 Restoration Process North Eastern Region",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Synchronize the North Eastern Region back to the Eastern and Western grids",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "NER System was synchronized with ER, WR System at 20:35 hrs via 400 kV Farakka-Malda.",
+      "location": "7.3 Restoration Process North Eastern Region",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Hydro black-start capability",
+      "worked_when_needed": "no",
+      "quote": "However difficulties were experienced on account of constraints in extension of start-up supply, difficulties in black start, load generation-imbalance, reactive energy imbalance, failure of built up subsystems/islands, deficiencies in communication, inadequate telemetry and inadequate reactive resources.",
+      "location": "9.11 Impediments to the Speedy Restoration of Systems",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 2130 hrs of 31st July 2012",
+      "quote": "The system was restored fully by about 2130 hrs of 31st July 2012."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Due to the above constraint in black start of Tala, Teesta and Chukha, the startup power was not extended to Farakka / Kahalgaon from the shortest route.",
+  "notes": "The report covers two disturbances. Recovery is grouped by mechanism and region. Chapters 4 and 7 provide circuit-by-circuit and unit-by-unit switching sequences. Separate representative black-start outcomes capture repeated collapses and the routes that substituted for them. The outcome field uses the executive summary for the later disturbance. The summary gives 1600 hrs on July 30 for the Northern Regional System. Chapter 7 reports later local restoration and interconnection milestones after the July 31 summary time."
+}

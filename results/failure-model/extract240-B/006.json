@@ -1,0 +1,53 @@
+{
+  "idx": 6,
+  "is_report": true,
+  "incident": "A crates.io deployment generated malformed redirect URLs, breaking crate downloads.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back to the previous deployment",
+      "outcome": "worked",
+      "duration": "about one minute",
+      "held": "unknown",
+      "quote": "After the incident was detected, the deploying developer immediately initiated a rollback to the previous deployment through the Heroku user interface. This process took about one minute due to the login procedure and ensuring that the right buttons in the user interface are used. Recovery After rolling back to the previous deployment the system immediately recovered itself and produced correct redirect URLs again.",
+      "location": "Response / Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Deploy the corrected download URL generation code",
+      "quote": "A fix for the broken pull request was subsequently developed and merged, including more tests for the broken code path with more real-world values. The fix was then tested on the staging environment before it got deployed to production too.",
+      "location": "Recovery"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Automated tests for redirect generation",
+      "worked_when_needed": "no",
+      "quote": "The pull request introduced a few tests for the previously untested functionality, though unfortunately it was using values different from the environment variable content that is used by crates.io in production. This led to the production code path not being tested properly.",
+      "location": "Fault",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Staging smoke test coverage for crate downloads",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, this did not include the crate file download though.",
+      "location": "Recurrence",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 13 minutes",
+      "quote": "For about 13 minutes, between 12:17 and 12:30 UTC on 2023-07-20, our users experienced this incident."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The rollback took about one minute. Overall user impact lasted about 13 minutes."
+}

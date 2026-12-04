@@ -1,0 +1,83 @@
+{
+  "idx": 20,
+  "is_report": true,
+  "incident": "CircleCI workflow delays and API degradation, March 26 - April 10, 2019, caused by MongoDB jobs replica set stalls (index-declaration lock contention, ticket exhaustion, TCMalloc memory behaviour)",
+  "recovery_attempts": [
+    {
+      "mechanism": "scaled up API service containers",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We scaled up the number of API service containers to little effect.",
+      "location": "Timeline, April 03, 2019",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disabled JVM Docker detection, tuned thread/connection pools, scaled service instances",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "From this, we realized the JVM version change was probably not the primary cause of the series of incidents.",
+      "location": "Timeline, April 02, 2019",
+      "epistemic_status": "inferred"
+    },
+    {
+      "mechanism": "restarted unresponsive MongoDB read-only replicas",
+      "outcome": "worked",
+      "duration": "nearly an hour to drain backlog",
+      "held": "unknown",
+      "quote": "Once we restarted the replicas, traffic began to flow again.",
+      "location": "Timeline, April 04, 2019",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "moved MongoDB primary to local SSD backed volume",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "One of our attempts to remediate the MongoDB cluster saturation was to change to a local SSD backed volume, but that did not help with the issue.",
+      "location": "Timeline, April 05, 2019",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "removed unnecessary index creation and increased MongoDB hardware capacity",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We quickly removed the unnecessary index creation and continued with increasing the hardware capacity of our MongoDB instances.",
+      "location": "Timeline, April 05, 2019",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "failed over MongoDB primary to a secondary instance",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At approximately 15:00 UTC, we failed over to a secondary instance, which instantly began processing twice as many database operations and eventually grew to process twice that number again.",
+      "location": "Timeline, April 10, 2019",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "applied MongoDB-support-recommended TCMalloc tuning parameters",
+      "quote": "MongoDB support recommended two TCMalloc-related tuning parameter settings which we have subsequently applied.",
+      "location": "What We Learned"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 15 days of intermittent instability (March 26 - April 10, 2019)",
+      "quote": "Between March 26 and April 10, 2019, our platform experienced instability and downtime primarily due to issues with the datastore backing our builds queue."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We scaled up the number of API service containers to little effect.",
+  "notes": "Series of recurring incidents over two weeks. April 02 rung (scaling sub-systems and restarting non-responsive services) omitted: report says incident declared over once queues drained but does not state the restart outcome. JVM tuning rung coded unknown/inferred: report only says it was probably not the primary cause. Replica restart 'held' unknown: next incident on April 05 had a different locus (primary saturation). Failover 'held' unknown; overall the report says 'we have now experienced platform stability for over 2 weeks' but that is after several changes. 'Next Steps' failover+restart of slow MongoDB hosts is an ongoing operational procedure, not coded as a rung. A second unusable-rung candidate: local SSD volume 'did not help'."
+}

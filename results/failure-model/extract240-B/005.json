@@ -1,0 +1,87 @@
+{
+  "idx": 5,
+  "is_report": true,
+  "incident": "An unhandled Pub/Sub message panic repeatedly crashed the incident.io application.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatic Heroku dyno restart",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We could see from our monitoring that we hadn’t immediately recovered, suggesting we’d crashed quickly after the first restart, so we triggered a manual reboot at 15:42.",
+      "location": "Initial crash",
+      "epistemic_status": "inferred"
+    },
+    {
+      "mechanism": "Manually reboot the dynos",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "15:42 Restarted dynos, back up 15:47 Subsequent crashes",
+      "location": "Summary timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Purge implicated Pub/Sub subscriptions",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "At 16:12, after purging several subscriptions that matched our criteria, the app stopped crashing and remained stable, without any further intervention.",
+      "location": "Subsequent crashes",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Turn off noncritical asynchronous features",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We also turn off several non-critical parts of the app that trigger async work, prioritising core incident functionality over features such as incident nudges",
+      "location": "Subsequent crashes",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Add panic recovery to the Pub/Sub message handler",
+      "quote": "So our first mitigation was to apply a recover to this handler, which we deployed at 16:48.",
+      "location": "Mitigation 1: Ensuring we handle message panics"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Panic recovery around asynchronous message handling",
+      "worked_when_needed": "no",
+      "quote": "The generic receiver did apply a recover, but we’d missed that the implementation of sub.Receive – which is in the Google Cloud Pub/Sub client – starts several new goroutines to handle the anonymous function we provide to the Receive method. In Go, goroutines have no meaningful links back to their parent. If your child goroutine panics, it won’t benefit from the parent goroutine having applied a recover: it’s an unhandled panic, and your whole app would crash.",
+      "location": "Mitigation 1: Ensuring we handle message panics",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Heroku crash logs available to responders",
+      "worked_when_needed": "no",
+      "quote": "As our application runs with ~300 goroutines, printing the stacktrace of each goroutine caused Heroku to buffer and drop these log lines, preventing us from seeing the original crashing stacktrace.",
+      "location": "Subsequent crashes",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Sentry exception reporting",
+      "worked_when_needed": "no",
+      "quote": "Then due to Go immediately exiting upon any unhandled panic, even the parts of our app with panic handlers – such as our Sentry error reporting – were terminated, meaning we couldn’t inspect the crash in our exception tracker.",
+      "location": "Subsequent crashes",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "32 minutes from 15:40 to 16:12 GMT, with 13 minutes of downtime",
+      "quote": "On Friday 18th November 2022 we experienced 13 minutes of downtime over a period of 32 minutes from 15:40 to 16:12 GMT."
+    },
+    "data_or_work_lost": {
+      "value": "Unacknowledged asynchronous events in several subscription queues were discarded",
+      "quote": "For all subscriptions that match this criteria, we purge the subscription, removing all the events from the queue."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We could see from our monitoring that we hadn’t immediately recovered, suggesting we’d crashed quickly after the first restart, so we triggered a manual reboot at 15:42.",
+  "notes": "The clock window covers intermittent downtime. The report suggests an automatic restart and confirms no immediate recovery. Subscription purging restored stability before the panic-handler patch."
+}

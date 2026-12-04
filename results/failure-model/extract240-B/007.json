@@ -1,0 +1,105 @@
+{
+  "idx": 7,
+  "is_report": true,
+  "incident": "GitLab.com went down after the active server rebooted and services were started on the staging filesystem.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Start GitLab with gitlab-ctl",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "gitlab-ctl start starts the GitLab with the staging data in /var/opt/gitlab on the root filesystem that doesn’t have any production data. At this point logs report that the production db doesn’t exist which is correct because we are not on the production file system. No production data has been touched at this point. The Gitlab web UI is not responding (502 error from nginx)",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Promote Monty back to master and mount the production filesystem",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At this point, while the staging db is running, we promote monty to master. This mounts the production filesystem with the correct data at /var/opt/gitlab , while the running gitlab processes (unicorn, nginx, postgresql etc.) still have open files on the root filesystem. This is still not touching any production data. We still see a small db.",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart PostgreSQL after mounting production data",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Instead of restoring the LVM snapshot, at this point we restart postgresql. - rails console session shows the expected user count, we still have no idea why the system is not responding properly",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart Unicorn on the production filesystem",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we decide to restart unicorn. this time, unicorn starts running on the production filesystem and creates a socket on the production filesystem instead of the root filesystem - gitlab.com is mostly working again",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart Sidekiq and Redis",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we restart sidekiq and redis.",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Stop PostgreSQL and rsync the database directory",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "9:02 CEST stopped the db and rsynced the database directory",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Change the DRBD master script to restart GitLab services",
+      "quote": "Our gitlab master script does a start, which doesn't restart it if it is already running. => We're changing the gitlab master script to do a restart to prevent this. - gitlab-drbd script updated to use ‘gitlab-ctl restart’",
+      "location": "Why did we start GitLab on the wrong file system?"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Local LVM backup snapshot",
+      "worked_when_needed": "not-needed",
+      "quote": "Instead of restoring the LVM snapshot, at this point we restart postgresql.",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "On-call PagerDuty notifications",
+      "worked_when_needed": "no",
+      "quote": "Job: I was on duty, didn’t get text, only push notification because the notification settings were not set up to call / text me, only push message and email",
+      "location": "Why did we miss pagerduty?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Prevention of application autostart after reboot",
+      "worked_when_needed": "yes",
+      "quote": "Gitlab doesn’t start after reboot, this is to prevent any corruption of the data due to our setup. It requires manual assistance.",
+      "location": "Recap of events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "9:29 CEST (main site back online)",
+      "quote": "9:29 CEST back online"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "gitlab-ctl start starts the GitLab with the staging data in /var/opt/gitlab on the root filesystem that doesn’t have any production data. At this point logs report that the production db doesn’t exist which is correct because we are not on the production file system. No production data has been touched at this point. The Gitlab web UI is not responding (502 error from nginx)",
+  "notes": "The report body is embedded in the Google Docs snapshot. Its timeline reports the main site back at 9:29 CEST and Sidekiq restarted at 10:52 CEST. Possible lost jobs and repository corruption are raised without a quantified confirmed loss."
+}

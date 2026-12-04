@@ -1,0 +1,101 @@
+{
+  "idx": 5,
+  "is_report": true,
+  "incident": "incident.io app on Heroku crashed repeatedly from an unhandled panic in a Pub/Sub message handler (poison message), giving 13 minutes of downtime over 32 minutes (18 Nov 2022).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Heroku automatic dyno crash restart policy",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We could see from our monitoring that we hadn’t immediately recovered, suggesting we’d crashed quickly after the first restart, so we triggered a manual reboot at 15:42.",
+      "location": "Initial crash",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manual dyno restart via Heroku console",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "The manual reboot brought the app back up",
+      "location": "Initial crash",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Repeated manual restarts by an engineer watching for crashes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "we assign an engineer to watch for subsequent crashes so we can quickly trigger a manual start, which we know brings the app back up.",
+      "location": "Subsequent crashes",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Purging Pub/Sub subscriptions with unacked messages",
+      "outcome": "worked",
+      "duration": "16:00 to 16:12",
+      "held": "yes",
+      "quote": "At 16:12, after purging several subscriptions that matched our criteria, the app stopped crashing and remained stable, without any further intervention.",
+      "location": "Subsequent crashes",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Turning off non-critical parts of the app that trigger async work",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We also turn off several non-critical parts of the app that trigger async work, prioritising core incident functionality over features such as incident nudges",
+      "location": "Subsequent crashes",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Applied recover() to the Pub/Sub receive handler goroutines (deployed 16:48)",
+      "quote": "So our first mitigation was to apply a recover to this handler, which we deployed at 16:48.",
+      "location": "Mitigation 1: Ensuring we handle message panics"
+    },
+    {
+      "action": "Split web, worker and cron into separate dynos (17:24)",
+      "quote": "By 17:24, this change was running in production.",
+      "location": "Mitigation 2: Separate our app by work type"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Panic handlers wrapping all app entrypoints",
+      "worked_when_needed": "no",
+      "quote": "We add these panic handlers all over our app, so we shouldn’t have hit this issue. But clearly we did, given our app has just crashed repeatedly.",
+      "location": "Mitigation 1: Ensuring we handle message panics",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Sentry exception reporting",
+      "worked_when_needed": "no",
+      "quote": "even the parts of our app with panic handlers – such as our Sentry error reporting – were terminated, meaning we couldn’t inspect the crash in our exception tracker.",
+      "location": "Subsequent crashes",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Existing Pub/Sub subscription and worker dashboards",
+      "worked_when_needed": "yes",
+      "quote": "we found existing dashboards around Pub/Sub subscription and worker performance to be extremely valuable.",
+      "location": "Conclusion",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "13 minutes of downtime over 32 minutes (15:40 to 16:12 GMT)",
+      "quote": "On Friday 18th November 2022 we experienced 13 minutes of downtime over a period of 32 minutes from 15:40 to 16:12 GMT."
+    },
+    "data_or_work_lost": {
+      "value": "all events in purged subscriptions dropped (async, best-effort)",
+      "quote": "For all subscriptions that match this criteria, we purge the subscription, removing all the events from the queue."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We could see from our monitoring that we hadn’t immediately recovered, suggesting we’d crashed quickly after the first restart, so we triggered a manual reboot at 15:42.",
+  "notes": "The report labels the 16:48 and 17:24 changes 'Mitigation 1/2', but they came after the app stopped crashing at 16:12, so they are coded as remediations per the brief. Rollback was considered and rejected ('rolling back is therefore unlikely to fix our issue'), so it is not coded as a rung. Heroku's restart policy (20m cool-off on repeat crashes) is described as unacceptable; panic handlers also failed (safeguard). The 'held: no' on manual restarts rests on 'we get paged again: the app is down'."
+}

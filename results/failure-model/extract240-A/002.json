@@ -1,0 +1,74 @@
+{
+  "idx": 2,
+  "is_report": true,
+  "incident": "EVE Online Trinity Classic-to-Premium graphics upgrade installer deleted C:\\boot.ini on players' computers, leaving some unable to boot (Dec 2007).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Windows recovering automatically on next startup after boot.ini deletion",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "In some cases the computer was not able to recover on the next startup and would not start until the file had been fixed.",
+      "location": "Opening paragraphs",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pulling the faulty upgrade from Tranquility",
+      "outcome": "unknown",
+      "duration": "a few hours after the problem was discovered",
+      "held": null,
+      "quote": "The faulty upgrade had been pulled from Tranquility a few hours after the problem was discovered, at around 03:40 GMT.",
+      "location": "Paragraph on the installer fix",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Releasing a fixed graphics content upgrade (overwrite instead of delete)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "That fix was made in the early morning after the release, on 6 December at 06:08 GMT, and a fixed graphics content upgrade was released shortly thereafter.",
+      "location": "Paragraph on the installer fix",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Customer support, phone support and third-party technicians (Geek Squad) repairing affected computers",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we will remain diligent in our efforts to see that each case is resolved satisfactorily, first through our Customer Support and if that fails through third party tech assistance such as Geek Squad",
+      "location": "Paragraph beginning 'When this problem was discovered'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Testing of the graphics content upgrade",
+      "worked_when_needed": "no",
+      "quote": "Why didn't you catch this during testing? It's partly the reason above, not enough time to test the graphics content upgrade thoroughly to notice it removed this file.",
+      "location": "Observations list",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Code review of installer script",
+      "worked_when_needed": "no",
+      "quote": "Why wasn't this caught in a code review? The installer scripting language is not easy to read.",
+      "location": "Observations list",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "fewer than 215 users reported adversely affected; no data loss stated",
+      "quote": "In all, we've been contacted by fewer than 215 users (170 by petition, 45 by phone) who were adversely affected by the boot.ini issue"
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In some cases the computer was not able to recover on the next startup and would not start until the file had been fixed.",
+  "notes": "Only the Windows self-recovery item has a stated outcome (fails in some cases; elsewhere 'Windows will recover if it's on the first partition of the boot drive'). Treating Windows self-recovery as a rung is debatable (automatic OS behaviour rather than operator mitigation); if excluded, class becomes no-ladder and unusable_rung undeterminable. Pulling the upgrade and releasing the fix have no stated outcome. Revised testing procedures and file renaming are preventive (neither rung nor remediation). Service here is end-user machines, not a server; no time to correct service stated."
+}

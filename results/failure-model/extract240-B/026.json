@@ -1,0 +1,74 @@
+{
+  "idx": 26,
+  "is_report": true,
+  "incident": "One internal Kinesis Data Streams cell degraded in US-EAST-1 and disrupted several dependent AWS services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Shed incoming volume from less time-sensitive internal streams",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 4:25 PM PDT, engineers deployed a change to shed load by reducing incoming stream volume from less time-sensitive internal workloads. This reduced the total volume of data being processed by the cell management system and, at 5:39 PM PDT, error rates and latencies began to show signs of improvement.",
+      "location": "Engineering teams were immediately engaged",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Add secure-connection provisioning capacity",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Engineers continued to restore the health of the cell management system by adding additional capacity to a subsystem involved in provisioning secure connections. By 5:55 PM PDT, the cell management system was able to effectively establish secure connections for processing Kinesis requests to the cell. At 6:04 PM PDT, the majority of incoming requests to the affected cell were being processed successfully. At 6:32 PM PDT, engineers added more capacity to further improve connection provisioning, which led to a further reduction in error rates. By 7:21 PM PDT, the vast majority of requests to the Kinesis Data Streams cell were being processed normally.",
+      "location": "Engineering teams were immediately engaged",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Operationalize additional load-shedding tooling and change connection limits",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "These changes included increasing the capacity to provision data plane connections, operationalizing additional tooling to shed load, changing connection limits, and other changes that will remain in place in US-EAST-1.",
+      "location": "Engineering teams were immediately engaged",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Process the newest CloudWatch Logs streams first and drain older streams in parallel",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "When CloudWatch Logs resumed normal operations, the newest log streams were processed first to provide real time observability with the backlog of older delayed log streams processing in parallel. As a result, the backlog of older log streams that had built over several hours took some time to fully process. CloudWatch log processing completed by 5:50 AM PDT on July 31st, at which point logs, metrics filtered from log events, and CloudWatch alarms on delayed metrics were operating normally.",
+      "location": "AWS Service Impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Kinesis cell isolation",
+      "worked_when_needed": "yes",
+      "quote": "Due to Kinesis’ cellular architecture, requests made to other Kinesis Data Streams cells in the US-EAST-1 Region by AWS users and services continued to operate normally.",
+      "location": "Engineering teams were immediately engaged",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "ECS awslogs non-blocking mode",
+      "worked_when_needed": "yes",
+      "quote": "Customers who configured the awslogs driver to use non-blocking mode were able to run their applications normally.",
+      "location": "AWS Service Impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "9:37 PM PDT for the Kinesis cell and normal operations of affected services",
+      "quote": "These services experienced elevated error rates and latencies when the Kinesis Data Streams cell was impacted at 2:45 PM PDT with initial improvement to error rates at 5:39 PM PDT, significant improvement by 7:21 PM PDT, and normal operations by 9:37 PM PDT with the recovery of the cell."
+    },
+    "data_or_work_lost": {
+      "value": "No data loss for Amazon Data Firehose",
+      "quote": "There was no data loss, and all records accepted by the service during the impacted period were delivered."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Cell operation recovered by 9:37 PM PDT. CloudWatch Logs and S3 event backlogs cleared later. The no-loss statement applies to Data Firehose."
+}

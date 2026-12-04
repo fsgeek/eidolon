@@ -1,0 +1,22 @@
+{
+  "idx": 21,
+  "is_report": true,
+  "incident": "Twilio reported elevated SMS filtering toward the AT&T network in the United States.",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "by the Oct 27, 2021 14:24 PDT resolved update",
+      "quote": "We are no longer experiencing high filtering on SMS towards AT&T network in the United States for all senders. This incident has been resolved. Posted Oct 27, 2021 - 14:24 PDT"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The incident-specific status updates state recovery without identifying a technical mitigation. The final posting time bounds resolution, and onset is not stated."
+}

@@ -1,0 +1,73 @@
+{
+ "scored_reports": 25,
+ "classified": 30,
+ "source_status": {
+  "excluded": 5,
+  "included": 25
+ },
+ "source_type_kappa": {
+  "observed": 1.0,
+  "chance": 0.722,
+  "kappa": 1.0
+ },
+ "ladder_class_kappa": {
+  "observed": 0.88,
+  "chance": 0.502,
+  "kappa": 0.759
+ },
+ "unusable_kappa": {
+  "observed": 0.96,
+  "chance": 0.44,
+  "kappa": 0.929
+ },
+ "M1_ladder": [
+  15,
+  25,
+  [
+   0.407,
+   0.766
+  ]
+ ],
+ "M2_unusable": [
+  15,
+  23,
+  [
+   0.449,
+   0.812
+  ]
+ ],
+ "M3": {
+  "time_agreed": 17,
+  "data_agreed": 10,
+  "paired_n": 19,
+  "time_only": 9,
+  "data_only": 3,
+  "mcnemar_p": 0.146
+ },
+ "M4_not_held": [
+  4,
+  20,
+  [
+   0.081,
+   0.416
+  ]
+ ],
+ "final": false,
+ "disagreements": [
+  [
+   2,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   28,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   30,
+   "single-rung",
+   "ladder"
+  ]
+ ]
+}

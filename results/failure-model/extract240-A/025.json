@@ -1,0 +1,38 @@
+{
+  "idx": 25,
+  "is_report": true,
+  "incident": "Fastly global outage June 8, 2021: latent software bug triggered by a valid customer configuration caused 85% of the network to return errors",
+  "recovery_attempts": [
+    {
+      "mechanism": "identified, isolated and disabled the triggering customer configuration",
+      "outcome": "worked",
+      "duration": "49 minutes to 95% of network",
+      "held": "unknown",
+      "quote": "We detected the disruption within one minute, then identified and isolated the cause, and disabled the configuration. Within 49 minutes, 95% of our network was operating as normal.",
+      "location": "Summary (opening paragraph)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "created and deployed a permanent bug fix",
+      "quote": "We created a permanent fix for the bug and began deploying it at 17:25.",
+      "location": "What happened?"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "49 minutes to 95% of network; incident mitigated 12:35 UTC (onset 09:47)",
+      "quote": "Within 49 minutes, 95% of our network was operating as normal."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Short summary; only one mitigation named. Timeline shows 'Incident mitigated' at 12:35 and 'Majority of services recovered' at 11:00. 'held' unknown: report does not say whether service stayed restored, though no recurrence is mentioned."
+}

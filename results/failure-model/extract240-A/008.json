@@ -1,0 +1,90 @@
+{
+  "idx": 8,
+  "is_report": true,
+  "incident": "GitHub.com outage after an aggregation switch software upgrade: an MLAG failover blocked traffic, fileserver HA pairs (Pacemaker/Heartbeat/DRBD/STONITH) killed each other, and the site was in maintenance mode for over five hours (22 Dec 2012).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Disabling links between half the aggregation switches and the access switches",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Disabling the links between half of the aggregation switches and the access switches allowed us to mitigate the problems while we continued to work with our network vendor to understand the cause of the instability.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "MLAG peer stateful takeover of shared resources",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "the link remained active long enough for the peer switch to detect a lack of heartbeat messages while still seeing an active link and failover using the more disruptive method.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fileserver HA automatic failover (Heartbeat/Pacemaker with STONITH)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "This resulted in a race where the nodes terminated one another and we wound up with both nodes stopped for a number of our fileserver pairs.",
+      "location": "Fileserver Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Downgrading both aggregation switches to the previous software version",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We downgraded both aggregation switches to the previous software version.",
+      "location": "Fileserver Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restoring each fileserver pair (identify previously active node, restart, validate replication) with site in maintenance mode",
+      "outcome": "worked",
+      "duration": "over five hours",
+      "held": "unknown",
+      "quote": "This process, proceeded without incident and we returned the site to service at 20:23 PST.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "MLAG pairing allowing maintenance on one aggregation switch without impact",
+      "worked_when_needed": "no",
+      "quote": "the problems that led to the failure of MLAG to failover in the way that we expected.",
+      "location": "Where do we go from here?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "STONITH to prevent split-brain on DRBD fileserver pairs",
+      "worked_when_needed": "no",
+      "quote": "They issued STONITH commands to their partner nodes and attempted to take control of resources, however some of those commands were not delivered due to the compromised network.",
+      "location": "Fileserver Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Testing the upgrade on similar devices beforehand",
+      "worked_when_needed": "no",
+      "quote": "We had tested this upgrade on a number of similar devices without incident, so we had a good deal of confidence.",
+      "location": "Background",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "site returned to service at 20:23 PST; fileserver recovery took over five hours",
+      "quote": "That process took over five hours to complete because of how widespread the problem was"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the problems that led to the failure of MLAG to failover in the way that we expected.",
+  "notes": "Snapshot text has hard line breaks mid-sentence; quotes match after whitespace normalisation. Link-disabling rung coded worked/held no: it mitigated the first instability but the network failed again at 12:15 during vendor forensics (its outcome sentence also says it compromised redundancy and halved uplink capacity, so 'partial' is defensible). The downgrade's outcome is implied ('monitored the network for roughly thirty minutes to ensure that it was stable') but not stated. No post-incident cause fix is described; vendor timeout changes and HA maintenance-mode policy are preventive, so remediations is empty. No data loss stated; the report says recovery 'proceeded without incident'."
+}

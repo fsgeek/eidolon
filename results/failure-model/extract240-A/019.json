@@ -1,0 +1,28 @@
+{
+  "idx": 19,
+  "is_report": true,
+  "incident": "CA Flowdock outage of April 2020: a database hang and restart corrupted a user-ID sequence table, causing cross-organization access and about 22 hours of unavailability, with data loss from snapshot restores",
+  "recovery_attempts": [
+    {"mechanism": "restart application including database services", "outcome": "failed", "duration": null, "held": null,
+     "quote": "When the database was restarted in step #1, due to this corrupted table, the application assigned some already generated user ID’s which were created recently, to the users of other organizations during the log-in process.", "location": "Timeline step 3", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "first restore of stable pre-crash database snapshot and restart of application services", "outcome": "failed", "duration": null, "held": null,
+     "quote": "It was found that cross-organizational access for some users still occurred as the user IDs generated in #2 were still in the cache.", "location": "Timeline step 5", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "second snapshot restore, invalidation of all active sessions, and full end-to-end verification", "outcome": "worked", "duration": "taken down ~06:30 UTC April 22, online ~21:30 UTC", "held": "yes",
+     "quote": "No other issues were reported so far and the application has been stable since.", "location": "Timeline step 6", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [],
+  "safeguards": [
+    {"protection": "previously increased hardware resources for the database", "worked_when_needed": "no",
+     "quote": "despite having already increased resources available to the systems", "location": "Timeline step 1", "epistemic_status": "reported_by_operator"},
+    {"protection": "stable pre-crash database snapshot", "worked_when_needed": "yes",
+     "quote": "To remediate the problem, a stable snapshot of the database (pre-crash) was restored, which also repaired the corrupted table, and the application services were restarted.", "location": "Timeline step 3", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "~22 hrs unavailable (incident about 32 hours)", "quote": "The application was unavailable for its users for ~22 hrs"},
+    "data_or_work_lost": {"value": "user activities during the Incident Window (new flows, new/updated users, flow membership changes, failed Rally integration calls)", "quote": "The restoration of database resulted in the loss of user activities performed during the Incident Window"}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "It was found that cross-organizational access for some users still occurred as the user IDs generated in #2 were still in the cache.",
+  "notes": "The restart and the first snapshot restore each brought the app back online but with incorrect service (cross-organizational access), so both are coded failed. An adjudicator could code them worked/held=no. The next-steps list mentions 'Enhancing the current failover mechanism to switch the application to a secondary database'. This implies a secondary-database failover existed but was not used or not adequate; the report does not say whether it was tried. All next-steps items are preventive, so no remediations are listed. The report's own timeline dates (April 21-22) conflict with the title (22nd & 23rd April)."
+}

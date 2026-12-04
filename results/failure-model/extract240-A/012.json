@@ -1,0 +1,40 @@
+{
+  "idx": 12,
+  "is_report": true,
+  "incident": "Elastic Cloud AWS us-east-1: ZooKeeper coordination-layer patching lost quorum, cascading to proxy layer and Kibana outages (4 February 2019)",
+  "recovery_attempts": [
+    {"mechanism": "sweeping restart of internal services (03:22)", "outcome": "unknown", "duration": null, "held": null,
+     "quote": "2019-02-04 03:22: Sweeping restart of internal services to reduce client connection problems.", "location": "What Happened, timeline", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "isolate ZooKeeper ensemble by cutting off client connections", "outcome": "unknown", "duration": null, "held": null,
+     "quote": "2019-02-04 04:39: Isolated ensemble by cutting off client connections to stabilize the system.", "location": "What Happened, timeline", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "roll back patched ensemble members", "outcome": "unknown", "duration": null, "held": null,
+     "quote": "2019-02-04 04:46: Roll-back of the remaining ensemble member began after host instability was observed.", "location": "What Happened, timeline", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "reboot ensemble hosts hit by runc CPU softlocks", "outcome": "unknown", "duration": null, "held": null,
+     "quote": "The hosts had to be rebooted to mitigate this bug.", "location": "What Happened, timeline 05:48", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "remove client load to let quorum re-form, then gradually reintroduce load", "outcome": "worked", "duration": null, "held": "unknown",
+     "quote": "2019-02-04 07:10: A stable quorum was established by reducing client load and reducing operator debugging actions on the impacted ZooKeeper hosts.", "location": "What Happened, timeline; Resolution", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "increase ZooKeeper observer initLimit", "outcome": "worked", "duration": null, "held": "unknown",
+     "quote": "Increasing this limit stabilized the observer layer, which flowed down to the proxy layer.", "location": "Resolution", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "scale proxy fleet up and out", "outcome": "unknown", "duration": null, "held": null,
+     "quote": "2019-02-04 09:19: Once the ZooKeeper ensemble and observers were stable, the proxy fleet was scaled up and out to handle the increased traffic to ES clusters.", "location": "What Happened, timeline", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "runbook restarting internal TLS proxying container and Kibana instances en masse", "outcome": "worked", "duration": null, "held": "unknown",
+     "quote": "The extended availability issues with Kibana instances were resolved by restarting the internal proxying container and affected Kibana instances en masse.", "location": "Resolution", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [
+    {"action": "fixed internal monitoring agents that lacked proper backoff with jitter", "quote": "Identified and mitigated issues with internal monitoring agents not employing proper backoff strategies with Jitter. (Completed)", "location": "Action Items, Engineering and Architecture"}
+  ],
+  "safeguards": [
+    {"protection": "service health metrics used to decide maintenance was safe to proceed", "worked_when_needed": "no",
+     "quote": "Service metrics had reported the hosts as healthy, thus signaling that it was safe to proceed with the maintenance; however, the metrics proved to be insufficient in conveying the state of individual hosts and of the coordination layer as a whole.", "location": "Root Cause", "epistemic_status": "reported_by_operator"},
+    {"protection": "three-node ZooKeeper ensemble quorum", "worked_when_needed": "no",
+     "quote": "The ensemble wasn’t able to quickly re-establish and maintain a quorum due to the incoming request load.", "location": "What Happened, timeline 02:50", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "Elasticsearch deployments 02:50-09:28 UTC; Kibana fully restored 18:44 UTC", "quote": "Kibana instances were impacted between 02:50 UTC and 18:44 UTC"},
+    "data_or_work_lost": {"value": null, "quote": null}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Individually successful mitigation actions by our response team proved to be temporarily inefficient due to the scale of the failures being addressed, making a full resolution both more complicated and more difficult to achieve.",
+  "notes": "Several timeline actions have no outcome stated in their own line, so they are coded unknown. Quorum briefly stabilized at 03:31 ('Quorum stabilized') before the roll-forward of the last member destabilized it again. That roll-forward continued the maintenance and was not a mitigation, so it is not a rung. unusable_rung=yes rests on the operator saying its mitigations were 'temporarily inefficient'. That is weaker than 'did not work', so an adjudicator could reasonably code undeterminable. Proxy scale-up (09:19) is followed by '09:28: Availability to Elasticsearch deployments was restored', but no single quote ties the two, so it is coded unknown. The 12:30 Kibana runbook also applied sysctl limits, which were preventive. Most action items are preventive and are not listed as remediations. No data loss is mentioned."
+}

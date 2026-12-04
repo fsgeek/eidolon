@@ -1,0 +1,65 @@
+{
+  "idx": 26,
+  "is_report": true,
+  "incident": "AWS US-EAST-1 July 30, 2024: an internal Kinesis Data Streams cell degraded when its cell management system mishandled a workload with many low-throughput shards, impacting CloudWatch Logs, Firehose, S3 events, ECS, Lambda, Redshift, Glue",
+  "recovery_attempts": [
+    {
+      "mechanism": "shed load by reducing incoming stream volume from less time-sensitive internal workloads",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "This reduced the total volume of data being processed by the cell management system and, at 5:39 PM PDT, error rates and latencies began to show signs of improvement.",
+      "location": "Event description (4:25 PM PDT)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "added capacity to the secure-connection provisioning subsystem",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By 5:55 PM PDT, the cell management system was able to effectively establish secure connections for processing Kinesis requests to the cell.",
+      "location": "Event description (5:55 PM PDT)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "added more capacity to connection provisioning",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 6:32 PM PDT, engineers added more capacity to further improve connection provisioning, which led to a further reduction in error rates.",
+      "location": "Event description (6:32 PM PDT)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "cellular architecture isolating Kinesis cells",
+      "worked_when_needed": "yes",
+      "quote": "Due to Kinesis’ cellular architecture, requests made to other Kinesis Data Streams cells in the US-EAST-1 Region by AWS users and services continued to operate normally.",
+      "location": "Event description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "ECS awslogs driver blocking mode (prevents log loss)",
+      "worked_when_needed": "unknown",
+      "quote": "Blocking mode prevents log loss but also results in the task being blocked when logs can't be sent to CloudWatch Logs.",
+      "location": "ECS impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 6 hours 52 minutes (2:45 PM to 9:37 PM PDT); backlogs drained later (CloudWatch logs 5:50 AM July 31, S3 events 2:38 AM August 1)",
+      "quote": "Between 2:45 PM PDT and 9:37 PM PDT on July 30th, some AWS services in the Northern Virginia (US-EAST-1) Region experienced increased latencies and elevated error rates."
+    },
+    "data_or_work_lost": {
+      "value": "none for Firehose; Lambda customers experienced missing CloudWatch Logs",
+      "quote": "There was no data loss, and all records accepted by the service during the impacted period were delivered."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Data-loss quote covers Amazon Data Firehose only; separately 'Lambda customers experienced missing CloudWatch Logs for their Lambda function executions.' Changes made during the event (capacity, load-shed tooling, connection limits) remain in place and were rolled to other regions - preventive, not coded as remediations; further cell management updates are planned. unusable_rung = no because every named rung improved things; the cell management system's health-monitoring misbehaviour is the cause, not a recovery mechanism. Rung 2 coded worked although overall recovery continued after it ('At 6:04 PM PDT, the majority of incoming requests to the affected cell were being processed successfully.')."
+}

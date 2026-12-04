@@ -1,0 +1,60 @@
+{
+  "idx": 4,
+  "is_report": true,
+  "incident": "Honeycomb trigger and SLO alerting/query performance degraded because a broken customer SLO caused continuous backfills that exhausted shared AWS Lambda capacity (August 2022).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Tweaking query timeouts and internal flags to reduce trigger Lambda usage",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We believed triggers were exhausting Lambda capacity and tried mitigating the impact, but we ran into a lot of red herrings. We tweaked query timeouts and other internal flags to bring it all under control.",
+      "location": "The incident > Context",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fixing the broken SLO on behalf of the customer",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "A better framing came when an engineer who was not yet involved decided to reinvestigate from first principles, which led to the SLO issue and a resolution.",
+      "location": "Broad perspectives",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Corrected SLO failure behaviour and clamped future-stamps more aggressively by default",
+      "quote": "Since the incident, the SLO behavior for failures has been corrected",
+      "location": "Conclusion"
+    },
+    {
+      "action": "Added ingest-time constraints restricting how much triggers may depend on Lambda",
+      "quote": "As a solution, we added constraints at ingest time to restrict how much triggers may depend on Lambda.",
+      "location": "Analysis > Complex interactions"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Tweakable controls to clamp problematic usage (disable triggers, restamp future data)",
+      "worked_when_needed": "unknown",
+      "quote": "This has saved us countless times by temporarily stabilizing the system and giving engineers time to address surprises.",
+      "location": "Valid but unexpected use cases",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "incident and investigation roughly 9 hours; worst impact 4 hours",
+      "quote": "Overall, the incident and its direct investigation spanned roughly 9 hours out of the day, though the worst of its impact lasted 4 hours."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "SLO fix described under 'A resurgence, then resolution': 'To stop the bleeding, we fixed the SLO on behalf of the customer, who was looped in.' Its outcome is stated only as 'led to the SLO issue and a resolution' (quoted). The heading implies the timeout/flag tweaks did not hold, but no sentence states their outcome, so they are coded unknown. Safeguard (tweakable controls) is described generically, not as used in this incident."
+}

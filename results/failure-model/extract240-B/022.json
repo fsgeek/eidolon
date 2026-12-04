@@ -1,0 +1,67 @@
+{
+  "idx": 22,
+  "is_report": true,
+  "incident": "Lock contention during a PostgreSQL wraparound autovacuum caused widespread errors for requests using one Joyent Manta metadata shard.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart PostgreSQL",
+      "outcome": "worked",
+      "duration": "about 5-10 minutes",
+      "held": "no",
+      "quote": "Then we restarted PostgreSQL. This did restore service for about 5-10 minutes, but another autovacuum kicked off that shortly resulted in the same situation: all queries blocked on locks, with only the autovacuum operation actually running.",
+      "location": "The problem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually prefetch files to accelerate autovacuum",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We manually prefetched this data, which improved autovacuum speed considerably.",
+      "location": "The problem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Patch the live vacuum delay and let the autovacuum complete",
+      "outcome": "worked",
+      "duration": "several hours",
+      "held": "no",
+      "quote": "Since these tunables are not dynamically adjustable, we manually patched the running process to avoid sleeping in this case. This improved performance considerably. We observed the autovacuum scan the full table and all of its indexes, and then do the same thing again. After several hours, it successfully completed and updated the \"last_autovacuum_time\" metadata for the table. The blocked queries completed and service was restored. However, a few minutes later, another autovacuum kicked off for the same table, also \"to prevent wraparound\".",
+      "location": "The problem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Raise the threshold for wraparound autovacuum",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By this point, we'd learned that we could tune up the threshold at which PostgreSQL kicks off this operation, and that doing so was very safe as a short-term measure. By doing so, we planned to restore service and give ourselves time to better understand the issue and resolve it less disruptively. We made the change around 20:40, service was quickly restored, and the incident ended.",
+      "location": "The problem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Background autovacuum without noticeable service interruption",
+      "worked_when_needed": "no",
+      "quote": "We had been optimistic that background autovacuum operations would address these issues with little impact to service, or at least that performance degradation would be gradual. This optimism was clearly not warranted",
+      "location": "Reflections",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "around 10:30 UTC to about 20:45 UTC",
+      "quote": "Around 10:30 UTC (3:30AM US Pacific), the Manta service started serving a high percentage of error responses. Clients experienced very high latency, and ultimately received 500-level errors in response to about 22% of all types of requests, including PUT, GET, and DELETE for both objects and directories. At peak, the error rate approached 27% of all requests, and for most of the window the error rate varied between 19 and 23%. This lasted until about 20:45 UTC (1:45PM US Pacific). By 20:45 UTC, the error rate returned back to zero."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Then we restarted PostgreSQL. This did restore service for about 5-10 minutes, but another autovacuum kicked off that shortly resulted in the same situation: all queries blocked on locks, with only the autovacuum operation actually running.",
+  "notes": "The restart and the completion of the accelerated autovacuum each brought temporary restoration. Changing the threshold ended the incident. The write-up discusses permanent corrective work as planned."
+}

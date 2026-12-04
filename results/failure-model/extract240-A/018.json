@@ -1,0 +1,24 @@
+{
+  "idx": 18,
+  "is_report": true,
+  "incident": "Google logged-in services (Gmail, Calendar, Docs, Google+) unavailable about 25 minutes after a configuration generator pushed an incorrect configuration (24 January 2014)",
+  "recovery_attempts": [
+    {"mechanism": "configuration system automatically cleared the error and generated and propagated a new correct configuration", "outcome": "worked", "duration": "11:14 to 11:30 a.m. PST", "held": "unknown",
+     "quote": "By 11:30 a.m. the correct configuration was live everywhere and almost all users’ service was restored.", "location": "Technical explanation paragraph", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [
+    {"action": "correct the bug in the configuration generator (planned in following days)", "quote": "Correcting the bug in the configuration generator to prevent recurrence, and auditing all other critical configuration generation systems to ensure they do not contain a similar bug.", "location": "Steps list"}
+  ],
+  "safeguards": [
+    {"protection": "internal monitoring alerting the Site Reliability Team", "worked_when_needed": "yes",
+     "quote": "Users began seeing these errors on affected services at 11:02 a.m., and at that time our internal monitoring alerted Google’s Site Reliability Team.", "location": "Technical explanation paragraph", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "approximately 25 minutes for most users; up to 30 minutes longer for about 10 percent", "quote": "For about 10 percent of users, the problem persisted for as much as 30 minutes longer."},
+    "data_or_work_lost": {"value": null, "quote": null}
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The only mitigation was automatic: the generator cleared its own error while engineers were 'still debugging'. No operator-initiated rung is named. The input validation checks and monitoring are planned preventive measures, so they are not listed as remediations. The report says nothing about data loss."
+}

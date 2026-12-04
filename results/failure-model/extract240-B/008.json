@@ -1,0 +1,83 @@
+{
+  "idx": 8,
+  "is_report": true,
+  "incident": "GitHub lost network connectivity during switch maintenance, and multiple fileserver pairs shut down after fencing races.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Disable links to half the aggregation switches",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Disabling the links between half of the aggregation switches and the access switches allowed us to mitigate the problems while we continued to work with our network vendor to understand the cause of the instability. This wasn’t ideal since it compromised our redundancy and only allowed us to operate at half of our uplink capacity, but our traffic was low enough at the time that it didn’t pose any real problems.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over aggregation switch resources via MLAG",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We worked closely with our network vendor to identify and understand the problems that led to the failure of MLAG to failover in the way that we expected.",
+      "location": "Where do we go from here?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatic fileserver failover using STONITH fencing",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "They issued STONITH commands to their partner nodes and attempted to take control of resources, however some of those commands were not delivered due to the compromised network. When the network recovered and the cluster messaging between nodes came back, a number of pairs were in a state where both nodes expected to be active for the same resource. This resulted in a race where the nodes terminated one another and we wound up with both nodes stopped for a number of our fileserver pairs.",
+      "location": "Fileserver Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Downgrade aggregation switches to the prior software version",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We downgraded both aggregation switches to the previous software version.",
+      "location": "Fileserver Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restart and validate fileserver pairs, then return the site to service",
+      "outcome": "worked",
+      "duration": "over five hours",
+      "held": "unknown",
+      "quote": "This recovery was a very time consuming process and we made the decision to leave the site in maintenance mode until we had recovered every fileserver pair. That process took over five hours to complete because of how widespread the problem was; we had to restart a large percentage of the the entire GitHub file storage infrastructure, validate that things were working as expected, and make sure that all of the pairs were properly replicating between themselves again. This process, proceeded without incident and we returned the site to service at 20:23 PST.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "STONITH power fencing before standby activation",
+      "worked_when_needed": "no",
+      "quote": "They issued STONITH commands to their partner nodes and attempted to take control of resources, however some of those commands were not delivered due to the compromised network.",
+      "location": "Fileserver Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Centralized logs for selecting the latest fileserver",
+      "worked_when_needed": "no",
+      "quote": "In some cases, though, the log information was inconclusive and we had to boot up one node in the pair without starting the fileserver resources, examine its local log files, and make a determination about which node should be active.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "20:23 PST",
+      "quote": "we returned the site to service at 20:23 PST."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "They issued STONITH commands to their partner nodes and attempted to take control of resources, however some of those commands were not delivered due to the compromised network. When the network recovered and the cluster messaging between nodes came back, a number of pairs were in a state where both nodes expected to be active for the same resource. This resulted in a race where the nodes terminated one another and we wound up with both nodes stopped for a number of our fileserver pairs.",
+  "notes": "The link shutdown addressed instability earlier in the same maintenance window. Over five hours describes the fileserver recovery process. The site returned at 20:23 PST."
+}

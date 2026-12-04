@@ -1,0 +1,117 @@
+{
+  "idx": 24,
+  "is_report": true,
+  "incident": "Cloudflare API and dashboard degradation Nov 2, 2020: partially failed switch caused etcd to go read-only, triggering DB primary promotion; replicas required rebuild, overloading the auth database primary",
+  "recovery_attempts": [
+    {
+      "mechanism": "automatic promotion of synchronous replica to primary",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This process happened automatically and without error or data loss.",
+      "location": "2020-11-02 14:45 UTC: Database system promotes a new primary database",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rebuilt replicas for the first (smaller) database cluster",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "For one of the clusters, service was restored quickly.",
+      "location": "2020-11-02 14:45 UTC: Database system promotes a new primary database",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "shed load from the auth database (reduced SSL cert push rate, emails, other features)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We dialed back the rate at which we push SSL certificates to the edge, send emails, and other features, to give it space to handle the additional load.",
+      "location": "Reduce Load, Leverage Redundancy",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually diverted read API traffic to read replicas in the secondary data center",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we manually diverted API traffic that could leverage those read replicas to the secondary data center. This substantially improved our API availability.",
+      "location": "Reduce Load, Leverage Redundancy",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "failed dashboard authentication calls back to primary data center",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we failed the authentication calls fully back to our primary data center, and kept working on our primary database to ensure we could provide the best service levels possible in that degraded state.",
+      "location": "The Dashboard",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rebuilt replica for the authentication database cluster",
+      "outcome": "worked",
+      "duration": "several hours",
+      "held": "unknown",
+      "quote": "The instant the first database replica rebuilt, it put itself back into service, and performance resumed to normal levels.",
+      "location": "2020-11-02 21:20 UTC Database Replica Rebuilt",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fixed cluster management bug requiring replica rebuild on promotion",
+      "quote": "We’ve since fixed the bug in our cluster management system",
+      "location": "Redundant Points of Failure (closing)"
+    },
+    {
+      "action": "adjusted auto-promotion configuration",
+      "quote": "Immediately after this incident we adjusted that configuration accordingly.",
+      "location": "Redundant Points of Failure"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "paired top-of-rack switches with LACP failover",
+      "worked_when_needed": "no",
+      "quote": "Had the switch failed fully, all traffic would have failed over to the peer switch",
+      "location": "2020-11-02 14:43 UTC: Partial Switch Failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "etcd RAFT leader election",
+      "worked_when_needed": "no",
+      "quote": "this made the cluster read-only until the faulty switch recovered and node 1 could once again reach node 3.",
+      "location": "2020-11-02 14:44 UTC: etcd Errors begin",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "local database replicas for read load",
+      "worked_when_needed": "no",
+      "quote": "When this failover happened and no replicas were available, the primary was overloaded, as it had to take all of the load.",
+      "location": "2020-11-02 14:45 UTC: Database system promotes a new primary database",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "online replicas in secondary data center",
+      "worked_when_needed": "yes",
+      "quote": "Those replicas are not part of the local failover process, and were online and available throughout the incident.",
+      "location": "Reduce Load, Leverage Redundancy",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "six hours and 33 minutes",
+      "quote": "On November 2, 2020, Cloudflare had an incident that impacted the availability of the API and dashboard for six hours and 33 minutes."
+    },
+    "data_or_work_lost": {
+      "value": "no data loss in primary promotion; nothing else stated",
+      "quote": "This process happened automatically and without error or data loss."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "When this failover happened and no replicas were available, the primary was overloaded, as it had to take all of the load.",
+  "notes": "Diverting traffic to secondary DC improved API but worsened the dashboard ('As we took actions to improve the availability of our API calls, we were unfortunately making the user experience on the dashboard worse.'); coded partial. Promotion rung worked mechanically but triggered the overload; it is arguably part of the failure chain rather than a recovery. Auto-promotion config change could be read as preventive rather than remediation. Switch recovered on its own after six minutes ('the switch recovered without human intervention'), not coded as a rung. User sessions could not be moved across data centers - another unavailable mechanism."
+}

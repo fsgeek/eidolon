@@ -1,0 +1,47 @@
+{
+  "idx": 30,
+  "is_report": true,
+  "incident": "OpenAI ChatGPT March 20, 2023: redis-py asyncio connection-corruption bug exposed other users' chat titles and some payment information; ChatGPT taken offline",
+  "recovery_attempts": [
+    {
+      "mechanism": "took ChatGPT offline",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We took ChatGPT offline earlier this week due to a bug in an open-source library which allowed some users to see titles from another active user’s chat history.",
+      "location": "Opening",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "patched bug and restored ChatGPT service and chat history feature",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We were able to restore both the ChatGPT service and, later, its chat history feature, with the exception of a few hours of history.",
+      "location": "Opening",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "contributed patch to redis-py maintainers",
+      "quote": "As soon as we identified the bug, we reached out to the Redis maintainers with a patch to resolve the issue.",
+      "location": "Technical details"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "a few hours of chat history",
+      "quote": "We were able to restore both the ChatGPT service and, later, its chat history feature, with the exception of a few hours of history."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Taking the service offline is containment; its outcome is not stated as such (though 'We are confident that there is no ongoing risk to users’ data.'). Restoration coded partial because of the lost hours of history; no duration for the outage is given. The patch is counted as part of the restoring rung since service returned after it ('The bug is now patched.'). Listed post-incident actions (redundant checks, logging, Redis cluster robustness) are preventive."
+}
