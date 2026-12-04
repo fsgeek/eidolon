@@ -1,0 +1,40 @@
+{
+  "idx": 212,
+  "is_report": true,
+  "incident": "Cloudflare (17 July 2020): erroneous BGP config change on the Atlanta backbone router attracted all backbone traffic to Atlanta, causing a 27-minute outage in ~20 locations.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Disable the Atlanta router / drop ATL from the backbone",
+      "outcome": "worked",
+      "duration": "21:12 to 21:39 outage",
+      "held": "yes",
+      "quote": "Once the outage was understood, the Atlanta router was disabled and traffic began flowing normally again at 21:39.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Backbone architecture localizing the outage to certain geographies",
+      "worked_when_needed": "yes",
+      "quote": "Because of the architecture of our backbone this outage didn’t affect the entire Cloudflare network and was localized to certain geographies.",
+      "location": "Introduction",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "27 minutes; full recovery including logs and metrics at 22:10",
+      "quote": "an outage for Internet properties and Cloudflare services that lasted 27 minutes"
+    },
+    "data_or_work_lost": {
+      "value": "some logs dropped",
+      "quote": "Shortly after, we saw congestion at one of our core data centers that processes logs and metrics, causing some logs to be dropped."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "held=yes based on 'During this period the edge network continued to operate normally.' after restoration. Preventive changes (max-prefix limit, local-preference change) are not listed as remediations per brief."
+}

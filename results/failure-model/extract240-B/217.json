@@ -1,0 +1,67 @@
+{
+  "idx": 217,
+  "is_report": true,
+  "incident": "GitHub described three availability incidents involving database overload, hosted runners and Actions Redis failover.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Shed February 9 traffic further up the stack with granular switches",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "we needed to block the extra load further up the stack, and we didn’t have sufficiently granular switches to identify which traffic we needed to block at that level.",
+      "location": "February 9 incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically shift hosted runner traffic to healthy regions",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Actions hosted runners had a significant outage on February 2. Most cloud infrastructure issues in this area typically do not cause impact as they occur in a limited number of regions, and we automatically shift traffic to healthy regions. However, in this case, there was a cascading set of events triggered by a telemetry gap that caused existing security policies to be applied to key internal storage accounts affecting all regions. This blocked access to VM metadata on VM creates and halted hosted runner lifecycle operations.",
+      "location": "GitHub Actions incidents on February 2 and March 5",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically fail over the Actions Redis cluster",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The failover performed as expected, but a latent configuration issue meant the failover left the cluster in a state with no writable primary.",
+      "location": "GitHub Actions incidents on February 2 and March 5",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually correct Redis cluster state",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "With writes failing and failover not available as a mitigation, we had to correct the state manually to mitigate.",
+      "location": "GitHub Actions incidents on February 2 and March 5",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Granular alarms for user cache load",
+      "worked_when_needed": "no",
+      "quote": "we didn’t have sufficiently granular alarms to detect the looming issue.",
+      "location": "February 9 incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The failover performed as expected, but a latent configuration issue meant the failover left the cluster in a state with no writable primary.",
+  "notes": "The March 5 manual state correction was described as necessary for mitigation, with the recovery outcome and duration unstated."
+}

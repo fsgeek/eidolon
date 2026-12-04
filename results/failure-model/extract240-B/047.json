@@ -1,0 +1,108 @@
+{
+  "idx": 47,
+  "is_report": true,
+  "incident": "Google Cloud networking congestion followed descheduling of the network control plane across multiple locations.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Use backup access procedures and lower priority of less critical network traffic",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Google engineers were alerted to the failure two minutes after it began, and rapidly engaged the incident management protocols used for the most significant of production incidents. Debugging the problem was significantly hampered by failure of tools competing over use of the now-congested network. The defense in depth philosophy means we have robust backup plans for handling failure of such tools, but use of these backup plans (including engineers travelling to secure facilities designed to withstand the most catastrophic failures, and a reduction in priority of less critical network traffic classes to reduce congestion) added to the time spent debugging. Furthermore, the scope and scale of the outage, and collateral damage to tooling as a result of network congestion, made it initially difficult to precisely identify impact and communicate accurately with customers.",
+      "location": "Root cause and remediation",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Halt maintenance automation",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As of 13:01 US/Pacific, the incident had been root-caused, and engineers halted the automation software responsible for the maintenance event. We then set about re-enabling the network control plane and its supporting infrastructure. Additional problems once again extended the recovery time: with all instances of the network control plane descheduled in several locations, configuration data had been lost and needed to be rebuilt and redistributed. Doing this during such a significant network configuration event, for multiple locations, proved to be time-consuming. The new configuration began to roll out at 14:03.",
+      "location": "Root cause and remediation",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Redirect application traffic to unaffected regions",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "On Sunday 2 June, 2019, Google Cloud projects running services in multiple US regions experienced elevated packet loss as a result of network congestion for a duration of between 3 hours 19 minutes, and 4 hours 25 minutes. The duration and degree of packet loss varied considerably from region to region and is explained in detail below. Other Google Cloud services which depend on Google's US network were also impacted, as were several non-Cloud Google services which could not fully redirect users to unaffected regions. Customers may have experienced increased latency, intermittent errors, and connectivity loss to instances in us-central1, us-east1, us-east4, us-west2, northamerica-northeast1, and southamerica-east1. Google Cloud instances in us-west1, and all European regions and Asian regions, did not experience regional network congestion. Google Cloud Platform services were affected until mitigation completed for each region, including: Google Compute Engine, App Engine, Cloud Endpoints, Cloud Interconnect, Cloud VPN, Cloud Console, Stackdriver Metrics, Cloud Pub/Sub, Bigquery, regional Cloud Spanner instances, and Cloud Storage regional buckets. G Suite services in these regions were also affected.",
+      "location": "Issue summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebuild and distribute configuration and reschedule the network control plane",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "As the network control plane was rescheduled in each location, and the relevant configuration was recreated and distributed, network capacity began to come back online. Recovery of network capacity started at 15:19, and full service was resumed at 16:10 US/Pacific time.",
+      "location": "Root cause and remediation",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Move affected VPN control planes out of fail-safe state",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Cloud VPN gateways in us-east4, us-west2, northamerica-northeast1 and southamerica-east1 were unreachable for the duration of the incident. us-central1 VPN endpoints reported 25% packet loss and us-east1 endpoints reported 10% packet loss. VPN gateways in us-east4 recovered at 15:40. VPN gateways in us-west2, northamerica-northeast1 and southamerica-east1 recovered at 16:30. Additional intervention was required in us-west2, northamerica-northeast1 and southamerica-east1 to move the VPN control plane in these regions out of a fail-safe state, designed to protect existing gateways from potentially incorrect changes, caused by the disruption.",
+      "location": "Cloud VPN",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Allow Cloud Endpoints requests to fail open on supported platforms",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "From Sunday 2 June, 2019 12:00 until Tuesday 4 June, 2019 11:30, 50% of service configuration push workflows failed. For the duration of the Cloud Endpoints disruption, requests to existing Endpoints services continued to serve based on an existing configuration. Requests to new Endpoints services, created after the disruption start time, failed with 500 errors unless the ESP flag service_control_network_fail_open was enabled, which is disabled by default.",
+      "location": "Cloud Endpoints",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cloud Endpoints config-delay mitigation on App Engine Flex",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "For customers whose backend is running on Google App Engine Flex, there is no mitigation for the delayed config pushes available at this time.",
+      "location": "Cloud Endpoints",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Static forwarding after control-plane loss",
+      "worked_when_needed": "yes",
+      "quote": "Google's resilience strategy relies on the principle of defense in depth. Specifically, despite the network control infrastructure being designed to be highly resilient, the network is designed to 'fail static' and run for a period of time without the control plane being present as an additional line of defense against failure. The network ran normally for a short period - several minutes - after the control plane had been descheduled. After this period, BGP routing between specific impacted physical locations was withdrawn, resulting in the significant reduction in network capacity observed by our services and users, and the inaccessibility of some Google Cloud regions. End-user impact began to be seen in the period 11:47-11:49 US/Pacific.",
+      "location": "Root cause and remediation",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Debugging tools",
+      "worked_when_needed": "no",
+      "quote": "Debugging the problem was significantly hampered by failure of tools competing over use of the now-congested network.",
+      "location": "Root cause and remediation",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cached Cloud Endpoints configuration",
+      "worked_when_needed": "yes",
+      "quote": "For the duration of the Cloud Endpoints disruption, requests to existing Endpoints services continued to serve based on an existing configuration.",
+      "location": "Cloud Endpoints",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "between 3 hours 19 minutes, and 4 hours 25 minutes",
+      "quote": "On Sunday 2 June, 2019, Google Cloud projects running services in multiple US regions experienced elevated packet loss as a result of network congestion for a duration of between 3 hours 19 minutes, and 4 hours 25 minutes."
+    },
+    "data_or_work_lost": {
+      "value": "Network control-plane configuration data was lost and rebuilt",
+      "quote": "with all instances of the network control plane descheduled in several locations, configuration data had been lost and needed to be rebuilt and redistributed."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "For customers whose backend is running on Google App Engine Flex, there is no mitigation for the delayed config pushes available at this time.",
+  "notes": "The Endpoints configuration problem was a downstream incident that persisted after the network recovered. Full service at 16:10 in the root-cause narrative and later recovery for a few products."
+}

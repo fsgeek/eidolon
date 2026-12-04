@@ -1,0 +1,171 @@
+{
+  "idx": 153,
+  "is_report": true,
+  "incident": "A network change led to an EBS re-mirroring storm and disrupted EC2 and RDS in AWS US-East in April 2011.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back the network traffic shift",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "When the incorrect traffic shift was rolled back and network connectivity was restored",
+      "location": "Primary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Re-mirror automatically after network recovery",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "these nodes rapidly began searching the EBS cluster for available server space where they could re-mirror data. Once again, in a normally functioning cluster, this occurs in milliseconds. In this case, because the issue affected such a large number of volumes concurrently, the free capacity of the EBS cluster was quickly exhausted, leaving many of the nodes “stuck” in a loop, continuously searching the cluster for free space. This quickly led to a “re-mirroring storm,” where a large number of volumes were effectively “stuck” while the nodes searched the cluster for the storage space it needed for its new replica. At this point, about 13% of the volumes in the affected Availability Zone were in this “stuck” state.",
+      "location": "Primary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable new volume creation in the affected zone",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "the team deployed a change that disabled all new Create Volume requests in the affected Availability Zone, and by 2:50 AM PDT, latencies and error rates for all other EBS related APIs recovered. Two factors caused the situation in this EBS cluster to degrade further during the early part of the event. First, the nodes failing to find new nodes did not back off aggressively enough when they could not find space, but instead, continued to search repeatedly. There was also a race condition in the code on the EBS nodes that, with a very low probability, caused them to fail when they were concurrently closing a large number of requests for replication. In a normally operating EBS cluster, this issue would result in very few, if any, node crashes; however, during this re-mirroring storm, the volume of connection attempts was extremely high, so it began triggering this issue more frequently. Nodes began to fail as a result of the bug, resulting in more volumes left needing to re-mirror. This created more “stuck” volumes and added more requests to the re-mirroring storm. By 5:30 AM PDT, error rates and latencies again increased for EBS API calls across the Region.",
+      "location": "Primary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Isolate the affected EBS cluster from the regional control plane",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "the team began disabling all communication between the degraded EBS cluster in the affected Availability Zone and the EBS control plane. While this prevented all EBS API access in the affected Availability Zone (we will discuss recovery of this in the next section), other latencies and error rates returned to normal for EBS APIs for the rest of the Region.",
+      "location": "Primary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce futile peer searches to stabilize the cluster",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "the team developed a way to prevent EBS servers in the degraded EBS cluster from futilely contacting other servers (who didn’t have free space at this point anyway) without affecting the other essential communication between nodes in the cluster. After this change was made, the cluster stopped degrading further and additional volumes were no longer at risk of becoming “stuck”.",
+      "location": "Primary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Change EBS control plane to restore EC2 launches elsewhere",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "a change to the EBS control plane fixed this issue and latencies and error rates for new EBS-backed EC2 instances declined rapidly and returned to near-normal at Noon PDT.",
+      "location": "Primary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Add physical storage capacity and work through replication backlog",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At about 02:00AM PDT on April 22nd, the team successfully started adding significant amounts of new capacity and working through the replication backlog. Volumes were restored consistently over the next nine hours and all but about 2.2% of the volumes in the affected Availability Zone were restored by 12:30PM PDT on April 22nd. While the restored volumes were fully replicated, not all of them immediately became “unstuck” from the perspective of the attached EC2 instances because some were blocked waiting for the EBS control plane to be contactable, so they could safely re-establish a connection with the EC2 instance and elect a new writable copy.",
+      "location": "Recovering EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Apply coarse throttling while reopening affected-zone APIs",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We rapidly developed throttles that turned out to be too coarse-grained to permit the right requests to pass through and stabilize the system.",
+      "location": "Recovering EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use dedicated control plane and finer throttles to clear backlog",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By Saturday morning, we had finished work on the dedicated EBS control plane and the finer-grain throttles. Initial tests of traffic against the EBS control plane demonstrated progress and shortly after 11:30 AM PDT on April 23rd we began steadily processing the backlog. By 3:35PM PDT, we finished enabling access to the EBS control plane to the degraded Availability Zone. This allowed most of the remaining volumes, which were waiting on the EBS control plane to help negotiate which replica would be writable, to once again be usable from their attached instances. At 6:15 PM PDT on April 23rd, API access to EBS resources was restored in the affected Availability Zone.",
+      "location": "Recovering EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore remaining volumes from new S3 snapshots",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "the team finished developing and testing code to restore volumes from these snapshots and began processing batches through the night. At 12:30 PM PDT on April 24, we had finished the volumes that we could recover in this way and had recovered all but 1.04% of the affected volumes.",
+      "location": "Recovering EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually repair remaining volumes that could not be snapshotted",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "the team began forensics on the remaining volumes which had suffered machine failure and for which we had not been able to take a snapshot. At 3:00 PM PDT, the team began restoring these. Ultimately, 0.07% of the volumes in the affected Availability Zone could not be restored for customers in a consistent state.",
+      "location": "Recovering EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically fail over affected multi-AZ RDS instances",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Of multi-AZ database instances in the US East Region, 2.5% did not automatically failover after experiencing “stuck” I/O.",
+      "location": "Impact on Amazon RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually intervene when RDS cannot safely promote the secondary",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "it was not safe for our monitoring agent to automatically fail over to the secondary replica without risking data loss, and manual intervention was required.",
+      "location": "Impact on Amazon RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Offer customer point-in-time database restores for unrecoverable RDS instances",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "customers with automatic backups turned on (the default setting) had the option to initiate point-in-time database restore operations.",
+      "location": "Impact on Amazon RDS",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Secondary EBS network",
+      "worked_when_needed": "no",
+      "quote": "the secondary network couldn’t handle the traffic level it was receiving.",
+      "location": "Primary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cross-zone RDS replicas with automatic failover",
+      "worked_when_needed": "no",
+      "quote": "Of multi-AZ database instances in the US East Region, 2.5% did not automatically failover after experiencing “stuck” I/O.",
+      "location": "Impact on Amazon RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Customer multi-AZ deployment",
+      "worked_when_needed": "yes",
+      "quote": "many users who wrote their applications to take advantage of multiple Availability Zones did not have significant availability impact as a result of this event.",
+      "location": "Impact to Multiple Availability Zones",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "0.07% of EBS volumes in the affected Availability Zone could not be restored consistently",
+      "quote": "Ultimately, 0.07% of the volumes in the affected Availability Zone could not be restored for customers in a consistent state."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We rapidly developed throttles that turned out to be too coarse-grained to permit the right requests to pass through and stabilize the system.",
+  "notes": "The report gives distinct milestones by API, zone, and customer workload. It does not give one end time for all recovery."
+}

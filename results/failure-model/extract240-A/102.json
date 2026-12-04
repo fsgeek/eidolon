@@ -1,0 +1,21 @@
+{
+  "idx": 102,
+  "is_report": true,
+  "incident": "GitHub.com fully inaccessible for 36 minutes on August 14, 2024 after an erroneous database configuration change broke health-check responses, making the read-only database endpoint inaccessible",
+  "recovery_attempts": [
+    {"mechanism": "revert the erroneous configuration change and confirm database connectivity", "outcome": "worked",
+     "duration": "23:02-23:38 UTC (incident lasting 36 minutes)", "held": "unknown",
+     "quote": "We mitigated the incident by reverting the configuration change and confirming restored connectivity to our databases. At 23:38 UTC, traffic resumed and all services recovered to full health.",
+     "location": "August 14 23:02 UTC (lasting 36 minutes)", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "36 minutes (23:02-23:38 UTC)", "quote": "On August 14, between 23:02 and 23:38 UTC, all GitHub services on GitHub.com were inaccessible for all users."},
+    "data_or_work_lost": {"value": "none", "quote": "There was no data loss or corruption during this incident."}
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Monthly availability report with a single incident. 'Continued to monitor before resolving the incident at 00:30 UTC' does not explicitly say service stayed restored, so held=unknown. 'Faster rollback functionality' and guardrails are future repair items (preventive), not recorded as remediations."
+}

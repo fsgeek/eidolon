@@ -1,0 +1,108 @@
+{
+  "idx": 103,
+  "is_report": true,
+  "incident": "Slack’s web tier saturated during network degradation caused by an overloaded AWS Transit Gateway.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back recent changes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "To narrow down the list of possible causes we quickly rolled back some changes that had been pushed out that day (turned out they weren’t the issue).",
+      "location": "Beginning of incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable autoscaling downscale actions",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We disabled the downscaling to facilitate investigation and to preserve our serving capacity.",
+      "location": "Beginning of incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically scale the web tier up",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We attempted to add 1,200 servers to our web tier between 7:01am PST and 7:15am PST. Timeline of the beginning of the incident. Unfortunately, our scale-up did not work as intended.",
+      "location": "Timeline of the beginning of the incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Clear incorrectly provisioned instances to free scaling-group slots",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The large number of broken instances caused us to hit our pre-configured autoscaling-group size limits, which determine the maximum number of instances in our web tier. These size limits are multiples of the number of instances that we normally require to serve our peak traffic. Some responders cleared these broken instances up",
+      "location": "Timeline of the beginning of the incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Repair provision-service and provision healthy hosts",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Once provision-service was back in operation (around 8:15am PST) we began to see an improvement as healthy instances entered service. We still had some less-critical production issues which were mitigated or being worked on, and we still had increased packet loss in our network. However, by 9:15am PST our web tier had a sufficient number of functioning hosts to serve traffic.",
+      "location": "Timeline of the beginning of the incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Load balancer panic mode, retries and circuit breaking",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Our load balancing tier was still showing an extremely high rate of health check failures to our web application instances due to network problems, but luckily, our load balancers have a feature called ‘panic mode’ which balances requests across all instances when many are failing health checks. This — plus retries and circuit breaking — got us back to serving. Slack was slower than normal and error rates were higher, but by around 9:15am PST Slack was degraded, not down.",
+      "location": "Timeline of the beginning of the incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually increase AWS Transit Gateway capacity",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "During the incident, AWS engineers were alerted to our packet drops by their own internal monitoring, and increased our TGW capacity manually. By 10:40am PST that change had rolled out across all Availability Zones and our network returned to normal, as did our error rates and latency.",
+      "location": "Timeline of the full incident and recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Monitoring isolation from Slack serving infrastructure",
+      "worked_when_needed": "no",
+      "quote": "In this case, our dashboard and alerting services failed because they were running in a different VPC from their backend databases, creating a dependency on the TGWs.",
+      "location": "Monitoring discussion",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Load balancer panic mode, retries and circuit breaking",
+      "worked_when_needed": "yes",
+      "quote": "our load balancers have a feature called ‘panic mode’ which balances requests across all instances when many are failing health checks. This — plus retries and circuit breaking — got us back to serving.",
+      "location": "Timeline of the beginning of the incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Transit Gateway automatic capacity scaling",
+      "worked_when_needed": "no",
+      "quote": "However, our TGWs did not scale fast enough.",
+      "location": "Timeline of the full incident and recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "10:40am PST for normal error rates and latency",
+      "quote": "By 10:40am PST that change had rolled out across all Availability Zones and our network returned to normal, as did our error rates and latency."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, our scale-up did not work as intended.",
+  "notes": "Slack was degraded at 9:15am and fully normal at 10:40am. Direct queries to available metrics backends were a diagnostic workaround."
+}

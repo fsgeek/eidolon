@@ -1,0 +1,22 @@
+{
+  "idx": 80,
+  "is_report": true,
+  "incident": "GoCardless API requests timed out during a PostgreSQL foreign-key schema migration.",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "around 15 seconds",
+      "quote": "Just after the schema migration started, we started getting alerts about API requests timing out. These lasted for around 15 seconds, at which point the migration went through and our API came back up."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The ongoing migration completed and service returned. Re-running it against a backup was post-recovery diagnosis."
+}

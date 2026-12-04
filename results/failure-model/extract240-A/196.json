@@ -1,0 +1,77 @@
+{
+  "idx": 196,
+  "is_report": true,
+  "incident": "Spotify April 27 (2013) outage: Popcount overloaded by new Discovery dependency and buggy client retries; Accesspoints died from excessive logging/IO, degrading playback and login for European users.",
+  "recovery_attempts": [
+    {
+      "mechanism": "hotfix removing the Bartender->Popcount dependency",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Our Site Reliability and Infrastructure teams thought that removing that dependency via a hotfix would solve the problem. But we were wrong.",
+      "location": "The night of April 27th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "hard reset of unresponsive Accesspoints and firewalling them off (triggering client exponential backoff), then removing firewall blocks",
+      "outcome": "worked",
+      "duration": "A few minutes later",
+      "held": "unknown",
+      "quote": "We needed to do something to allow them to start breathing and the only possible solution was firewalling them off. Some of them were so unresponsive that we had to perform a hard reset before applying the necessary firewall rules. A few minutes later, things were responsive again. We removed the firewall blocks and the service started working smoothly as usual.",
+      "location": "The night of April 27th",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Fix the faulty retry behavior for Popcount in desktop client",
+      "quote": "Fix the faulty retry behavior for Popcount in our desktop client.",
+      "location": "Remediations in place after the second incident"
+    },
+    {
+      "action": "Statically cache discovery-service data with a TTL",
+      "quote": "All the data served by our discovery service should be statically cached with a TTL.",
+      "location": "Remediations in place after the second incident"
+    },
+    {
+      "action": "Separate valuable Accesspoint log messages and rate-limit them",
+      "quote": "Move valuable Accesspoint log messages into a separate log.",
+      "location": "Remediations in place after the second incident"
+    },
+    {
+      "action": "syslog fixes to prevent too frequent flushes to disk",
+      "quote": "Implement some syslog fixes to prevent too frequent flushes to disk.",
+      "location": "Remediations in place after the second incident"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Popcount fast-fail logic introduced after the earlier incident",
+      "worked_when_needed": "no",
+      "quote": "We thought the fast fail logic we introduced in Popcount a few weeks before would prevent Popcount from dying again.",
+      "location": "The night of April 27th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "client exponential backoff on Accesspoint disconnect",
+      "worked_when_needed": "yes",
+      "quote": "They have an exponential backoff logic and offlining those servers for a while triggered the backoff that helped us make forward progress.",
+      "location": "The night of April 27th",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "For a few hours",
+      "quote": "For a few hours the music playback experience was damaged."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The fast fail logic we introduced before did not help much: the service was getting more requests than it could handle.",
+  "notes": "Fast-fail safeguard is coded as a safeguard (no) and drives unusable_rung=yes; hotfix rung also failed. The earlier (two-months-prior) Popcount incident had its own rung (deploying fast-fail fix, which worked: 'With that fix in place, our Popcount system started making forward progress and very soon our clients went back to normal.') -- excluded as a separate precursor incident. Overall duration 'a few hours' refers to the main outage. held=unknown: service 'started working smoothly' but no explicit statement it stayed restored."
+}

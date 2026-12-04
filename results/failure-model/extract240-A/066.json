@@ -1,0 +1,73 @@
+{
+  "idx": 66,
+  "is_report": true,
+  "incident": "Heroku/Salesforce (Apr-May 2022) compromise: a threat actor stole customer GitHub OAuth tokens, Heroku source, hashed passwords and pipeline config vars; Heroku cut off the GitHub integration and rotated credentials.",
+  "recovery_attempts": [
+    {
+      "mechanism": "disable the identified compromised user's OAuth token and GitHub account",
+      "outcome": "unknown",
+      "duration": "within three hours of notification",
+      "held": null,
+      "quote": "Within three hours, we took action and disabled the identified compromised user’s OAuth token and GitHub account.",
+      "location": "Incident summary, April 13, 2022 paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "revoke all Heroku Dashboard GitHub integration tokens and block new OAuth token creation",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "revoked all existing tokens from the Heroku Dashboard GitHub integration, and prevented new OAuth tokens from being created.",
+      "location": "Incident summary, April 15 paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rotate customer account passwords",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we made the decision to rotate customer accounts on May 5, 2022, out of an abundance of caution",
+      "location": "Incident summary, hashed-password paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "combined response: production moratorium, credential and key rotation, re-encryption, disabling internal automation, shutting down non-essential systems",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "The diligent response efforts, including enhanced detection, comprehensive mitigation, and detailed investigation effectively disrupted the threat actor’s established infrastructure and eliminated their ability to continue their unauthorized access. We have continuous monitoring in place and have no evidence of any unauthorized access to Heroku systems by this actor since April 14, 2022.",
+      "location": "Incident summary, closing paragraphs",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "placed further restrictions on token permissions, database access, and architecture",
+      "quote": "During this time, we placed further restrictions on token permissions, database access, and architecture changes.",
+      "location": "Incident summary, config vars paragraph"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "hashing and salting of stored customer passwords",
+      "worked_when_needed": "unknown",
+      "quote": "While the passwords were hashed and salted, we made the decision to rotate customer accounts",
+      "location": "Incident summary, hashed-password paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Security incident; the 'outage' is the deliberate disabling of the GitHub integration, whose restoration is not described in this snapshot. Only the aggregate response has a stated outcome (it stopped the attacker's access and, per monitoring, held), so single-rung; the individual containment steps have no stated outcome. 'held'=yes rests on 'no evidence of any unauthorized access ... since April 14, 2022'. Data was exfiltrated (OAuth tokens, hashed passwords, config vars, some source), but exfiltration is not data loss, so data_or_work_lost is 'none stated'. unusable_rung is undeterminable because most named rungs have no stated outcome; nothing is described as unavailable."
+}

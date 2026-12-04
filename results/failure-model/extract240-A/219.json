@@ -1,0 +1,54 @@
+{
+  "idx": 219,
+  "is_report": true,
+  "incident": "Tarsnap (24 July 2016): runaway log of freed blocks (from repeated S3 write failures) filled a filesystem, triggering automatic shutdown; 85-minute outage prolonged because the operator slept through alerts.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Delete runaway log file and restart aborted server code",
+      "outcome": "worked",
+      "duration": "about 20 minutes after operator woke",
+      "held": "yes",
+      "quote": "I restart the server code which had aborted, and confirm that it's all working properly again.",
+      "location": "Timeline: 2016-07-24 11:40:04",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Automatic shutdown of all service code on 'never event'",
+      "worked_when_needed": "yes",
+      "quote": "shutting down the service until I could diagnose and fix the problem ensured that no user data was lost",
+      "location": "Final words",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Monitoring text/phone alerts to operator",
+      "worked_when_needed": "no",
+      "quote": "I had somehow managed to sleep through the first text message and phone call.",
+      "location": "Timeline: 2016-07-24 11:20:30",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Internal metrics monitoring (filesystem free space)",
+      "worked_when_needed": "no",
+      "quote": "a lack of sufficient internal monitoring allowed it to go undetected until it became critical",
+      "location": "Final words",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "85 minutes",
+      "quote": "no further archives could be created or retrieved until the service came back online 85 minutes later"
+    },
+    "data_or_work_lost": {
+      "value": "no stored data lost; in-progress archive creations failed",
+      "quote": "All Tarsnap customer data remained safely stored for the duration, but archives which were in the process of being created at that time would have failed"
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "held=yes based on '2016-07-24 11:40:59: Tarsnap monitoring shows everything functioning normally.' (thin). Paging failure is a detection safeguard, not a recovery rung, so unusable_rung=no; an adjudicator could argue otherwise since it tripled outage length."
+}

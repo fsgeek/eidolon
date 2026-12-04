@@ -1,0 +1,78 @@
+{
+  "idx": 57,
+  "is_report": true,
+  "incident": "GitHub network outage Nov 30, 2012 during aggregation-switch migration: switch misconfiguration, a link-failure watchdog that disabled redundant links, and an aggregation-switch MAC-learning bug saturating links; 18 minutes full unavailability and a day of degraded performance.",
+  "recovery_attempts": [
+    {
+      "mechanism": "resolve switch-pair misconfiguration and return affected B switch to service",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We were able to quickly resolve the initial problem and return the affected B switch to service, completing the migration.",
+      "location": "migration narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "remove misconfigured link-failure-detection setting on access switches, restoring redundant-link failover",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we removed the misconfigured setting on our access switches we were able to continue testing links and our failover functioned as expected.",
+      "location": "troubleshooting narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "workaround: restart core processes on aggregation switches so they relearn MAC addresses",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This workaround was successful and traffic and performance returned to normal levels.",
+      "location": "Saturday 0600 Pacific maintenance window",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "deploy vendor software update fixing the MAC learning bug (planned, expected within a week or so)",
+      "quote": "We expect a final fix for this issue within the next week or so and will be deploying a software update to our switches at that time.",
+      "location": "after the workaround paragraph"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "switch protection that disables links on detecting a loop",
+      "worked_when_needed": "yes",
+      "quote": "The switches are specifically configured to detect this sort of problem and to protect the network by disabling links where they detect an issue, and that’s what happened in this case.",
+      "location": "migration narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "redundant access/aggregation links (ability to withstand failure of an aggregation switch)",
+      "worked_when_needed": "no",
+      "quote": "This was unexpected and meant that we did not have the ability to withstand a failure of one of our aggregation switches.",
+      "location": "troubleshooting narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "high-availability clustering between fileserver nodes",
+      "worked_when_needed": "no",
+      "quote": "This was a side effect of the network problems and their impact on the high-availability clustering between the fileserver nodes.",
+      "location": "Note at top",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "degraded through Friday; normal after Saturday 0600 Pacific maintenance workaround (18 minutes complete unavailability)",
+      "quote": "We experienced 18 minutes of complete unavailability along with sporadic bursts of slow responses and intermittent errors for the entire day."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The moment we disconnected one of the access/aggregation links in a redundant pair, the access switch would disable its redundant link as well.",
+  "notes": "Source text is hard-wrapped; quotes are verbatim modulo line breaks (whitespace-normalized match). Removing the watchdog setting restored redundancy rather than service; coded as a rung but borderline. The 18-minute hard outage occurred during troubleshooting. Software update is planned, not yet done at writing; recorded as remediation with that caveat. Fileserver HA safeguard coded 'no' because the note says a fileserver pair was offline as a result of impact on HA clustering. Disconnecting individual links was diagnostic, not coded as rung."
+}

@@ -1,0 +1,90 @@
+{
+  "idx": 32,
+  "is_report": true,
+  "incident": "Cloudflare global outage (Nov 18, 2025): a ClickHouse permissions change doubled the Bot Management feature file, which exceeded a size limit and caused the core proxy to panic and return 5xx errors",
+  "recovery_attempts": [
+    {
+      "mechanism": "traffic manipulation and account limiting on Workers KV",
+      "outcome": "unknown",
+      "duration": "11:32-13:05",
+      "held": null,
+      "quote": "Mitigations such as traffic manipulation and account limiting were attempted to bring the Workers KV service back to normal operating levels.",
+      "location": "timeline, 11:32-13:05",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "bypass Workers KV and Access to a prior version of the core proxy",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Workers KV and Cloudflare Access bypass implemented — impact reduced.",
+      "location": "timeline, 13:05",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "stop generation/propagation of the bad feature file and deploy a last-known-good file",
+      "outcome": "worked",
+      "duration": "main impact resolved at 14:30",
+      "held": "unknown",
+      "quote": "A correct Bot Management configuration file was deployed globally and most services started operating correctly.",
+      "location": "timeline, 14:30",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart remaining downstream services that had entered a bad state",
+      "outcome": "worked",
+      "duration": "until 17:06",
+      "held": "unknown",
+      "quote": "All downstream services restarted and all operations fully restored.",
+      "location": "timeline, 17:06",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "scale control plane concurrency to absorb dashboard login backlog",
+      "outcome": "worked",
+      "duration": "dashboard impact 14:40 to 15:30",
+      "held": "unknown",
+      "quote": "Scaling control plane concurrency restored availability at approximately 15:30.",
+      "location": "Other impact during the incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "automated testing detected the issue",
+      "worked_when_needed": "yes",
+      "quote": "The first automated test detected the issue at 11:31 and manual investigation started at 11:32.",
+      "location": "timeline, 11:32-13:05",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "status page hosted independently of Cloudflare infrastructure",
+      "worked_when_needed": "no",
+      "quote": "The status page is hosted completely off Cloudflare’s infrastructure with no dependencies on Cloudflare. While it turned out to be a coincidence, it led some of the team diagnosing the issue to believe that an attacker may be targeting both our systems as well as our status page.",
+      "location": "How Cloudflare processes requests, and how this went wrong today",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "existing Access sessions unaffected",
+      "worked_when_needed": "yes",
+      "quote": "Any existing Access sessions were unaffected.",
+      "location": "impacted services table, Access",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "core traffic largely normal by 14:30 UTC; all systems normal at 17:06 UTC (from 11:20 start)",
+      "quote": "Core traffic was largely flowing as normal by 14:30. We worked over the next few hours to mitigate increased load on various parts of our network as traffic rushed back online. As of 17:06 all systems at Cloudflare were functioning as normal."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Main rung: replace bad feature file with known-good version (13:37 workstream, 14:24 stop propagation, 14:30 deployed); the body also says they forced 'a restart of our core proxy' as part of this, folded into rung 3. Proxy bypass for KV/Access reduced impact only (partial); the report notes the prior proxy version also had the issue at smaller impact. Traffic manipulation/account limiting outcome not stated (unknown). No rung is stated to have been unavailable or failed, but one rung's outcome is unknown and one partial, hence 'undeterminable' rather than 'no'. The independent status page going down is recorded as a safeguard that did not work, but it was coincidental and is a communications mechanism, not a recovery rung; an adjudicator might treat it as grounds for unusable_rung=yes. Data/work lost: Access config updates during the incident 'would have either failed outright or propagated very slowly. All configuration updates are now recovered'; Email Security Auto Move failures were 'reviewed and remediated'; no overall data-loss statement, so null. Listed hardening steps are preventive, excluded from remediations."
+}

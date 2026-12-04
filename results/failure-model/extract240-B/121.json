@@ -1,0 +1,65 @@
+{
+  "idx": 121,
+  "is_report": true,
+  "incident": "Cloudflare edge routers failed network-wide after a mitigation rule was deployed.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically reboot crashed routers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "In all cases, we run a monitoring process that reboots the routers automatically when they crash. That worked in a few cases. Unfortunately, many of the routers crashed in such a way that they did not reboot automatically and we were not able to access the routers' management ports.",
+      "location": "Bad Rule",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove problematic rule and arrange physical hard reboots",
+      "outcome": "worked",
+      "duration": "within about 30 minutes",
+      "held": "unknown",
+      "quote": "We removed the rule and then called the network operations teams in the data centers where our routers were unresponsive to ask them to physically access the routers and perform a hard reboot. CloudFlare's 23 data centers span 14 countries so the response took some time but within about 30 minutes we began to restore CloudFlare's network and services. By 10:49 UTC, all of CloudFlare's services were restored.",
+      "location": "Incident Response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Clear stale DNS cache as a residual workaround",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "In nearly all of these cases, the problem is that a bad DNS response has been cached. Typically clearing the DNS cache will resolve the issue.",
+      "location": "Incident Response",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Router crash monitoring and automatic reboots",
+      "worked_when_needed": "no",
+      "quote": "In all cases, we run a monitoring process that reboots the routers automatically when they crash. That worked in a few cases. Unfortunately, many of the routers crashed in such a way that they did not reboot automatically",
+      "location": "Bad Rule",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Anycast failover to other available datacenters",
+      "worked_when_needed": "no",
+      "quote": "Because we use Anycast, traffic naturally fails to the next closest data center. However, this morning we encountered a bug that caused all of our routers to fail network wide.",
+      "location": "Opening",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "By 10:49 UTC",
+      "quote": "By 10:49 UTC, all of CloudFlare's services were restored."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, many of the routers crashed in such a way that they did not reboot automatically",
+  "notes": "Some initially rebooted sites failed again under load. The report endorses clearing cached DNS responses for remaining client-side cases but does not list individual applications of the workaround."
+}

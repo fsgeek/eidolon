@@ -1,0 +1,39 @@
+{
+  "idx": 107,
+  "is_report": true,
+  "incident": "Google Compute Engine incident #15056 (13-17 August 2015): lightning strikes caused brief power loss to storage systems in europe-west1-b; some Standard Persistent Disks returned I/O errors and a very small fraction suffered permanent data loss",
+  "recovery_attempts": [
+    {"mechanism": "automatic auxiliary power systems", "outcome": "worked",
+     "duration": "quickly (not quantified)", "held": "unknown",
+     "quote": "Although automatic auxiliary systems restored power quickly",
+     "location": "root cause paragraph beginning 'At 09:19 PDT on Thursday 13 August 2015'", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "manual intervention / data recovery operations to restore storage systems to normal serving state", "outcome": "partial",
+     "duration": "Thursday 13 August to Monday 17 August 2015", "held": null,
+     "quote": "From the start of the incident, the number of affected disks progressively declined as Google engineers carried out data recovery operations. By Monday 17 August, only a very small number of disks remained affected, totalling less than 0.000001% of the space of allocated persistent disks in europe-west1-b. In these cases, full recovery is not possible.",
+     "location": "DETAILED DESCRIPTION OF IMPACT", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "customer workaround: restore affected Persistent Disk from snapshot", "outcome": "worked",
+     "duration": null, "held": "unknown",
+     "quote": "Neither restoring Persistent Disks from snapshots nor creating new Persistent Disks have been affected. If your PD is one of those 0.05% currently affected, you may restore it from a snapshot and continue using it at full availability.",
+     "location": "status update (final update before incident report)", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [],
+  "safeguards": [
+    {"protection": "battery backup for storage systems", "worked_when_needed": "no",
+     "quote": "the storage systems are designed with battery backup, some recently written data was located on storage systems which were more susceptible to power failure from extended or repeated battery drain.",
+     "location": "root cause paragraph beginning 'At 09:19 PDT on Thursday 13 August 2015'", "epistemic_status": "reported_by_operator"},
+    {"protection": "disk snapshots (unaffected, usable to recreate disks)", "worked_when_needed": "yes",
+     "quote": "SSD Persistent Disks, disk snapshots, and Local SSDs were not affected by the incident. In particular, it was possible at all times to recreate new Persistent Disks from existing snapshots.",
+     "location": "DETAILED DESCRIPTION OF IMPACT", "epistemic_status": "reported_by_operator"},
+    {"protection": "commit of recently written data to stable storage", "worked_when_needed": "yes",
+     "quote": "In almost all cases the data was successfully committed to stable storage, although manual intervention was required in order to restore the systems to their normal serving state.",
+     "location": "root cause paragraph beginning 'At 09:19 PDT on Thursday 13 August 2015'", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "from 13 August to 17 August 2015, with a residual set of disks never fully recovered", "quote": "From 09:19 PDT on Thursday 13 August 2015, to Monday 17 August 2015, some Standard Persistent Disks in the europe-west1-b zone began to return sporadic I/O errors to their connected GCE instances."},
+    "data_or_work_lost": {"value": "permanent data loss on less than 0.000001% of PD space in europe-west1-b", "quote": "In a very small fraction of cases (less than 0.000001% of PD space in europe-west1-b), there was permanent data loss."}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the storage systems are designed with battery backup, some recently written data was located on storage systems which were more susceptible to power failure from extended or repeated battery drain.",
+  "notes": "Snapshot is a status-dashboard page with the full incident report followed by the earlier status updates; text is duplicated in the page. Restore-from-snapshot is a customer-side workaround stated as available and working ('continue using it at full availability'), not an observed operator action; an adjudicator may code it as a safeguard only. The battery-backup failure is phrased as susceptibility ('more susceptible to power failure from extended or repeated battery drain') rather than flat failure; I treat it as the unusable mechanism, also supported by 'In these cases, full recovery is not possible.' for the data recovery rung. Forward-looking hardware upgrades are preventive."
+}

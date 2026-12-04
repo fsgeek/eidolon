@@ -1,0 +1,114 @@
+{
+  "idx": 143,
+  "is_report": true,
+  "incident": "AWS Sydney (ap-southeast-2) June 4-5 2016: utility power loss with voltage sag; DRUPS failed to transfer load to generators, EC2/EBS in one AZ lost power; slow instance recovery and some EBS volumes lost.",
+  "recovery_attempts": [
+    {
+      "mechanism": "automatic transfer of load to generators via DRUPS power line-ups",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "During this weekend’s event, the instances that lost power lost access to both their primary and secondary power as several of our power delivery line-ups failed to transfer load to their generators.",
+      "location": "Loss of Power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "on-site technicians manually re-engage the power line-ups",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once our on-site technicians were able to determine it was safe to manually re-engage the power line-ups, power was restored at 11:46PM PDT.",
+      "location": "Loss of Power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "automated recovery of EC2 instances and EBS volumes after power restoration",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "As power was restored to the affected infrastructure, our automated systems began to bring customers’ EC2 instances and EBS volumes back online. By 1:00 AM PDT, over 80% of the impacted customer instances and volumes were back online and operational.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual recovery of remaining instances (automated recovery hampered by latent bug)",
+      "outcome": "partial",
+      "duration": "until ~8AM PDT",
+      "held": null,
+      "quote": "A latent bug in our instance management software led to a slower than expected recovery of the remaining instances. The team worked over the next several hours to manually recover these remaining instances. Instances were recovered continually during this time, and by 8AM PDT, nearly all instances had been recovered.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "automatic restore of EBS volumes from replicas",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In cases where both of the replicas were hosted on failed servers, we were unable to automatically restore the volume.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual recovery of damaged EBS storage servers",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "After the initial wave of automated recovery, the EBS team focused on manually recovering as many damaged storage servers as possible. This is a slow process, which is why some volumes took much longer to return to service.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual failover of control-plane services away from the affected AZ",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Starting at 11:42 PM PDT, the manual failover was complete and customers were able to launch instances in the unaffected Availability Zones.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fix the latent instance-management bug that prevented automatic recovery of a subset of instances (in testing at time of writing)",
+      "quote": "The first is to fix the latent issue that led to our recovery systems not being able to automatically recover a subset of customer instances. That fix is already in testing, and will be deployed over the coming days.",
+      "location": "Remediation"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "dual independent power line-ups with UPS and generator backup",
+      "worked_when_needed": "no",
+      "quote": "In one of the facilities, our power redundancy didn't work as designed, and we lost power to a significant number of instances in that Availability Zone.",
+      "location": "Loss of Power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "EBS replication across multiple storage servers in the AZ",
+      "worked_when_needed": "no",
+      "quote": "During the power event, a small number of storage servers suffered failed hard drives which led to a loss of the data stored on those servers.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "customer multi-AZ deployment",
+      "worked_when_needed": "yes",
+      "quote": "For this event, customers that were running their applications across multiple Availability Zones in the Region were able to maintain availability throughout the event.",
+      "location": "Remediation",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "nearly all instances recovered by 8AM PDT (power lost 10:25 PM PDT)",
+      "quote": "Instances were recovered continually during this time, and by 8AM PDT, nearly all instances had been recovered."
+    },
+    "data_or_work_lost": {
+      "value": "a small number of EBS volumes (less than 0.01% of volumes in the AZ) unable to recover; data lost on failed storage servers",
+      "quote": "There were also a small number of EBS volumes (less than 0.01% of the volumes in the Availability Zone) that were unable to recover after power was restored."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In one of the facilities, our power redundancy didn't work as designed, and we lost power to a significant number of instances in that Availability Zone.",
+  "notes": "Generator transfer recorded both as a rung (failover to standby power) and as a safeguard. Manual instance recovery coded partial because report says 'nearly all'. EBS manual recovery outcome not stated (only 'some volumes took much longer to return to service'). Breaker additions and recovery-testing program are preventive, not recorded. Article text is duplicated in the snapshot (tabbed layout)."
+}

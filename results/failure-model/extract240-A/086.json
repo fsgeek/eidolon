@@ -1,0 +1,89 @@
+{
+  "idx": 86,
+  "is_report": true,
+  "incident": "Windows Azure, Feb 29 2012: leap-day bug in guest agent transfer-certificate creation caused VM init failures that cascaded via service healing; a hasty rollback package then disconnected all VMs in seven clusters.",
+  "recovery_attempts": [
+    {
+      "mechanism": "automatic service healing: reincarnate VMs on other servers",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "when the VMs are moved to available servers the leap day bug will reproduce during GA initialization, resulting in a cascade of servers that move to HI.",
+      "location": "Background on service healing",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "roll out fixed guest agent to clusters and restore service management",
+      "outcome": "worked",
+      "duration": "fix rollout from 2:11AM PST; service management restored to majority by 5:23AM PST",
+      "held": "unknown",
+      "quote": "Those clusters were completely repaired.",
+      "location": "Phase one fix",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "blast update of older HA with fixed GA to seven partially updated clusters",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 2:47 AM PST on the 29th, we pushed the incompatible combination of components to those seven clusters and every VM, including ones that had been healthy previously, causing them to become disconnected from the network.",
+      "location": "Phase two",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "blast out corrected HA package to the seven clusters",
+      "outcome": "partial",
+      "duration": "from 5:40 AM PST to ~8:00 AM PST",
+      "held": null,
+      "quote": "The clusters were largely operational again by 8:00 AM PST, but a number of servers were in corrupted states as a result of the various transitions.",
+      "location": "Phase two",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually restore and validate corrupted servers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Developers and operations staff worked furiously through the rest of the day manually restoring and validating these servers.",
+      "location": "Phase two",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "reviewed code base for date/time bugs and enhancing code analysis tools",
+      "quote": "We are also enhancing our code analysis tools to detect this and similar classes of coding issues, and we have already reviewed our code base.",
+      "location": "Prevention - Testing"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "FC Human Investigate threshold that halts updates and service healing cluster-wide",
+      "worked_when_needed": "yes",
+      "quote": "the critical alarms on the updating clusters automatically stopped the updates and alerted operations staff to the problem.",
+      "location": "Incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "service dashboard on two infrastructures, geo-replicated",
+      "worked_when_needed": "no",
+      "quote": "However, the dashboard experienced intermittent availability issues due to exceptionally high volume and fail-over/load balancing that was taking place.",
+      "location": "Service Dashboard",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "all services healthy at 2:15 AM PST March 1 (bug triggered 4:00PM PST Feb 28)",
+      "quote": "posted the last incident update to the Windows Azure dashboard that all Windows Azure services were healthy at 2:15 AM PST, March 1st."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "causing them to become disconnected from the network.",
+  "notes": "Disabling service management worldwide (6:55PM PST) is containment, omitted as rung. Manual server restoration: quote states the work, not its result; coded worked/inferred because the subsequent statement 'all Windows Azure services were healthy' implies completion; adjudicator may prefer unknown. Service-healing rung is automatic platform behaviour that amplified the failure. The failed blast update was a recovery action that widened impact (healthy VMs disconnected). Unusable_rung_quote is a fragment of the blast-update sentence. No data loss stated; 33% service credit issued."
+}

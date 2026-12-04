@@ -1,0 +1,126 @@
+{
+  "idx": 129,
+  "is_report": true,
+  "incident": "AWS Kinesis Data Streams outage in US-EAST-1 (Nov 25, 2020): front-end fleet capacity addition exceeded OS thread limit, breaking shard-map caches; cascading impact on Cognito, CloudWatch, Lambda, EventBridge/ECS/EKS.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Remove newly added front-end capacity (precaution)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Still, as a precaution, we began removing the new capacity while researching the other errors.",
+      "location": "paragraph beginning 'At 5:15 AM PST'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Configure front-end servers to bootstrap from authoritative metadata store to speed restart",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "To speed restart, in parallel with our investigation, we began adding a configuration to the front-end servers to obtain data directly from the authoritative metadata store rather than from front-end server neighbors during the bootstrap process.",
+      "location": "paragraph beginning 'At 5:15 AM PST'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Full slow restart of Kinesis front-end fleet (after capacity removal)",
+      "outcome": "worked",
+      "duration": "first group taking traffic 10:07 AM PST; full recovery 10:23 PM PST",
+      "held": "unknown",
+      "quote": "We continued to slowly add traffic to the front-end fleet with the Kinesis error rate steadily dropping from noon onward. Kinesis fully returned to normal at 10:23 PM PST.",
+      "location": "paragraph beginning 'At 9:39 AM PST'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cognito: add capacity to increase buffering of Kinesis calls",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "While this initially reduced impact, by 7:01 AM PST errors rates increased significantly.",
+      "location": "Cognito paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cognito: deploy change reducing dependency on Kinesis",
+      "outcome": "worked",
+      "duration": "10:15 AM to 2:18 PM PST",
+      "held": "unknown",
+      "quote": "At 10:15 AM PST, deployment of this change began and error rates began falling. By 12:15 PM PST, error rates were significantly reduced, and by 2:18 PM PST Cognito was operating normally.",
+      "location": "Cognito paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Lambda: engineers mitigated memory contention on invocation hosts",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 10:36 AM PST, engineers took action to mitigate the memory contention, which resolved the increased error rates for function invocations.",
+      "location": "Lambda paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Backup tool for posting to Service Health Dashboard",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "While this worked as expected, we encountered several delays during the earlier part of the event in posting to the Service Health Dashboard with this tool",
+      "location": "status communication paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Cognito webservers modified to sustain Kinesis API errors without exhausting buffers",
+      "quote": "To prevent a recurrence of this issue, we have modified the Cognito webservers so that they can sustain Kinesis API errors without exhausting their buffers that resulted in these user errors.",
+      "location": "Cognito paragraph"
+    },
+    {
+      "action": "Move Kinesis front-end to larger servers to reduce thread count (planned)",
+      "quote": "In the very short term, we will be moving to larger CPU and memory servers, reducing the total number of servers and, hence, threads required by each server to communicate across the fleet.",
+      "location": "Kinesis learnings paragraph"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Cognito local buffering of Kinesis data to cope with Kinesis unavailability",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, the prolonged issue with Kinesis Data Streams triggered a latent bug in this buffering code that caused the Cognito webservers to begin to block on the backlogged Kinesis Data Stream buffers.",
+      "location": "Cognito paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Lambda metric agents buffer metric data locally when CloudWatch unavailable",
+      "worked_when_needed": "no",
+      "quote": "Starting at 6:15 AM PST, this buffering of metric data grew to the point that it caused memory contention on the underlying service hosts used for Lambda function invocations, resulting in increased error rates.",
+      "location": "Lambda paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Primary Service Health Dashboard posting tool",
+      "worked_when_needed": "no",
+      "quote": "we were unable to update the Service Health Dashboard because the tool we use to post these updates itself uses Cognito, which was impacted by this event.",
+      "location": "status communication paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Front-end cellularization",
+      "worked_when_needed": "not-needed",
+      "quote": "This had been under way for the front-end fleet in Kinesis, but unfortunately the work is significant and had not yet been completed.",
+      "location": "Kinesis learnings paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "~17 hours for Kinesis (alarms 5:15 AM PST to full return 10:23 PM PST)",
+      "quote": "Kinesis fully returned to normal at 10:23 PM PST."
+    },
+    "data_or_work_lost": {
+      "value": "gaps in CloudWatch metric data",
+      "quote": "These errors will manifest as gaps in data in CloudWatch metrics."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, the prolonged issue with Kinesis Data Streams triggered a latent bug in this buffering code that caused the Cognito webservers to begin to block on the backlogged Kinesis Data Stream buffers.",
+  "notes": "Multi-service report; rungs span Kinesis and dependent services. Capacity removal was a necessary precondition for the restart but its own outcome is not stated, so coded unknown. Cognito capacity addition coded partial (initially reduced impact, then errors rose). SHD backup tool is a communications rung, coded partial (worked but delayed). Unusable-rung basis: Cognito's local buffering, designed to cope with Kinesis unavailability, failed; alternatively the primary SHD tool was unavailable. 'Front-end cellularization' safeguard coded not-needed is awkward: it did not exist yet; adjudicator may prefer dropping it."
+}

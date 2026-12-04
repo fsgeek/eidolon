@@ -1,0 +1,119 @@
+{
+  "idx": 77,
+  "is_report": true,
+  "incident": "GitHub services degraded after a network partition caused MySQL to promote West Coast primaries.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automated failover to West Coast MySQL primaries",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Orchestrator’s actions behaved as configured, despite our application tier being unable to support this topology change. Leader-election within a region is generally safe, but the sudden introduction of cross-country latency was a major contributing factor during this incident.",
+      "location": "Technical initiatives",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Immediate safe failback to East Coast primary",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Because the database clusters in both data centers now contained writes that were not present in the other data center, we were unable to fail the primary back over to the US East Coast data center safely.",
+      "location": "2018 October 21 22:52 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore East Coast MySQL clusters from backups and replicate West Coast updates",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Several clusters had completed restoration from backups in our US East Coast data center and begun replicating new data from the West Coast. This resulted in slow site load times for pages that had to execute a write operation over a cross-country link, but pages reading from those database clusters would return up-to-date results if the read request landed on the newly restored replica. Other larger database clusters were still restoring.",
+      "location": "2018 October 22 06:51 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Establish all database primaries on the East Coast",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "All database primaries established in US East Coast again. This resulted in the site becoming far more responsive as writes were now directed to a database server that was co-located in the same physical data center as our application tier. While this improved performance substantially, there were still dozens of database read replicas that were multiple hours delayed behind the primary. These delayed replicas resulted in users seeing inconsistent data as they interacted with our services.",
+      "location": "2018 October 22 11:12 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Provision additional read replicas and spread read load",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We’d begun provisioning additional MySQL read replicas in the US East Coast public cloud earlier in the incident. Once these became available it became easier to spread read request volume across more servers. Reducing the utilization in aggregate across the read replicas allowed replication to catch up.",
+      "location": "2018 October 22 13:15 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over to original database topology",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the replicas were in sync, we conducted a failover to the original topology, addressing the immediate latency/availability concerns.",
+      "location": "2018 October 22 16:24 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resume processing webhook and Pages backlogs",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "As we re-enabled processing of this data, we processed ~200,000 webhook payloads that had outlived an internal TTL and were dropped.",
+      "location": "2018 October 22 16:45 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pause backlog processing and increase webhook payload TTL",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Upon discovering this, we paused that processing and pushed a change to increase that TTL for the time being.",
+      "location": "2018 October 22 16:45 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Finish processing pending webhooks and Pages builds",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "All pending webhooks and Pages builds had been processed and the integrity and proper operation of all systems had been confirmed. The site status was updated to green.",
+      "location": "2018 October 22 23:03 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "MySQL backups",
+      "worked_when_needed": "yes",
+      "quote": "Several clusters had completed restoration from backups in our US East Coast data center and begun replicating new data from the West Coast.",
+      "location": "2018 October 22 06:51 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Orchestrator automatic MySQL failover",
+      "worked_when_needed": "no",
+      "quote": "Orchestrator’s actions behaved as configured, despite our application tier being unable to support this topology change. Leader-election within a region is generally safe, but the sudden introduction of cross-country latency was a major contributing factor during this incident.",
+      "location": "Technical initiatives",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "24 hours and 11 minutes",
+      "quote": "Last week, GitHub experienced an incident that resulted in degraded service for 24 hours and 11 minutes."
+    },
+    "data_or_work_lost": {
+      "value": "No user data lost; manual reconciliation still in progress",
+      "quote": "Ultimately, no user data was lost; however manual reconciliation for a few seconds of database writes is still in progress."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Because the database clusters in both data centers now contained writes that were not present in the other data center, we were unable to fail the primary back over to the US East Coast data center safely.",
+  "notes": "About 200,000 expired webhook payloads were dropped, separately from user data. Pausing webhooks and Pages was described as a deliberate degradation to preserve integrity. The initial physical network reconnection had no named intervention."
+}

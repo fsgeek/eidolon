@@ -1,0 +1,49 @@
+{
+  "idx": 184,
+  "is_report": true,
+  "incident": "Google internal blob storage cascading failure (March 12, 2019, 4h10m) after a config change overloaded the blob location lookup, causing elevated GCS errors.",
+  "recovery_attempts": [
+    {
+      "mechanism": "stop the job making configuration changes",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "SREs were alerted to the service disruption at 18:56 PDT and immediately stopped the job that was making configuration changes.",
+      "location": "REMEDIATION AND PREVENTION",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually reduce traffic to the blob service so tasks can start without crashing",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In order to recover from the cascading failure, SREs manually reduced traffic levels to the blob service to allow tasks to start up without crashing due to high load.",
+      "location": "REMEDIATION AND PREVENTION",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "caching and redundancy in user-facing Google services",
+      "worked_when_needed": "yes",
+      "quote": "the user impact was greatly reduced by caching and redundancy built into those services.",
+      "location": "DETAILED DESCRIPTION OF IMPACT",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "4 hours and 10 minutes",
+      "quote": "Google's internal blob storage service experienced a service disruption for a duration of 4 hours and 10 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Neither action's outcome is stated directly; recovery is implied ('The underlying storage infrastructure of Cloud Storage is gradually recovering', resolved 23:18) but not attributed, so both coded unknown and class no-ladder. Status-page resolution time (23:18) differs from incident end 22:50. Prevention items are preventive, not recorded."
+}

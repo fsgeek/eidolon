@@ -1,0 +1,50 @@
+{
+  "idx": 97,
+  "is_report": true,
+  "incident": "Google Cloud network capacity for lower-priority traffic fell after a configuration rollout, affecting Cloud Storage and BigQuery.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Halt network rollout",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 03:50 US/Pacific, Google engineers pushed the first mitigation attempt to halt the ongoing rollout. While this effort succeeded in pausing any new actions, those already in progress continued, which further reduced network capacity.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Push initial global rollback configuration",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Their first attempt to mitigate using a configuration push was applied at 08:40 US/Pacific, but it was not successfully applied to all nodes, due in part to the reduced network performance.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Apply corrected configuration via alternate mitigations",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Google engineers worked through alternate mitigations, and by 12:40 US/Pacific, the configuration was updated correctly, and this mitigated the majority of impact. By 15:02 US/Pacific on 15 July 2022, services for all customers had been restored.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "19 hours, 32 minutes",
+      "quote": "Incident Start: 14 July 2022 19:30 Incident End: 15 July 2022 15:02 Duration: 19 hours, 32 minutes"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Their first attempt to mitigate using a configuration push was applied at 08:40 US/Pacific, but it was not successfully applied to all nodes, due in part to the reduced network performance.",
+  "notes": "The final report gives 15:02 for all customers. The live status update gives 15:26 as the GCS resolution time. Individual service impact windows varied."
+}

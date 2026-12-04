@@ -1,0 +1,32 @@
+{
+  "idx": 55,
+  "is_report": true,
+  "incident": "Heroku Git server deploy to a batch of instances without the new config variable applied caused unauthenticated calls to a private API and HTTP 401 responses to git pushes (Sept 3, incident #2105).",
+  "recovery_attempts": [
+    {
+      "mechanism": "transmit config variables to instances and kill impacted processes so they restart with updated config",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once I realized that, I ran the script to transmit the configuration variables to the instances, killed the impacted processes, which restarted using the updated configuration variables, and the problem was resolved.",
+      "location": "body, after the 401 graph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Only one mitigation named and it worked. Merging config-update and deploy into a single step is a planned preventive change, not a remediation of this instance, so not recorded. Alert detection ('an alert had gone off') is detection, not a protection; not recorded as safeguard. No duration or loss stated."
+}

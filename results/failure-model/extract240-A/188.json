@@ -1,0 +1,51 @@
+{
+  "idx": 188,
+  "is_report": true,
+  "incident": "Google Cloud HTTP(S) Load Balancer 25% error rate for 22 minutes (5 Apr 2017) after a new config master pushed a substantially out-of-date configuration.",
+  "recovery_attempts": [
+    {
+      "mechanism": "switch configuration update process to a different master server",
+      "outcome": "worked",
+      "duration": "within one minute (switch at 01:34; incident ended 01:35)",
+      "held": "unknown",
+      "quote": "They switched the configuration update process to use a different master server at 01:34 which mitigated the issue for most services within one minute.",
+      "location": "REMEDIATION AND PREVENTION",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fix master server failure reading from distributed file system",
+      "quote": "Fix the issue that caused the master server to fail when reading files from Google's distributed file system.",
+      "location": "REMEDIATION AND PREVENTION"
+    },
+    {
+      "action": "fix GFE health check failures during heavy garbage collection",
+      "quote": "Fix the issue that caused health check failures on Google Frontends during heavy garbage collection.",
+      "location": "REMEDIATION AND PREVENTION"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "test new configuration on subset of load balancers; revert to last known good on failure",
+      "worked_when_needed": "no",
+      "quote": "The combination of a mastership change, lack of access to more recent updates, and the initial test failure for the latest config caused the HTTP(S) Load Balancers to revert to the latest configuration that the master could read, which was substantially out-of-date.",
+      "location": "ROOT CAUSE",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "22 minutes",
+      "quote": "requests to the Google Cloud HTTP(S) Load Balancer experienced a 25% error rate for a duration of 22 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Quote says the master switch mitigated 'for most services'; coded worked since the incident ended at 01:35, one minute later; an adjudicator could code partial. The subsequent pause of configuration changes (until 05:16, broke App Engine Flexible deploys) is a precaution after mitigation, not coded as a rung. The test-then-revert-to-known-good safeguard misfired and is coded as a safeguard that did not work; it is the failure mechanism, not a recovery rung, so unusable_rung = no."
+}

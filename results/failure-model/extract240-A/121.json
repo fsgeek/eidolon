@@ -1,0 +1,59 @@
+{
+  "idx": 121,
+  "is_report": true,
+  "incident": "Cloudflare outage 3 March 2013: a Flowspec rule dropping 99,971-99,985-byte packets made all Juniper edge routers exhaust RAM and crash network-wide, taking Cloudflare off the Internet",
+  "recovery_attempts": [
+    {
+      "mechanism": "Anycast failover of traffic to the next closest data center",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Even though some data centers came back online initially, they fell back over again because all the traffic across our entire network hit them and overloaded their resources.",
+      "location": "Flowspec",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "monitoring process that automatically reboots crashed routers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "That worked in a few cases. Unfortunately, many of the routers crashed in such a way that they did not reboot automatically",
+      "location": "Flowspec",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "remote access to routers via management ports",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "we were not able to access the routers' management ports.",
+      "location": "Flowspec",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "removed the bad rule and had data-center operations teams physically hard-reboot unresponsive routers",
+      "outcome": "worked",
+      "duration": "restoration began within about 30 minutes; all services restored by 10:49 UTC",
+      "held": "unknown",
+      "quote": "By 10:49 UTC, all of CloudFlare's services were restored.",
+      "location": "Incident Response",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "09:47 to 10:49 UTC (about 1 hour)",
+      "quote": "By 10:49 UTC, all of CloudFlare's services were restored."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, many of the routers crashed in such a way that they did not reboot automatically and we were not able to access the routers' management ports.",
+  "notes": "The Anycast rung is a judgement call: the quoted 'fell back over again' sentence is about data centers that came back (possibly after auto-reboot) being overloaded by redirected traffic, and the general statement that 'traffic naturally fails to the next closest data center' is followed by 'this morning we encountered a bug that caused all of our routers to fail network wide'. Coded failed. Auto-reboot partial: it worked in a few cases, but those data centers then fell over again (held=no in spirit, but held applies only to worked). Clearing the DNS cache for lingering edge cases is customer-side advice and was omitted. Juniper outreach and Flowspec testing are preventive."
+}

@@ -1,0 +1,25 @@
+{
+  "idx": 110,
+  "is_report": true,
+  "incident": "Chef Supermarket community site suffered increased latency and intermittent unresponsiveness shortly after launch because undersized app servers and too-low ELB health-check timeouts caused a cascade of nodes dropping out of the pool",
+  "recovery_attempts": [
+    {"mechanism": "add instances and change to a larger instance type (five m3.xlarge)", "outcome": "unknown",
+     "duration": null, "held": null,
+     "quote": "We added new instances and changed the instance type we were using in production. We now have five m3.xlarge instances serving traffic.",
+     "location": "Stabilization Steps", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [],
+  "safeguards": [
+    {"protection": "ELB health checks removing unhealthy nodes from the pool", "worked_when_needed": "no",
+     "quote": "The health check timeouts were set too low to be effective. We ended up in a state where nodes were being taken out of the pool causing a domino effect.",
+     "location": "Health Check Timeouts", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": null, "quote": null},
+    "data_or_work_lost": {"value": null, "quote": null}
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The only mitigation ('Stabilization Steps') is described without a stated outcome; that the site was restabilised is implied by the heading but not stated, so outcome=unknown and ladder_class=no-ladder. No timeline or duration in the snapshot (the detailed timeline is in a linked write-up/video not included). ELB health-check removal was arguably a mechanism that did not work as intended (could support unusable_rung=yes), but it acted as a contributing cause rather than a recovery step, so I left unusable_rung undeterminable. 'Corrective Actions' are preventive/future items and not recorded."
+}

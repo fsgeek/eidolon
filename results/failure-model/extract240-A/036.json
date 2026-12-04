@@ -1,0 +1,153 @@
+{
+  "idx": 36,
+  "is_report": true,
+  "incident": "Roblox 73-hour outage (Oct 28-31, 2021) caused by Consul contention from the streaming feature plus a BoltDB freelist performance pathology",
+  "recovery_attempts": [
+    {
+      "mechanism": "replace a suspected degraded Consul node with new hardware",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Even with new hardware, Consul cluster performance continued to suffer.",
+      "location": "first diagnosis attempt",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "replace all Consul nodes with more powerful 128-core machines",
+      "outcome": "failed",
+      "duration": "until about 19:00 Oct 28",
+      "held": null,
+      "quote": "By 19:00, the team migrated most of the cluster to the new machines but the cluster was still not healthy.",
+      "location": "second diagnosis attempt",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "shut down Consul cluster and reset state from a snapshot, with iptables blocking load during bring-up",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "The reset went smoothly, and initially, the metrics looked good. When we removed the iptables block, the service discovery and health check load from the internal services returned as expected. However, Consul performance began to degrade again, and eventually we were back to where we started",
+      "location": "snapshot reset",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reduce Consul usage (disable non-essential usage, scale down services, lower health-check frequency) and restart",
+      "outcome": "worked",
+      "duration": "from 16:00 Oct 29 to 02:00 Oct 30",
+      "held": "no",
+      "quote": "Once again, the initial phase of this restart attempt looked good, but by 02:00 on Oct 30th, Consul was again in an unhealthy state, this time with significantly less load from the Roblox services that depend on it.",
+      "location": "third diagnosis attempt",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "move Consul cluster back to 64-core servers",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The team then transitioned the Consul cluster back to 64 CPU Core servers, but this change did not help.",
+      "location": "fourth diagnosis attempt",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disable the Consul streaming feature",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The config change finished propagating at 15:51, at which time the 50th percentile for Consul KV writes lowered to 300ms. We finally had a breakthrough.",
+      "location": "streaming discussion",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "prevent problematic slow leaders from staying elected",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "With streaming disabled and a process in place to prevent slow leaders from staying elected, Consul was now consistently stable.",
+      "location": "54 hours since start",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "redeploy the caching system",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 05:00 on October 31, 61 hours since the start of the outage, we had a healthy Consul cluster and a healthy caching system.",
+      "location": "caching system return to service",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart shut-down services at correct capacity levels",
+      "outcome": "worked",
+      "duration": "05:00 to 10:00 Oct 31",
+      "held": "unknown",
+      "quote": "This went smoothly, and by 10:00, we were ready to open up to players.",
+      "location": "final return to service phase",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "DNS steering to readmit players in ~10% increments",
+      "outcome": "worked",
+      "duration": "until 16:45 Oct 31",
+      "held": "unknown",
+      "quote": "At 16:45 Sunday, 73 hours after the start of the outage, 100% of players were given access and Roblox was fully operational.",
+      "location": "final return to service phase",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "compact the BoltDB database using existing tooling",
+      "quote": "HashiCorp and Roblox have developed and deployed a process using existing BoltDB tooling to “compact” the database, which resolved the performance issues.",
+      "location": "after BoltDB freelist analysis"
+    },
+    {
+      "action": "delete obsolete Consul KV data",
+      "quote": "We discovered a large amount of obsolete KV data. Deleting this obsolete data improved Consul performance.",
+      "location": "reliability improvements list"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "monitoring/telemetry systems",
+      "worked_when_needed": "no",
+      "quote": "Critical monitoring systems that would have provided better visibility into the cause of the outage relied on affected systems, such as Consul. This combination severely hampered the triage process.",
+      "location": "summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Consul snapshot from before the outage",
+      "worked_when_needed": "yes",
+      "quote": "The reset went smoothly, and initially, the metrics looked good.",
+      "location": "snapshot reset",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "underlying databases unaffected; caches repopulate from them",
+      "worked_when_needed": "yes",
+      "quote": "These databases were unaffected by the outage",
+      "location": "caching system return to service",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "caching system automated deployment tool",
+      "worked_when_needed": "no",
+      "quote": "The caching system’s automated deployment tool was built to support incremental adjustments to large scale deployments that were already handling traffic at scale, not iterative attempts to bootstrap a large cluster from scratch.",
+      "location": "caching system return to service",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "73 hours",
+      "quote": "Starting October 28th and fully resolving on October 31st, Roblox experienced a 73-hour outage."
+    },
+    "data_or_work_lost": {
+      "value": "no user data loss (small system config data loss was accepted as a risk of the snapshot reset)",
+      "quote": "We would like to reiterate there was no user data loss or access by unauthorized parties of any information during the incident."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We expected that restoring from a snapshot taken when the system was healthy would bring the cluster into a healthy state",
+  "notes": "Long ladder with four failed or non-holding rungs before disabling streaming worked. Snapshot reset and reduced-usage restart both initially restored cluster health then regressed; coded worked/held=no rather than failed (an adjudicator may prefer 'failed' or 'partial'). unusable_rung=yes: the snapshot reset was expected to restore health and did not ('Resetting Consul’s internal state hadn’t helped either'); additionally, monitoring was unavailable due to circular dependency on Consul, and the cache deployment tool was unsuited to bootstrapping from scratch. Incorrect scheduling data in Consul KV was 'likely due to the Consul cluster snapshot reset' (side effect of a rung). BoltDB compaction and KV cleanup occurred after service returned, so recorded as remediations. Other listed improvements (bbolt, multi-DC, telemetry decoupling) are preventive. Times are PST."
+}

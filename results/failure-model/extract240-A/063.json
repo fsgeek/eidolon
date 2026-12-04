@@ -1,0 +1,98 @@
+{
+  "idx": 63,
+  "is_report": true,
+  "incident": "GitHub availability report for February 2026: six incidents (Dependabot after a cluster failover to a read-only DB; Actions/Codespaces after mistaken security policies at compute provider; two Feb 9 cache-rewrite cascades exhausting Git HTTPS proxy connections; Codespaces auth claim change; LFS archive network config).",
+  "recovery_attempts": [
+    {
+      "mechanism": "pause Dependabot queues until traffic routed to healthy clusters",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated the incident by pausing Dependabot queues until traffic was properly routed to healthy clusters.",
+      "location": "February 02 17:41 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "identify and restart failed Dependabot jobs",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "All failed jobs were identified and restarted.",
+      "location": "February 02 17:41 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "roll back mistaken security policy changes at compute provider",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This was mitigated by rolling back the policy changes, which started at 22:15 UTC.",
+      "location": "February 02 19:03 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disable async cache rewrites and restart Git HTTPS proxy across datacenters",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "We mitigated this incident by disabling async cache rewrites and restarting the affected Git proxy service across multiple datacenters.",
+      "location": "February 09",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disable additional source of cache rewrites and restart Git proxy again",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated by disabling the source of the cache rewrites and again restarting Git proxy.",
+      "location": "February 09",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually apply corrected LFS network setting",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated the incident by manually applying the corrected network setting.",
+      "location": "February 12 10:38 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "optimize caching mechanism to avoid write amplification and add self-throttling",
+      "quote": "We optimized the caching mechanism to avoid write amplification and added self-throttling during bulk updates.",
+      "location": "February 09 immediate steps"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "alerting on Codespaces provisioning failures",
+      "worked_when_needed": "no",
+      "quote": "Alerts detected the issue but did not have the appropriate severity, leading to delayed detection and response.",
+      "location": "February 12 07:53 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "SSH Git path unaffected",
+      "worked_when_needed": "not-needed",
+      "quote": "SSH-based Git operations were not affected during either incident.",
+      "location": "February 09",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "This was due to a cluster failover that connected to a read-only database.",
+  "notes": "Multi-incident monthly report; no single time-to-correct (durations range from 34 minutes to 5h53m per incident), so null. First Feb 9 mitigation coded held=no: 'The second incident arose when an additional source of cache updates, not addressed by the initial mitigation...'. unusable_rung=yes is a judgement call: the Dependabot cluster failover is a recovery mechanism that misbehaved (connected to a read-only DB), though the report frames it as the cause rather than a rung; also the Git proxy cannot recover 'automatically without requiring manual restarts'. Adjudicator may prefer 'undeterminable'. Codespaces Feb 12 incident names no mitigation. The 'SSH path' safeguard is weak (not described as a protection); adjudicator may drop. Many items are preventive follow-ups and are not recorded."
+}

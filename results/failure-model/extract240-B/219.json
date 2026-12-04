@@ -1,0 +1,54 @@
+{
+  "idx": 219,
+  "is_report": true,
+  "incident": "A runaway log filled Tarsnap’s filesystem and triggered a service shutdown.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Remove the runaway log and restart Tarsnap server code",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "and I delete that file, knowing that it will be safely regenerated when the background free-block-recording process is next run. 2016-07-24 11:40:04: I restart the server code which had aborted, and confirm that it's all working properly again.",
+      "location": "Timeline of events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Monitoring and paging",
+      "worked_when_needed": "yes",
+      "quote": "Tarsnap's monitoring systems determine that the Tarsnap service is not operating properly, and send me a text message. 2016-07-24 10:20:30: Tarsnap's monitoring systems determine that the Tarsnap service is still not operating properly, and phone me. 2016-07-24 11:20:30: Tarsnap's monitoring systems determine that the Tarsnap service is still not operating properly, and phone me again. This time I wake up",
+      "location": "Timeline of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Fail-safe shutdown on filesystem failure",
+      "worked_when_needed": "yes",
+      "quote": "shutting down the service until I could diagnose and fix the problem ensured that no user data was lost",
+      "location": "Final words",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Bounded retries of S3 requests",
+      "worked_when_needed": "no",
+      "quote": "the rate of failures of requests *which were retrying a failed request* increased substantially [1], resulting in a roughly 100x increase in the rate at which requests exhaust all their permitted retries and are considered to have failed.",
+      "location": "Timeline of events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "85 minutes",
+      "quote": "for a period of 85 minutes"
+    },
+    "data_or_work_lost": {
+      "value": "No user data lost; in-progress archive creations would have failed",
+      "quote": "All Tarsnap customer data remained safely stored for the duration, but archives which were in the process of being created at that time would have failed (\"too many network failures\") and no further archives could be created or retrieved until the service came back online"
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

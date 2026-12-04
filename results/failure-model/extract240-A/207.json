@@ -1,0 +1,76 @@
+{
+  "idx": 207,
+  "is_report": true,
+  "incident": "CircleCI (Wednesday-Thursday) Linux build queue backed up as database load from queued operations prevented dequeueing builds.",
+  "recovery_attempts": [
+    {
+      "mechanism": "standard tools for managing increasing demand",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Our operations team identified that our standard tools for managing increasing demand were not having the expected impact.",
+      "location": "WEDNESDAY 20:17 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "roll back suspicious recent changes",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We identified a couple of changes that required additional work but had performed well in evaluation and rolled them back. Unfortunately, by that time the queued DB operations were backed up enough that the impact of the changes could not be isolated",
+      "location": "WEDNESDAY 21:02 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "fail over DB to a different primary to kill queued operations",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Initially this created a bit of headroom for operations, but queued operations returned relatively quickly, albeit at a lower level.",
+      "location": "THURSDAY 00:11 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually force builds into runnable state, then tooling to batch-push them",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We started just manually forcing builds through into the runnable state, then quickly built some tools to automate pushing the existing builds through in batches.",
+      "location": "THURSDAY 08:00 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "bring up excess capacity; fix throttling code",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At that point we could get back to moving more builds into the runnable state.",
+      "location": "THURSDAY 09:00 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "build-scheduling throttles that back off during failure",
+      "worked_when_needed": "no",
+      "quote": "the throttles we had built into our build scheduling code to back off during failure were actually triggering as a result of some standard conditions, causing them to back off when we wanted them to be working double time.",
+      "location": "THURSDAY 09:00 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "until Thursday 14:20 UTC (from Wednesday ~20:17 UTC)",
+      "quote": "THURSDAY 14:20 UTC: The last of the leftover builds were run and we were down to processing new inbound traffic."
+    },
+    "data_or_work_lost": {
+      "value": "builds canceled/removed; builds left in inconsistent state",
+      "quote": "We’ve canceled all builds and aren’t currently running any."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "we didn't have any tools on hand with which to do it.",
+  "notes": "Recovery did not hold at least once: declared done at 07:00 UTC then reopened ('we thought our work was done ... dug back in'); status update 'We've cleared the queue and things are moving. We're seeing another slowdown'. Status-page updates (reverse chronological) also mention bringing in backup systems, halting processes and canceling builds with ambiguous outcomes ('We didn't get the impact we were hoping for') -- omitted for unclear referent. The 'worked' rung for capacity/throttle fix is weakly stated (enabled progress). Date of incident not given in snapshot. Work lost value is my reading: canceled builds are lost queued work."
+}

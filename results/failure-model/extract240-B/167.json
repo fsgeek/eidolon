@@ -1,0 +1,73 @@
+{
+  "idx": 167,
+  "is_report": true,
+  "incident": "Leaked build VMs and CPU reservation limits delayed Travis CI OS X builds in August 2015.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fix janitor credentials and restart it for standard cleanup",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we fixed it, restarted the service, and it began cleaning up some of the backlog of build VMs. We kept all new builds paused until 21:01 UTC to give the cleanup process some time to run, without competing for resources with new builds, and then enabled builds for the .com queue, will still running cleanup. We then intended to re-enable .org as long as things seemed stable. While monitoring the progress of the cleanup, we realized that the number of leaked VMs was simply too high for our cleanup process to handle with other builds running and that a portion of the very abnormally high number of leaked VMs were in an unexpected state.",
+      "location": "What went wrong and how we worked through it",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pause builds again and run more aggressive cleanup",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "we paused all builds again and initiated the more aggressive cleanup. The cleanup proceeded successfully and quickly deleted all 6326 VMs.",
+      "location": "What went wrong and how we worked through it",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resume normal builds after cleanup",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "when we began resuming builds we discovered, and very quickly started to see power-on failures for new build VMs, due to errors about a lack of the ability to satisfy the resource reservations of the new VMs.",
+      "location": "What went wrong and how we worked through it",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resume builds at reduced capacity",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "We operated at a reduced build rate and were able to successfully process the entire build backlog, with things remaining stable.",
+      "location": "What went wrong and how we worked through it",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Change the CPU reservation configuration",
+      "quote": "we briefly paused all OS X builds and implemented the recommended configuration changes to the CPU reservations.",
+      "location": "What went wrong and how we worked through it"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "VM count alerting",
+      "worked_when_needed": "no",
+      "quote": "the alerts did not trigger because the metric kept being reporting at a number which was within our good range.",
+      "location": "What went wrong and how we worked through it",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Backlogs cleared by August 5 at 04:41 UTC at reduced throughput",
+      "quote": "At this time both our .org and .com OS X backlogs have been caught up. We will continue to operate with a reduced build throughput into tomorrow, as we work with our OSX infrastructure provider to determine why we see boot failures under higher loads. If you see any OS X build delays or failures, please reach out to support@travis-ci.com Posted Aug 05, 2015 - 04:41 UTC"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "When we started up builds again we began seeing a high boot rate failure from our OSX hypervisor infrastructure.",
+  "notes": "Backlogs cleared at reduced throughput before the CPU reservation reconfiguration and load testing."
+}

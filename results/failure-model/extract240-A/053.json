@@ -1,0 +1,64 @@
+{
+  "idx": 53,
+  "is_report": true,
+  "incident": "Stack Exchange, Jan 24 2017: primary SQL Server (NY-SQL02) bugchecked; a bug had disabled application-level read-only failover, so the network went read-only for ~5 minutes then offline for 12 minutes.",
+  "recovery_attempts": [
+    {
+      "mechanism": "application-level failover to standby SQL servers in read-only mode",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "However, due to a bug, application-level failovers were disabled, so Stack Overflow and the rest of the Stack Exchange network went offline completely when the primary SQL server failed.",
+      "location": "Outage Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart SQL service on NY-SQL02",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "A restart of the SQL service on NY-SQL02 brought the network back online in read only mode.",
+      "location": "Outage Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "sanity check SQL health then return sites to read-write mode",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once a sanity check on the SQL health was done, the sites were put back into read-write mode.",
+      "location": "Outage Postmortem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "took NY-SQL02 out of production for testing (suspected bad DIMM); load moved to NY-SQL01",
+      "quote": "We have since taken NY-SQL02 out of production and have it down for testing (including a memory test). All of the normal load is being handled by NY-SQL01.",
+      "location": "Outage Postmortem"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "application-level read-only failover to standby SQL servers (in lieu of automatic SQL failover)",
+      "worked_when_needed": "no",
+      "quote": "We do not permit automatic SQL Server failovers, instead opting for application-level logic to keep the sites online by querying the standby SQL servers in read-only mode. However, due to a bug, application-level failovers were disabled",
+      "location": "Outage Postmortem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "10 minutes to restore service after locating the source; ~17 minutes degraded/offline total",
+      "quote": "It took us 2 minutes to notice the issue, 5 minutes to locate the source of the issue and 10 minutes to get service restored."
+    },
+    "data_or_work_lost": {
+      "value": "approximately 3.5 seconds of data may have been lost (uncommitted transactions rolled back)",
+      "quote": "Approximately 3.5 seconds worth of data may have been lost as uncommitted transactions were rolled back."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "However, due to a bug, application-level failovers were disabled, so Stack Overflow and the rest of the Stack Exchange network went offline completely when the primary SQL server failed.",
+  "notes": "Snapshot was gzip-compressed HTML. Ladder: failover unavailable -> SQL service restart (read-only) -> read-write after sanity check. Choosing to bring the network online rather than wait for the memory dump is a decision, not coded as a rung. The application-level failover appears both as an unavailable rung and as a failed safeguard. Upgrade to 2016 SP1 CU1 is not linked to the cause; omitted."
+}

@@ -1,0 +1,89 @@
+{
+  "idx": 59,
+  "is_report": true,
+  "incident": "GoCardless API and Dashboard outage on 10 Oct 2017 (1h50m): disk array failure on primary Postgres node and Pacemaker failed to promote the synchronous replica.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Pacemaker automatic promotion of synchronous replica",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The cause of the incident was a hardware failure on our primary database node, combined with unusual circumstances that prevented our database cluster automation from promoting one of the replica database nodes to act as the new primary.",
+      "location": "summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "power off broken primary to let cluster promote a new primary",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We believe that with only the synchronous and asynchronous nodes online, the cluster software will promote a new primary. It quickly becomes clear that this is not the case.",
+      "location": "timeline 15:17",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "clear Pacemaker error counts (crm resource cleanup)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Doing so has no effect. The cluster will not promote the synchronous replica.",
+      "location": "timeline 15:18",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "edit recovery.conf on synchronous replica under maintenance mode to promote it",
+      "outcome": "failed",
+      "duration": "about an hour (with other approaches)",
+      "held": null,
+      "quote": "Every time, it brings the replica back with its original recovery.conf, and we are left with no primary.",
+      "location": "timeline, between 15:18 and 16:18",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual promotion of synchronous replica with cluster in maintenance mode; reconfigure apps to connect to its real IP",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "16:46: Our manually promoted primary Postgres node is working, and the configuration changes are being rolled out to our applications.",
+      "location": "timeline 16:18-16:59",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fix Pacemaker colocation rule (INF preference between Backup VIP and replica) and migrate to a new Pacemaker-managed cluster",
+      "quote": "Fortunately, everything went as planned on the night, and we migrated to our new database cluster without a hitch.",
+      "location": "Moving to a new database cluster"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "synchronous replication (replica holds every acknowledged write)",
+      "worked_when_needed": "yes",
+      "quote": "That node already had a good copy of those writes, as it was doing streaming synchronous replication from the primary at the time of the failure.",
+      "location": "A red herring: the invalid WAL file",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "automatic failover by Pacemaker",
+      "worked_when_needed": "no",
+      "quote": "This failure to promote a new primary database node extended an outage that would normally last 1 or 2 minutes to one that lasted almost 2 hours.",
+      "location": "summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1 hour and 50 minutes",
+      "quote": "On the afternoon of 10 October 2017, we experienced an outage of our API and Dashboard, lasting 1 hour and 50 minutes."
+    },
+    "data_or_work_lost": {
+      "value": "requests during the outage failed; no evidence of data corruption found",
+      "quote": "After running every test we could think of, we found no evidence of data corruption."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "This failure to promote a new primary database node extended an outage that would normally last 1 or 2 minutes to one that lasted almost 2 hours.",
+  "notes": "'We spend the next hour trying a variety of approaches' - only the named attempts coded. Post-recovery bootstrap of a third replica and a manual VIP restored redundancy, not service; not coded as rungs or remediations. Requests made during the outage failed ('Any requests made during that time failed, and returned an error.'). held for manual promotion is unknown (no statement either way)."
+}

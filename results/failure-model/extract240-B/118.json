@@ -1,0 +1,58 @@
+{
+  "idx": 118,
+  "is_report": true,
+  "incident": "A MySQL table rename deadlocked GitHub read replicas and degraded multiple services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Promote healthy internal replicas into production",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "During the incident mitigation, in an effort to increase capacity, we promoted all available internal replicas that were in a healthy state into the production path; however, the shift was not sufficient for full recovery.",
+      "location": "November 27 20:40 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Allow automated crash recovery with production traffic active",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "We also observed that read replicas serving production traffic would temporarily recover from their crash-recovery state only to crash again due to load.",
+      "location": "November 27 20:40 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove traffic from broken replicas until table rename completes, then return them to production",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Based on this crash-recovery loop, we chose to prioritize data integrity over site availability by proactively removing production traffic from broken replicas until they were able to successfully process the table rename. Once the replicas recovered, we were able to move them back into production and restore enough capacity to return to normal operations.",
+      "location": "November 27 20:40 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Internal read replicas as spare production capacity",
+      "worked_when_needed": "no",
+      "quote": "we promoted all available internal replicas that were in a healthy state into the production path; however, the shift was not sufficient for full recovery.",
+      "location": "November 27 20:40 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "2 hours and 50 minutes",
+      "quote": "November 27 20:40 UTC (lasting 2 hours and 50 minutes)"
+    },
+    "data_or_work_lost": {
+      "value": "no data corruption",
+      "quote": "Throughout the incident, write operations remained healthy and we have verified there was no data corruption."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We also observed that read replicas serving production traffic would temporarily recover from their crash-recovery state only to crash again due to load.",
+  "notes": ""
+}

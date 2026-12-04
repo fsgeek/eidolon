@@ -1,0 +1,49 @@
+{
+  "idx": 184,
+  "is_report": true,
+  "incident": "A configuration change triggered cascading failures in Google’s internal blob storage service.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Stop the configuration-change job",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "SREs were alerted to the service disruption at 18:56 PDT and immediately stopped the job that was making configuration changes.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce incoming blob traffic manually",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In order to recover from the cascading failure, SREs manually reduced traffic levels to the blob service to allow tasks to start up without crashing due to high load.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Service caching and redundancy",
+      "worked_when_needed": "yes",
+      "quote": "the user impact was greatly reduced by caching and redundancy built into those services.",
+      "location": "Detailed Description of Impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "4 hours and 10 minutes for internal blob service",
+      "quote": "On Tuesday 12 March 2019, Google's internal blob storage service experienced a service disruption for a duration of 4 hours and 10 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report gives the backend disruption as 4 hours 10 minutes and the last Cloud Storage user-facing status gives later all-project resolution."
+}

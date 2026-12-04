@@ -1,0 +1,47 @@
+{
+  "idx": 181,
+  "is_report": true,
+  "incident": "An inadvertently applied WAF rule prevented access to CircleCI’s UI and blocked new builds.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Remove the blocking WAF rule",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "01:41 : The problematic WAF rule was reverted from both affected CloudFront distributions. 01:49 : Our monitoring confirmed that error rates decreased across all affected services as traffic was properly routed again. 01:55 : Full service restoration was confirmed across the board at this time. 02:59 : The incident was officially closed after a period of monitoring confirmed stable operation.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Terraform drift detection",
+      "worked_when_needed": "yes",
+      "quote": "Drift detection identified the exact configuration change that caused the issue despite the confusion and led directly to the resolution of the incident.",
+      "location": "Root Cause Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "IAM controls over WAF configuration",
+      "worked_when_needed": "no",
+      "quote": "a misconfiguration in IAM controls that allowed a specific role to make changes without using our infrastructure-as-code tooling.",
+      "location": "Root Cause Analysis",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Full restoration confirmed at 01:55 UTC; traffic recovered at 01:49 UTC after impact began at 00:16 UTC",
+      "quote": "00:16 : A WAF rule was inadvertently introduced that began blocking legitimate traffic to CircleCI services. 00:26 - 00:52 : Our monitoring systems detected degraded performance across multiple services. This occurred just as our teams were concluding another unrelated incident , which initially caused some confusion about whether the issues might be connected. Customers began reporting inability to access the CircleCI UI or initiate new builds, and our teams pivoted to investigate these new symptoms. The team noted a drop in GitHub webhooks and widespread connectivity issues between our frontend and backend services, spending time to ensure these weren’t aftereffects of the previous incident. 00:52 : We established we were looking at a completely separate incident and launched our incident process with a new incident, and a dedicated response team was assembled to investigate the service disruption. 01:15: Initial investigation revealed broad connectivity issues between the frontend and our backing APIs, including CORS (Cross-Origin Resource Sharing) errors. The team explored multiple potential causes, including recent deployments and infrastructure changes, but the cause remained unclear. 01:35 : Our automated Terraform drift detection identified a difference in configuration between our defined and current WAF settings. This discovery revealed that a WAF rule had been changed outside of our standard Terraform deployment process, and was blocking legitimate traffic to api.circleci.com and circleci.com CloudFront distributions. 01:41 : The problematic WAF rule was reverted from both affected CloudFront distributions. 01:49 : Our monitoring confirmed that error rates decreased across all affected services as traffic was properly routed again. 01:55 : Full service restoration was confirmed across the board at this time."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

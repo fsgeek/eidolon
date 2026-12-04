@@ -1,0 +1,32 @@
+{
+  "idx": 169,
+  "is_report": true,
+  "incident": "Google Meet Livestream (Oct 25-26, 2021): backend message delivery mechanism hit a configuration threshold under a workload surge, degrading playback for up to 15% of viewers.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reconfigure resources for processing delivery of data and system messages",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Google engineers mitigated the impact by reconfiguring the resources required for processing the affected delivery of data and system messages for higher quality of livestream playbacks.",
+      "location": "Incident report",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "4 hours total degraded quality (3 hours on 25 Oct, 1 hour on 26 Oct)",
+      "quote": "Quality was degraded for a total duration of 4 hours (3 hours on 25 October and 1 hour on 26 October)."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Held unknown: degradation occurred on two separate days (3h and 1h), suggesting recurrence, but the report does not say the mitigation failed or was repeated. 'Increased resource allocation ... in the short term' listed among prevention items; not recorded separately as remediation (could be the same action as the rung). Snapshot also contains a mini-IR for a different Oct 27-28 Meet livestream incident (config change root cause) with no rungs stated."
+}

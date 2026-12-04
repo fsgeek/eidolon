@@ -1,0 +1,83 @@
+{
+ "idx": 152,
+ "is_report": true,
+ "incident": "Accidental deletion of an Azure AD security group caused SCIM de-provisioning of all synced users from the trivago GitHub organization (2021-09-07)",
+ "recovery_attempts": [
+  {
+   "mechanism": "restore the deleted Azure AD security group",
+   "outcome": "unavailable",
+   "duration": null,
+   "held": null,
+   "quote": "A quick Google search revealed that Azure Active Directory security groups could not be restored.",
+   "location": "Resolution and Recovery / Restoring the Azure Active Directory security group",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "create a new Azure AD security group and assign it to the GitHub Enterprise Application",
+   "outcome": "worked",
+   "duration": "16:23 detection to 16:33 recreation",
+   "held": "unknown",
+   "quote": "A new Azure Active Directory security group was created and assigned to the GitHub Enterprise Application in Azure Active Directory.",
+   "location": "Restoring the Azure Active Directory security group",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "log in via directly-assigned SCIM bot account to re-promote organization administrators",
+   "outcome": "worked",
+   "duration": "16:52 to 17:01",
+   "held": "unknown",
+   "quote": "By logging in via this bot account, the previous GitHub organization administrators could be promoted to organization administrators again.",
+   "location": "Restoring GitHub organization administrative access",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "re-add deprovisioned users (found via Exchange message trace and provisioning logs) to the new group and restart SCIM provisioning to re-send invites",
+   "outcome": "partial",
+   "duration": "17:15 first batch, 17:32 all remaining users",
+   "held": "unknown",
+   "quote": "Some GitHub invite emails were not sent, and some invitation links did not work (Invite not found), resulting in manual work on our side and removing, re-adding, and re-provisioning via SCIM to re-trigger the invitation for those (5-10 out of 430 cases).",
+   "location": "What did not go well",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "GitHub automated restoration of previous team and repository permissions on re-joining",
+   "outcome": "partial",
+   "duration": null,
+   "held": null,
+   "quote": "Assigning members that rejoined the organization to the teams that they were part of before leaving didn’t work in all cases. Some manual assignments had to be done.",
+   "location": "What did not go well",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "remediations": [],
+ "safeguards": [
+  {
+   "protection": "SCIM bot account assigned directly to the Enterprise Application with owner role (not via the deleted group)",
+   "worked_when_needed": "yes",
+   "quote": "The GitHub user account we use for syncing users between Azure Active Directory and GitHub was still part of the organization, had the owner role, and we could log in and restore organization administrative access for previous GitHub admins.",
+   "location": "Where we got lucky",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "protection": "Azure Enterprise App de-provisioning log",
+   "worked_when_needed": "yes",
+   "quote": "The Azure Enterprise App de-provisioning log is accurate and can be trusted.",
+   "location": "What went well",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "recovery_outcome": {
+  "time_to_correct_service": {
+   "value": "1h 19min (at least; users had to accept invites)",
+   "quote": "The incident lasted 1h 19min."
+  },
+  "data_or_work_lost": {
+   "value": "public visibility of org membership not restored automatically; some team assignments required manual work",
+   "quote": "public visibility of a user account being part of the organization"
+  }
+ },
+ "ladder_class": "ladder",
+ "unusable_rung": "yes",
+ "unusable_rung_quote": "A quick Google search revealed that Azure Active Directory security groups could not be restored.",
+ "notes": "Expected rung (restoring the deleted AAD group) was unavailable; recovery proceeded by recreating the group. Corrective Actions (backups of group membership, access review, automation) are preventive/planned, recorded neither as rungs nor remediations. Assigning admins directly to the Enterprise App was done during recovery but framed as preventive; not coded as a rung. Restoration of users coded partial because 5-10 of 430 invites failed and needed manual re-triggering; time-to-correct 1h19min is the stated incident duration though users still had to accept invites."
+}

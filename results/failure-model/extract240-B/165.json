@@ -1,0 +1,212 @@
+{
+  "idx": 165,
+  "is_report": true,
+  "incident": "Redundant cooling failed in a London Google Cloud data center, disrupting zone europe-west2-a and several regional services on July 19–20, 2022.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Route traffic away from the affected zone",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we inadvertently modified traffic routing for internal services to avoid all three zones in the europe-west2 region, rather than just the impacted europe-west2-a zone. We corrected this on 19 July 2022 at 12:35 US/Pacific. Our regional storage services, including GCS and BigQuery, replicate customer data across multiple zones. Due to the regional traffic routing change, they were unable to access any replica for a number of storage objects. This prevented customers from reading these objects until the traffic routing was corrected",
+      "location": "Regional Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Correct the routing change to restore replica access",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This prevented customers from reading these objects until the traffic routing was corrected, at which point access was immediately restored.",
+      "location": "Regional Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce thermal load and shut down affected servers for cooling repair",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Google engineers powered down the data center that hosted a portion of the impacted zone europe-west2-a on Tuesday, 19 July 2022 at 10:05 US/Pacific while the cooling system was repaired. The cooling system was repaired at 14:13 US/Pacific.",
+      "location": "Cooling System Impact Duration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Repair cooling and restart zonal cloud services",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Google engineers began service restoration once the cooling system was repaired on Tuesday, 19 July 2022 at 14:13 US/Pacific. Cloud services were restored to operation by Wednesday, 20 July 2022 at 04:28 US/Pacific.",
+      "location": "Cloud Service Restoration Duration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Sequence services on restart to recover Compute Engine VMs",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "To ensure a safe restoration, the team carefully sequenced the startup of the services powering Compute Engine. This process completed and the majority of VMs came back online starting at 20:18 US/Pacific.",
+      "location": "Google Compute Engine",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually reconcile the state of remaining VMs",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "A small number of VMs (approximately 0.6% of the europe-west2-a zone) encountered conflicts in our control plane state, requiring a manual reconciliation process. We completed this reconciliation for the “long tail” of all VMs on Thursday, 21 July 2022 at 02:32 US/Pacific.",
+      "location": "Google Compute Engine",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically recover Persistent Disk volumes",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Approximately 96% of Persistent Disk volumes recovered automatically by 20:30 US/Pacific, but the remainder required additional work to recover, which completed on Wednesday, 20 July 2022 03:10 US/Pacific.",
+      "location": "Persistent Disk",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually recover remaining Persistent Disk volumes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "the remainder required additional work to recover, which completed on Wednesday, 20 July 2022 03:10 US/Pacific.",
+      "location": "Persistent Disk",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Switch Regional Persistent Disk to unreplicated mode automatically",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Most of the Regional Persistent Disk volumes successfully detected the fault in zone europe-west2-a and switched to unreplicated mode, but about 8% of Regional Persistent Disk volumes in the europe-west2 region were unable to correctly detect the fault",
+      "location": "Persistent Disk",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Force affected Regional Persistent Disk volumes into unreplicated mode",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "about 8% of Regional Persistent Disk volumes in the europe-west2 region were unable to correctly detect the fault until the Persistent Disk team forced them into unreplicated mode, which completed around 11:50 US/Pacific.",
+      "location": "Persistent Disk",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail Cloud SQL high-availability instances over to another zone",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "31% of regional (HA) instances whose primaries were located in europe-west2-a experienced extended downtime because they were unable to successfully fail over to another zone.",
+      "location": "Cloud SQL",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shift BigQuery load to other data centers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "BigQuery was able to mitigate some of this capacity loss by shifting load to other data centers. However, BigQuery datasets which happened to be hosted solely in that data center were unavailable during the power down.",
+      "location": "Google BigQuery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shift Cloud Tasks load to other zones",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Cloud Task was eventually able to mitigate all of the capacity loss by shifting load to other zones.",
+      "location": "Google Cloud Tasks",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shift Cloud Scheduler load to other zones",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Cloud Scheduler was eventually able to mitigate all of the capacity loss by shifting load to other zones.",
+      "location": "Google Cloud Scheduler",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically recover impacted Filestore instances",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "6.4% of impacted instances did not recover automatically",
+      "location": "Cloud Filestore",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually recover affected Filestore instances",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "6.4% of impacted instances did not recover automatically and had to be recovered manually, which completed on Wednesday, 20 July 18:32 US/Pacific.",
+      "location": "Cloud Filestore",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore Looker file systems",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "the Looker team restored file systems for impacted customers, and all Looker instances were back online on Wednesday, July 20, 2022 at 05:57 US/Pacific.",
+      "location": "Looker",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Redundant data center cooling",
+      "worked_when_needed": "no",
+      "quote": "a simultaneous failure of multiple, redundant cooling systems combined with the extraordinarily high outside temperatures.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cloud SQL cross-zone automatic failover",
+      "worked_when_needed": "no",
+      "quote": "31% of regional (HA) instances whose primaries were located in europe-west2-a experienced extended downtime because they were unable to successfully fail over to another zone.",
+      "location": "Cloud SQL",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cloud Storage zone-diverse placement and replication",
+      "worked_when_needed": "no",
+      "quote": "In a small number of cases GCS had replicated regional data residing in two offline clusters, and subsequently some customers were unable to access and read some of their existing regional scoped data when the regional clusters were taken offline.",
+      "location": "Google Cloud Storage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Multiple Active Directory domain controllers",
+      "worked_when_needed": "yes",
+      "quote": "the impacted customers had one less domain controller (DC) serving incoming traffic. However, the domains continued to operate with reduced redundancy.",
+      "location": "Managed Service for Microsoft Active Directory",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Periodic Active Directory backups",
+      "worked_when_needed": "no",
+      "quote": "periodic backups (12h frequency) were not performed for the impacted domains during the incident window.",
+      "location": "Managed Service for Microsoft Active Directory",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1 day, 14 hours, 47 minutes",
+      "quote": "Duration: 1 day, 14 hours, 47 minutes"
+    },
+    "data_or_work_lost": {
+      "value": "Affected Memorystore caches flushed",
+      "quote": "all affected instances experienced a cache flush."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "31% of regional (HA) instances whose primaries were located in europe-west2-a experienced extended downtime because they were unable to successfully fail over to another zone.",
+  "notes": "The final summary identifies 21:20 PDT as incident close; some GCE and Dataproc control-plane cleanup has later timestamps. Repeated status updates name suggested customer workarounds without confirmed outcomes."
+}

@@ -1,0 +1,40 @@
+{
+  "idx": 90,
+  "is_report": true,
+  "incident": "Leap second made a smoothed RTT value negative in Cloudflare RRDNS, causing panics and failed CNAME-backed DNS resolutions (2017-01-01).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Deploy patch preventing negative values in upstream server selection (canary node, canary DC, then most-impacted DCs first, then worldwide), plus restart of RRDNS servers",
+      "outcome": "worked",
+      "duration": "most affected machines patched in 90 minutes; worldwide by 06:45 UTC",
+      "held": "unknown",
+      "quote": "This problem was quickly identified. The most affected machines were patched in 90 minutes and the fix was rolled out worldwide by 0645 UTC.",
+      "location": "opening summary; Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Go recover() catching RRDNS panics",
+      "worked_when_needed": "unknown",
+      "quote": "This panic was caught using the recover feature of the Go language. The net effect was that some DNS resolutions to some Cloudflare managed web properties failed.",
+      "location": "opening paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 6h45m (00:00 to 06:45 UTC); most affected machines patched in 90 minutes",
+      "quote": "2017-01-01 06:45 UTC Impact ends"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Fix was deployed during the incident (before impact ended), so coded as a rung not a remediation. Restart is described separately ('Restarting all the RRDNS servers then fixed any recurrence of the problem.') but read as part of applying the same fix; a second coder could split it into two rungs, making this a ladder. Go recover safeguard caught the panic but resolutions still failed, so worked_when_needed coded unknown. Redundant resolvers per DC exist but report does not say whether they helped."
+}

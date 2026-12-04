@@ -1,0 +1,155 @@
+{
+  "idx": 233,
+  "is_report": true,
+  "incident": "A storm-related power failure disrupted one US-East availability zone and affected regional AWS control planes.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically switch the affected facility to generator power",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In the other, the generators started successfully, but each generator independently failed to provide stable voltage as they were brought into service. As a result, the generators did not pick up the load",
+      "location": "Power failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bridge the power interruption with UPS units",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "all servers continued to operate normally on Uninterruptable Power Supply (“UPS”) power. As onsite personnel worked to stabilize the primary and backup power generators, the UPS systems were depleting and servers began losing power at 8:04pm PDT.",
+      "location": "Power failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually transfer back to utility power after first interruption",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Shortly thereafter, utility power was restored and our datacenter personnel transferred the datacenter back to utility power. The utility power in the Region failed a second time at 7:57pm PDT.",
+      "location": "Power failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually stabilize backup generation and restart the UPS",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "In addition, these generators operated flawlessly, once brought online Friday night, for just over 30 hours until utility power was restored to this datacenter.",
+      "location": "Power failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Power up and reboot EC2 hosts",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "These instances were offline until power was restored and systems restarted. EC2 instances operating in other Availability Zones within the US East-1 Region continued to function as they did prior to the event. Internet connectivity into the Region was unaffected. The vast majority of these instances came back online between 11:15pm PDT and just after midnight.",
+      "location": "EC2 and EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Return EBS volumes with potentially inconsistent writes in a paused state for customer verification",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Rather than return those volumes in a potentially inconsistent state, once the EBS servers are back up and available, EBS brings customer volumes back online in an impaired state where all I/O on the volume is paused. Customers can then verify the volume is consistent and resume using it. Though the time to recover these EBS volumes has been reduced dramatically over the last 6 months, the number of volumes requiring processing was large enough that it still took several hours to complete the backlog. By 2:45am PDT, 90% of outstanding volumes had been turned over to customers.",
+      "location": "EC2 and EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over EC2 and EBS control plane to a new primary datastore",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The duration of the recovery time for the EC2 and EBS control planes was the result of our inability to rapidly fail over to a new primary datastore.",
+      "location": "EC2 and EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shift load-balancer traffic away from affected zone",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "While direct impact was limited to those ELBs which had failed in the power-affected datacenter and hadn’t yet had their traffic shifted, the ELB service’s inability to quickly process new requests delayed recovery for many customers who were replacing lost EC2 capacity by launching new instances in other Availability Zones. For multi-Availability Zone ELBs, if a client attempted to connect to an ELB in a healthy Availability Zone, it succeeded. If a client attempted to connect to an ELB in the impacted Availability Zone and didn’t retry using one of the alternate IP addresses returned, it would fail to connect until the backlogged traffic shift occurred and it issued a new DNS query.",
+      "location": "Elastic Load Balancing",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart recoverable single-AZ RDS instances after power returns",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "There was no way to recover these instances until servers were powered up, booted, and brought online. By 10pm PDT, a large number of the affected Single-AZ RDS instances had been brought online. There were many remaining instances which required EBS to recover storage volumes.",
+      "location": "Relational Database Service (RDS)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically promote standby database instances",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At the point of power loss, most Multi-AZ instances almost instantly promoted their standby in a healthy AZ to “primary” as expected. However, a small number of Multi-AZ RDS instances did not complete failover, due to a software bug.",
+      "location": "Relational Database Service (RDS)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually complete blocked RDS failovers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "This triggered a failsafe which required manual intervention to complete the failover. In most cases, the manual work could be completed without EBS recovery taking place. The majority of remaining Multi-AZ failovers were completed by 11:00pm PDT. The remaining Multi-AZ instances were processed when EBS volume recovery completed for their storage volumes.",
+      "location": "Relational Database Service (RDS)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Hand-manage control-plane failover",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We are addressing the sources of blockage which forced manual assessment and required hand-managed failover for the control plane",
+      "location": "EC2 and EBS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Apply backups to restore single-AZ databases after volume recovery",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Once volumes were recovered, customers could apply backups and restore their Single-AZ RDS instances.",
+      "location": "Relational Database Service (RDS)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Isolation between availability zones",
+      "worked_when_needed": "yes",
+      "quote": "This kind of impact was limited to the affected Availability Zone. Other Availability Zones in the US East-1 Region continued functioning normally.",
+      "location": "Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Multi-AZ load balancer endpoints",
+      "worked_when_needed": "yes",
+      "quote": "For multi-Availability Zone ELBs, if a client attempted to connect to an ELB in a healthy Availability Zone, it succeeded.",
+      "location": "Elastic Load Balancing",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In the other, the generators started successfully, but each generator independently failed to provide stable voltage as they were brought into service. As a result, the generators did not pick up the load",
+  "notes": "The report gives separate power, compute, volume and database restoration milestones, with no single full-service endpoint."
+}

@@ -1,0 +1,54 @@
+{
+  "idx": 65,
+  "is_report": true,
+  "incident": "A device used by an Okta support contractor was compromised and screenshots were later published.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reset and suspend the support engineer account and terminate its sessions",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "January 21, 2022, at 00:28 - The Okta Service Desk terminated the user’s Okta sessions and suspended the account until the root cause of suspicious activity could be identified and remediated.",
+      "location": "Timeline (times in UTC)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "MFA challenge for a new sign-in",
+      "worked_when_needed": "yes",
+      "quote": "January 20, 2022, 23:18 - Okta Security received an alert that a new factor was added to a Sitel employee’s Okta account from a new location. The target did not accept an MFA challenge, preventing access to the Okta account.",
+      "location": "Timeline (times in UTC)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Restricted support engineer privileges",
+      "worked_when_needed": "yes",
+      "quote": "Because of the access that the support engineers had, the information and the actions were constrained. While it is not a necessary step for customers, we fully expect they may want to complete their own analysis. For transparency, these customers will receive a report that shows the actions performed on their Okta tenant by Sitel during that period of time. We think this is the best way to let customers assess the situation for themselves.",
+      "location": "Because of the access that the support engineers had",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Audit logging for tenant access",
+      "worked_when_needed": "yes",
+      "quote": "In trying to scope the blast radius for this incident, our team assumed the worst-case scenario and examined all of the access performed by all Sitel employees to the SuperUser application for the five-day period in question. Over the past 24 hours we have analyzed more than 125,000 log entries to ascertain what actions were performed by Sitel during the relevant period. We have determined that the maximum potential impact is 366 (approximately 2.5% of) customers whose Okta tenant was accessed by Sitel.",
+      "location": "In trying to scope the blast radius",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The five-day window describes attacker access to the Sitel environment. The post does not provide a service restoration time or state what ended the attacker’s device access."
+}

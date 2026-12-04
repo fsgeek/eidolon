@@ -1,0 +1,40 @@
+{
+  "idx": 228,
+  "is_report": true,
+  "incident": "LaunchDarkly frontend bug (2021-09-30) crashed the flag-targeting rule attribute selector in environments with private attributes.",
+  "recovery_attempts": [
+    {
+      "mechanism": "revert the frontend change",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we became aware of the issue we were able to revert the change and restore full functionality.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "automated tests covering the component",
+      "worked_when_needed": "no",
+      "quote": "Our tests did not cover the case of private attributes for this component, which is why the bug was not caught earlier in our development cycle.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Status updates: identified 14:00 PDT, 'A fix has been implemented' 14:18, resolved 14:30 on Sep 30, 2021; no explicit duration stated, so time_to_correct_service left null. The status-page 'fix' is presumably the revert. New unit/integration tests are preventive."
+}

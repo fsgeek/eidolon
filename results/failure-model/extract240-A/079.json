@@ -1,0 +1,96 @@
+{
+  "idx": 79,
+  "is_report": true,
+  "incident": "Twilio billing, July 18 2013: network loss made all Redis slaves full-resync and overload the master; a mistaken restart loaded wrong config, dropped balances and left master read-only, causing repeated credit-card charges and suspensions.",
+  "recovery_attempts": [
+    {
+      "mechanism": "restart redis-master process",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "As a result of that failed recovery, redis-master dropped all balance data.",
+      "location": "Root cause section (By 2:39 AM PDT...)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore account balances from independent double-bookkeeping relational datastore",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Following the shutdown of the billing system, this independent record was used to restore the account balances lost in the failed recovery of the redis-master. Once these balances were properly restored, the billing system was turned on at 11:58 AM PDT.",
+      "location": "Root cause section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "turn billing system back on",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Observing further anomalous behavior, the billing system was shut back down and engineering work focused on restoring service and refunding customers accounts.",
+      "location": "Root cause section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reactivate suspended accounts",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "6:24 AM PDT / 13:24 UTC: Service restored to all suspended accounts.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restoring billing service and refunding customer accounts, rolled out slowly",
+      "outcome": "worked",
+      "duration": "refunds began 2:57 PM PDT and continued ~24 hours",
+      "held": "unknown",
+      "quote": "That work completed the following day and the billing service was restored slowly across the customer base, reaching full restoration at 9:15 AM PDT.",
+      "location": "Root cause section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "replaced the original redis cluster and corrected the incorrect redis-master configuration",
+      "quote": "In the process of resolving the incident, we replaced the original redis cluster that triggered the incident. The incorrect configuration for redis-master was identified and corrected.",
+      "location": "Remediation section"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "independent double-bookkeeping of balance data in a separate relational datastore",
+      "worked_when_needed": "yes",
+      "quote": "The billing system maintains independent double-bookkeeping for all balance data in a separate relational datastore.",
+      "location": "Root cause section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Redis binary snapshot persistence (bypassed by incorrect config)",
+      "worked_when_needed": "no",
+      "quote": "This caused redis-master to read an incorrect configuration file, which in turn caused Redis to attempt to recover from a non-existent AOF file, instead of the binary snapshot.",
+      "location": "Root cause section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "billing system monitoring",
+      "worked_when_needed": "yes",
+      "quote": "At 3:28 AM PDT, the billing system monitoring reported the anomalous activity.",
+      "location": "Root cause section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "full restoration of billing at 9:15 AM PDT the following day",
+      "quote": "That work completed the following day and the billing service was restored slowly across the customer base, reaching full restoration at 9:15 AM PDT."
+    },
+    "data_or_work_lost": {
+      "value": "all in-flight Redis balance data dropped (restored from double-bookkeeping); erroneous charges refunded",
+      "quote": "As a result of that failed recovery, redis-master dropped all balance data."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "This caused redis-master to read an incorrect configuration file, which in turn caused Redis to attempt to recover from a non-existent AOF file, instead of the binary snapshot.",
+  "notes": "Restart was a misdiagnosis ('was misdiagnosed as requiring a restart to recover'); it failed and destroyed data. Balance restore from double-bookkeeping 'properly restored' but service then recurred (12:36 PM recurrence, billing shut down again), so held=no; the recurrence's cause is not explained. Suspended-account reactivation coded held=no because recurrence required reactivating again ('Suspended accounts were immediately reactivated'). Billing shutdown at 4:10 AM is containment, omitted. Cluster replacement happened 'in the process of resolving', so could be a rung; placed in remediations as cause removal, outcome not stated. Timeline says 1.1% then 0.3% of customers; summary says 1.4%."
+}

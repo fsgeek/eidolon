@@ -1,0 +1,83 @@
+{
+  "idx": 72,
+  "is_report": true,
+  "incident": "A surge in internal DNS requests overwhelmed Datadog service discovery and degraded multiple US services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Change service configurations dynamically or shed load",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "With service discovery and dynamic configuration down, a lot of the tools we have to mitigate failures became unavailable. We could no longer quickly alter the configuration, nor shed load to another part of the infrastructure.",
+      "location": "Internal response and recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bring additional capacity online",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Bringing more capacity online across the board had virtually no effect until service discovery was fixed.",
+      "location": "Internal response and recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Add nodes to the service-discovery cluster",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Adding more capacity to the service discovery cluster proved ineffective, as distributed consensus-based systems require a quorum of nodes to agree on the state of the world. In this case each node of the service discovery cluster was already too loaded to properly admit extra ones and spread the load.",
+      "location": "Internal response and recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Temporarily replace dynamic discovery and configuration with static files",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "This sudden onslaught caused the service discovery cluster to lose its quorum and fail to reliably register and deregister services, and fail to quickly answer DNS requests coming from other parts of our infrastructure. After local DNS caches expired on all nodes, we faced a “thundering herd” on the service discovery cluster, amplifying the issue until its breaking point. The net result was that most of our services could neither reliably find their dependencies nor load their runtime configuration at startup time, thus causing repeated errors until: Their dependencies were statically available via a local file, Their runtime configuration parameters were statically available via a local file, or They could reliably depend on the service discovery cluster again.",
+      "location": "A thundering herd",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Isolate the service-discovery cluster and control client readmission",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By its position in the dependency tree, the web tier only returned to normal when enough services came back online. The web tier is built to handle transient errors downstream; there will always be a fraction of a percent of requests that fail during normal operations. These transient errors can be made invisible by automatically retrying the call, or made visible with an error message back to the browser if it’s informative. But with the majority of the downstream requests failing it did not materially improve until service discovery was stabilized. At that point it went back to normal as quickly as it degraded, as shown in the slopes of the graphs above, suddenly going from 60-80% error rate down to almost 0. Internal response and recovery A few minutes after the intake cluster started to show intermittent failures and roughly 20 minutes before we publicly declared an incident, teams triggered an internal one. It brought together on-call engineers for each of the affected services into a virtual war room and an incident commander to coordinate the overall response. With service discovery and dynamic configuration down, a lot of the tools we have to mitigate failures became unavailable. We could no longer quickly alter the configuration, nor shed load to another part of the infrastructure. Bringing more capacity online across the board had virtually no effect until service discovery was fixed. Adding more capacity to the service discovery cluster proved ineffective, as distributed consensus-based systems require a quorum of nodes to agree on the state of the world. In this case each node of the service discovery cluster was already too loaded to properly admit extra ones and spread the load. While the service discovery team was working to stabilize the cluster by cutting it off from all its clients and controlling re-admission, all other teams temporarily eliminated the dependency on service discovery and dynamic configuration. This turned out to be an iterative process for which we did not have ready-made, break-the-glass automation. The web tier was affected for a number of hours for the reasons mentioned above. Other backend services were restored before that point because they are by design isolated from the web tier.",
+      "location": "The impact on the web tier and Internal response and recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Web-tier retries for transient downstream errors",
+      "worked_when_needed": "no",
+      "quote": "By its position in the dependency tree, the web tier only returned to normal when enough services came back online. The web tier is built to handle transient errors downstream; there will always be a fraction of a percent of requests that fail during normal operations. These transient errors can be made invisible by automatically retrying the call, or made visible with an error message back to the browser if it’s informative. But with the majority of the downstream requests failing it did not materially improve until service discovery was stabilized. At that point it went back to normal as quickly as it degraded, as shown in the slopes of the graphs above, suddenly going from 60-80% error rate down to almost 0.",
+      "location": "The impact on the web tier",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Backend isolation from web tier",
+      "worked_when_needed": "yes",
+      "quote": "Other backend services were restored before that point because they are by design isolated from the web tier.",
+      "location": "Internal response and recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "APM fully recovered at 03:00 UTC",
+      "quote": "Between September 24, 2020, 14:27 UTC and September 25 00:40 UTC, the US region of Datadog (reachable via https://app.datadoghq.com) experienced a degradation of service that affected: The web tier and its API endpoints (fully recovered at 20:18 UTC) Logs (fully recovered at 20:22 UTC) Network performance monitoring (fully recovered at 21:40 UTC) Alerts (fully recovered at 01:00 UTC) Infrastructure monitoring (fully recovered at 01:25 UTC) APM (fully recovered at 03:00 UTC)"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "With service discovery and dynamic configuration down, a lot of the tools we have to mitigate failures became unavailable. We could no longer quickly alter the configuration, nor shed load to another part of the infrastructure.",
+  "notes": "The stated overall degradation window (ending 00:40 UTC) excludes some later component recovery times. The report says incoming data continued to be ingested and processed, but does not explicitly rule out any loss."
+}

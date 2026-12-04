@@ -1,0 +1,63 @@
+{
+  "idx": 70,
+  "is_report": true,
+  "incident": "Cloudflare 1.1.1.1 (Oct 4, 2023): resolvers kept a stale root zone after failing to parse the new ZONEMD record; when its DNSSEC signatures expired, resolvers returned SERVFAIL.",
+  "recovery_attempts": [
+    {
+      "mechanism": "override rule tagging requests to disable static_zone responses",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Unfortunately, the rec_disable_static tag is not included in the queries being forwarded to other nodes, which caused the static_zone app to continue replying with stale information until we eventually disabled the app entirely.",
+      "location": "Why the initial attempt at disabling static_zone didn’t work",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "stop 1.1.1.1 from preloading the root zone file entirely (disable static_zone)",
+      "outcome": "worked",
+      "duration": "about 2 minutes to effect (10:30 to 10:32)",
+      "held": null,
+      "quote": "10:30: Stopped 1.1.1.1 from preloading the root zone file entirely.10:32: Responses returned to normal.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "serve stale (RFC 8767) from resolver cache",
+      "worked_when_needed": "yes",
+      "quote": "This prevented a total outage",
+      "location": "paragraph on rolling reboots and serve stale",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "fallback to querying root servers directly when the root zone cannot be loaded",
+      "worked_when_needed": "unknown",
+      "quote": "Some of the servers hosting Cloudflare's resolver infrastructure failed over to querying the DNS root servers directly on a request-by-request basis when they did not receive the new root zone.",
+      "location": "Background section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "monitoring/alerting on a stale root zone file",
+      "worked_when_needed": "no",
+      "quote": "It should not have been the case that serving a stale root zone file went unnoticed for as long as it did.",
+      "location": "Remediation and follow-up steps, Visibility",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about four hours (07:00 to 11:00 UTC); responses normal at 10:32",
+      "quote": "Cloudflare experienced DNS resolution problems starting at 07:00 UTC and ending at 11:00 UTC."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, the rec_disable_static tag is not included in the queries being forwarded to other nodes, which caused the static_zone app to continue replying with stale information until we eventually disabled the app entirely.",
+  "notes": "Clear two-rung ladder: override rule (failed, forwarded queries lost the tag) then disabling the app entirely (worked). held=unknown; the incident was closed at 11:02 but the report does not say whether service stayed restored. Root-server fallback is coded unknown: it fired only on some servers. The monitoring gap is recorded as a safeguard that did not exist ('went unnoticed'). The listed improvements are all future preventive work, not remediations."
+}

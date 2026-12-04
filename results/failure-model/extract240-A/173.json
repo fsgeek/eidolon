@@ -1,0 +1,78 @@
+{
+  "idx": 173,
+  "is_report": true,
+  "incident": "Atlassian maintenance script given site IDs instead of app IDs deleted 883 cloud sites (775 customers); restoration took up to 14 days (April 2022).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restoration 1: manual-then-automated restore of deleted sites onto newly created sites from backups (re-mapping identifiers)",
+      "outcome": "partial",
+      "duration": "approximately 48 hours per batch",
+      "held": null,
+      "quote": "Once optimized, the Restoration 1 approach took approximately 48 hours to restore a batch of sites, and was used for the recovery of 53% of impacted users across 112 sites",
+      "location": "Workstream 2: Early recovery and the Restoration 1 approach",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restoration 2: re-creation (un-deletion) of site records reusing old identifiers, parallelized and automated",
+      "outcome": "worked",
+      "duration": "approximately 12 hours per site",
+      "held": "unknown",
+      "quote": "The accelerated Restoration 2 approach took approximately 12 hours to restore a site and was used for the recovery of approximately 47% of impacted users across 771 sites between April 14th and 17th.",
+      "location": "Workstream 3: Accelerated recovery and the Restoration 2 approach",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Point-in-time restore of databases for early-restored customers (manual retrieval of backup snapshots)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "For 57 customers restored early on in our incident response, a lack of consistent policies and manual retrieval of database backup snapshots resulted in some Confluence and Insight databases being restored to a point more than five minutes prior to site deletion.",
+      "location": "Minimal data loss following the restoration of deleted sites",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "recovered remaining data for the 57 customers restored to an earlier point and helping them apply it",
+      "quote": "We have since recovered the remainder of the data, contacted the customers affected by this, and are helping them apply changes to further restore their data.",
+      "location": "Minimal data loss following the restoration of deleted sites"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "immutable point-in-time database backups (30-day retention)",
+      "worked_when_needed": "yes",
+      "quote": "We met our Recovery Point Objective (RPO) of one hour during this incident.",
+      "location": "Minimal data loss following the restoration of deleted sites / In summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "disaster recovery program RTO for multi-site, multi-product restoration",
+      "worked_when_needed": "no",
+      "quote": "During this incident, we missed our RTO but met our RPO.",
+      "location": "Disaster Recovery program",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "multi-AZ synchronous standby replicas with automated failover",
+      "worked_when_needed": "not-needed",
+      "quote": "To provide high availability, we provision and maintain a synchronous standby replica in multiple AWS Availability Zones (AZ).",
+      "location": "Learning 2",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "up to 14 days for a subset of customers (all sites restored by April 18th)",
+      "quote": "The outage spanned up to 14 days for a subset of these customers, with the first set of customers being restored on April 8th and all customer sites progressively restored by April 18th."
+    },
+    "data_or_work_lost": {
+      "value": "no more than five minutes of data per customer",
+      "quote": "Although this was a major incident, no customer lost more than five minutes of data."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At the time of the incident, we did not have the ability to select a large set of customer sites and restore all of their inter-connected products from backups to a previous point in time.",
+  "notes": "Restoration 1 coded partial: it worked for the 112 sites it was used on but was too slow for all ('would have taken us three weeks to restore all customers') and was superseded by Restoration 2; an adjudicator could code it worked. The 57-customer early restore to a too-early point is coded partial as a rung; the later recovery of the remainder is listed as remediation (it occurred after site service returned). Unusable rung: backup restore existed but no multi-site runbook/automation ('The site-level deletion did not have runbooks that could be quickly automated for the scale of this event'); RTO missed. AZ failover safeguard 'not-needed' is inferred (the incident was deletion, not infrastructure failure). Blocking bulk site deletes and soft-delete policy are preventive, not recorded. Held unknown for Restoration 2."
+}

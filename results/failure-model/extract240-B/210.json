@@ -1,0 +1,94 @@
+{
+  "idx": 210,
+  "is_report": true,
+  "incident": "An accidental server reboot disrupted Allegro’s asynchronous task processing and produced a large task backlog.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Relaunch daemons and wait for automatic subsystem restart",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "After re-launching daemons, the system did not start automatically, due to loss of settings.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually resume processing of queued tasks",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 9:20 AM, we managed to start processing queued tasks. However, we could not retrieve any new tasks from a database.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use the task-daemon control panel",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "For reasons unknown, the panel with statistics and settings of daemons retrieving tasks was unavailable.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Increase task processing efficiency",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We started with increasing the efficiency of task processing. As a result, we were able to establish new efficiency limits of the system, which are now about twice as high.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cancel the planned release and subscribed-offer alerts",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In order to prevent further delay and decrease the number of tasks to be processed, we decided to cancel the release scheduled on 23rd October as well as subscribed offer alerts that were supposed to be sent on the night of 23rd October.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove overdue and unprocessable queued tasks",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Besides, we wanted to reduce the number of tasks waiting to be retrieved. We decided to remove those that could not be processed, i.e. cart purchases and overdue subscription.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reset the task counter to the first current task",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "When we noticed it, we set the task counter to the first task submitted on 23rd October 2014. As a result, the queue displayed only most recent tasks waiting to be processed. Moreover, this modification also fixed the administration panel of task retrieving daemons.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Monitoring of task mechanism",
+      "worked_when_needed": "no",
+      "quote": "Because the mechanism was poorly monitored, we had no idea about the problem until 8:40 AM.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "From 23 October 4:19 AM until the delay ended on 24 October about 7:00 PM",
+      "quote": "On 23rd October, at 4:19 AM a wrong server was restarted by mistake. In fact, it was the wrong “half” of a blade server running in the active datacentre and hosting important components of the task processing system: Gearman server, Redis servers and daemons retrieving tasks from a database and adding them to a queue. After re-launching daemons, the system did not start automatically, due to loss of settings. How did we respond? Because the mechanism was poorly monitored, we had no idea about the problem until 8:40 AM. At 9:20 AM, we managed to start processing queued tasks. However, we could not retrieve any new tasks from a database. For reasons unknown, the panel with statistics and settings of daemons retrieving tasks was unavailable. At 10:04 AM, task retrieving was working, but we found another problem – several million tasks waiting to be processed, which would take roughly 84 hours. Naturally, when the oldest tasks are transferred first, such a situation is unacceptable. As a result, one of offered features, i.e. the cart with numerous offers had no chance to work at all. The Site Reliability Engineering Team was working on minimising the damage and solving problems. We started with increasing the efficiency of task processing. As a result, we were able to establish new efficiency limits of the system, which are now about twice as high. In order to prevent further delay and decrease the number of tasks to be processed, we decided to cancel the release scheduled on 23rd October as well as subscribed offer alerts that were supposed to be sent on the night of 23rd October. Besides, we wanted to reduce the number of tasks waiting to be retrieved. We decided to remove those that could not be processed, i.e. cart purchases and overdue subscription. The third thing we needed to do, was finding the cause of this enormous number of tasks. For reasons which we still do not understand, after rebooting, daemons started to retrieve tasks dated 11th September 2014. When we noticed it, we set the task counter to the first task submitted on 23rd October 2014. As a result, the queue displayed only most recent tasks waiting to be processed. Moreover, this modification also fixed the administration panel of task retrieving daemons. The processing delay ended on 24th October about 7:00 PM."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "After re-launching daemons, the system did not start automatically, due to loss of settings.",
+  "notes": ""
+}

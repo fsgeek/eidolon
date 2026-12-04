@@ -1,0 +1,49 @@
+{
+  "idx": 119,
+  "is_report": true,
+  "incident": "Amazon S3 outage 20 July 2008: single-bit corruption in gossip-protocol state messages caused servers to spend their time gossiping and fail, so S3 in all datacenters stopped serving most requests",
+  "recovery_attempts": [
+    {
+      "mechanism": "reduced system load in several stages",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We reduced system load in several stages, but it had no impact on restoring system health.",
+      "location": "Amazon S3 Availability Event: July 20, 2008",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "shut down all server-to-server communication and request processing, cleared system state, then restored communication and reactivated request processing (EU and US)",
+      "outcome": "worked",
+      "duration": "decision 10:32am; shutdown complete 11:05am; EU normal 3:10pm; US normal 4:58pm PDT",
+      "held": "unknown",
+      "quote": "At 4:02pm PDT, Amazon S3's US location began successfully completing customer requests, and request rates and error rates had returned to normal by 4:58pm PDT.",
+      "location": "Amazon S3 Availability Event: July 20, 2008",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "checksum-based corruption detection for internal system state messages",
+      "worked_when_needed": "no",
+      "quote": "However, we didn't have the same protection in place to detect whether this particular internal state information had been corrupted.",
+      "location": "Amazon S3 Availability Event: July 20, 2008",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "8:40am to 4:58pm PDT (about 8h18m); EU normal by 3:10pm PDT",
+      "quote": "At 4:02pm PDT, Amazon S3's US location began successfully completing customer requests, and request rates and error rates had returned to normal by 4:58pm PDT."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We reduced system load in several stages, but it had no impact on restoring system health.",
+  "notes": "The checksum safeguard did not exist for this state (MD5 covered customer objects only). It is coded worked_when_needed=no and is not counted as a rung. Post-incident actions (a)-(d) are preventive (faster state restore, gossip change, monitoring, checksums), so they are not remediations. Data loss is not discussed."
+}

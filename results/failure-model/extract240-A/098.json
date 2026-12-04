@@ -1,0 +1,49 @@
+{
+  "idx": 98,
+  "is_report": true,
+  "incident": "Platform.sh EU region down 4 hours after gateways were restarted during maintenance while orchestration software (failing on a Kazoo/ZooKeeper bug) was not up (18 Aug 2016).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Patch Kazoo client with a semaphore limiting pipe writes, deployed to production",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "the random connection drops were gone. Now, we got consistent",
+      "location": "body, 'After we deployed this fix to our production servers, at 23:15 UTC'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Increase ZooKeeper max buffer size and restart",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We increased ZooKeeper max buffer size, restarted, and everything came back, at 23:30 UTC.",
+      "location": "body, before 'Wrapping up'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Gateways keeping application list in memory",
+      "worked_when_needed": "yes",
+      "quote": "the existing websites were fine, given that the",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "4 hours (19:30 to 23:30 UTC)",
+      "quote": "we had a downtime of 4 hours on our EU region in August, 18th, 2016."
+    },
+    "data_or_work_lost": {
+      "value": "none stated (no data integrity issue)",
+      "quote": "no issue regarding data integrity"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Kazoo fix removed the random drops but consistent connection drops followed, so coded partial. The gateway restart was the trigger, not a rung. The in-memory list safeguard protected sites until the restart erased it; coded yes for the pre-restart period, arguable. unusable_rung no: no mechanism described as unavailable; every rung did what it targeted. Automated checks, node-size monitoring and upstream PR are preventive, excluded. Some quotes span hard line breaks in the source (stripped text has newlines)."
+}

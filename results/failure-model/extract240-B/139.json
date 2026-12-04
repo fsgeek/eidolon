@@ -1,0 +1,76 @@
+{
+  "idx": 139,
+  "is_report": true,
+  "incident": "StackEgg traffic saturated load balancers and disrupted Stack Overflow on March 31, 2015.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Raise the HAProxy session cap and reduce game HTTP requests",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Upon identifying the bottleneck, we raised the concurrent sessions limit to relieve immediate pressure and began working to reduce the number of HTTP requests from StackEgg. Raising our limit on the frontend was a simple HAProxy change via Puppet. Reducing StackEgg requests had 2 pieces: Eliminating the initial AJAX request by embedding the needed data directly in the page Reducing the occurrences we called for fresh data and increase dependence on websockets to feed game data. These simultaneous adjustments greatly reduced load on the load balancers but still kept us around 60,000 sessions at times of peak traffic. However, this was enough to address the issue on 2015-03-31 (UTC).",
+      "location": "Upon identifying the bottleneck",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restrict StackEgg to employees",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "13:44:30 Flipping StackEgg into Employee overloads the web tier",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Turn StackEgg off in the database",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "13:46:13 StackEgg is turned fully off manually in database 13:47:00 Pingdom reports Stack Overflow online",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Hard-disable the old JavaScript route and route game data separately before re-enabling",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "14:30:25 Old JavaScript route is hard-killed in HAProxy 14:38:54 StackEgg data route shifted to differentiate traffic 14:50:32 StackEgg rollout to Stack Overflow begins 14:56:29 StackEgg re-enabled on all sites 15:02:39 All systems green - high but stable request load",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Lower HTTP keep-alive from 15s to 5s",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "The decision was made to temporarily lower HTTP Keep-Alive for the duration of StackEgg from 15s to 5s. This lowers the initial concurrent session load we began with as well as StackEgg - possibly with consequences of reduced performance (which we will be measuring and testing). This dropped our sessions from about 59,500 down to ~19,000 where we remain stable.",
+      "location": "April 1 follow-on",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "HAProxy frontend session cap",
+      "worked_when_needed": "no",
+      "quote": "we cap our concurrent sessions at 40,000 in HAProxy on the frontend affected by the issue. Once we reached the 40,000 session capacity on the frontend, subsequent sessions are queued and waiting to finish their TCP connect.",
+      "location": "Three main factors",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "6 minute public outage on Stack Overflow",
+      "quote": "This resulted in a 6 minute public outage on Stack Overflow."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "13:44:30 Flipping StackEgg into Employee overloads the web tier",
+  "notes": "Six minutes describes the public Stack Overflow outage. A follow-on intervention lowered sessions the next day."
+}

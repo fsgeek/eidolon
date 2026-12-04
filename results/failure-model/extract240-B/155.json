@@ -1,0 +1,40 @@
+{
+  "idx": 155,
+  "is_report": true,
+  "incident": "A denial-of-service attack and network quarantine caused Basecamp service disruption on March 24, 2014.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Filter traffic through a single provider and work with that provider to remove bogus traffic",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our mitigation strategy included filtering through a single provider and working with them to remove bogus traffic.",
+      "location": "Basecamp network attack postmortem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Off-site status site",
+      "worked_when_needed": "no",
+      "quote": "Although we were successful at posting information to our status site (which is hosted off site), the site received more traffic than ever in the past, and it too had availability problems.",
+      "location": "Regarding the communication",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Access restored everywhere at 11:08 Central; 45 minutes completely unavailable",
+      "quote": "During that window, Basecamp and the other services were completely unavailable for 45 minutes, and intermittently up and down or slow for the rest. In addition to the attack itself, Basecamp got put in network quarantine by other providers, so it wasn’t until 11:08 that access was restored for everyone, everywhere."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report says filtering was used and separately gives the restoration time. It does not attribute full recovery to filtering or specify how quarantine was lifted."
+}

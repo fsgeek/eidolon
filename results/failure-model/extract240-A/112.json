@@ -1,0 +1,56 @@
+{
+  "idx": 112,
+  "is_report": true,
+  "incident": "Honeycomb ingest outage on September 8, 2022: Shepherd ingest hosts entered a metastable OOM/crash loop driven by lock contention in their in-memory schema cache, cascading into the Refinery cluster; ingest was interrupted for over eight and a half hours",
+  "recovery_attempts": [
+    {"mechanism": "wait for the 'shark fin' pattern to self-resolve as in prior experience", "outcome": "failed",
+     "duration": "expected within 15 minutes", "held": null,
+     "quote": "Prior experience had us expecting it to self-resolve within 15 minutes, but this time it was a persistent, metastable failure loop.",
+     "location": "On September 8th, we started running into something we called the “shark fin” pattern", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "more aggressive sampling to stabilize the Refinery cluster", "outcome": "worked",
+     "duration": null, "held": "no",
+     "quote": "We decided to do more aggressive sampling in an attempt to stabilize the Refinery cluster by keeping less data. This seemed to work, but sampling aggressively was impacting our ability to observe the system. Not long after, OOM errors recurred in both Shepherd and Refinery.",
+     "location": "incident narrative", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "scale Shepherd up vertically to reduce their number (known recipe)", "outcome": "failed",
+     "duration": null, "held": null,
+     "quote": "We tried to scale Shepherd up vertically to reduce their number, a known recipe. Nothing worked.",
+     "location": "incident narrative", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "pin builds to prevent deployments from re-triggering the issue", "outcome": "failed",
+     "duration": null, "held": null,
+     "quote": "Despite having pinned versions, a deployment went through and the shark fin pattern resumed. While build artifacts get pinned through a manifest, service definitions are exempt from that mechanism.",
+     "location": "incident narrative", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "forced scale-down of Shepherds to disrupt the pattern", "outcome": "failed",
+     "duration": null, "held": null,
+     "quote": "We then forced a scale-down of Shepherds to disrupt the pattern, but the autoscaler decided we had too few Shepherds—crashlooping demands a lot of CPU—and instead added more of them. We let go of this approach since we didn’t trust in it.",
+     "location": "incident narrative", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "emergency production code fix: pre-fill the schema cache before Shepherd hosts accept traffic (and reduce cache hot-path contention)", "outcome": "partial",
+     "duration": "after a couple hours", "held": "yes",
+     "quote": "Once the fix for the cache pre-fill was applied—after a couple hours—it instantly improved the situation: ingest, connection pools, Shepherds, and Kafka were all better. Only Refinery remained broken.",
+     "location": "incident narrative", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "add more hosts to the Refinery pool (with builds pinned)", "outcome": "worked",
+     "duration": null, "held": "unknown",
+     "quote": "We pinned builds to maintain ingest stability and fixed Refinery by adding more hosts to its pool to sustain the heavier load from Shepherd.",
+     "location": "incident narrative", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [
+    {"action": "post-incident cleanup, reverting most temporary fixes while keeping the cache pre-fill",
+     "quote": "We are confident the fix worked and is effective because it’s been through a lot, and we reverted most of the other temporary fixes.",
+     "location": "closing discussion"}
+  ],
+  "safeguards": [
+    {"protection": "known workarounds for cache problems (scale database up vertically, scale Shepherds up vertically)", "worked_when_needed": "no",
+     "quote": "We encountered these issues again recently, and our usual fixes were ineffective.",
+     "location": "background", "epistemic_status": "reported_by_operator"},
+    {"protection": "build pinning via manifest", "worked_when_needed": "no",
+     "quote": "While build artifacts get pinned through a manifest, service definitions are exempt from that mechanism. Tweaks we made to Shepherds’ charts rolled out, and threw us back into the incident.",
+     "location": "incident narrative", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "over eight and a half hours of interruption, not all consecutive", "quote": "This outage took out a serious portion of our ingest data for over eight hours and a half, not all consecutive, and involved about 10 engineers."},
+    "data_or_work_lost": {"value": "a serious portion of ingest data for over eight and a half hours", "quote": "This outage took out a serious portion of our ingest data for over eight hours and a half, not all consecutive"}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We tried to scale Shepherd up vertically to reduce their number, a known recipe. Nothing worked.",
+  "notes": "Judgement calls: waiting for self-resolution coded as a failed rung because it was the expected mitigation from prior experience. Aggressive sampling 'seemed to work' then OOMs recurred: coded worked/held=no (hedged 'seemed'; could be partial). A spontaneous stabilization ('everything magically stabilized') occurred with no known cause and is not a rung. Cache pre-fill coded partial (Refinery still broken) with held=yes based on 'We are confident the fix worked and is effective because it’s been through a lot'. Cache pre-fill is a code fix applied during the incident to restore service, so it is a rung rather than a remediation. 'Took out a serious portion of our ingest data' read as data loss, though it could mean unavailability only."
+}

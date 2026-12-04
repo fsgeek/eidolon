@@ -1,0 +1,40 @@
+{
+  "idx": 37,
+  "is_report": true,
+  "incident": "A split ZooKeeper and Kafka control plane disrupted GitHub background jobs and dependent services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Migrate traffic and workers to the secondary job system",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "While the ZooKeeper hosts were in this state, a single Kafka broker in the cluster that powers our internal background job system connected to the newly-formed second ZooKeeper cluster and elected itself as the Kafka controller. At this point, there were two distinct Kafka clusters that were serving conflicting cluster state information to clients. This incorrect state caused write failures for approximately 10% of the requests to our background job service, resulting in a backup of jobs as we migrated traffic and worker capacity to our secondary job processing system. No background jobs were lost during this incident. While we experienced significant queue backups for some systems, the retry behavior in our clients and the presence of redundant queueing systems mitigated such issues.",
+      "location": "October 9 21:30 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Client retry behavior and redundant queues",
+      "worked_when_needed": "yes",
+      "quote": "No background jobs were lost during this incident. While we experienced significant queue backups for some systems, the retry behavior in our clients and the presence of redundant queueing systems mitigated such issues.",
+      "location": "October 9 21:30 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "two hours and 32 minutes",
+      "quote": "October 9 21:30 UTC (lasting for two hours and 32 minutes)"
+    },
+    "data_or_work_lost": {
+      "value": "No background jobs were lost",
+      "quote": "No background jobs were lost during this incident."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The report describes the traffic and worker migration and credits the redundant queues and retries collectively for mitigation."
+}

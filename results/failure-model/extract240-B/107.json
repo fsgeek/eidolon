@@ -1,0 +1,65 @@
+{
+  "idx": 107,
+  "is_report": true,
+  "incident": "Google Compute Engine Standard Persistent Disks in europe-west1-b returned I/O errors after a power interruption.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically restore power using auxiliary systems",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Although automatic auxiliary systems restored power quickly",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually recover storage systems and persistent disk data",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "From the start of the incident, the number of affected disks progressively declined as Google engineers carried out data recovery operations. By Monday 17 August, only a very small number of disks remained affected, totalling less than 0.000001% of the space of allocated persistent disks in europe-west1-b. In these cases, full recovery is not possible.",
+      "location": "Detailed Description of Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recreate new persistent disks from existing snapshots",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Neither restoring Persistent Disks from snapshots nor creating new Persistent Disks have been affected. If your PD is one of those 0.05% currently affected, you may restore it from a snapshot and continue using it at full availability.",
+      "location": "August 16 status update",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Battery-backed stable storage",
+      "worked_when_needed": "no",
+      "quote": "the storage systems are designed with battery backup, some recently written data was located on storage systems which were more susceptible to power failure from extended or repeated battery drain. In almost all cases the data was successfully committed to stable storage, although manual intervention was required in order to restore the systems to their normal serving state. However, in a very few cases, recent writes were unrecoverable, leading to permanent data loss on the Persistent Disk.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Existing disk snapshots",
+      "worked_when_needed": "yes",
+      "quote": "SSD Persistent Disks, disk snapshots, and Local SSDs were not affected by the incident. In particular, it was possible at all times to recreate new Persistent Disks from existing snapshots.",
+      "location": "Detailed Description of Impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Permanent data loss for less than 0.000001% of PD space in europe-west1-b",
+      "quote": "In a very small fraction of cases (less than 0.000001% of PD space in europe-west1-b), there was permanent data loss."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In these cases, full recovery is not possible.",
+  "notes": "The dashboard closure is August 16, while the final report describes affected disks through August 17 and says some were permanently unrecoverable. Existing snapshots were available as a workaround, with no count of customer restores."
+}

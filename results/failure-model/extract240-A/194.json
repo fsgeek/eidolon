@@ -1,0 +1,96 @@
+{
+  "idx": 194,
+  "is_report": true,
+  "incident": "AWS ELB service event in US-East (24-25 Dec 2012): a maintenance process inadvertently deleted production ELB state data, leaving modified load balancers misconfigured.",
+  "recovery_attempts": [
+    {
+      "mechanism": "disable ELB control-plane workflows (scaling/descaling) to stop further impact",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 5:02 PM PST, the team disabled several of the ELB control plane workflows (including the scaling and descaling workflows) to prevent additional running load balancers from being affected by the missing ELB state data.",
+      "location": "service event summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual recovery of affected running load balancers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The team was able to manually recover some of the affected running load balancers on Monday night",
+      "location": "service event summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "initial method to restore ELB state data to point-in-time snapshot",
+      "outcome": "failed",
+      "duration": "several hours",
+      "held": null,
+      "quote": "Unfortunately, the initial method used by the team to restore the ELB state data consumed several hours and failed to provide a usable snapshot of the data.",
+      "location": "service event summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "alternate recovery process restoring snapshot from just before deletion",
+      "outcome": "worked",
+      "duration": "completed 2:45 AM PST Dec 25",
+      "held": "unknown",
+      "quote": "At 2:45 AM PST on December 25th, the team successfully restored a snapshot of the ELB state data to a time just before the data was deleted.",
+      "location": "service event summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "merge restored data with subsequent state changes",
+      "outcome": "worked",
+      "duration": "completed by 5:40 AM PST",
+      "held": "unknown",
+      "quote": "By 5:40 AM PST, this data merge had been completed and the new ELB state data had been verified.",
+      "location": "service event summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "gradual re-enabling of ELB workflows and APIs to recover remaining load balancers",
+      "outcome": "worked",
+      "duration": "through 10:30 AM PST",
+      "held": "unknown",
+      "quote": "By 10:30 AM PST, almost all affected load balancers had been restored to full operation.",
+      "location": "service event summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "access controls on production ELB state data require per-incident CM approval",
+      "quote": "We have reverted this incorrect configuration and all access to production ELB data will require a per-incident CM approval.",
+      "location": "service event summary"
+    },
+    {
+      "action": "modified data recovery process",
+      "quote": "We have also modified our data recovery process to reflect the learning we went through in this event.",
+      "location": "service event summary"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "non-permissive access control requiring per-access approval on production data",
+      "worked_when_needed": "no",
+      "quote": "This is a protection that we use across all of our services that has prevented this sort of problem in the past, but was not appropriately enabled for this ELB state data.",
+      "location": "service event summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "began 12:24 PM PST Dec 24; substantially recovered 10:30 AM PST Dec 25; announced normal 12:05 PM PST",
+      "quote": "While the service was substantially recovered at this time, the team continued to closely monitor the service before communicating broadly that it was operating normally at 12:05 PM PST."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, the initial method used by the team to restore the ELB state data consumed several hours and failed to provide a usable snapshot of the data. This delayed recovery until an alternate recovery process was found.",
+  "notes": "Classic backup-restore ladder: first restore method failed, alternate succeeded. Workflow disabling is a containment step with no stated outcome (coded unknown). 'Almost all' load balancers restored by 10:30, so final rung arguably partial; coded worked as service declared normal at 12:05. ELB state data was restored, so no permanent data loss stated (null)."
+}

@@ -1,0 +1,59 @@
+{
+  "idx": 60,
+  "is_report": true,
+  "incident": "Compromised ESLint maintainer npm account used to publish malicious eslint-scope@3.7.2 and eslint-config-eslint@5.0.2 that exfiltrated users' .npmrc tokens (July 12, 2018).",
+  "recovery_attempts": [
+    {
+      "mechanism": "unpublish malicious package versions from npm",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The malicious package versions are eslint-scope@3.7.2 and eslint-config-eslint@5.0.2, both of which have been unpublished from npm.",
+      "location": "summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "take down pastebin.com paste hosting malicious code",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The pastebin.com paste linked in these packages has also been taken down.",
+      "location": "summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "npm revokes all access tokens issued before 2018-07-12 12:30 UTC",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "npm has revoked all access tokens issued before 2018-07-12 12:30 UTC. As a result, all access tokens compromised by this attack should no longer be usable.",
+      "location": "summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "publish eslint-scope@3.7.3 with 3.7.1 code so caches pick up a clean version",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "2018-07-12 17:41 UTC: The ESLint team published eslint-scope@3.7.3 with the code from eslint-scope@3.7.1 so that caches could pick up the new version.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Security incident; 'service' = registry serving clean packages. Unpublish and takedown quotes state completed actions, coded worked. Token revocation coded unknown because the effect is hedged ('should no longer be usable'). Nothing indicates a mechanism that failed or was unavailable, but two rungs have unknown outcomes, so unusable_rung left undeterminable rather than 'no' (adjudicator may prefer 'no'). Missing 2FA is a preventive control absent, not a recovery mechanism. Number of tokens exfiltrated not stated; loss left null. Recommendations are preventive, not remediations."
+}

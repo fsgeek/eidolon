@@ -1,0 +1,58 @@
+{
+  "idx": 54,
+  "is_report": true,
+  "incident": "A Google Front End load-balancing failure disrupted several downstream Google Cloud services in Europe.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automated safety systems catch and slow propagation",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The error was caught within 4 minutes by automated safety systems, and further spread was slowed at this point.",
+      "location": "Additional details",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll out a change disabling the faulty code path",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The issue was fully mitigated approximately 1hr 44m later, when our engineering team completed a rollout to disable the vulnerable code path.",
+      "location": "Additional details",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Retry failed Cloud SQL operations",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Cloud SQL:Regions europe-west1,europe-west4 and europe-west5 (could be more). Workaround: Users should retry failed operations.",
+      "location": "02:57 PST update",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Automated rollout safety systems",
+      "worked_when_needed": "yes",
+      "quote": "The error was caught within 4 minutes by automated safety systems, and further spread was slowed at this point.",
+      "location": "Additional details",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1 hour 44 minutes",
+      "quote": "Duration: 1 hour 44 minutes"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The retrospective specifies a 02:14 end time; the resolved status update gives 03:38 for all products. Root-cause fix was scheduled at publication."
+}

@@ -1,0 +1,65 @@
+{
+  "idx": 175,
+  "is_report": true,
+  "incident": "A denial-of-service attack made GitHub largely unreachable on March 11, 2014.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Use preconfigured blocking for the initial malicious requests",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Unfortunately, we did not have a pre-configured way to block these requests and it took us a while to deploy a change to block them.",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy a block for the initial malicious requests",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "By 22:35 UTC we had blocked the malicious request and the site appeared to be operating normally. Despite the fact that things appeared to be stabilizing, we were still seeing a very high number of SSL connections on our load balancers. After some further investigation, we determined that this was an additional vector that the attack was using in an effort to exhaust our SSL processing capacity. We were able to respond quickly using our mitigation platform, but the countermeasures required significant tuning to reduce false positives which impacted legitimate customers. This resulted in approximately 25 more minutes of downtime between 23:05-23:30 UTC.",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Apply and tune mitigation platform countermeasures",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "We were able to respond quickly using our mitigation platform, but the countermeasures required significant tuning to reduce false positives which impacted legitimate customers. This resulted in approximately 25 more minutes of downtime between 23:05-23:30 UTC. By 23:34 UTC, the site was fully operational. The attack continued for quite some time even once we had successfully mitigated it, but there were no further customer impacts.",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Attack detection monitoring",
+      "worked_when_needed": "no",
+      "quote": "we did not have the monitoring we needed to detect it as quickly as we would have liked.",
+      "location": "What did we learn?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Load balancer and mitigation platform rules configured in advance",
+      "worked_when_needed": "no",
+      "quote": "We had the ability to mitigate attacks of this nature in our load balancing tier and in our DDoS mitigation platform, but they were not configured in advance.",
+      "location": "What did we learn?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Roughly 2 hours; fully operational at 23:34 UTC",
+      "quote": "GitHub was largely unreachable for roughly 2 hours"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, we did not have a pre-configured way to block these requests and it took us a while to deploy a change to block them.",
+  "notes": ""
+}

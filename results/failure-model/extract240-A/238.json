@@ -1,0 +1,71 @@
+{
+  "idx": 238,
+  "is_report": true,
+  "incident": "Routine migration triggered PGAudit extension hang holding Postgres locks; intermittent slowness then a 2-minute database outage (incident.io, April 9 2025)",
+  "recovery_attempts": [
+    {
+      "mechanism": "kill the stuck PGAudit processes (initial attempt)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we initially attempted to resolve it by killing the offending PGAudit processes, but they wouldn't respond to timeout signals, preventing the locks from being released",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "further attempts to kill the PGAudit process",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "further attempts to kill the PGAudit process also failed",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart the primary database (forcing end of stuck process, accepting hard downtime)",
+      "outcome": "worked",
+      "duration": "just under 2 minutes, between 14:25 UTC and 14:27 UTC",
+      "held": "unknown",
+      "quote": "After restoring service, we temporarily disabled and then completely removed the PGAudit extension",
+      "location": "Moving forward (restart described under What happened)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "disabled and then removed the PGAudit extension after service was restored",
+      "quote": "After restoring service, we temporarily disabled and then completely removed the PGAudit extension, to eliminate any risk of accidental reactivation until we can guarantee its safety",
+      "location": "Moving forward"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "monitoring/alerting",
+      "worked_when_needed": "yes",
+      "quote": "Our monitoring quickly alerted us to the issue",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "infrastructure designed so on-call alerts/escalations survive a database outage",
+      "worked_when_needed": "yes",
+      "quote": "Key elements of our infrastructure are designed to handle this scenario, and so, importantly, no on-call alerts or escalations were dropped during this period.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "between 14:16 and 14:27 UTC (11 minutes)",
+      "quote": "between 14:16 and 14:27 UTC, our systems experienced intermittent availability issues"
+    },
+    "data_or_work_lost": {
+      "value": "no on-call alerts or escalations dropped; other data loss not stated",
+      "quote": "no on-call alerts or escalations were dropped during this period"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "we initially attempted to resolve it by killing the offending PGAudit processes, but they wouldn't respond to timeout signals, preventing the locks from being released",
+  "notes": "Restart outcome 'worked' rests on 'After restoring service' (and incident window ending 14:27 = end of restart downtime); no sentence directly says 'the restart worked'. The two kill attempts could be counted as one rung repeated; ladder holds either way (failed kill -> worked restart). Removal of PGAudit coded as remediation (after service returned); 'enhance processes and monitoring' is preventive, omitted."
+}

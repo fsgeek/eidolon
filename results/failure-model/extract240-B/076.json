@@ -1,0 +1,90 @@
+{
+  "idx": 76,
+  "is_report": true,
+  "incident": "Sentry lost hosted service due to PostgreSQL transaction ID wraparound protection.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fail over primary to new maintenance-tuned hardware",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Immediately when we identified the XID issue we had failed the primary master over to the new hardware, which is where we’d been running the vacuums.",
+      "location": "Safeguards",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Keep serving reads from replicas",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Up until this point we were operating a read-only state. We had replicas online that we could point the application at to maintain that view of the world, but it wouldn’t allow us to accept writes.",
+      "location": "Safeguards",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Wait for ongoing automatic vacuums to finish",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Now we’re several hours in, autovacuums have finished, the queue will survive (assuming we restore writes very shortly), but Postgres still isn’t accepting writes. Did we waste all of that time allowing autovacuum to finish for it to have no effect? Did it do anything at all? Our only choice at this point was to shut down the database and restart in single user mode. Our fear being that we’ve now invested nearly 3 hours and have nothing to show for it. Accepting Loss While we couldn’t estimate how long the vacuum was going to take we were able to identify the problem. By querying Postgres’ internal statistics we identified that the autovacuums actually had finished on all of the relations except one.",
+      "location": "Safeguards / Accepting Loss",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Flush the event backlog",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As to avoid making the problem any worse, we decided to flush the entire backlog of events.",
+      "location": "Safeguards",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Truncate the unvacuumed event-to-rollup mapping table",
+      "outcome": "worked",
+      "duration": "Five minutes",
+      "held": "unknown",
+      "quote": "With our best estimations, we made the call to truncate the table. Five minutes later and the system was fully restored.",
+      "location": "Accepting Loss",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Pre-existing online read replicas",
+      "worked_when_needed": "yes",
+      "quote": "Up until this point we were operating a read-only state. We had replicas online that we could point the application at to maintain that view of the world, but it wouldn’t allow us to accept writes.",
+      "location": "Safeguards",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Replica copies available as backup",
+      "worked_when_needed": "not-needed",
+      "quote": "In this case the risk was minor. It’s used for features that aren’t critical, and if nothing else we had full backups via replicas.",
+      "location": "Accepting Loss",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Postgres transaction ID wraparound write protection",
+      "worked_when_needed": "yes",
+      "quote": "To protect you from this, Postgres will stop accepting commands when there are fewer than one million transactions left before the maximum XID value is reached. Sentry is a very write heavy application. On top of that we have some very large relational tables (both in number of rows, as well as physical size on disk). Due to these concerns we’ve gone back and forth on tuning autovacuum to avoid this very situation. Our goal is to vacuum as aggressively as possible so that this situation should never arise. Unfortunately this very situation is what caused our most recent outage. Recovering from Disaster Once Postgres kicks in its XID wraparound protection, unless you’re willing to accept data loss, your only option is to stop accepting writes and vacuum the relations. One piece of general advice is to stop the database and restart in single user mode, thus running vacuum in a more isolated and safe environment. This is where it gets a bit tricky in our situation. The database has stopped accepting writes, but we’re already neck deep in autovacuums which certainly need to finish.",
+      "location": "Wraparound / Recovering from Disaster",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "most of the US working day",
+      "quote": "On Monday, July 20th, Sentry was down for most of the US working day."
+    },
+    "data_or_work_lost": {
+      "value": "Event-to-rollup mapping table truncated",
+      "quote": "It’s a very large table which stores a mapping of events to their rollups, and we require one of these entries for every single event Sentry receives. It’s also a table that has very limited uses: to let you look up an event by its ID and as a safeguard for duplicate events. At this stage we made the decision that we were willing to risk all data in the table if it meant we could recovery immediately. In this case the risk was minor. It’s used for features that aren’t critical, and if nothing else we had full backups via replicas. With our best estimations, we made the call to truncate the table."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Eventually the autovacuums finish. Unfortunately one of them either failed or simply didn’t work correctly.",
+  "notes": "Single-user vacuum is described on a test machine after the incident. The report states a decision to flush the queue and a table truncation, while the actual permanent loss is unquantified."
+}

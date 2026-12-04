@@ -1,0 +1,81 @@
+{
+  "idx": 220,
+  "is_report": true,
+  "incident": "A Cloudflare release overwrote service-token metadata and disrupted services relying on those tokens.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back the release to stop further overwrites",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 2023-01-24 17:05 a member of the Access engineering team noticed an unrelated issue and rolled back the release which stopped any further overwrites of service token metadata.",
+      "location": "Incident Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restore WARP and Cloudflare API token values",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "At 2023-01-24 18:51 An initial solution was identified and implemented to revert the service token to its original value for the Cloudflare WARP account, impacting WARP and Zero Trust. Impact ended for WARP and Zero Trust. At 2023-01-24 18:56 The same solution was implemented on the Cloudflare API account, impacting Cache Purge, Cache Reserve, Images and R2. Impact ended for Cache Purge, Cache Reserve, Images and R2. At 2023-01-24 19:00 An update was made to the Cloudflare API account which incorrectly overwrote the Cloudflare API account. Impact restarted for Cache Purge, Cache Reserve, Images and R2.",
+      "location": "Incident Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Lock internal account changes and restore the API token again",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "All internal Cloudflare account changes were then locked until incident resolution. At 2023-01-24 19:07 the Cloudflare API was updated to include the correct service token value. Impact ended for Cache Purge, Cache Reserve, Images and R2.",
+      "location": "Incident Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore all affected accounts from database backup",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 2023-01-24 19:51 all affected accounts had their service tokens restored from a database backup. Incident Ends.",
+      "location": "Incident Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Cache Reserve fallback to customer origins",
+      "worked_when_needed": "yes",
+      "quote": "However, when Cache Reserve sees an R2 error, it falls back to the customer origin, so user traffic was still serviced during this period.",
+      "location": "Cloudflare R2 Storage and Cache Reserve",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Database NOT NULL check for client secret",
+      "worked_when_needed": "no",
+      "quote": "The service token “client secret” database did have a “not null” check however in this situation an empty text string did not trigger as a null value.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Database backup",
+      "worked_when_needed": "yes",
+      "quote": "The database team was then able to implement a solution to restore the service tokens of all impacted accounts from an older database copy. This concluded any impact from this incident.",
+      "location": "How did we fix the issue?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "121 minutes",
+      "quote": "Several Cloudflare services became unavailable for 121 minutes on January 24, 2023 due to an error releasing code that manages service tokens."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At 2023-01-24 18:51 An initial solution was identified and implemented to revert the service token to its original value for the Cloudflare WARP account, impacting WARP and Zero Trust. Impact ended for WARP and Zero Trust. At 2023-01-24 18:56 The same solution was implemented on the Cloudflare API account, impacting Cache Purge, Cache Reserve, Images and R2. Impact ended for Cache Purge, Cache Reserve, Images and R2. At 2023-01-24 19:00 An update was made to the Cloudflare API account which incorrectly overwrote the Cloudflare API account. Impact restarted for Cache Purge, Cache Reserve, Images and R2.",
+  "notes": ""
+}

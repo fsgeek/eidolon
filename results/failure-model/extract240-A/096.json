@@ -1,0 +1,110 @@
+{
+  "idx": 96,
+  "is_report": true,
+  "incident": "CircleCI build-queue database became fully unresponsive after a surge of GitHub hooks, stalling all builds for an extended period.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Salvage the queue and process all queued builds",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Initially, we had tried to salvage the queue and to process all the builds in it.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Purge the queue",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "the complexity of the state in queued builds meant we couldn't just drop data, but had to rewrite parts of our unresponsive database.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Throttle incoming hooks at the load balancer",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "A quick attempt at this proved ill-advised: when we reduced capacity to throttle the hooks naturally they significantly outnumbered our customer traffic, making it impossible for our customers to reach us and effectively shutting down our site.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use parts of the new lower-load build scheduling infrastructure",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "But the database was too backed up for that to make a difference.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "DB stepdown and promotion of a secondary",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Unfortunately, this didn't work - the new primary was quickly overwhelmed by activity.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Kill builder machines, disable auto re-enqueue, fix worst slow queries and disable code via live Clojure REPL patching",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After some significant effort, we were able to get the DB to a state where we could operate on it.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scripts to drain the usage queue and run queue",
+      "outcome": "worked",
+      "duration": "over an hour for usage queue, an additional 30 minutes for run queue",
+      "held": "unknown",
+      "quote": "From here on we had control over our DB and the queue, and were able to run builds again.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Switch over to new, bigger DB hardware",
+      "outcome": "worked",
+      "duration": "sync would take many hours",
+      "held": "unknown",
+      "quote": "The switch to the new DB hardware is complete. Builds are running again",
+      "location": "status updates",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Secondary database for failover",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, this didn't work - the new primary was quickly overwhelmed by activity.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Clojure live-patching tooling across production machines",
+      "worked_when_needed": "yes",
+      "quote": "Here, this allowed us to disable queries, fix bugs and otherwise swap out and disable undesirable code when needed.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "queued builds cancelled",
+      "quote": "We’ve canceled all queued jobs."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, this didn't work - the new primary was quickly overwhelmed by activity.",
+  "notes": "Outage duration not stated. Salvage attempt outcome only implied (queue locked up) so coded unknown. Stepdown also made things worse (failed builds re-enqueued). The kill-builders/live-patching rung bundles several actions under one stated outcome. New-hardware switchover happened while incident still open (status updates), so coded as rung, not remediation. Post-incident cleanup and architecture changes excluded as preventive."
+}

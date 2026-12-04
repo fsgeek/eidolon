@@ -1,0 +1,103 @@
+{
+  "idx": 151,
+  "is_report": true,
+  "incident": "Cloudflare July 2 2019: a WAF Managed Rules regex with catastrophic backtracking, pushed globally, exhausted CPU on HTTP/HTTPS serving cores worldwide, causing 502s for 27 minutes.",
+  "recovery_attempts": [
+    {
+      "mechanism": "authenticate to the internal control panel via Cloudflare Access to issue the kill",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "We use our own products and with our Access service down we couldn’t authenticate to our internal control panel (and once we were back we’d discover that some members of the team had lost access because of a security feature that disables their credentials if they don’t use the internal control panel frequently).",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "bypass mechanism to reach internal services",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "To get to them, we had to use a bypass mechanism that wasn’t frequently used (another thing to drill on after the event).",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "WAF rule rollback plan from the change request",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "The rollback plan required running the complete WAF build twice taking too long.",
+      "location": "list of converging vulnerabilities",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "global terminate of the WAF component worldwide",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Eventually, a team member executed the global WAF termination at 14:07 and by 14:09 traffic levels and CPU were back to expected levels worldwide.",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "re-enable WAF globally after negative/positive tests of the rollback in a single city",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 14:52 we were 100% satisfied that we understood the cause and had a fix in place and the WAF was re-enabled globally.",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "manually inspected all 3,868 WAF Managed Rules for excessive backtracking",
+      "quote": "Manually inspecting all 3,868 rules in the WAF Managed Rules to find and correct any other instances of possible excessive backtracking. (Inspection complete)",
+      "location": "What we are doing (list)"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "regex CPU-protection in the WAF",
+      "worked_when_needed": "no",
+      "quote": "A protection that would have helped prevent excessive CPU use by a regular expression was removed by mistake during a refactoring of the WAF weeks prior",
+      "location": "list of converging vulnerabilities",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "CI test suite for WAF rules",
+      "worked_when_needed": "no",
+      "quote": "What it didn’t do was test for runaway CPU utilization by the WAF",
+      "location": "deployment process",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "synthetic end-to-end tests and paging",
+      "worked_when_needed": "yes",
+      "quote": "Three minutes later the first PagerDuty page went out indicating a fault with the WAF.",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "SRE credentials for internal systems",
+      "worked_when_needed": "no",
+      "quote": "SREs had lost access to some systems because their credentials had been timed out for security reasons.",
+      "location": "list of converging vulnerabilities",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "27 minutes (traffic and CPU back to expected levels by 14:09; WAF re-enabled 14:52)",
+      "quote": "the real story of how the Cloudflare service went down for 27 minutes is much more complex than “a regular expression went bad”"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We use our own products and with our Access service down we couldn’t authenticate to our internal control panel (and once we were back we’d discover that some members of the team had lost access because of a security feature that disables their credentials if they don’t use the internal control panel frequently).",
+  "notes": "Rollback plan coded unavailable: the report says it took too long and global terminate was used instead; arguably 'failed' or not attempted. Access/control-panel path coded as an unavailable rung (it was the route to execute global terminate); could alternatively be a safeguard. Bypass mechanism outcome not stated ('Eventually' the terminate was executed). Switch to re2/Rust regex and staged rollouts are preventive, not coded."
+}

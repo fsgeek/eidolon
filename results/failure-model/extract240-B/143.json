@@ -1,0 +1,108 @@
+{
+  "idx": 143,
+  "is_report": true,
+  "incident": "Loss of utility power and a generator transfer failure disrupted one AWS Sydney availability zone.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Transfer to generators through redundant DRUPS line-ups",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "The rapid, unexpected loss of power from DRUPS resulted in DRUPS shutting down, meaning the generators which had started up could not be engaged and connected to the datacenter racks.",
+      "location": "Loss of Power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually re-engage power line-ups",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once our on-site technicians were able to determine it was safe to manually re-engage the power line-ups, power was restored at 11:46PM PDT.",
+      "location": "Loss of Power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically recover EC2 instances and volumes after power returned",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "As power was restored to the affected infrastructure, our automated systems began to bring customers’ EC2 instances and EBS volumes back online. By 1:00 AM PDT, over 80% of the impacted customer instances and volumes were back online and operational.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually recover remaining EC2 instances",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The team worked over the next several hours to manually recover these remaining instances. Instances were recovered continually during this time, and by 8AM PDT, nearly all instances had been recovered.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore EBS volumes automatically from replicas",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In cases where both of the replicas were hosted on failed servers, we were unable to automatically restore the volume.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually recover damaged EBS storage servers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "After the initial wave of automated recovery, the EBS team focused on manually recovering as many damaged storage servers as possible. This is a slow process, which is why some volumes took much longer to return to service.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually fail away from the affected zone for EC2 launches",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "our team had to manually fail away from degraded services in the affected zone. Starting at 11:42 PM PDT, the manual failover was complete and customers were able to launch instances in the unaffected Availability Zones. When the APIs initially recovered, our systems were delayed in propagating some state changes and making them available via describe API calls. This meant that some customers could not see their newly launched resources, and some existing instances appeared as stuck in pending or shutting down",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Power redundancy and generator transfer",
+      "worked_when_needed": "no",
+      "quote": "the instances that lost power lost access to both their primary and secondary power as several of our power delivery line-ups failed to transfer load to their generators.",
+      "location": "Loss of Power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "In-zone EBS replication",
+      "worked_when_needed": "no",
+      "quote": "In cases where both of the replicas were hosted on failed servers, we were unable to automatically restore the volume.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Customer multi-AZ deployment",
+      "worked_when_needed": "yes",
+      "quote": "For this event, customers that were running their applications across multiple Availability Zones in the Region were able to maintain availability throughout the event.",
+      "location": "Remediation",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Data on a small number of storage servers",
+      "quote": "a small number of storage servers suffered failed hard drives which led to a loss of the data stored on those servers."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The rapid, unexpected loss of power from DRUPS resulted in DRUPS shutting down, meaning the generators which had started up could not be engaged and connected to the datacenter racks.",
+  "notes": "The report provides milestones for power, DNS, and near-complete instance recovery, and reports loss for some EBS volumes without a count."
+}

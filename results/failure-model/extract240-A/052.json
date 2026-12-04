@@ -1,0 +1,169 @@
+{
+  "idx": 52,
+  "is_report": true,
+  "incident": "AWS us-east-1, Oct 19-20 2025: a race condition in DynamoDB's DNS automation emptied the regional endpoint DNS record, cascading into EC2 launch failures (DWFM congestive collapse), NLB health-check failures and many dependent services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "temporary mitigations to let internal services connect to DynamoDB and repair internal tooling",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "By 1:15 AM, the temporary mitigations that were applied enabled some internal services to connect to DynamoDB and repaired key internal tooling that unblocked further recovery.",
+      "location": "DynamoDB section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual operator restoration of DynamoDB DNS records",
+      "outcome": "worked",
+      "duration": "11:48 PM to 2:25 AM PDT",
+      "held": "unknown",
+      "quote": "By 2:25 AM, all DNS information was restored, and all global tables replicas were fully caught up by 2:32 AM.",
+      "location": "DynamoDB section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "DWFM re-establishing droplet leases after DynamoDB recovery",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At this point, DWFM had entered a state of congestive collapse and was unable to make forward progress in recovering droplet leases.",
+      "location": "EC2 section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "throttle incoming work and selectively restart DWFM hosts",
+      "outcome": "worked",
+      "duration": "4:14 AM to 5:28 AM PDT",
+      "held": "unknown",
+      "quote": "Restarting the DWFM hosts cleared out the DWFM queues, reduced processing times, and allowed droplet leases to be established.",
+      "location": "EC2 section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reduce load on Network Manager to accelerate network propagation backlog",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By 10:36 AM, network configuration propagation times had returned to normal levels, and new EC2 instance launches were once again operating normally.",
+      "location": "EC2 section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "relax EC2 request throttles",
+      "outcome": "worked",
+      "duration": "11:23 AM to 1:50 PM PDT",
+      "held": "unknown",
+      "quote": "At 1:50 PM, all EC2 APIs and new EC2 instance launches were operating normally.",
+      "location": "EC2 section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disable automatic NLB health check (AZ DNS) failover",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 9:36 AM, engineers disabled automatic health check failovers for NLB, allowing all available healthy NLB nodes and backend targets to be brought back into service. This resolved the increased connection errors to affected load balancers.",
+      "location": "NLB section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore failed Lambda SQS polling subsystem",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We restored this subsystem at 4:40 AM and processed all message backlogs by 6:00 AM.",
+      "location": "Lambda section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "throttle Lambda event source mappings and async invocations to prioritize synchronous invocations",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By 11:27 AM, sufficient capacity was restored, and errors subsided.",
+      "location": "Lambda section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Redshift: restore clusters impaired by replacement workflows",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By 4:05 AM PDT October 21, AWS operators completed restoring availability for clusters impaired by replacement workflows.",
+      "location": "Redshift section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Support Center failover to another region",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "While the Support Center successfully failed over to another region as designed, a subsystem responsible for account metadata began providing responses that prevented legitimate users from accessing the AWS Support Center.",
+      "location": "Support section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "disabled DynamoDB DNS Planner and DNS Enactor automation worldwide pending race-condition fix",
+      "quote": "We have already disabled the DynamoDB DNS Planner and the DNS Enactor automation worldwide.",
+      "location": "Conclusion"
+    },
+    {
+      "action": "Support Center: additional actions to prevent recurrence",
+      "quote": "we took additional actions to prevent recurrence at 2:58 AM.",
+      "location": "Support section"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "DNS automation designed to recover from operational issues (self-repair)",
+      "worked_when_needed": "no",
+      "quote": "The root cause of this issue was a latent race condition in the DynamoDB DNS management system that resulted in an incorrect empty DNS record for the service’s regional endpoint (dynamodb.us-east-1.amazonaws.com) that the automation failed to repair.",
+      "location": "DynamoDB section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "DynamoDB global tables replicas in other Regions",
+      "worked_when_needed": "yes",
+      "quote": "Customers with DynamoDB global tables were able to successfully connect to and issue requests against their replica tables in other Regions, but experienced prolonged replication lag",
+      "location": "DynamoDB section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "NLB automatic AZ DNS failover",
+      "worked_when_needed": "no",
+      "quote": "The alternating health check results increased the load on the health check subsystem, causing it to degrade, resulting in delays in health checks and triggering automatic AZ DNS failover to occur. For multi-AZ load balancers, this resulted in capacity being taken out of service.",
+      "location": "NLB section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Support Center bypass of account-metadata subsystem on unsuccessful responses",
+      "worked_when_needed": "no",
+      "quote": "While we have designed the Support Center to bypass this system if responses were unsuccessful, in this event, this subsystem was returning invalid responses.",
+      "location": "Support section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Lambda SQS polling subsystem automatic recovery",
+      "worked_when_needed": "no",
+      "quote": "an internal subsystem responsible for polling SQS queues failed and did not recover automatically",
+      "location": "Lambda section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "event 11:48 PM PDT Oct 19 to 2:20 PM PDT Oct 20 (Redshift clusters until 4:05 AM Oct 21)",
+      "quote": "While the event started at 11:48 PM PDT on October 19 and ended at 2:20 PM PDT on October 20, there were three distinct periods of impact to customer applications."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Since this situation had no established operational recovery procedure, engineers took care in attempting to resolve the issue with DWFM without causing further issues.",
+  "notes": "Very broad multi-service report; I recorded the principal rungs, not every per-service recovery line. Unusable-rung evidence is plural: DNS automation failed to self-repair and the inconsistent state 'prevented subsequent plan updates from being applied by any DNS Enactors' (manual intervention required); DWFM had no established recovery procedure; DWFM's own lease recovery collapsed; Support Center bypass did not trigger; Lambda SQS poller did not auto-recover. 'After attempting multiple mitigation steps' (DWFM, before 4:14 AM) implies unsuccessful attempts but states no outcome; omitted. The DWFM throttle introduced 'request limit exceeded' errors, removed later (relax-throttles rung). Support Center failover worked as designed but users were still blocked by the metadata subsystem, so failover rung is worked but service was not restored by it. Automatic NLB failover was re-enabled at 2:09 PM. Data: Amazon Connect dashboard/Data Lake updates were delayed and 'all data will be backfilled by October 28' (delay, not stated loss)."
+}

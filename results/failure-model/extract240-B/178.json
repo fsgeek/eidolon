@@ -1,0 +1,46 @@
+{
+  "idx": 178,
+  "is_report": true,
+  "incident": "A Sentry backup bucket had incorrect access permissions.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Lock down affected S3 bucket",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Although we had already locked down the existing S3 buckets",
+      "location": "2016 incident narrative",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Move buckets to less guessable names and verify corrected ACLs",
+      "quote": "At 12:40 we completed moving to more secure (less guessable) bucket names and confirmed new ACLs matched the behavior we were originally expecting.",
+      "location": "2016 incident narrative"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Bucket access policies",
+      "worked_when_needed": "no",
+      "quote": "We had incorrectly specified two conflicting policies for the affected bucket, in which the morecorrect policy was not being used. One of these policies allowed any authenticated user to access the bucket",
+      "location": "2016 incident narrative",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "No database backups accessed by a third party",
+      "quote": "we finished our investigation and confirmed that no database backups had been accessed by a third party."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Bucket access was locked down before the later password actions, which addressed possible exposure."
+}

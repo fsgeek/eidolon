@@ -1,0 +1,146 @@
+{
+  "idx": 46,
+  "is_report": true,
+  "incident": "incident.io during the Oct 20 2025 AWS us-east-1 outage: third-party dependencies hosted in AWS degraded on-call notifications (SMS/phone and queue backlog), SAML login, Scribe and status pages; a hidden Docker Hub dependency broke the deployment pipeline.",
+  "recovery_attempts": [
+    {
+      "mechanism": "deploy PRs to no-op SMS/phone notifications and split notification queues",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Sadly, this was not the case. Our deployment pipeline failed",
+      "location": "Notification queue section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reconfigure container build to fetch base image from mirror.gcr.io",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "This deployment change triggered a restart of our Buildkite containers, which couldn't start: they also needed access to Docker registry images.",
+      "location": "Deployment pipeline section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disable auto-scaling and purge newer VMs so Buildkite pods use old VMs' local image cache",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "However, the daemon still made (failing) HEAD requests to Docker, even for cached images.",
+      "location": "Deployment pipeline section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "find a replacement base image from other registries (e.g. Google Artifact Registry)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Unfortunately we were unable to find an image which was verified",
+      "location": "Deployment pipeline section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore deployment pipeline after Docker Hub partial recovery and deploy the notification fixes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "Thankfully by this time, the earlier deployment fixes had been applied and so notifications had been stable for a while (albeit more expensive to process than they should be).",
+      "location": "Notification queue / escalation section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "scale up the escalation/notification Kubernetes deployment (add replicas)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Increasing our capacity to work escalations did not result in a net increase in escalation throughput (in fact, it decreased throughput)",
+      "location": "Escalation worker section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "set phone/SMS limits to 0 with internal rate-limiter 'traffic'",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Soon after, the CLI had successfully applied the limits, but only to a subset.",
+      "location": "Redirecting notifications using our internal traffic management tool",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "revert the rate-limiter usability change once the pipeline was back",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "meant we were unable to revert the change until our deployment pipeline was back up (at which point, the issue was immediately resolved)",
+      "location": "Redirecting notifications using our internal traffic management tool",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rework Scribe transcription integration to transition workloads to a different AWS region",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By 17:36 UTC, it was in place and Scribe was joining calls consistently",
+      "location": "Scribe section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "fallback to alternative authentication methods (SSO via Slack and Microsoft Teams)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Whilst we rely on a single SAML provider, we still support multiple authentication methods, so many users were still able to log in using SSO via Slack and Microsoft Teams initially.",
+      "location": "SAML authentication section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "decreased autovacuum thresholds and changed escalation acquisition logic (released late in incident)",
+      "quote": "We managed to combat acquisition cost by decreasing our autovacuum thresholds and changing our escalation acquisition logic to avoid this type of churn.",
+      "location": "Escalation worker section"
+    },
+    {
+      "action": "removed the Docker Hub dependency; deployment pipeline made self-sufficient in GCP",
+      "quote": "We've already removed this dependency and reworked our deployment pipeline to be entirely self sufficient and based within GCP.",
+      "location": "Deployment pipeline section"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "alternative notification methods (Email, Slack, APNS, Android push)",
+      "worked_when_needed": "no",
+      "quote": "unexpected dependencies impacted several of our standard incident response options (discussed below) as well as other notification methods including Email, Slack, APNS (Apple Push Notifications) and push notifications on Android - something which shouldn’t have been possible.",
+      "location": "Telecom provider / notifications section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "multi-region status-page infrastructure provider with caching",
+      "worked_when_needed": "unknown",
+      "quote": "Our provider is well known for their global infrastructure, and we take advantage of multiple regions, points of presence, and caching.",
+      "location": "Status pages section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "custom rate-limiter 'traffic' designed for when deploys and feature flags are unavailable",
+      "worked_when_needed": "no",
+      "quote": "On investigation, we found that a recent usability improvement resulted in limits only being applied to the top 10 organisations by traffic volumes.",
+      "location": "Redirecting notifications using our internal traffic management tool",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Sadly, this was not the case. Our deployment pipeline failed",
+  "notes": "Multiple sub-incidents; the main ladder is notification delivery. The fast-deploy roll-forward path (described as a cornerstone of their reliability strategy) was unavailable because the base image depended on Docker Hub (AWS); three workarounds to restore builds failed; pipeline only recovered when Docker Hub partially recovered at 09:45 UTC. The pipeline-restore rung's 'held: yes' rests on 'notifications had been stable for a while'. Autovacuum/acquisition fixes were released late in the incident after notifications had stabilized, so recorded as remediations. Scribe region-switching was built and deployed during the second provider outage window; arguably a mitigation (coded as rung). SAML fallback via Slack/Teams worked initially then degraded when Slack degraded ('Slack's platform also entered a degraded state, causing intermittent login failures'), coded partial. Status-page errors (07:54-08:19) ended with provider recovery; no operator mitigation stated. No overall time-to-correct-service stated for notifications; telecom provider outage was 07:20-09:26 UTC. Data loss not stated."
+}

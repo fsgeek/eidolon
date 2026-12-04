@@ -1,0 +1,117 @@
+{
+  "idx": 239,
+  "is_report": true,
+  "incident": "CrowdStrike Falcon Channel File 291 Rapid Response content update (July 19 2024) caused out-of-bounds read and Windows BSOD/boot loops on hosts running sensor 7.11+",
+  "recovery_attempts": [
+    {
+      "mechanism": "revert the problematic channel file (deploy good version at 05:27 UTC)",
+      "outcome": "partial",
+      "duration": "78 minutes after release (04:09-05:27 UTC)",
+      "held": "unknown",
+      "quote": "If hosts are still crashing and unable to stay online to receive the Channel File update, the remediation steps below can be used.",
+      "location": "How Do I Remediate Impacted Hosts?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reboot host to give it a chance to download reverted channel file",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Reboot the host to give it an opportunity to download the reverted channel file.",
+      "location": "How do I Remediate Individual Hosts?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual remediation of hosts with customers and partners",
+      "outcome": "worked",
+      "duration": "within hours",
+      "held": "unknown",
+      "quote": "CrowdStrike began working with customers and partners to bring systems online as quickly as possible, initially through manual remediation. These efforts enabled the systems to come back online within hours following the initial incident.",
+      "location": "Q: How did CrowdStrike engage with customers and partners to minimize impact?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "bootable recovery ISO/USB images (Bitlocker hosts may need recovery key)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Follow the instructions for Building CrowdStrike Bootable Recovery Images in this manual",
+      "location": "Option 1 – Build automated recovery ISOs with drivers",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "automated remediation techniques introduced July 22",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "On July 22, 2024, CrowdStrike introduced automated techniques to accelerate remediation.",
+      "location": "Q: How did CrowdStrike engage with customers and partners to minimize impact?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "add bad channel file to cloud known-bad list (possible automatic recovery of boot-looping hosts)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "For impacted systems with strong network connectivity, this action could also result in the automatic recovery of systems in a boot loop.",
+      "location": "File Classification Status",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "cloud VMs: detach OS disk and delete file, or roll back to snapshot before 04:09 UTC",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Roll back to a snapshot before 2024-07-19 0409 UTC",
+      "location": "Public Cloud/Virtual Environments",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fixed logic error in Content Validator",
+      "quote": "A logic error in our Content Validator (software that performs control checks on content before deployment) has also been fixed",
+      "location": "Q: Has this issue been fixed?"
+    },
+    {
+      "action": "added bounds checking in Content Interpreter, backported via sensor hotfix",
+      "quote": "Bounds checking was added on July 25, 2024, with general availability expected August 9, 2024.",
+      "location": "What We Did and What's Next"
+    },
+    {
+      "action": "validation of number of input fields for Channel 291 files",
+      "quote": "Validation for the number of input fields has been implemented to prevent this issue from happening.",
+      "location": "What We Did and What's Next"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Content Validator checks before publishing content",
+      "worked_when_needed": "no",
+      "quote": "Due to a bug in the Content Validator, one of the two Template Instances passed validation despite containing problematic content data.",
+      "location": "What Happened on July 19, 2024?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Content Interpreter graceful exception handling",
+      "worked_when_needed": "no",
+      "quote": "This unexpected exception could not be gracefully handled, resulting in a Windows operating system crash (BSOD).",
+      "location": "What Happened on July 19, 2024?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "~99% of Windows sensors online as of July 29, 2024 8:00 p.m. EDT (not full restoration)",
+      "quote": "As of July 29, 2024, at 8:00 p.m. EDT, ~99% of Windows sensors were online, compared to before the content update."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "If hosts are still crashing and unable to stay online to receive the Channel File update, the remediation steps below can be used.",
+  "notes": "Snapshot is CrowdStrike's Remediation and Guidance Hub (contains PIR, RCA exec summary, FAQ, remediation guidance) - treated as a report. Revert coded 'partial': it stopped new impact ('Systems coming online after this time... were not impacted') but crashed hosts could not stay online to receive it; that same quote is the unusable-rung evidence (normal content-update path unusable for crashed hosts). Many guidance rungs (reboot, ISO, known-bad list, snapshot rollback, automated techniques) have no stated outcome -> unknown. Validator/bounds fixes coded as remediations; they could also be read as preventive. 'Fixed 78 minutes after it was released' refers to the revert. Data loss not discussed."
+}

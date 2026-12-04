@@ -1,0 +1,82 @@
+{
+ "idx": 157,
+ "is_report": true,
+ "incident": "Slack outage on 2022-02-22: Consul agent restarts churned the memcached tier, cache misses drove scatter queries that overloaded a Vitess keyspace, causing cascading failure and client boot failures",
+ "recovery_attempts": [
+  {
+   "mechanism": "pause the Consul agent restart operation",
+   "outcome": "failed",
+   "duration": null,
+   "held": null,
+   "quote": "However, by then it didn’t make a difference: we were in a cascading failure state",
+   "location": "Cascading failure in the cache and datastore tiers",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "apply restrictive throttle to client boot requests",
+   "outcome": "partial",
+   "duration": null,
+   "held": "unknown",
+   "quote": "We applied a restrictive throttle and it worked, to some degree.",
+   "location": "Throttling load to Slack",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "increase permitted client boot operations (first, too-large increase)",
+   "outcome": "failed",
+   "duration": null,
+   "held": null,
+   "quote": "Database load increased again beyond sustainable limits and we observed the number of failed requests to Slack rising.",
+   "location": "Throttling load to Slack",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "modify GDM query to read only cache-missing data from Vitess and read from replicas as well as primaries",
+   "outcome": "worked",
+   "duration": null,
+   "held": "unknown",
+   "quote": "The caches began to refill and hit-rates increased, reducing load on the database.",
+   "location": "Cascading failure in the cache and datastore tiers",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "slowly increase client boot rate limit back to normal while maximizing database goodput",
+   "outcome": "worked",
+   "duration": null,
+   "held": "unknown",
+   "quote": "We were able to slowly increase the client boot rate limit back to normal traffic levels while maximizing database goodput, until we had fully restored service.",
+   "location": "Cascading failure in the cache and datastore tiers",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "remediations": [
+  {
+   "action": "modified the scatter query to read from a table sharded by channel",
+   "quote": "We have modified the problematic scatter query to read from a table that is sharded by channel.",
+   "location": "Learnings"
+  }
+ ],
+ "safeguards": [
+  {
+   "protection": "client retries with exponential backoff and jitter",
+   "worked_when_needed": "no",
+   "quote": "However, automated retries still contributed to the load on the system.",
+   "location": "Cascading failure in the cache and datastore tiers",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "recovery_outcome": {
+  "time_to_correct_service": {
+   "value": null,
+   "quote": null
+  },
+  "data_or_work_lost": {
+   "value": null,
+   "quote": null
+  }
+ },
+ "ladder_class": "ladder",
+ "unusable_rung": "yes",
+ "unusable_rung_quote": "However, by then it didn’t make a difference: we were in a cascading failure state",
+ "notes": "Unusable=yes is a judgement call: pausing the trigger (Consul restarts) was expected to help but made no difference, and the first boot-limit increase failed and had to be reversed. If the adjudicator reads 'unusable' as only pre-existing mechanisms, the backoff/jitter safeguard also did not prevent retry load. No incident duration or data loss stated. Consul rollout process change is preventive, not a remediation. The client-retry backoff safeguard coded 'no' because report says retries still added load; arguably it partially worked."
+}

@@ -1,0 +1,94 @@
+{
+  "idx": 154,
+  "is_report": true,
+  "incident": "GitHub reported four July 2024 incidents affecting Webhooks, Actions, Copilot, and Pages.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Repair the Webhooks authentication configuration",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "a configuration change that removed authentication from Webhooks’ background job requests, causing these requests to be rejected. Since Webhooks relies on this job infrastructure, external Webhooks delivery failed. Webhooks delivery resumed once the configuration was repaired.",
+      "location": "July 5",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy service changes to resolve the subsequent background processing crash loop",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Following the initial fix, a secondary issue from 18:21 to 21:14 UTC caused further delays in GitHub Actions runs on pull requests due to failing health probes in the background job processing service, which created a crash loop in the background job API layer, reducing capacity. This reduction of capacity added an average of 45 second delay with a maximum of 1 minute 54 second delays to job delivery. This was resolved with a service deployment.",
+      "location": "July 5",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reroute Copilot Chat traffic",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We rerouted Copilot Chat traffic between 01:00 and 02:00 UTC, reducing Copilot Chat error rates to below 6%.",
+      "location": "July 13",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Stop the partner cleanup job and restore resources",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The job was stopped in time to preserve some resources, allowing GitHub to mitigate the impact while resources were being restored.",
+      "location": "July 13",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use existing geo-replication when the central US region failed",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "This resource is configured for geo-replication, but the replication configuration prevented resiliency when one region was unavailable.",
+      "location": "July 18",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Update geo-replication configuration",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Updating the replication configuration mitigated the impact by allowing successful requests while one region was unavailable. By July 19 00:12 UTC, users saw some improvement in Actions jobs and full recovery of Pages. Standard hosted runners and self-hosted Actions workflows were healthy by 2:10 UTC and large-hosted runners fully recovered at 2:38 UTC.",
+      "location": "July 18",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reroute Copilot requests to other regions",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Copilot Chat requests were routed to other regions after 20 minutes while Copilot Completions requests took 45 minutes to reroute.",
+      "location": "July 18",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Backend geo-replication",
+      "worked_when_needed": "no",
+      "quote": "This resource is configured for geo-replication, but the replication configuration prevented resiliency when one region was unavailable.",
+      "location": "July 18",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "This resource is configured for geo-replication, but the replication configuration prevented resiliency when one region was unavailable.",
+  "notes": "This is a monthly report. The listed mitigations belong to distinct incidents or downstream phases. The July 16 event has no named in-incident mitigation."
+}

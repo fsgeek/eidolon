@@ -1,0 +1,61 @@
+{
+  "idx": 177,
+  "is_report": true,
+  "incident": "Mailgun MongoDB overload in one region (Jan 12, 2017): connection growth degraded secondaries; a botched rollback shifted load to the primary, causing API/SMTP/website errors.",
+  "recovery_attempts": [
+    {
+      "mechanism": "roll back previous day's MongoDB configuration changes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Due to human error, we both reversed these changes and inadvertently introduced a new change that caused our API and SMTP services to move from using the secondaries to the primary.",
+      "location": "incident writeup",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "resize MongoDB servers and deploy server-level connection limits",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "These changes allowed us to serve approximately 75% of our typical request throughput for our API in this region while we continued to investigate the underlying issue.",
+      "location": "incident writeup",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "deploy per-service connection limits to the primary and re-deploy configuration preferring secondaries for reads",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "These configuration changes stabilized our MongoDB server and resulted in our services in this region resuming normal operations at 20:35 UTC.",
+      "location": "incident writeup",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "rolled out connection limits across all services after the incident",
+      "quote": "During this incident and after the incident had concluded, we rolled out changes across all of our services that limited the number of connections that could be opened",
+      "location": "Connection Limits (Complete)"
+    },
+    {
+      "action": "permanent increase in size of primary Mongo cluster",
+      "quote": "We made a permanent increase in the size of our primary Mongo cluster and rolled this change out to our other data centers.",
+      "location": "Increased Size of Primary Mongo Cluster (Complete)"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "normal operations resumed at 20:35 UTC (response began 14:09 UTC)",
+      "quote": "resulted in our services in this region resuming normal operations at 20:35 UTC."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Due to human error, we both reversed these changes and inadvertently introduced a new change that caused our API and SMTP services to move from using the secondaries to the primary.",
+  "notes": "Unusable rung is a judgement call: the rollback mechanism existed but its execution introduced a new fault (made things worse). Duration not stated as a span; times 14:09 to 20:35 UTC given. Redundant tracking infrastructure was previously planned and is preventive, not recorded."
+}

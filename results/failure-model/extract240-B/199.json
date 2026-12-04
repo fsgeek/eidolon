@@ -1,0 +1,58 @@
+{
+  "idx": 199,
+  "is_report": true,
+  "incident": "An incompatible CircleCI database schema change blocked job dispatch across executors.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back the field-type change",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We immediately saw errors and alerts related to the failure, and rolled back the change. With the revert, the data written between deploys became unreadable and caused distribution to fail.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy a modification to ignore the field",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We quickly wrote, built, and manually deployed a modification that allowed the distribution system to simply ignore that field. In the meantime, we manually scaled our primary compute cluster to handle the expected flood of work, or “thundering herd.” This manual scaling is a standard part of our incident handling process. As work started to flow through the system",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually provision extra compute for queued jobs",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "When we increased provisioning for our primary compute fleet, the new nodes took longer than expected to join the fleet, which led to many of them being marked unhealthy and terminating. As a result, recovery proceeded more slowly than it should have.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Health checks on provisioned nodes",
+      "worked_when_needed": "no",
+      "quote": "the new nodes took longer than expected to join the fleet, which led to many of them being marked unhealthy and terminating.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Jobs blocked approximately 18:50–19:43 UTC, with queue delays until 20:19 UTC",
+      "quote": "Customer jobs were blocked in a “not running” state from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021, due to a database schema change that was not backwards compatible. This affected all executors, with Docker executors recovering first. The disruption continued as customers saw longer than usual queue times, particularly for machine executors, until 20:19 UTC."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We immediately saw errors and alerts related to the failure, and rolled back the change. With the revert, the data written between deploys became unreadable and caused distribution to fail.",
+  "notes": ""
+}

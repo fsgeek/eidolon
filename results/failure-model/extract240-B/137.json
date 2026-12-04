@@ -1,0 +1,83 @@
+{
+  "idx": 137,
+  "is_report": true,
+  "incident": "Joyent’s us-east-1 API systems and customer instances were simultaneously rebooted on May 27, 2014.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Boot existing capacity from cached DHCP/TFTP state",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Because of this, existing capacity that is already a part of the SDC architecture is able to boot, even when the control plane is not fully available such as during this event.",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove TFTP throttles to let compute nodes boot",
+      "outcome": "partial",
+      "duration": "20-30 minutes",
+      "held": null,
+      "quote": "We removed the throttles when we identified this was causing the compute nodes to boot more slowly. This enabled most customer instances to come online over the following 20-30 minutes.",
+      "location": "What Happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually reboot legacy nodes that failed to get a DHCP lease",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The mitigation for this is for an operator to simply initiate another reboot, which we performed on those afflicted nodes as soon as we identified them.",
+      "location": "What Happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Allow automatic recovery of stateful control plane after reboot",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "rebooting the data center resulted in complete failure of all these components, and they did not maintain enough history to bring themselves online.",
+      "location": "Extended API outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually recover stateful control plane components",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The extended API outage time was due to the need for manual recovery of stateful components in the control plane.",
+      "location": "Extended API outage",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Cached DHCP/TFTP boot state for existing capacity",
+      "worked_when_needed": "yes",
+      "quote": "Because of this, existing capacity that is already a part of the SDC architecture is able to boot, even when the control plane is not fully available such as during this event.",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Control plane redundancy and retained state",
+      "worked_when_needed": "no",
+      "quote": "rebooting the data center resulted in complete failure of all these components, and they did not maintain enough history to bring themselves online.",
+      "location": "Extended API outage",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1 hour and 17 minutes for API recovery",
+      "quote": "The us-east-1 API was available and the service was fully restored by 2014-05-27T21:30Z (1 hour and 17 minutes of downtime)."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "rebooting the data center resulted in complete failure of all these components, and they did not maintain enough history to bring themselves online.",
+  "notes": "The PDF printout overlaps some lines with sharing links. Customer instance recovery and API recovery were reported separately."
+}

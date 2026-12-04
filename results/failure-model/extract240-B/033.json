@@ -1,0 +1,40 @@
+{
+  "idx": 33,
+  "is_report": true,
+  "incident": "Basecamp 3 lost write capability when its database events table hit the integer ceiling.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Increase database table identifier capacity",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "That change lifting the headroom for records from 2,147,483,647 to 9,223,372,036,854,775,807 on all tables. Which ended up being the same root-cause fix that we applied to our tables.",
+      "location": "Ruby on Rails 5.1 paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Read-only mode preserved customer access to existing content",
+      "worked_when_needed": "yes",
+      "quote": "That meant users could access existing messages, todo lists, and files, but no new information could be entered, and no existing information could be altered.",
+      "location": "Opening paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "almost five hours",
+      "quote": "Basecamp 3 was in read-only mode for almost five hours starting 7:21am CST and ending 12:11pm CST."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report calls the capacity expansion the fix but provides no recovery chronology beyond the read-only window."
+}

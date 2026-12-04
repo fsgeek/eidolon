@@ -1,0 +1,123 @@
+{
+  "idx": 129,
+  "is_report": true,
+  "incident": "Amazon Kinesis and dependent services degraded in Northern Virginia after front-end servers exceeded an operating system thread limit.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Remove newly added front-end capacity",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "as we had just completed the removal of the additional capacity that triggered the event, we determined that the thread count would no longer exceed the operating system limit and proceeded with the restart.",
+      "location": "Kinesis recovery chronology",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Configure bootstrap to fetch from the authoritative metadata store",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "To speed restart, in parallel with our investigation, we began adding a configuration to the front-end servers to obtain data directly from the authoritative metadata store rather than from front-end server neighbors during the bootstrap process.",
+      "location": "Kinesis recovery chronology",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart Kinesis front-end servers gradually and ramp traffic",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We began bringing back the front-end servers with the first group of servers taking Kinesis traffic at 10:07 AM PST. The front-end fleet is composed of many thousands of servers, and for the reasons described earlier, we could only add servers at the rate of a few hundred per hour. We continued to slowly add traffic to the front-end fleet with the Kinesis error rate steadily dropping from noon onward. Kinesis fully returned to normal at 10:23 PM PST.",
+      "location": "Kinesis recovery chronology",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Add Cognito capacity for buffering calls to Kinesis",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "In the early stages of the event, the Cognito team worked to mitigate the impact of the Kinesis errors by adding additional capacity and thereby increasing their capacity to buffer calls to Kinesis. While this initially reduced impact, by 7:01 AM PST errors rates increased significantly.",
+      "location": "Cognito impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy reduced Cognito dependency on Kinesis",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The team was working in parallel on a change to Cognito to reduce the dependency on Kinesis. At 10:15 AM PST, deployment of this change began and error rates began falling. By 12:15 PM PST, error rates were significantly reduced, and by 2:18 PM PST Cognito was operating normally.",
+      "location": "Cognito impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Backfill CloudWatch metrics and logs",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Delayed metrics and log data backfilling completed over the subsequent hours.",
+      "location": "CloudWatch impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Mitigate Lambda host memory contention",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 10:36 AM PST, engineers took action to mitigate the memory contention, which resolved the increased error rates for function invocations.",
+      "location": "Lambda impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resume EventBridge delivery and process backlog",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "As Kinesis availability improved, EventBridge began to deliver new events and slowly process the backlog of older events. Elastic Container Service (ECS) and Elastic Kubernetes Service (EKS) both make use of EventBridge to drive internal workflows used to manage customer clusters and tasks. This impacted provisioning of new clusters, delayed scaling of existing clusters, and impacted task de-provisioning. By 4:15 PM PST, the majority of these issues had been resolved.",
+      "location": "EventBridge impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Modify Cognito webservers to sustain Kinesis API errors without exhausting buffers",
+      "quote": "we have modified the Cognito webservers so that they can sustain Kinesis API errors without exhausting their buffers that resulted in these user errors.",
+      "location": "Cognito impact"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Local Cognito buffering for Kinesis unavailability",
+      "worked_when_needed": "no",
+      "quote": "Data is buffered locally, allowing the service to cope with latency or short periods of unavailability of the Kinesis Data Stream service. Unfortunately, the prolonged issue with Kinesis Data Streams triggered a latent bug in this buffering code that caused the Cognito webservers to begin to block on the backlogged Kinesis Data Stream buffers.",
+      "location": "Cognito impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Local Lambda metrics buffering",
+      "worked_when_needed": "no",
+      "quote": "Lambda metric agents are designed to buffer metric data locally for a period of time if CloudWatch is unavailable. Starting at 6:15 AM PST, this buffering of metric data grew to the point that it caused memory contention on the underlying service hosts used for Lambda function invocations, resulting in increased error rates.",
+      "location": "Lambda impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Backup Service Health Dashboard posting tool",
+      "worked_when_needed": "yes",
+      "quote": "We have a back-up means of updating the Service Health Dashboard that has minimal service dependencies. While this worked as expected, we encountered several delays during the earlier part of the event in posting to the Service Health Dashboard with this tool",
+      "location": "Status communications",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Kinesis normal at 10:23 PM PST",
+      "quote": "Kinesis fully returned to normal at 10:23 PM PST."
+    },
+    "data_or_work_lost": {
+      "value": "CloudWatch metric gaps from data clients could not persist",
+      "quote": "both internal and external clients were unable to persist all metric data to the CloudWatch service. These errors will manifest as gaps in data in CloudWatch metrics."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "While this initially reduced impact, by 7:01 AM PST errors rates increased significantly.",
+  "notes": "CloudWatch metrics and alarms recovered by 10:31 PM PST. Individual services had separate recovery windows. Status communications were outside service recovery."
+}

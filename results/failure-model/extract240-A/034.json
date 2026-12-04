@@ -1,0 +1,72 @@
+{
+  "idx": 34,
+  "is_report": true,
+  "incident": "Yeller exception tracker: network partitions after hosting-provider maintenance caused up to ~7h processing delays and loss of write capability for account/billing data",
+  "recovery_attempts": [
+    {
+      "mechanism": "restart firewall software and other local mitigation steps",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In the meantime, to rule out the issue being on my side, I took several steps, restarting my firewall software, and mitigating the impact of the network partition as much as possible.",
+      "location": "What Went Wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rolling restart of the whole cluster",
+      "outcome": "worked",
+      "duration": "partition from 1200 UTC to 0930 UTC next day",
+      "held": "unknown",
+      "quote": "After a careful rolling restart of the cluster (to minimize customer impact), the network partition was resolved (at 0930UTC).",
+      "location": "What Went Wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually reprocess exceptions that hit riak write timeouts",
+      "outcome": "worked",
+      "duration": "up to 7 hours delay",
+      "held": "unknown",
+      "quote": "Some of these exceptions took up to 7 hours to be processed and show up for users. These exceptions ran into riak write timeouts, and had to be manually reprocessed by me.",
+      "location": "What impact did it have?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "alerting and monitoring",
+      "worked_when_needed": "yes",
+      "quote": "On the alerting and monitoring front, I was paged within seconds of the network partition being in place.",
+      "location": "What Went Well?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "queueing and data storage retained exceptions during partition",
+      "worked_when_needed": "yes",
+      "quote": "That Yeller didn’t (as far as I can tell) lose any exceptions during 18 hours of a 4 way network partition (with some manual replaying for some riak timeouts) is something I’m proud of",
+      "location": "What Went Well?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Datomic user data store remained readable",
+      "worked_when_needed": "yes",
+      "quote": "whilst Yeller couldn’t change user data during this partition, the website remained available for reads, and users could still see their exceptions.",
+      "location": "What Went Well?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "nearly 19 hours of delayed processing",
+      "quote": "Yeller had nearly 19 hours of delayed processing"
+    },
+    "data_or_work_lost": {
+      "value": "no exceptions dropped (as far as the operator can tell)",
+      "quote": "As far as I can tell, no exceptions were dropped during this time"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Ladder = rolling cluster restart (worked) + manual reprocessing of 42 exceptions (worked). The firewall restart was framed as a diagnostic step ('to rule out the issue being on my side'); its failure is implied by the partition persisting ~17 more hours but never stated, so outcome unknown. unusable_rung coded 'no' because no mechanism is stated to have existed and failed; the absence of automatic retry ('investigating improved retry logic') is described as a gap, not as a mechanism that failed. Could arguably be 'undeterminable' given the unknown-outcome firewall rung. Hosting-provider investigation is not coded as a rung (no mechanism named). Planned changes (statuspage.io, retry logic, keeping a bad machine for forensics) are preventive, so excluded."
+}

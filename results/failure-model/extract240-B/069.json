@@ -1,0 +1,90 @@
+{
+  "idx": 69,
+  "is_report": true,
+  "incident": "Six Therac-25 radiation overdoses prompted recalls and changes to the machine’s hardware and software.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Resume treatment after a malfunction pause",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Again, the machine shut down in the same manner. The operator repeated this process four times after the original attempt—the display showing NO DOSE delivered to the patient each time.",
+      "location": "Ontario Cancer Foundation, p. 12",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "Visually verify turntable alignment as an interim operating safeguard",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Users were told that they should visually confirm the proper turntable alignment until further notice (which occurred three months later).",
+      "location": "Ontario Cancer Foundation, p. 12",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "Modify the units under the initial Hamilton recall",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "The FDA audited AECL’s subsequent modifications, and after the modifications were made, the users were told they could return to normal operating procedures.",
+      "location": "Government and User Response, p. 13",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "Check calibration and return the Tyler unit to service after the first accident",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "The ETCC physicist checked the calibration of the Therac-25 and found it to be satisfactory. He put the machine back into service on April 7, 1986, convinced that it was performing properly.",
+      "location": "User and Manufacturer Response, p. 19",
+      "epistemic_status": "unknown"
+    },
+    {
+      "mechanism": "Implement the final corrective action plan with software corrections and independent hardware safeguards",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "No Therac-25 accidents have been reported since the final corrective action plan was implemented.",
+      "location": "After the final CAP, p. 44",
+      "epistemic_status": "unknown"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Therac-25 dose measurement and warning",
+      "worked_when_needed": "no",
+      "quote": "The Therac-25 software “lied” to the operators, and the machine itself was not capable of detecting that a massive overdose had occurred.",
+      "location": "Lack of Defensive Design, p. 45",
+      "epistemic_status": "unknown"
+    },
+    {
+      "protection": "Treatment-room audio and video monitoring",
+      "worked_when_needed": "no",
+      "quote": "On this day, the video display was unplugged and the audio monitor was broken.",
+      "location": "East Texas Cancer Center, March 1986, p. 18",
+      "epistemic_status": "unknown"
+    },
+    {
+      "protection": "Therac-20 independent hardware interlocks in the comparison case",
+      "worked_when_needed": "yes",
+      "quote": "Related problems were found in the Therac-20 software, but they were not recognized until after the Therac-25 accidents because the Therac-20 includes hardware safety interlocks. Thus, no injuries resulted.",
+      "location": "Events, p. 9",
+      "epistemic_status": "unknown"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Again, the machine shut down in the same manner. The operator repeated this process four times after the original attempt—the display showing NO DOSE delivered to the patient each time.",
+  "notes": "Secondary accident investigation based on regulatory and operator records, covering six accidents. Recovery here means return to safe equipment operation. The report states no subsequent accidents were reported after the final changes. PDF text encoding was unreadable; quotes were transcribed from OCR and checked against rendered pages."
+}

@@ -1,0 +1,48 @@
+{
+  "idx": 50,
+  "is_report": true,
+  "incident": "incident.io: intermittent application timeouts from database connection-pool contention over roughly two weeks, eventually traced to an unnecessary transaction on Slack modal submissions.",
+  "recovery_attempts": [],
+  "remediations": [
+    {
+      "action": "shipped quick-win query optimisations (materialised view, new indices, query rewrites)",
+      "quote": "Having no obvious place to start, we decided to fix anything that looked slow and was a quick-win.",
+      "location": "First incident"
+    },
+    {
+      "action": "added a one-second lock timeout to all transactions",
+      "quote": "suggested, rather than playing whack-a-mole and patching query after query, to add a one second lock timeout to all of our transactions.",
+      "location": "Second incident"
+    },
+    {
+      "action": "process Slack events asynchronously via PubSub",
+      "quote": "To help alleviate periods of high traffic, we began processing these events asynchronously instead.",
+      "location": "Second incident"
+    },
+    {
+      "action": "added connection-pool usage tracking middleware (observability)",
+      "quote": "Instead, we implemented a middleware in the ngrok/sqlmw package",
+      "location": "Observability section"
+    },
+    {
+      "action": "removed unnecessary transaction on Slack modal submissions (root cause fix)",
+      "quote": "We removed the transaction for most modal submissions, and in cases where we needed transactional guarantees, we added it for those code paths explicitly.",
+      "location": "Root cause section"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "each timeout episode resolved within about a minute",
+      "quote": "He confirmed that we did indeed time out on some API requests, but within a minute, we had returned to normal service."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Each timeout episode self-resolved (first within a minute); no mitigation action was taken during an episode, so all 24 changes are coded as remediations attempted after service returned. Earlier remediations did not stop recurrence ('lightning struck twice'; 'the next day we saw another period of timeouts'); the transaction removal did ('it's now been 4 months and we've been database timeout free'). If an adjudicator treats the two-week span as one incident whose correct service returned only after the transaction fix, these become a ladder of failed attempts (quick-wins failed, lock timeout failed to identify cause, async Slack failed, transaction removal worked). The lock timeout was a diagnostic aid. unusable_rung undeterminable since no rung is named. No data loss stated."
+}

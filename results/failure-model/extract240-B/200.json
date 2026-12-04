@@ -1,0 +1,76 @@
+{
+  "idx": 200,
+  "is_report": true,
+  "incident": "Utility power loss and backup-generator failures affected one AWS South America availability zone, and a recovery error degraded regional connectivity.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Switch the impacted facility to backup generator power",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "the load switched over to our backup generators as designed. During that failover a breaker in front of one of the generators opened, rendering that generator unavailable. Shortly thereafter, a second generator independently failed due to a mechanical issue. The loss of utility power combined with the unavailability of two additional generators meant that there was more load in the facility than the remaining healthy generators could handle. With more load on them than they could support, the remaining healthy generators also shut down.",
+      "location": "Power recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bring generators online through automated controls",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The team experienced several additional setbacks when trying to bring the power infrastructure back online, and eventually identified that the automated control system wasn’t functioning properly.",
+      "location": "Power recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bypass automated controls and restart generators manually",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the team identified the issue, they bypassed the automated control system and began the slow process of manually bringing the generators online. Once there was sufficient generator capacity to fully support the facility, all of the impacted instances were recovered.",
+      "location": "Power recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bring the network device online manually",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "As part of the recovery process, a network technician brought a network device up manually in the power-impacted Availability Zone and introduced a bad configuration. That misconfiguration led to the device advertising an invalid network route when it came back online, which resulted in degraded Internet connectivity for both SA-EAST-1 Availability Zones.",
+      "location": "Network recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Take the misconfigured device out of service",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we understood the issue, we took the device out of service and full connectivity to the Region was restored.",
+      "location": "Network recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Backup generator redundancy",
+      "worked_when_needed": "no",
+      "quote": "During that failover a breaker in front of one of the generators opened, rendering that generator unavailable. Shortly thereafter, a second generator independently failed due to a mechanical issue. The loss of utility power combined with the unavailability of two additional generators meant that there was more load in the facility than the remaining healthy generators could handle. With more load on them than they could support, the remaining healthy generators also shut down.",
+      "location": "Power recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the load switched over to our backup generators as designed. During that failover a breaker in front of one of the generators opened, rendering that generator unavailable. Shortly thereafter, a second generator independently failed due to a mechanical issue. The loss of utility power combined with the unavailability of two additional generators meant that there was more load in the facility than the remaining healthy generators could handle. With more load on them than they could support, the remaining healthy generators also shut down.",
+  "notes": "The reported 20 minutes describes degraded network connectivity across both zones. Overall elapsed time is unstated."
+}

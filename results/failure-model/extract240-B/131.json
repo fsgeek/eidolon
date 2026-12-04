@@ -1,0 +1,80 @@
+{
+  "idx": 131,
+  "is_report": true,
+  "incident": "An accidental production database truncation took travis-ci.com offline and caused account token mismatches.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Take applications offline and restore production database from a snapshot",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We eventually took the step of taking all applications in our system offline, and the database was restored to its original state some hours later.",
+      "location": "What happened / 13:13 UTC update",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reattach the database and bring platform services up",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We’ve reattached the database to our platform. www.travis-ci.com and api are back up, currently waiting on all platform services to come back up.",
+      "location": "17:06 UTC update",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart cron scheduler as part of restoration",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We also became aware that once the database was restored, we didn't restart our cron scheduler, causing errors with triggering scheduled cron jobs.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resume build processing and clear backlog",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The backlog has cleared. Systems have resumed normal operational status.",
+      "location": "20:59 UTC resolved update",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Revoke affected tokens after restoration",
+      "quote": "To address this situation, all affected tokens were revoked by 14:22 UTC on Wednesday, 14 March.",
+      "location": "What happened"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Recoverable production database snapshot",
+      "worked_when_needed": "yes",
+      "quote": "On a positive note, we were able to recover our entire travis-ci.com production database with only ~15 minutes of data loss.",
+      "location": "13:13 UTC update / What We Learned",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cron scheduler alerting",
+      "worked_when_needed": "no",
+      "quote": "We omitted turning certain alerts back on - which meant that we were unaware the cron scheduler was not operational.",
+      "location": "What We Learned",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "around 5.5 hours, then 3.5 hours of backlog",
+      "quote": "On Tuesday, 13 March 2018, travis-ci.com was non-operational for around 5.5 hours starting at 12:14 UTC. There was a backlog of builds for another 3.5 hours after the system returned to an operational state."
+    },
+    "data_or_work_lost": {
+      "value": "~15 minutes of data loss",
+      "quote": "we were able to recover our entire travis-ci.com production database with only ~15 minutes of data loss."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We also became aware that once the database was restored, we didn't restart our cron scheduler, causing errors with triggering scheduled cron jobs.",
+  "notes": "Access token revocations addressed the incident-induced account mismatch after system restoration. The snapshot does not report a time for cron correction."
+}

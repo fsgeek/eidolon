@@ -1,0 +1,41 @@
+{
+  "idx": 49,
+  "is_report": true,
+  "incident": "Cloudflare, June 21 2022: a BGP policy change re-ordered terms and withdrew site-local prefixes in 19 MCP data centers, taking them offline (~50% of requests impacted) from 06:27 to 07:42 UTC.",
+  "recovery_attempts": [
+    {
+      "mechanism": "backup procedures to take control of affected locations (direct access lost)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We have backup procedures for handling such an event and used them to take control of the affected locations.",
+      "location": "Background / withdrawal paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "revert the problematic network configuration change",
+      "outcome": "worked",
+      "duration": "06:58 to 07:42 UTC",
+      "held": "no",
+      "quote": "07:42: The last of the reverts has been completed. This was delayed as network engineers walked over each other's changes, reverting the previous reverts, causing the problem to re-appear sporadically.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "06:27 to 07:42 UTC; first data center back 06:58",
+      "quote": "At 06:58 UTC the first data center was brought back online and by 07:42 UTC all data centers were online and working correctly."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Due to this withdrawal, Cloudflare engineers experienced added difficulty in reaching the affected locations to revert the problematic change.",
+  "notes": "unusable_rung = yes because the normal direct access path to the affected locations was removed by the withdrawal ('removing our direct access to all the impacted locations'), forcing use of backup procedures; the backup procedures worked. Revert held = no because concurrent engineers reverted each other's reverts and the problem re-appeared sporadically before the final revert. The internal load balancer Multimog also stopped working, but that is part of the failure, not a rung. Planned automated 'commit-confirm' rollback is preventive; omitted."
+}

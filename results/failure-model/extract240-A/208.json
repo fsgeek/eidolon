@@ -1,0 +1,86 @@
+{
+  "idx": 208,
+  "is_report": true,
+  "incident": "BrowserStack security breach (Nov 2014): Shellshock on an unpatched legacy prototype server exposed AWS keys; attacker copied part of a user table and emailed users; service taken down for several hours.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Block the attacker's unrecognized IP after monitoring alerts",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "On receiving the alerts, we checked the logs, saw an unrecognized IP, and blocked it right away. In that time, the hacker had been able to retrieve only a portion of the data.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Temporarily take down the service while scrutinizing each component",
+      "outcome": "unknown",
+      "duration": "several hours",
+      "held": null,
+      "quote": "This involved temporarily taking down the service, as we scrutinized each component carefully. This inconvenienced our users for several hours",
+      "location": "Original Incident Statement",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revoke all existing AWS keys and passwords and generate new ones",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "After taking down the service, we revoked all the existing AWS keys and passwords, and generated new ones immediately, as an added security measure.",
+      "location": "Security measures taken to mitigate and prevent further incidents",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Monitoring alerts on database table lock",
+      "worked_when_needed": "yes",
+      "quote": "His copy operation locked the database table, which raised alerts on our monitoring system.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "bcrypt salted hashing of user passwords",
+      "worked_when_needed": "yes",
+      "quote": "All user passwords are salted, and hashed with the powerful bcrypt algorithm",
+      "location": "What was the extent of the damage?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Shellshock patches on production web servers",
+      "worked_when_needed": "yes",
+      "quote": "they failed because the production web server has the necessary patches to foil all such attempts",
+      "location": "What was the extent of the damage?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "AWS CloudTrail audit logging",
+      "worked_when_needed": "yes",
+      "quote": "We were able to verify the actions of the hacker using AWS CloudTrail, which confirmed that no other services were compromised",
+      "location": "What was the extent of the damage?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Security patching of all servers (prototype machine unpatched)",
+      "worked_when_needed": "no",
+      "quote": "since it was no longer in active use, it did not have the appropriate patch installed",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "several hours",
+      "quote": "This inconvenienced our users for several hours"
+    },
+    "data_or_work_lost": {
+      "value": "partial copy of a user table (email IDs, hashed passwords, last tested URL); no test history or card data",
+      "quote": "Our database logs confirmed that user data was partially copied, but no user test history was compromised."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Security incident; the outage was self-imposed (service taken down). Only the IP block has a stated outcome; takedown and key rotation outcomes not stated. unusable_rung coded 'no' since nothing reported as failing among rungs, but the takedown/key-rotation outcomes are unstated, so 'undeterminable' is defensible. The unpatched prototype is a failed preventive safeguard, not a rung. Snapshot is a 2026 re-framing page wrapping the original 2014 statement; 2026 FAQ claims ('fully resolved within hours') ignored in favour of the original text."
+}

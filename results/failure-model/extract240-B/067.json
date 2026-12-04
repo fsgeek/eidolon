@@ -1,0 +1,73 @@
+{
+  "idx": 67,
+  "is_report": true,
+  "incident": "An AWS outage and a subsequent internal routing change disrupted LaunchDarkly flag delivery and event ingestion.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Autoscale web application and API in response to traffic",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "The LaunchDarkly web application and API in our US commercial environment became increasingly unstable, unable to autoscale out in response to increasing traffic, leading to gradual degradation and non-availability. During this time, impacted customers would not have been able to log in to the web application or use our APIs to manage feature flags.",
+      "location": "What Happened and What Caused It",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use new fault-tolerant delivery path",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Finally, we’re accelerating our ongoing migration to a new fault-tolerant delivery architecture, which initially kept server-side streaming stable before we turned it off.",
+      "location": "Making Flag Delivery More Resilient",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revert flag delivery to legacy routing to reduce web application load",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "However, a second phase (between October 20, 11:40 AM and October 21, 12:05 AM) of disruption began shortly after. At 11:48 AM, while we were stabilizing our systems, an internal change intended to reduce load on our web application triggered an unexpected failure in our flag delivery network, which distributes flag updates to SDKs. Specifically, we reverted to a legacy routing path with cold caches. This caused excessive retries from SDKs. The resulting traffic overwhelmed the streaming service and its load balancer, which then became unresponsive. Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+      "location": "What Happened and What Caused It",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale out streaming infrastructure after routing change",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+      "location": "What Happened and What Caused It",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Decouple flag delivery from the feature management application",
+      "quote": "We have decoupled our Flag Delivery Network from the feature management application so that disabling update notifications will not impact SDK connections.",
+      "location": "Making Flag Delivery More Resilient"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Fault-tolerant flag-delivery architecture",
+      "worked_when_needed": "yes",
+      "quote": "Finally, we’re accelerating our ongoing migration to a new fault-tolerant delivery architecture, which initially kept server-side streaming stable before we turned it off.",
+      "location": "Making Flag Delivery More Resilient",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "All streaming recovered by 12:05 AM on October 21",
+      "quote": "Specifically, server-side SDKs across all regions experienced connection errors, reaching ~99% globally. The EU region recovered quickly, and APAC followed by mid-afternoon, but U.S.-based streaming remained unavailable until late that night. By 12:05 AM on October 21, all streaming services had fully recovered, and by 2:45 AM, we resolved the public incident on our status page."
+    },
+    "data_or_work_lost": {
+      "value": "Event data loss in US and EU environments until 3:00 PM",
+      "quote": "Event ingestion gradually degraded and resulted in data loss for both US and EU environments until 3:00 PM after which data loss stopped due to recovery."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "However, a second phase (between October 20, 11:40 AM and October 21, 12:05 AM) of disruption began shortly after. At 11:48 AM, while we were stabilizing our systems, an internal change intended to reduce load on our web application triggered an unexpected failure in our flag delivery network, which distributes flag updates to SDKs. Specifically, we reverted to a legacy routing path with cold caches. This caused excessive retries from SDKs. The resulting traffic overwhelmed the streaming service and its load balancer, which then became unresponsive. Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+  "notes": "Web application and API recovered at 11:40 AM October 20. Report also says Federal data loss was later recovered and elsewhere describes the EU environment as unaffected; scope of EU event-data loss is unclear."
+}

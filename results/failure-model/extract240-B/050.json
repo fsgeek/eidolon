@@ -1,0 +1,67 @@
+{
+  "idx": 50,
+  "is_report": true,
+  "incident": "Incident.io experienced recurring database connection pool timeouts caused by unnecessary Slack modal transactions.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Optimize queries and add database indexes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Having no obvious place to start, we decided to fix anything that looked slow and was a quick-win. We’d shipped a number of optimisations, including: Moving policy violations over to using a materialised view, rather than having to pull policies and all their related incidents just to do that calculation for each request. Adding some new database indices to speed up slow queries. Re-writing some queries that joined and then filtered on columns that weren’t indexed, when they could filter on that same column in indexed table that was already present in the join. At this point, we felt we’d sunk a decent amount of time into investigating this outage, and we’d shipped a good amount of low-hanging fruit, we called it a day and closed the incident. Repeated slowdown Within a couple of days of shipping the initial incident, lightning struck twice—we were timing out again.",
+      "location": "The initial investigation and Repeated slowdown",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Set a one-second transaction lock timeout",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "One of our engineers, Lawrence, joined the incident and suggested, rather than playing whack-a-mole and patching query after query, to add a one second lock timeout to all of our transactions. As we weren’t in a great state, this would at least let us quickly identify which requests were holding onto transactions longer than we’d like. We deployed this change and fortunately nothing broke, but unfortunately, this meant we were still no closer to identifying the cause of our slow downs.",
+      "location": "Repeated slowdown",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Process Slack events asynchronously through PubSub",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "To help alleviate periods of high traffic, we began processing these events asynchronously instead. So when a Slack webhook comes in, we now just forward that straight to PubSub and avoid making any database queries. By using PubSub, we can throttle access to the database a bit more, and if we want, we get some retry logic for free. The downside is that we’ve introduced some additional latency in the time it takes us to process events, but we feel that’s a reasonable tradeoff. This felt like quite a significant change, so we again called it a day and hoped that was the last of our timeouts. Improving our observability Despite our best efforts, the next day we saw another period of timeouts. At this point, we’d made a number of changes that felt like they’d help, but weren’t making significant progress. We realised we had to double down on improving our observability so we could narrow in on the root of the problem.",
+      "location": "Repeated slowdown and Improving our observability",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove unnecessary Slack modal transactions",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "Whilst sifting through our logs to check: “how are we looking after yesterday’s fixes,” and “is our connection pool counter working?”, we noticed an unnecessary transaction we were opening whenever we were handling the submission of a Slack modal. This is an HTTP endpoint that Slack calls whenever a user presses the confirmation button in the view you see when you use a slash command like /inc. We removed the transaction for most modal submissions, and in cases where we needed transactional guarantees, we added it for those code paths explicitly. It wasn’t until a few days later that we realised this was the root of our problems. As the timeouts were intermittent and didn’t occur every day, it took a little while to confirm the issue. But, it’s now been 4 months and we’ve been database timeout free.",
+      "location": "The eventual fix",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Existing connection pool instrumentation",
+      "worked_when_needed": "yes",
+      "quote": "Fortunately, we already had observability in place to identify this issue. We’ve implemented it using a go.patch file to monkey patch) the database/sql package and add a trace to the ConnectionPoolWait method. It’s not the most robust approach, but for the sake of adding a single span to a trace, it does the job. Aaron had spotted from our traces that we had a variety of requests stuck waiting on a connection pool. At this point, we took things to Kibana to get a better idea of the distribution of the types of those requests.",
+      "location": "The initial investigation",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "over a period of two weeks",
+      "quote": "Earlier this year, we experienced intermittent timeouts in our application while interacting with our database over a period of two weeks."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Despite our best efforts, the next day we saw another period of timeouts. At this point, we’d made a number of changes that felt like they’d help, but weren’t making significant progress.",
+  "notes": "The two weeks were a period of intermittent disruption. The first episode returned to normal within a minute."
+}

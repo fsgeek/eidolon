@@ -1,0 +1,65 @@
+{
+  "idx": 203,
+  "is_report": true,
+  "incident": "A bad Google network configuration withdrew public IP announcements for Compute Engine.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically retain the prior configuration on inconsistency",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In attempting to resolve this inconsistency the network management software is designed to ‘fail safe’ and revert to its current configuration rather than proceeding with the new configuration. However, in this instance a previously-unseen software bug was triggered, and instead of retaining the previous known good configuration, the management software instead removed all GCE IP blocks from the new configuration and began to push this new, incomplete configuration to the network.",
+      "location": "Timeline and Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically reroute to sites still announcing GCE addresses",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The fault tolerance built into our network design worked correctly and sent GCE traffic to the the remaining sites which were still announcing GCE IP blocks. As more and more sites stopped announcing GCE IP blocks, our internal monitoring picked up two anomalies: first, the Cloud VPN in asia-east1 stopped functioning at 18:14 because it was announced from fewer sites than GCE overall, and second, user latency to GCE was anomalously rising as more and more users were sent to sites which were not close to them.",
+      "location": "Timeline and Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revert the latest network configuration changes manually",
+      "outcome": "worked",
+      "duration": "18 minutes from detection to the end of outage",
+      "held": "yes",
+      "quote": "They did precisely what we train for, and decided to revert the most recent configuration changes made to the network even before knowing for sure what the problem was. This was the correct action, and the time from detection to decision to revert to the end of the outage was thus just 18 minutes. With the immediate outage over, the team froze all configuration changes to the network, and worked in shifts overnight to ensure first that the systems were stable and that there was no remaining customer impact",
+      "location": "Timeline and Root Cause",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Canary test and propagation gate",
+      "worked_when_needed": "no",
+      "quote": "In this event, the canary step correctly identified that the new configuration was unsafe. Crucially however, a second software bug in the management software did not propagate the canary step’s conclusion back to the push process, and thus the push system concluded that the new configuration was valid and began its progressive rollout.",
+      "location": "Timeline and Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Internal alerting",
+      "worked_when_needed": "yes",
+      "quote": "Internal monitors generated dozens of alerts in the seconds after the traffic loss became visible at 19:08",
+      "location": "Timeline and Root Cause",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "18 minutes, from 19:09 to 19:27 Pacific Time",
+      "quote": "On Monday, 11 April, 2016, Google Compute Engine instances in all regions lost external connectivity for a total of 18 minutes, from 19:09 to 19:27 Pacific Time."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In attempting to resolve this inconsistency the network management software is designed to ‘fail safe’ and revert to its current configuration rather than proceeding with the new configuration. However, in this instance a previously-unseen software bug was triggered, and instead of retaining the previous known good configuration, the management software instead removed all GCE IP blocks from the new configuration and began to push this new, incomplete configuration to the network.",
+  "notes": ""
+}

@@ -1,0 +1,91 @@
+{
+  "idx": 216,
+  "is_report": true,
+  "incident": "Failure of a shared cooling control system overheated AWS equipment in one Tokyo availability zone.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fail over from a cooling control host",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Just prior to the event, the datacenter control system was in the process of failing away from one of the control hosts. During this kind of failover, the control system has to exchange information with other control systems and the datacenter equipment it controls (e.g., the cooling equipment and temperature sensors throughout the datacenter) to ensure that the new control host has the most up-to-date information about the state of the datacenter. Due to a bug in the third-party control system logic, this exchange resulted in excessive interactions between the control system and the devices in the datacenter which ultimately resulted in the control system becoming unresponsive.",
+      "location": "Control system failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically switch to maximum cooling",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Our datacenters are designed such that if the datacenter control system fails, the cooling systems go into maximum cooling mode until the control system functionality is restored. While this worked correctly in most of the datacenter, in a small portion of the datacenter, the cooling system did not correctly transition to this safe cooling configuration and instead shut down.",
+      "location": "Control system failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Activate manual purge mode",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The team attempted to activate purge in the affected areas of the datacenter, but this also failed.",
+      "location": "Control system failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually inspect and reset cooling equipment and controllers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "To recover, the team had to manually investigate and reset all of the affected pieces of equipment and put them into a maximum cooling configuration. During this process, it was discovered that the PLCs controlling some of the air handling units were also unresponsive. These controllers needed to be reset. It was the failure of these PLC controllers which prevented the default cooling and “purge” mode from correctly working. After these controllers were reset, cooling was restored to the affected area of the datacenter and temperatures began to decrease.",
+      "location": "Control system failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore the affected EC2 control plane subsystem",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Launches of new EC2 instances in the affected Availability Zone continued to fail until 4:05 PM JST, when the EC2 control plane subsystem had been restored in the impacted Availability Zone.",
+      "location": "RunInstances API",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fix idempotency-token and Auto Scaling launches",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 2:51 PM JST, engineers resolved the issue affecting the “idempotency token” and Auto Scaling.",
+      "location": "RunInstances API",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Disable cooling control failover mode triggering the bug",
+      "quote": "In the interim, we have disabled the failover mode that triggered this bug on our control systems to ensure we do not have a recurrence of this issue.",
+      "location": "Control system failure"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Multi-AZ operation for customer applications",
+      "worked_when_needed": "no",
+      "quote": "we have discovered a few isolated cases where customers' applications running across multiple Availability Zones saw unexpected impact (i.e. some customers using Application Load Balancer in combination with AWS Web Application Firewall or sticky sessions, saw a higher than expected percent of requests return an Internal Server Error)",
+      "location": "Update August 28, 2019 JST",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The team attempted to activate purge in the affected areas of the datacenter, but this also failed.",
+  "notes": "The August 28 update identifies isolated customer applications that were affected despite multi-zone deployment. No full recovery endpoint is stated."
+}

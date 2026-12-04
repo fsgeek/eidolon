@@ -1,0 +1,90 @@
+{
+  "idx": 76,
+  "is_report": true,
+  "incident": "Sentry (Monday, July 20; year not stated in snapshot): Postgres transaction-ID wraparound protection stopped writes on the primary database for most of a US working day.",
+  "recovery_attempts": [
+    {
+      "mechanism": "fail the primary master over to new hardware with more maintenance memory/CPU",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Immediately when we identified the XID issue we had failed the primary master over to the new hardware, which is where we’d been running the vacuums.",
+      "location": "paragraph beginning 'Foresight played in our favor'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "point the application at read replicas (read-only operation)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We had replicas online that we could point the application at to maintain that view of the world, but it wouldn’t allow us to accept writes.",
+      "location": "paragraph beginning 'Up until this point we were operating a read-only state'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "let the running autovacuums finish rather than restart into single-user mode",
+      "outcome": "partial",
+      "duration": "nearly 3 hours",
+      "held": null,
+      "quote": "By querying Postgres’ internal statistics we identified that the autovacuums actually had finished on all of the relations except one.",
+      "location": "paragraph beginning 'While we couldn’t estimate how long the vacuum was going to take'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "flush the entire backlog of queued events",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As to avoid making the problem any worse, we decided to flush the entire backlog of events.",
+      "location": "read-only state paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "truncate the large event-to-rollup mapping table",
+      "outcome": "worked",
+      "duration": "five minutes",
+      "held": "unknown",
+      "quote": "With our best estimations, we made the call to truncate the table. Five minutes later and the system was fully restored.",
+      "location": "paragraph beginning 'At this stage we made the decision'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "aggressive autovacuum tuning intended to prevent XID wraparound",
+      "worked_when_needed": "no",
+      "quote": "Our goal is to vacuum as aggressively as possible so that this situation should never arise. Unfortunately this very situation is what caused our most recent outage.",
+      "location": "Sentry context paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "100GB maintenance_work_mem dedicated to vacuum",
+      "worked_when_needed": "no",
+      "quote": "maintenance_work_mem has a hard internal limit of 1GB for the relevant paths, and thus our 100GB of memory dedicated to it wasn’t even being used.",
+      "location": "Update section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "full backups via replicas for the truncated table",
+      "worked_when_needed": "not-needed",
+      "quote": "if nothing else we had full backups via replicas.",
+      "location": "truncate decision paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "most of the US working day",
+      "quote": "Sentry was down for most of the US working day."
+    },
+    "data_or_work_lost": {
+      "value": "entire backlog of queued events flushed; contents of the truncated mapping table discarded",
+      "quote": "we decided to flush the entire backlog of events."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately one of them either failed or simply didn’t work correctly.",
+  "notes": "The snapshot does not state the incident year (page footer reads © 2020). The autovacuum rung is 'partial': all relations but one finished, and 'one of them either failed or simply didn’t work correctly'. That is also the unusable_rung evidence. Failover to new hardware is coded unknown: it happened, but the report does not credit it with restoring writes, though in retrospect it credits the hardware tuning. Flushing the backlog was damage limitation that caused data loss. Truncation restored service in five minutes. The planned split into multiple databases is future preventive work, not a remediation."
+}

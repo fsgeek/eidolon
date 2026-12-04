@@ -1,0 +1,41 @@
+{
+  "idx": 98,
+  "is_report": true,
+  "incident": "Platform.sh EU websites went offline when restarted gateways could not obtain application state from the orchestration system.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Patch Kazoo with a semaphore and deploy it",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "After we deployed this fix to our production servers, at 23:15 UTC, the random connection drops were gone. Now, we got consistent connection drops.",
+      "location": "The bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Increase the ZooKeeper maximum buffer size and restart",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We increased ZooKeeper max buffer size, restarted, and everything came back, at 23:30 UTC.",
+      "location": "The bug",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "4 hours",
+      "quote": "At Platform.sh, we had a downtime of 4 hours on our EU region in August, 18th, 2016."
+    },
+    "data_or_work_lost": {
+      "value": "no issue regarding data integrity",
+      "quote": "From then on, the websites were down, although the environments holding the applications were still working fine. This explains why there was no issue regarding data integrity"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "After we deployed this fix to our production servers, at 23:15 UTC, the random connection drops were gone. Now, we got consistent connection drops.",
+  "notes": "Kazoo recovered from random drops but a separate ZooKeeper limit remained."
+}

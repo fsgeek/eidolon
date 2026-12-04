@@ -1,0 +1,100 @@
+{
+  "idx": 163,
+  "is_report": true,
+  "incident": "GitHub reported three May 2023 incidents involving Git database availability and GitHub App token issuance.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Revert configuration and attempt rollback",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We reverted the config change and attempted a rollback within a few minutes, but the rollback failed due to an internal infrastructure error.",
+      "location": "May 9 Git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Gradually fail over Git database serving",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we completed a gradual failover, write operations were restored to the database and broad impact ended.",
+      "location": "May 9 Git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reconcile May 9 Git data, web content, and pull requests",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Additional time was needed to get Git data, website-visible contents, and pull requests consistent for pushes received during the outage to achieve a full resolution.",
+      "location": "May 9 Git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce load from internal and external sources while addressing the data access pattern",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "While working to identify root cause, improve the data access pattern, and address the source of the new call pattern, we also took steps to reduce load from both internal and external paths, reducing impact to critical paths like GitHub Actions workflows.",
+      "location": "May 10 GitHub App auth token incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automated Git database failover",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The failover of the primary was successful, but in this instance read replicas were not attached. The primary cannot handle full read/write load, so an average of 15% of requests for Git data were failed or slow, with peak impact of 26% at the start of the incident.",
+      "location": "May 11 git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reattach Git database read replicas",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated this by reattaching the read replicas and the core scenarios recovered.",
+      "location": "May 11 git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recover May 11 pull request push updates",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "additional work was required to recover pull request push updates, but we were eventually able to achieve full resolution.",
+      "location": "May 11 git database incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Update the permissions API to suppress the expensive writes",
+      "quote": "we are updating the API to check for the shift in installation state and will fail the request if it would trigger these large writes as a temporary measure.",
+      "location": "May 10 GitHub App auth token incident"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Automated attachment of Git read replicas during failover",
+      "worked_when_needed": "no",
+      "quote": "The failover of the primary was successful, but in this instance read replicas were not attached.",
+      "location": "May 11 git database incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the rollback failed due to an internal infrastructure error.",
+  "notes": "The May 9 broad outage was just over an hour, followed by data consistency work. The three incidents have distinct recovery timelines."
+}

@@ -1,0 +1,85 @@
+{
+  "idx": 136,
+  "is_report": true,
+  "incident": "Instapaper lost service when its production database hit a filesystem file-size limit in February 2017.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restore service using daily RDS snapshots",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "A filesystem-based limitation we weren’t aware of and had no visibility into rendered not only our production database useless, but all our backups, too.",
+      "location": "Reflections",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebuild the database with a full dump and restore",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "When it became clear the dump would take far too long (first effort took 24 hours, second effort with parallelization took 10 hours), we began executing on a contingency plan",
+      "location": "Limited service restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Launch a temporary database with limited archive access",
+      "outcome": "partial",
+      "duration": "roughly six hours",
+      "held": null,
+      "quote": "we began executing on a contingency plan to get an instance in a working state with limited access to Instapaper’s archives. This short-term solution launched into production after 31 hours of downtime. The total time to create that instance and launch it into production was roughly six hours.",
+      "location": "Limited service restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Set up an Aurora read replica",
+      "outcome": "unknown",
+      "duration": "about 24 hours",
+      "held": null,
+      "quote": "Set up an Aurora read replica of the old database. We agreed using Aurora was risky because we hadn’t thoroughly tested it against the Instapaper codebase, but it was very low friction to set up. The read replica completed in about 24 hours.",
+      "location": "Data restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Import data into new MySQL RDS instance and rebuild secondary indexes",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Create a new MySQL RDS instance, import all of the data without secondary indexes (8 hours) and create three secondary indexes after the data was imported (each secondary index took roughly 16 hours). At the time of this post, the last secondary index was still being created.",
+      "location": "Data restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Copy database to ext4 using rsync, sync changes, and promote rebuilt database",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After realizing that the secondary index creation was taking an unacceptably long time, one of the Amazon engineers mounted an ext4 filesystem to our failed production database and performed an rsync between the ext3 filesystem and ext4 filesystem. The rsync ran in roughly 8 hours, which ultimately got us a new, ext4-backed database instance with all of the data and indexing restored. Syncing with temporary production database Using the binary logs from the temporary production database (with limited archives), RDS engineers set up the new ext4-backed database with row-based replication to the temporary production database in order to sync up with the changes made between Thursday and Monday. The total time for this replication was roughly three hours. Full service restoration Once we had the new ext4-backed database with full data and indexes synced up to the temporary production database, the final step was to promote the new database to master and deploy the application code to point to the new database. We performed the restoration without losing any of our users’ older articles, changes made to more recent articles or articles saved after recovering from the outage.",
+      "location": "Data restoration through Full service restoration",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Daily RDS filesystem snapshots",
+      "worked_when_needed": "no",
+      "quote": "A filesystem-based limitation we weren’t aware of and had no visibility into rendered not only our production database useless, but all our backups, too.",
+      "location": "Reflections",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "31 hours of total downtime and five days of limited access",
+      "quote": "31 hours of total downtime and five days of limited access"
+    },
+    "data_or_work_lost": {
+      "value": "No older articles, changes to more recent articles, or articles saved after limited recovery were lost",
+      "quote": "We performed the restoration without losing any of our users’ older articles, changes made to more recent articles or articles saved after recovering from the outage."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "A filesystem-based limitation we weren’t aware of and had no visibility into rendered not only our production database useless, but all our backups, too.",
+  "notes": "Limited service preceded full archive restoration. The report does not state that the Aurora replica served traffic."
+}

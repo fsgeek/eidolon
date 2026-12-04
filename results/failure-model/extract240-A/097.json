@@ -1,0 +1,50 @@
+{
+  "idx": 97,
+  "is_report": true,
+  "incident": "Google backbone control-plane configuration rollout reduced capacity for low-priority traffic, degrading Cloud Networking and GCS in several regions (14-15 July 2022).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Halt the ongoing configuration rollout",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "While this effort succeeded in pausing any new actions, those already in progress continued, which further reduced network capacity.",
+      "location": "Mini-IR body, 'At 03:50 US/Pacific'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Global rollback via configuration push",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Their first attempt to mitigate using a configuration push was applied at 08:40 US/Pacific, but it was not successfully applied to all nodes, due in part to the reduced network performance.",
+      "location": "Mini-IR body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Alternate mitigations to update configuration correctly",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Google engineers worked through alternate mitigations, and by 12:40 US/Pacific, the configuration was updated correctly, and this mitigated the majority of impact.",
+      "location": "Mini-IR body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "19 hours and 32 minutes",
+      "quote": "Google Cloud Networking experienced reduced availability globally for a period of 19 hours and 32 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Their first attempt to mitigate using a configuration push was applied at 08:40 US/Pacific, but it was not successfully applied to all nodes, due in part to the reduced network performance.",
+  "notes": "Preliminary Mini-IR plus status updates. Config-push rollback coded failed though it applied to some nodes (could be partial). Alternate-mitigation rung coded partial because quote says 'majority of impact'; final restoration at 15:02 has no named mechanism. Also relevant: 'Mitigation efforts were slowed by the capacity reduction, and engineering teams required more than their usual time to safely undo the configuration change.' Listed improvement actions are preventive, excluded."
+}

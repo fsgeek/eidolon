@@ -1,0 +1,101 @@
+{
+  "idx": 166,
+  "is_report": true,
+  "incident": "An internal network congestion event affected multiple AWS US-EAST-1 services on December 7, 2021.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Use client backoff to relieve congestion",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Our networking clients have well tested request back-off behaviors that are designed to allow our systems to recover from these sorts of congestion events, but, a latent issue prevented these clients from adequately backing off during this event.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reroute internal DNS away from congested network paths",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "the teams focused on moving the internal DNS traffic away from the congested network paths. At 9:28 AM PST, the team completed this work and DNS resolution errors fully recovered. This change improved the availability of several impacted services by reducing load on the impacted networking devices, but did not fully resolve the AWS service impact or eliminate the congestion.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Isolate heavy traffic, disable traffic sources, and add network capacity",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Operators continued working on a set of remediation actions to reduce congestion on the internal network including identifying the top sources of traffic to isolate to dedicated network devices, disabling some heavy network traffic services, and bringing additional networking capacity online. This progressed slowly for several reasons. First, the impact on internal monitoring limited our ability to understand the problem. Second, our internal deployment systems, which run in our internal network, were impacted, which further slowed our remediation efforts. Finally, because many AWS services on the main AWS network and AWS customer applications were still operating normally, we wanted to be extremely deliberate while making changes to avoid impacting functioning workloads. As the operations teams continued applying the remediation actions described above, congestion significantly improved by 1:34 PM PST, and all network devices fully recovered by 2:22 PM PST.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically replace degraded API Gateway servers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "This normally happens through an automated recycling process, but this was not possible until the EC2 APIs began recovering. While API Gateways began seeing recovery at 1:35 PM PST, errors and latencies remained elevated as API Gateway capacity was recycled by the automated process working through the backlog of affected servers. The service largely recovered by 4:37 PM PST, but API Gateway customers may have continued to experience low levels of errors and throttling for several hours as API Gateways fully stabilized.",
+      "location": "AWS Service Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart failed container instances",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "if a container instance was terminated or experienced a failure, it could not be restarted because of the impact to the EC2 control plane APIs described above.",
+      "location": "AWS Service Impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Disable the scaling activity until the cause is addressed",
+      "quote": "We immediately disabled the scaling activities that triggered this event and will not resume them until we have deployed all remediations.",
+      "location": "Issue Summary"
+    },
+    {
+      "action": "Fix networking client backoff",
+      "quote": "a latent issue prevented these clients from adequately backing off during this event. This code path has been in production for many years but the automated scaling activity triggered a previously unobserved behavior. We are developing a fix for this issue and expect to deploy this change over the next two weeks.",
+      "location": "Issue Summary"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Internal real-time monitoring",
+      "worked_when_needed": "no",
+      "quote": "This congestion immediately impacted the availability of real-time monitoring data for our internal operations teams",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Client request backoff",
+      "worked_when_needed": "no",
+      "quote": "a latent issue prevented these clients from adequately backing off during this event.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Service Health Dashboard standby region",
+      "worked_when_needed": "no",
+      "quote": "the networking congestion impaired our Service Health Dashboard tooling from appropriately failing over to our standby region.",
+      "location": "Event Communication",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Small amount of CloudWatch metric data not captured",
+      "quote": "A small amount of CloudWatch monitoring data was not captured during this event and may be missing from some metrics for parts of the event."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "a latent issue prevented these clients from adequately backing off during this event.",
+  "notes": "The underlying network recovered at 2:22 PM PST. Several services had later recovery or backlog milestones, so there is no single all-service restoration time."
+}

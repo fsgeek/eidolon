@@ -1,0 +1,67 @@
+{
+  "idx": 214,
+  "is_report": true,
+  "incident": "GitHub availability report May 2021: (1) May 8 MySQL failures for Container registry (46 min); (2) May 16 scoped-token foreign key exceeded INT32 breaking Actions, Pages and API (9h48m).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Failover to a database replica (May 8)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After performing a failover to one of our database replicas, the affected systems were properly restored.",
+      "location": "May 8 06:46 UTC (46 minutes)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Long-running schema migration of foreign key to INT64 (May 16)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the foreign key migration was successful, the internal engineering teams then worked to slowly remove token records stored in our cache layer that were considered invalid.",
+      "location": "May 16 07:17 UTC (lasting 9 hours 48 minutes)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove invalid token records from cache layer (May 16)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After these cached records were removed, newly created API tokens were able to generate new records and API calls resumed working as expected.",
+      "location": "May 16 07:17 UTC (lasting 9 hours 48 minutes)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revoke unauthorized access grants to a single Action (May 16)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We revoked these grants and confirmed that no unauthorized access was gained through the use of this Action in this repository.",
+      "location": "May 16 07:17 UTC (lasting 9 hours 48 minutes)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Alerting and linting to prevent integer overflows",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, these mechanisms were not sufficient in this case due to it being a foreign key that predated our linting.",
+      "location": "May 16 07:17 UTC (lasting 9 hours 48 minutes)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "46 minutes (May 8); 9 hours 48 minutes (May 16)",
+      "quote": "May 16 07:17 UTC (lasting 9 hours 48 minutes)"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Two incidents in one report; rungs aggregated. Every named rung worked; the failed mechanism (overflow alerting/linting) is a preventive safeguard, not a recovery rung, hence unusable_rung=no. Grant revocation is arguably a security mitigation rather than service restoration."
+}

@@ -1,0 +1,50 @@
+{
+  "idx": 113,
+  "is_report": true,
+  "incident": "Metrist’s CosmosDB service monitor failed container-creation checks following an Azure API change.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Update the SDK",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Updating our outdated SDK – no change.",
+      "location": "Determining the Change",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Vary the provisioned throughput value",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Determining if changing the default value of 400 resulted in a change – no change.",
+      "location": "Determining the Change",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Explicitly set partition key and adapt related monitor checks",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "However, manually setting the PartitionKey with a simple .WithPartitionKey(“/id”) was all it needed to start working.",
+      "location": "The Solution",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Updating our outdated SDK – no change.",
+  "notes": "The report gives the first event and testing dates, plus a full morning to debug and fix, but no service restoration timestamp. It concerns the Metrist monitor and not the availability of Azure CosmosDB as a whole."
+}

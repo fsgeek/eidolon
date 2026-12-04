@@ -1,0 +1,76 @@
+{
+  "idx": 201,
+  "is_report": true,
+  "incident": "Square’s merchant authentication service overloaded and disrupted payments and other products, with SMS authentication recovering last.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back the Roster deployment",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "10:23 Roster completed rollback. We believed that this would have a high probability of resolving the outage, as Multipass has a dependency on Roster and the timing of the Roster deployment lined up with the beginning of issues in Multipass. Unfortunately, this did not resolve the outage.",
+      "location": "10:23",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart Multipass",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "10:25 We shut Multipass off and turned it back on. Our theory was that Roster put Multipass into a bad state and that restarting it would restore service. This theory was proven false.",
+      "location": "10:25",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove resource limits for critical services",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We began identifying key services and gave them full access to the machines that they were running on. Square hosts multiple services on each of its servers and uses Linux cgroups to isolate them from each other. This limits the amount of CPU and memory that a given service is able to use on a machine. This had the effect of giving services critical to our payment processing flow the maximum possible priority on our compute resources.",
+      "location": "10:30–11:30",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy a Multipass change reducing Redis retries",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "11:48 West coast datacenter Multipass deploy providing the ability to reduce retries on Redis transactions. 11:48 multipass-redis immediately recovered as the improvement rolled out. Payments began to flow normally!",
+      "location": "11:48",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebalance outbound SMS numbers with the vendor",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "12:32 We began adding new SMS numbers to the pool. 12:42 We cleared old numbers from the pool. 12:46 During testing, an engineer received new 2FA code in ~10s. Recovery is underway. 13:12 SMS 2FA codes began working for everyone.",
+      "location": "12:32–13:12",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Active-active Roster deployment",
+      "worked_when_needed": "yes",
+      "quote": "Roster continued to be available for the duration, serving out of other datacenters, as designed.",
+      "location": "10:23",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "10:02 a.m. PDT to 11:55 a.m. for most services; SMS recovered at 1:12 p.m. PDT",
+      "quote": "On March 16, beginning at 10:02 a.m. PDT, Square’s serving infrastructure experienced a service disruption. Most of Square’s products and services were affected in this outage, including payment processing, Point of Sale, Dashboard, Appointments, and Payroll. At 11:55 a.m. PDT, service was restored for all services except SMS delivery of two-factor authentication codes. SMS recovered at 1:12 p.m. PDT."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "10:23 Roster completed rollback. We believed that this would have a high probability of resolving the outage, as Multipass has a dependency on Roster and the timing of the Roster deployment lined up with the beginning of issues in Multipass. Unfortunately, this did not resolve the outage.",
+  "notes": ""
+}

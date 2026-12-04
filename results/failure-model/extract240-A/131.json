@@ -1,0 +1,76 @@
+{
+  "idx": 131,
+  "is_report": true,
+  "incident": "travis-ci.com outage (Mar 13, 2018): test run accidentally truncated all production database tables; database restored from snapshot; users briefly logged in as wrong users.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Take all applications offline",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We eventually took the step of taking all applications in our system offline",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Provision replacement database from morning snapshot / recovery point and reattach",
+      "outcome": "worked",
+      "duration": "database restored 'some hours later'; site non-operational ~5.5 hours",
+      "held": "unknown",
+      "quote": "On a positive note, we were able to recover our entire travis-ci.com production database with only ~15 minutes of data loss.",
+      "location": "What We Learned",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revoke affected login tokens (wrong-user sessions)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "To address this situation, all affected tokens were revoked by 14:22 UTC on Wednesday, 14 March.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Revoked truncate permission on databases",
+      "quote": "Revoked the truncate permission on our databases, effectively making it impossible for tables to be truncated.",
+      "location": "Remediation"
+    },
+    {
+      "action": "Patched spec helpers to check DATABASE_URL",
+      "quote": "Patched our internal spechelpers to check for the DATABASEURL environment variable.",
+      "location": "Remediation"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Database snapshot / recovery point",
+      "worked_when_needed": "yes",
+      "quote": "A replacement database is being provisioned from a snapshot taken this morning.",
+      "location": "status update 13:13 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Alerting (not re-enabled after restore; cron scheduler failure unnoticed)",
+      "worked_when_needed": "no",
+      "quote": "We omitted turning certain alerts back on - which meant that we were unaware the cron scheduler was not operational.",
+      "location": "What We Learned",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "around 5.5 hours non-operational, plus 3.5 hours of build backlog",
+      "quote": "On Tuesday, 13 March 2018, travis-ci.com was non-operational for around 5.5 hours starting at 12:14 UTC. There was a backlog of builds for another 3.5 hours after the system returned to an operational state."
+    },
+    "data_or_work_lost": {
+      "value": "~15 minutes of data",
+      "quote": "On a positive note, we were able to recover our entire travis-ci.com production database with only ~15 minutes of data loss."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Only the database restore has a stated outcome. Token revocation is stated as done but the quote does not state it fixed the wrong-user problem, so coded unknown (an adjudicator could read 'were revoked' as worked, making this a ladder). Taking apps offline was containment; outcome not stated. Restore did not fully return correct service: the cron scheduler was not restarted and users logged in during the window were mapped to wrong accounts -- these are recovery omissions, not unusable mechanisms, so unusable_rung=no. Remediations listed are under the report's 'Remediation' heading; they are arguably preventive."
+}

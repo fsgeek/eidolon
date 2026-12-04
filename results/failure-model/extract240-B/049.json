@@ -1,0 +1,63 @@
+{
+  "idx": 49,
+  "is_report": true,
+  "incident": "A routing policy rollout withdrew critical prefixes from 19 Cloudflare data centers.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Use backup procedures to regain control of affected locations",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Due to this withdrawal, Cloudflare engineers experienced added difficulty in reaching the affected locations to revert the problematic change. We have backup procedures for handling such an event and used them to take control of the affected locations.",
+      "location": "Incident timeline and impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revert the routing change",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "07:42: The last of the reverts has been completed. This was delayed as network engineers walked over each other's changes, reverting the previous reverts, causing the problem to re-appear sporadically.",
+      "location": "Incident timeline and impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Staggered configuration rollout",
+      "worked_when_needed": "no",
+      "quote": "These prefixes allow our metals to communicate with each other, as well as connect to customer origins. As part of the change procedure at Cloudflare, a Change Request ticket was created, which includes a dry-run of the change, as well as a stepped rollout procedure. Before it was allowed to go out, it was also peer reviewed by multiple engineers. Unfortunately, in this case, the steps weren’t small enough to catch the error before it hit all of our spines.",
+      "location": "Technical description of the error and how it happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Backup access procedures",
+      "worked_when_needed": "yes",
+      "quote": "Due to this withdrawal, Cloudflare engineers experienced added difficulty in reaching the affected locations to revert the problematic change. We have backup procedures for handling such an event and used them to take control of the affected locations.",
+      "location": "Incident timeline and impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cross-server internal load balancing",
+      "worked_when_needed": "no",
+      "quote": "On top of the inability to contact origins, the removal of these site-local prefixes also caused our internal load balancing system Multimog (a variation of our Unimog load-balancer) to stop working, as it could no longer forward requests between the servers in our MCPs. This meant that our smaller compute clusters in an MCP received the same amount of traffic as our largest clusters, causing the smaller ones to overload.",
+      "location": "Technical description of the error and how it happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "06:27–07:42 UTC",
+      "quote": "Today, June 21, 2022, Cloudflare suffered an outage that affected traffic in 19 of our data centers. Unfortunately, these 19 locations handle a significant proportion of our global traffic. This outage was caused by a change that was part of a long-running project to increase resilience in our busiest locations. A change to the network configuration in those locations caused an outage which started at 06:27 UTC. At 06:58 UTC the first data center was brought back online and by 07:42 UTC all data centers were online and working correctly."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "07:42: The last of the reverts has been completed. This was delayed as network engineers walked over each other's changes, reverting the previous reverts, causing the problem to re-appear sporadically.",
+  "notes": ""
+}

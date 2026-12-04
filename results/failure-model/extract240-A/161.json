@@ -1,0 +1,32 @@
+{
+ "idx": 161,
+ "is_report": true,
+ "incident": "Google Compute Engine incident #17003 (Jan 30, 2017): newly created or live-migrated GCE instances, Cloud VPNs and network load balancers unreachable because load-balancer config changes were stuck behind a timing-out canary",
+ "recovery_attempts": [
+  {
+   "mechanism": "restart the jobs responsible for programming network load balancer changes (zone by zone)",
+   "outcome": "worked",
+   "duration": "applied zone by zone between 11:36 and 12:42",
+   "held": "unknown",
+   "quote": "After restarting, the problematic changes were processed in a batch, which no longer reached the inefficient code path. From this point updates could be processed and normal traffic resumed.",
+   "location": "REMEDIATION AND PREVENTION",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "remediations": [],
+ "safeguards": [],
+ "recovery_outcome": {
+  "time_to_correct_service": {
+   "value": "2 hours 8 minutes",
+   "quote": "newly created Google Compute Engine instances, Cloud VPNs and network load balancers were unavailable for a duration of 2 hours 8 minutes."
+  },
+  "data_or_work_lost": {
+   "value": null,
+   "quote": null
+  }
+ },
+ "ladder_class": "single-rung",
+ "unusable_rung": "no",
+ "unusable_rung_quote": null,
+ "notes": "Status-dashboard page with full postmortem (text duplicated in snapshot). One rung: restarting LB-programming jobs. Canary testing behaved as designed (timed out) but blocked all changes; it is a deployment gate, not a recovery mechanism, so not coded as a safeguard or unusable rung. Canary timeout increase, code-path fix and decentralized routing are planned preventive work, not remediations. Incident header says 10:54-12:50 while impact text says 10:36-12:42; used the stated 2h8m."
+}

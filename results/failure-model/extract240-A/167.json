@@ -1,0 +1,91 @@
+{
+  "idx": 167,
+  "is_report": true,
+  "incident": "Travis CI OS X build outage (Aug 4, 2015): stale vSphere credentials stopped the VM cleanup service, leaking ~6000 VMs; afterwards CPU reservation settings caused VM boot failures at max load.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Pause all OS X builds",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 18:46 UTC, we paused all OS X builds in order to stop all work on the infrastructure",
+      "location": "incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fix vsphere-janitor configuration and restart the service (normal cleanup)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "While monitoring the progress of the cleanup, we realized that the number of leaked VMs was simply too high for our cleanup process to handle with other builds running and that a portion of the very abnormally high number of leaked VMs were in an unexpected state.",
+      "location": "incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pause builds again and run aggressive cleanup mode",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The cleanup proceeded successfully and quickly deleted all 6326 VMs.",
+      "location": "incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resume builds at full configured capacity",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 22:56 UTC, when we began resuming builds we discovered, and very quickly started to see power-on failures for new build VMs",
+      "location": "incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Escalate to infrastructure provider (MacStadium)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "at 23:28 UTC we reached out to our infrastructure provider to help investigate these boot failures.",
+      "location": "incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Operate at reduced build capacity",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "We operated at a reduced build rate and were able to successfully process the entire build backlog, with things remaining stable.",
+      "location": "incident narrative",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Changed CPU reservation configuration on the vSphere cluster per provider recommendation",
+      "quote": "So on Aug 06, 2015 - 03:43 UTC, we briefly paused all OS X builds and implemented the recommended configuration changes to the CPU reservations.",
+      "location": "incident narrative"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Alerting on VM count outside expected range",
+      "worked_when_needed": "no",
+      "quote": "But due to this defect in the software, the alerts did not trigger because the metric kept being reporting at a number which was within our good range.",
+      "location": "incident narrative",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the number of leaked VMs was simply too high for our cleanup process to handle with other builds running",
+  "notes": "The normal cleanup skipped VMs leaked due to power-on failure, so it could not finish the job; the aggressive mode was needed. CPU reservation change coded as remediation because service had returned (reduced capacity kept up with peak demand) before it was applied; arguably a final rung restoring full capacity. Status updates appended after the postmortem were not separately coded. No duration for the whole outage is stated; build delays/requeues, but no data loss stated."
+}

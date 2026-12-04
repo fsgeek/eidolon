@@ -1,0 +1,112 @@
+{
+  "idx": 124,
+  "is_report": true,
+  "incident": "CircleCI 14-15 March 2023: a Kubernetes upgrade left kubelet and kube-proxy mismatched, corrupting iptables and breaking cluster networking so jobs did not start; recovery actions then triggered two RabbitMQ incidents",
+  "recovery_attempts": [
+    {
+      "mechanism": "reverted the March 13 upgrade changes (precursor event)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We proceeded to revert the changes and things seemingly recovered as the metrics came back.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restarted a few services to mitigate symptoms",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we restarted a few services in an attempt to mitigate some of the symptoms we were seeing.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restarted node-local-dns-cache and core-dns",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Between 20:00 and 21:00 UTC, we decided to restart node-local-dns-cache and core-dns, which caused DNS resolution to fail completely.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restarted every node in the cluster (fresh iptables ruleset)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "By 23:00, all the nodes were rolled out and we had started seeing recovery except for those jobs using contexts or machine executor.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restarted a separate pool of dependencies",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "We then restarted a separate pool of dependencies and by 01:15 UTC, March 15th, all jobs were executing correctly.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rolled the rest of the infrastructure to complete mitigation (missing RabbitMQ logging)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At approximately 02:50 UTC RabbitMQ connection errors led to another episode of delayed jobs",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "unspecified mitigation of the RabbitMQ connection-error episode",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "that we were able to mitigate by 03:35 UTC. This second incident was fully resolved by 05:14 UTC.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restarted RabbitMQ nodes to fix corrupted queues",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "A subsequent restart of the RabbitMQ nodes was carried out to fix a few corrupted queues that caused another degradation in GitHub checks at 09:50 UTC, March 15th.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "unspecified mitigation of GitHub checks degradation",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated the issue by 11:08 UTC and after a long period of monitoring the situation, the incident was fully resolved at 13:15 UTC.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "risk mitigation strategies for Kubernetes upgrades",
+      "worked_when_needed": "no",
+      "quote": "our risk mitigation strategies were not effective in the scenario where an interaction of multiple events ultimately triggered this incident.",
+      "location": "Future Prevention and Process Improvement",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 18:00 to 01:27 UTC for the main incident; follow-on episodes 02:50-05:14 and 09:50-13:15 UTC",
+      "quote": "This incident lasted until approximately 01:27 UTC."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "we decided to restart node-local-dns-cache and core-dns, which caused DNS resolution to fail completely.",
+  "notes": "Judgement calls: (1) The March 13 revert came before the main incident. It is included because it is a rollback during a precursor degradation; 'seemingly recovered' is hedged, and the report later says the rollback left latent kube-proxy sync errors. (2) The 'separate pool of dependencies' rung has held=no because the rollout that followed caused new delayed-job episodes; that was a new failure introduced by recovery, so 'unknown' is also defensible. (3) 'Restart a few services' has no stated outcome. (4) The 'rolled the rest of our infrastructure' and RabbitMQ-restart rungs are mitigation actions that caused new degradation, coded failed. (5) The RabbitMQ episodes are mitigated by unnamed mechanisms. The worked quote for the 02:50 episode is a fragment of the same sentence. The snapshot also contains status-page updates. The timing in the summary (01:27) differs slightly from the narrative (01:15)."
+}

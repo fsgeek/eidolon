@@ -1,0 +1,80 @@
+{
+  "idx": 196,
+  "is_report": true,
+  "incident": "Spotify’s Popcount overload recurred and made European playback and login unreliable.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fail fast with empty subscriber lists",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "The Popcount developers quickly deployed a fix: in the event that the service became slow, we would fast fail and return an empty list of subscribers. With that fix in place, our Popcount system started making forward progress and very soon our clients went back to normal.",
+      "location": "First symptoms: two months before the outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use existing Popcount fail-fast behavior to ride out renewed overload",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The fast fail logic we introduced before did not help much: the service was getting more requests than it could handle.",
+      "location": "The night of April 27th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove Discovery’s Popcount dependency with a hotfix",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Our Site Reliability and Infrastructure teams thought that removing that dependency via a hotfix would solve the problem. But we were wrong.",
+      "location": "The night of April 27th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Hard-reset unresponsive Accesspoints, firewall them temporarily and then remove blocks",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We needed to do something to allow them to start breathing and the only possible solution was firewalling them off. Some of them were so unresponsive that we had to perform a hard reset before applying the necessary firewall rules. A few minutes later, things were responsive again. We removed the firewall blocks and the service started working smoothly as usual.",
+      "location": "The night of April 27th",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Fix faulty desktop Popcount retry behavior",
+      "quote": "We came up with a list of remediations, all of them are in place now. Some of them: All the data served by our discovery service should be statically cached with a TTL. Fix the faulty retry behavior for Popcount in our desktop client.",
+      "location": "Remediations in place after the second incident"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Client exponential backoff after disconnection from Accesspoints",
+      "worked_when_needed": "yes",
+      "quote": "Well, our clients have a nice retry behavior when they are disconnected from the Accesspoints. They have an exponential backoff logic and offlining those servers for a while triggered the backoff that helped us make forward progress.",
+      "location": "The night of April 27th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Backoff for Popcount calls in desktop client",
+      "worked_when_needed": "no",
+      "quote": "To make matters worse, the legacy implementation had no backoff logic at all.",
+      "location": "First symptoms: two months before the outage",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "For a few hours",
+      "quote": "For a few hours the music playback experience was damaged."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Our Site Reliability and Infrastructure teams thought that removing that dependency via a hotfix would solve the problem. But we were wrong.",
+  "notes": "The report covers the earlier Popcount incident and the April 27 recurrence."
+}

@@ -1,0 +1,49 @@
+{
+  "idx": 175,
+  "is_report": true,
+  "incident": "GitHub largely unreachable ~2 hours on March 11, 2014 due to an evolving DDoS (HTTP redirect flood, then SSL exhaustion).",
+  "recovery_attempts": [
+    {
+      "mechanism": "deploy a change to block the crafted malicious HTTP requests",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "By 22:35 UTC we had blocked the malicious request and the site appeared to be operating normally.",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "apply and tune countermeasures on the DDoS mitigation platform against the SSL-exhaustion vector",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "By 23:34 UTC, the site was fully operational. The attack continued for quite some time even once we had successfully mitigated it, but there were no further customer impacts.",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "DDoS mitigation platform and load-balancer countermeasures",
+      "worked_when_needed": "no",
+      "quote": "We had the ability to mitigate attacks of this nature in our load balancing tier and in our DDoS mitigation platform, but they were not configured in advance.",
+      "location": "What did we learn?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "roughly 2 hours",
+      "quote": "On Tuesday, March 11th, GitHub was largely unreachable for roughly 2 hours as the result of an evolving distributed denial of service (DDoS) attack."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, we did not have a pre-configured way to block these requests and it took us a while to deploy a change to block them.",
+  "notes": "Rung 1 held=no because a second vector caused 'approximately 25 more minutes of downtime between 23:05-23:30 UTC' (a new attack vector rather than the blocked one recurring; adjudicator may prefer unknown). Rung 2 tuning initially caused false positives impacting legitimate customers. Safeguard coded 'no' because the mitigation capability existed but was not configured in advance; it ultimately worked after tuning. Post-incident monitoring/automation changes are preventive, not recorded."
+}

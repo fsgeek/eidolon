@@ -1,0 +1,40 @@
+{
+  "idx": 117,
+  "is_report": true,
+  "incident": "GLONASS broadcast ephemerides were wrong from all satellites (position errors up to about 200 km), 1-2 April 2014, probably after a software update; analysed from the IGS perspective",
+  "recovery_attempts": [
+    {
+      "mechanism": "satellite-by-satellite correction of broadcast messages, possibly switching back to the old software release",
+      "outcome": "worked",
+      "duration": "from April 1 22:45 UT to about 7h UT April 2",
+      "held": "unknown",
+      "quote": "Normal transmission resumed at different times for different satellites. Complete “back to normal” around 7h UT of April 2.",
+      "location": "Slide 11",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "IGS day-by-day post-processing using combined GPS/GLONASS observations (final, rapid, ultra-rapid products)",
+      "worked_when_needed": "yes",
+      "quote": "this is why the IGS post- processing products were virtually not affected",
+      "location": "Slide 9, CODE Analysis protocol",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "about 10 hours (21:00 UT April 1 to around 7h UT April 2)",
+      "quote": "Complete “back to normal” around 7h UT of April 2."
+    },
+    "data_or_work_lost": {
+      "value": "about 1/3 of GLONASS tracking data missing in the IGS for the window; about 60 of 180 CODE receivers severely affected",
+      "quote": "Only about 1/3 of the GLONASS tracking data were missing in the time slot April 1, 21h UT to April 2, 7h UT."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "A slide deck by IGS researchers, not the GLONASS operator, so the correction mechanism is third-party inference (the deck adds a '?' after the rollback). The rung quote states the outcome. The mechanism comes from slide 20: 'The correction (switch back to “old” software release?) took place satellite-by-satellite (starting on April 1, 10h45m p.m. UT).' Recovery times vary between slides (6h vs 7h UT). The operator reportedly identified the error 'almost immediately' but did not communicate it to users. That is a notification failure, not a recovery rung. PDF text came from pdftotext; quotes are given with whitespace collapsed, and the safeguard quote spans a line-break hyphenation ('post- processing')."
+}

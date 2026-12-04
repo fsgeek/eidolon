@@ -1,0 +1,49 @@
+{
+  "idx": 88,
+  "is_report": true,
+  "incident": "Mozilla Firefox, May 2019: expired intermediate signing certificate disabled add-ons; fix delivered via Studies (Normandy) system, followed by multiple corrective releases.",
+  "recovery_attempts": [
+    {
+      "mechanism": "deliver fix via Studies/Normandy system",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "once we had a fix, we decided to deliver it via the Studies system",
+      "location": "Code Delivery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "subsequent fixes: eight system add-on versions and six dot releases",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "In other cases it was a result of defects in an earlier fix, which we then had to patch up in subsequent work.",
+      "location": "Incomplete Fixes",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Balrog update system and dot releases (alternative delivery mechanisms)",
+      "worked_when_needed": "unknown",
+      "quote": "Our other main mechanisms for deploying new code to users are dot releases and a system called “Balrog”. Unfortunately, both of these are slower than Normandy",
+      "location": "Code Delivery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Telemetry over-collection occurred and had to be cleaned up (side effect)",
+      "quote": "leading to Mozilla temporarily over-collecting data that we didn’t actually want, which we then had to clean up."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In other cases it was a result of defects in an earlier fix, which we then had to patch up in subsequent work.",
+  "notes": "High-level summary post pointing to separate detailed reports (not in snapshot). No timings. Studies delivery outcome not explicitly stated (only that it was 'the best technical choice'), so unknown. Studies coupling to Telemetry meant some users had to enable Telemetry to get the fix — a constraint, not an outright unavailability. Balrog/dot releases were available but slower, so not coded unavailable. Unusable_rung=yes rests on defective earlier fixes (rung that did not work as expected); an adjudicator could argue undeterminable since fixes were newly built rather than pre-existing mechanisms. Telemetry over-collection recorded as the only stated data side effect; it is not lost data."
+}

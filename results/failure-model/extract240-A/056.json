@@ -1,0 +1,81 @@
+{
+  "idx": 56,
+  "is_report": true,
+  "incident": "Fortnite at 3.4M concurrent users (Feb 3-4, 2018): six incidents including MCP matchmaking MongoDB shard write queuing, DB thread-pool starvation after a config change, Account Service Nginx/Memcached saturation, and XMPP presence outage after failover to a standby cluster overloaded a Friends Service load balancer.",
+  "recovery_attempts": [
+    {
+      "mechanism": "manual primary failover of the MCP matchmaking MongoDB shard",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "This issue does not recover and the db process soon becomes unresponsive, at which point we need to perform a manual primary failover in order to restore functionality. During these outages this procedure was being repeated multiple times per hour. Each failover causing a brief window of matchmaking instability followed by recovery.",
+      "location": "Postmortem of February 3rd and 4th outages / MCP database",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "roll back MCP service thread pool configuration",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In order to quickly remediate the issue we rolled back to our previous thread pool configuration.",
+      "location": "MCP thread pool configuration paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "immediate failover of XMPP to stand-by cluster via green/blue flip",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "As a result, though people did actually connect to XMPP, the UI showed everyone as offline due to missing presence flow.",
+      "location": "XMPP / Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Friends Service ELB recovery / failover (provisioning replacement)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "ELB could not quickly recover due to specifics of failover process and outdated network configuration - ELB subnet was short on free IPs to provision replacement.",
+      "location": "XMPP / Root cause",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "resiliency measures protecting players in match during Account Service outage",
+      "worked_when_needed": "yes",
+      "quote": "Good news though is that this had moderate impact on players in match due to resiliency measures we have in place.",
+      "location": "Account Service / Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "JVM-level saturation protection in Account Service",
+      "worked_when_needed": "no",
+      "quote": "Hence all our JVM-level protection from situations like this didn’t help.",
+      "location": "Account Service / Root cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "monitoring/alerting of cloud capacity limits",
+      "worked_when_needed": "yes",
+      "quote": "Fortunately our monitoring alerted us quickly and we were able to make the necessary changes.",
+      "location": "Cloud capacity limits and throttling",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "ELB could not quickly recover due to specifics of failover process and outdated network configuration - ELB subnet was short on free IPs to provision replacement.",
+  "notes": "Report covers six incidents; per-incident windows are given (Account Service 2018-02-04 18:30-20:20 UTC; XMPP 22:00-00:15 UTC) but no single time-to-correct, so left null. Manual failover coded worked/held=no because it had to be repeated multiple times per hour. Thread-pool rollback outcome not stated in the quote -> unknown. XMPP failover coded partial: clients connected but presence was broken. ELB recovery coded partial (it eventually recovered: 'Once recovered, it was able to handle all queued traffic') but was delayed by IP exhaustion -> basis for unusable_rung=yes. Account Service 'Next steps' (ALB L7 routing, more Memcached capacity) are listed as next steps; not clear whether applied during the incident, so not coded as rungs. 'we were able to shift many components without any interruption' (IP exhaustion) omitted: not clearly a mitigation of an outage."
+}

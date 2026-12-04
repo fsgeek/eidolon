@@ -1,0 +1,40 @@
+{
+  "idx": 185,
+  "is_report": true,
+  "incident": "A backbone fiber-path failure caused packet loss between Google Cloud regions.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically reroute backbone traffic",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Google’s automated repair mechanisms detected the decrease in available network bandwidth on Friday, 20 May 2022 at 13:47 US/Pacific and automatically routed the traffic through alternate links. The traffic rerouting completed on Friday, 20 May 2022 at 14:06 US/Pacific, mitigating the issue.",
+      "location": "Mini Incident Report",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Automated backbone repair",
+      "worked_when_needed": "yes",
+      "quote": "The issue was identified and mitigated by our automated repair mechanism without manual intervention.",
+      "location": "Mini Incident Report",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "20 minutes",
+      "quote": "On Friday, 20 May 2022 at 13:47 US/Pacific, Google Cloud Networking experienced intermittent packet loss for traffic between multiple cloud regions for a duration of 20 minutes. The issue was identified and mitigated automatically by 14:07 US/Pacific."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

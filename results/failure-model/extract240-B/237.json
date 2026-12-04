@@ -1,0 +1,58 @@
+{
+  "idx": 237,
+  "is_report": true,
+  "incident": "An overloaded metadata database and a failed cache pool disrupted BBC iPlayer and BBC Online.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Use the simplified emergency homepage",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "It was this failure that resulted in us switching the homepage to its emergency mode (“Due to technical problems, we are displaying a simplified version of the BBC Homepage”). We used the emergency page a number of times during the weekend, eventually leaving it up until we were confident that we had completely stabilised the cache.",
+      "location": "Here’s what happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Carry out corrective metadata work and operate in degraded mode",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Performance of the system remained sufficiently poor that in the end we decided to do some significant remedial work on Saturday afternoon, which ran on until the evening. During that period, BBC iPlayer was effectively not useable. After that work was complete we were in a walking wounded state that allowed close to normal operation for much of the site, though BBC iPlayer remained down on a number of devices.",
+      "location": "Here’s what happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore the cache pool",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our first priority was to restore the caching layer. The failure was a complex one (we’re still doing the forensics on it), and it has repeated a number of times.",
+      "location": "Here’s what happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Product-level metadata caches",
+      "worked_when_needed": "yes",
+      "quote": "In many cases the metadata is cached at the product level, and can continue to serve content while attempting to revalidate.",
+      "location": "Here’s what happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Some users lost part of the normal catch-up window for certain programs",
+      "quote": "the availability for you to watch some programmes in the normal seven day catch-up window was reduced."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Our first priority was to restore the caching layer. The failure was a complex one (we’re still doing the forensics on it), and it has repeated a number of times. It was this failure that resulted in us switching the homepage to its emergency mode (“Due to technical problems, we are displaying a simplified version of the BBC Homepage”). We used the emergency page a number of times during the weekend, eventually leaving it up until we were confident that we had completely stabilised the cache.",
+  "notes": ""
+}

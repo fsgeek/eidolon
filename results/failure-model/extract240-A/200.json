@@ -1,0 +1,74 @@
+{
+  "idx": 200,
+  "is_report": true,
+  "incident": "AWS SA-EAST-1 Dec 17, 2013: utility power loss at one AZ; generator failover failed (breaker opened, second generator failed, remaining overloaded), then a network misconfiguration during recovery degraded connectivity in both AZs.",
+  "recovery_attempts": [
+    {
+      "mechanism": "bring failed generators back online via automated control system",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The team experienced several additional setbacks when trying to bring the power infrastructure back online, and eventually identified that the automated control system wasn’t functioning properly.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "bypass automated control system and manually bring generators online; recover instances",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the team identified the issue, they bypassed the automated control system and began the slow process of manually bringing the generators online. Once there was sufficient generator capacity to fully support the facility, all of the impacted instances were recovered.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual bring-up of network device in power-impacted AZ",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "As part of the recovery process, a network technician brought a network device up manually in the power-impacted Availability Zone and introduced a bad configuration.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "take misconfigured network device out of service",
+      "outcome": "worked",
+      "duration": "20 minutes of degraded connectivity",
+      "held": "unknown",
+      "quote": "Once we understood the issue, we took the device out of service and full connectivity to the Region was restored.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "backup generators (automatic switchover on utility loss)",
+      "worked_when_needed": "no",
+      "quote": "During that failover a breaker in front of one of the generators opened, rendering that generator unavailable. Shortly thereafter, a second generator independently failed due to a mechanical issue.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "second Availability Zone",
+      "worked_when_needed": "yes",
+      "quote": "Instances in the second Availability Zone in the Region did not experience any power related issues",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "eventually identified that the automated control system wasn’t functioning properly.",
+  "notes": "Overall time to restore power not stated; only the network degradation (20 minutes) has a duration. Generator switchover treated as safeguard (automatic at failure onset). The network-device bring-up is coded as a failed rung since it was part of recovery and introduced a new fault. Portuguese duplicate of the text ignored. Second AZ 'yes' is about power only; it still had network degradation."
+}

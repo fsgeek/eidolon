@@ -1,0 +1,98 @@
+{
+  "idx": 216,
+  "is_report": true,
+  "incident": "AWS Tokyo AP-NORTHEAST-1 (23 Aug 2019): datacenter control-system bug during control-host failover caused cooling to fail in part of one AZ; EC2 servers overheated and shut down, EBS degraded, RunInstances API errors.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatic fallback of cooling to maximum cooling mode on control-system failure",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "While this worked correctly in most of the datacenter, in a small portion of the datacenter, the cooling system did not correctly transition to this safe cooling configuration and instead shut down.",
+      "location": "Root cause paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Operator-activated cooling 'purge' mode bypassing the control system",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The team attempted to activate purge in the affected areas of the datacenter, but this also failed.",
+      "location": "Root cause paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually investigate and reset affected equipment, including unresponsive PLCs, into maximum cooling",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After these controllers were reset, cooling was restored to the affected area of the datacenter and temperatures began to decrease.",
+      "location": "Root cause paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore power to affected instances and volumes",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "By 6:30 PM JST, the vast majority of affected instances and volumes had recovered. A small number of instances and volumes were hosted on hardware which was adversely affected by the loss of power and excessive heat.",
+      "location": "Summary paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resolve RunInstances idempotency-token / Auto Scaling issue",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 2:51 PM JST, engineers resolved the issue affecting the “idempotency token” and Auto Scaling.",
+      "location": "API impact paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore EC2 control plane subsystem in impacted AZ",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Launches of new EC2 instances in the affected Availability Zone continued to fail until 4:05 PM JST, when the EC2 control plane subsystem had been restored in the impacted Availability Zone.",
+      "location": "API impact paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Disabled the control-system failover mode that triggered the bug",
+      "quote": "In the interim, we have disabled the failover mode that triggered this bug on our control systems to ensure we do not have a recurrence of this issue.",
+      "location": "Remediation paragraph"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Multi-AZ deployment by customers",
+      "worked_when_needed": "yes",
+      "quote": "Customers that were running their applications thoroughly across multiple Availability Zones were able to maintain availability throughout the event.",
+      "location": "Closing paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Datacenter control system visibility",
+      "worked_when_needed": "no",
+      "quote": "Because the datacenter control system was unavailable, the operations team had minimum visibility into the health and state of the datacenter cooling systems.",
+      "location": "Root cause paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "cooling restored 3:21 PM JST; vast majority of instances and volumes recovered by 6:30 PM JST (start 12:36 PM JST)",
+      "quote": "By 6:30 PM JST, the vast majority of affected instances and volumes had recovered."
+    },
+    "data_or_work_lost": {
+      "value": "some instances and volumes retired due to hardware failure",
+      "quote": "It took longer to recover these instances and volumes and some needed to be retired as a result of failures to the underlying hardware."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The team attempted to activate purge in the affected areas of the datacenter, but this also failed.",
+  "notes": "Snapshot contains English, Japanese, Korean, Chinese copies; English used. Disabling the control-system failover mode is listed as a remediation though it may be better classed as preventive. The Aug 28 update notes isolated multi-AZ customers (ALB + WAF/sticky sessions) still saw impact, so multi-AZ safeguard 'yes' is qualified. Automatic max-cooling fallback treated as a rung (expected-usable mitigation after failure began); could alternatively be a safeguard."
+}

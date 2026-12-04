@@ -1,0 +1,103 @@
+{
+  "idx": 166,
+  "is_report": true,
+  "incident": "AWS us-east-1 (Dec 7, 2021): automated scaling triggered a connection surge that congested devices between the internal and main AWS networks, impairing control planes, monitoring and many services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Move internal DNS traffic away from congested network paths",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 9:28 AM PST, the team completed this work and DNS resolution errors fully recovered. This change improved the availability of several impacted services by reducing load on the impacted networking devices, but did not fully resolve the AWS service impact or eliminate the congestion.",
+      "location": "Summary (second paragraph)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Congestion reduction: isolate top traffic sources to dedicated devices, disable heavy network services, bring additional network capacity online",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "As the operations teams continued applying the remediation actions described above, congestion significantly improved by 1:34 PM PST, and all network devices fully recovered by 2:22 PM PST.",
+      "location": "Summary (second paragraph)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable EventBridge event delivery to reduce load, then re-enable",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "during mitigation efforts to reduce the load on the affected network devices, operators disabled event delivery for EventBridge at 12:35 PM. Event delivery was re-enabled at 2:35 PM PST",
+      "location": "API Gateway / EventBridge paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "API Gateway automated server recycling",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "This normally happens through an automated recycling process, but this was not possible until the EC2 APIs began recovering.",
+      "location": "API Gateway paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "API Gateway automated recycling after EC2 API recovery",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The service largely recovered by 4:37 PM PST, but API Gateway customers may have continued to experience low levels of errors and throttling for several hours as API Gateways fully stabilized.",
+      "location": "API Gateway paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Service Health Dashboard failover to standby region",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "the networking congestion impaired our Service Health Dashboard tooling from appropriately failing over to our standby region.",
+      "location": "Communication paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Disabled the scaling activities that triggered the event",
+      "quote": "We immediately disabled the scaling activities that triggered this event and will not resume them until we have deployed all remediations.",
+      "location": "Prevention paragraph"
+    },
+    {
+      "action": "Deployed additional network configuration protecting the networking devices",
+      "quote": "We have also deployed additional network configuration that protects potentially impacted networking devices even in the face of a similar congestion event.",
+      "location": "Prevention paragraph"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Client request back-off behavior",
+      "worked_when_needed": "no",
+      "quote": "a latent issue prevented these clients from adequately backing off during this event.",
+      "location": "Prevention paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Real-time monitoring for operations teams",
+      "worked_when_needed": "no",
+      "quote": "This congestion immediately impacted the availability of real-time monitoring data for our internal operations teams, which impaired their ability to find the source of congestion and resolve it.",
+      "location": "Summary (second paragraph)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "network devices fully recovered by 2:22 PM PST (event began 7:30 AM PST); some services later (STS 4:28 PM, API Gateway ~4:37 PM, EventBridge latency until 6:40 PM)",
+      "quote": "all network devices fully recovered by 2:22 PM PST."
+    },
+    "data_or_work_lost": {
+      "value": "some CloudWatch monitoring data not captured",
+      "quote": "A small amount of CloudWatch monitoring data was not captured during this event and may be missing from some metrics for parts of the event."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the networking congestion impaired our Service Health Dashboard tooling from appropriately failing over to our standby region.",
+  "notes": "Snapshot text is duplicated in the page (same report appears twice). Also an unusable rung: API Gateway automated recycling not possible until EC2 APIs recovered. Whether 'disabled the scaling activities' happened during or after the event is ambiguous ('immediately'); the report frames it as a recurrence-prevention action, so recorded as remediation. EventBridge disable/re-enable was a load-shedding step whose outcome is not stated. Held unknown for all."
+}

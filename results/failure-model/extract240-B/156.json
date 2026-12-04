@@ -1,0 +1,107 @@
+{
+  "idx": 156,
+  "is_report": true,
+  "incident": "Discord experienced API and real-time service failures after a Redis primary was migrated on October 13, 2017.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically fail over Redis to its secondary",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "the cluster has properly failed over to the secondary node. 14:02 - Engineers identify that the nodes issues were caused by an automatic migration executed by Google’s Cloud Platform and escalate a P1 ticket with GCP support. 14:03 - Engineers identify that some API instances are not properly handling the failover",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll-restart API instances to reconnect Redis",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The decision is made to execute a rolling restart of all API instances in an attempt to resolve Redis connection issues. 14:15 - The rolling restart of API instances completes, and engineers inform our other teams that issues should be resolved. 14:16 - Engineers continue to observe abnormal latency on our API endpoints",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fix edge cache configuration, suppress expensive API route, recover Cassandra and restart API again",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "A misconfigured edge caching rule for an expensive API route is discovered, causing clients to aggressively call this route, degrading overall API performance. The misconfiguration is corrected. Engineers discover that the number of requests to this API endpoint has caused a non-critical Cassandra cluster to fall over under load and begin working to fix it. The API endpoint causing problems is disabled on our upstreams edge network, as its contents cannot be cached while the endpoint is unavailable. The Cassandra cluster is recovered, and resumes normal service. Engineers yet again execute a rolling restart of all API instances to resolve latency issues experienced due to the Cassandra cluster issues. 14:57 - All previous known issues are resolved and the API returns to a nominal state.",
+      "location": "Between 14:18 and 14:57",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove misbehaving guilds node from the hash ring",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Engineers forcefully remove the node from the services hashring, which they hope will force the server to properly decommission itself.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Force-restart misbehaving guilds node",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Engineers decide to forcefully restart the misbehaving node, which succeeds.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Block traffic using the failing push component",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Another engineer begins to blacklist various pieces of traffic that rely on the system in an attempt to reduce load.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart the whole service and fix the reconnect configuration",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Engineers decide that the best path forward is to institute a full service restart, forcing all users to reconnect and resetting the invalid state various services are experiencing. 16:09 - Engineers begin to prepare various components of Discord’s system for a full reboot. 16:10 - Engineers being the process of rebooting various components of Discord’s system. 16:19 - Engineers are alerted to another system failure in a component called “push” and begin to attempt fixing through multiple methods; One engineer begins to investigate the problems with the system, and attempt to restore service. Another engineer begins to blacklist various pieces of traffic that rely on the system in an attempt to reduce load. Between 16:20 and 16:32 Engineers track the performance of our API while they expect service to recover. Engineers realize that due to human error, an important API setting for allowing users to quickly and safely reconnect to Discord is improperly set. This improperly configured API setting is corrected. 16:33 - Service begins to slowly recover as engineers monitor and address instabilities in various system components. 16:52 - Service is fully restored at this point.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Modify behavior of the incorrectly cached route",
+      "quote": "We've modified the behavior of the improperly cached route to handle this type of error properly in the future, without degrading other services.",
+      "location": "Action Items / Response"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Redis cluster failover",
+      "worked_when_needed": "yes",
+      "quote": "the cluster has properly failed over to the secondary node.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Real-time monitoring",
+      "worked_when_needed": "yes",
+      "quote": "Discord engineers are alerted to anomalies via our real time metrics and monitoring",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "14:01 to 16:52 PDT",
+      "quote": "14:01 - Discord engineers are alerted to anomalies via our real time metrics and monitoring 14:01 - Initial investigation points to a Redis instance for a highly available cluster having failed. 14:02 - Engineers identify that the previous primary for this Redis cluster is completely unavailable, and that the cluster has properly failed over to the secondary node. 14:02 - Engineers identify that the nodes issues were caused by an automatic migration executed by Google’s Cloud Platform and escalate a P1 ticket with GCP support. 14:03 - Engineers identify that some API instances are not properly handling the failover and begin investigation. 14:11 - The decision is made to execute a rolling restart of all API instances in an attempt to resolve Redis connection issues. 14:15 - The rolling restart of API instances completes, and engineers inform our other teams that issues should be resolved. 14:16 - Engineers continue to observe abnormal latency on our API endpoints, and continue to investigate. Between 14:18 and 14:57: A misconfigured edge caching rule for an expensive API route is discovered, causing clients to aggressively call this route, degrading overall API performance. The misconfiguration is corrected. Engineers discover that the number of requests to this API endpoint has caused a non-critical Cassandra cluster to fall over under load and begin working to fix it. The API endpoint causing problems is disabled on our upstreams edge network, as its contents cannot be cached while the endpoint is unavailable. The Cassandra cluster is recovered, and resumes normal service. Engineers yet again execute a rolling restart of all API instances to resolve latency issues experienced due to the Cassandra cluster issues. 14:57 - All previous known issues are resolved and the API returns to a nominal state. 15:41 - Another anomaly is noticed on monitoring data and engineers yet again begin to investigate the cause. 15:42 - End user reports are escalated to engineering as they investigate some servers appearing offline. 15:46 - A node from the “guilds” cluster is identified to be misbehaving, causing a portion of all Discord’s “guilds” to appear offline for users. Engineers begin to investigate the cause and possible mitigations for this node. 15:50 - Engineers forcefully remove the node from the services hashring, which they hope will force the server to properly decommission itself. 15:52 - Engineers decide to forcefully restart the misbehaving node, which succeeds. 15:55 - Engineers discover that some nodes from another cluster, the “sessions” cluster appear to be misbehaving, and being to investigate. 16:07 - Engineers decide that the best path forward is to institute a full service restart, forcing all users to reconnect and resetting the invalid state various services are experiencing. 16:09 - Engineers begin to prepare various components of Discord’s system for a full reboot. 16:10 - Engineers being the process of rebooting various components of Discord’s system. 16:19 - Engineers are alerted to another system failure in a component called “push” and begin to attempt fixing through multiple methods; One engineer begins to investigate the problems with the system, and attempt to restore service. Another engineer begins to blacklist various pieces of traffic that rely on the system in an attempt to reduce load. Between 16:20 and 16:32 Engineers track the performance of our API while they expect service to recover. Engineers realize that due to human error, an important API setting for allowing users to quickly and safely reconnect to Discord is improperly set. This improperly configured API setting is corrected. 16:33 - Service begins to slowly recover as engineers monitor and address instabilities in various system components. 16:52 - Service is fully restored at this point."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Engineers identify that some API instances are not properly handling the failover",
+  "notes": "The Redis cluster itself failed over successfully, but API clients mishandled the switch."
+}

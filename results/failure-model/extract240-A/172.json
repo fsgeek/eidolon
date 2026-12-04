@@ -1,0 +1,47 @@
+{
+  "idx": 172,
+  "is_report": true,
+  "incident": "A solo developer accidentally dropped the production database of Leaderboarded.com (Oct 17, 2020) via a dev reset function connected to production by a misconfigured environment variable.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Maintenance mode and restore from DigitalOcean daily managed backup",
+      "outcome": "worked",
+      "duration": "30 minutes",
+      "held": "unknown",
+      "quote": "After 5 minutes of blind panic, I took the website into maintenance mode and worked on restoring a backup. At around 11:15pm CET, 30 minutes after the disaster, I went back online, however 7 hours of scoreboard data was gone forever",
+      "location": "Post body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "DigitalOcean managed database daily automatic backups",
+      "worked_when_needed": "yes",
+      "quote": "Thankfully my database is a managed database from DigitalOcean, which means they automatically do backups once a day.",
+      "location": "Post body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Reset function hardcoded to localhost ('Only works on localhost to prevent catastrophe')",
+      "worked_when_needed": "no",
+      "quote": "However, the connection was initialized with the live database due to an incorrect environment variable setting.",
+      "location": "Post body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "30 minutes",
+      "quote": "At around 11:15pm CET, 30 minutes after the disaster, I went back online"
+    },
+    "data_or_work_lost": {
+      "value": "about 7 hours of scoreboard data (17 Oct 2020, 15:47-23:21 CET)",
+      "quote": "any scoreboards created or scores added on the 17th October 2020 between 15:47 CET and 23:21 CET have been lost."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Restore coded 'worked' since the backup restored as designed; the 7-hour data loss is due to the daily backup interval, not a rung failure (an adjudicator might prefer 'partial'). The localhost guard is a safeguard, not a recovery rung, so its failure does not make unusable_rung yes. No remediation actually carried out is stated."
+}

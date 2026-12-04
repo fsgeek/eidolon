@@ -1,0 +1,22 @@
+{
+  "idx": 146,
+  "is_report": true,
+  "incident": "crates.io static.crates.io DNS record missing for ~10-15 minutes during a Terraform deployment that removed and recreated certificate and DNS records (2023-01-25).",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "~10-15 minutes; traffic normal by 9:40 UTC",
+      "quote": "Around 9:30 UTC, the DNS record started to get propagated again and by 9:40 UTC traffic had returned to normal levels."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "No operator mitigation: 'The outage resolved itself after Terraform finished the deployment and created a new DNS record for static.crates.io'. I did not code the Terraform completion as a rung since it was the ongoing deploy, not a recovery action. Lessons are process/preventive only."
+}

@@ -1,0 +1,53 @@
+{
+  "idx": 73,
+  "is_report": true,
+  "incident": "A memory leak caused two short Skyliner deployment outages.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reboot affected application instances",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Given our working hypothesis, we rebooted some of the instances and service was restored by 12:56 PST.",
+      "location": "January 23 timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Patch the application after identifying the unbounded cache",
+      "quote": "By 09:35 PST 1/24/17, our application was patched, deployed, and confirmed to have a stable heap size.",
+      "location": "Analysis of the heap dump"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "External monitoring and alerting",
+      "worked_when_needed": "yes",
+      "quote": "Our external monitoring triggered an alert, and by 01:13 we were actively responding.",
+      "location": "January 19 timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "GC logging confirmed memory exhaustion",
+      "worked_when_needed": "yes",
+      "quote": "The GC logging indicated our application’s heap was exhausted, but we were unable to secure a full heap dump which would allow us to examine the heap’s contents in detail.",
+      "location": "January 23 timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "00:59–01:26 PST on January 19 and 12:49–12:56 PST on January 23",
+      "quote": "Skyliner was unavailable from 00:59 to 01:26 PST on January 19th and from 12:49 PST to 12:56 PST on January 23rd due to a memory leak in our application. During those times, customers were unable to deploy using Skyliner, but no customer infrastructure or applications were affected. The incident was fully resolved."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The first outage’s restoration time is reported, with no restoration mechanism specified. The final patch was deployed after the second outage ended."
+}

@@ -1,0 +1,61 @@
+{
+  "idx": 41,
+  "is_report": true,
+  "incident": "Netflix during the Oct 22, 2012 AWS US-East EBS/single-AZ degradation; intermittent customer problems",
+  "recovery_attempts": [
+    {
+      "mechanism": "evacuate the affected Availability Zone (stop traffic to it via Asgard, remove instances via auto scaling group)",
+      "outcome": "worked",
+      "duration": "20 minutes",
+      "held": "unknown",
+      "quote": "That preparation came in handy on Monday when we were able to evacuate the troubled zone in just 20 minutes and completely restore service to all customers.",
+      "location": "zone evacuation discussion",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "client software resilient to intermittent server problems",
+      "worked_when_needed": "yes",
+      "quote": "Since much of our client software is designed for resilience against intermittent server problems, most customers did not notice.",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cassandra replication factor three across three AZs",
+      "worked_when_needed": "yes",
+      "quote": "When a single zone became unavailable, we didn’t need to do anything. Cassandra routed requests around the unavailable zone and when it recovered, the ring was repaired.",
+      "location": "best practices, Cassandra",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "avoiding EBS for data persistence",
+      "worked_when_needed": "yes",
+      "quote": "since we avoid using EBS for data persistence, we still did not see any impact to our service.",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "zone evacuation drills",
+      "worked_when_needed": "yes",
+      "quote": "we expected it to be as quick and painless as it was during past drills. So that is what we did.",
+      "location": "zone evacuation discussion",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "zone evacuated and service completely restored in 20 minutes (after evacuation began); total customer-impact duration not stated",
+      "quote": "we were able to evacuate the troubled zone in just 20 minutes and completely restore service to all customers."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Snapshot is gzip-compressed HTML. Single rung (zone evacuation) that worked as expected. Late alerting is a self-criticism ('We should have opened an alert earlier'), not a failed mechanism. Cassandra cross-AZ replication and client resilience are recorded as safeguards. Start of impact ~11am, alert at 11:15am; time evacuation began not given, so end-to-end duration not computed. Planned Chaos Gorilla/Kong improvements are preventive."
+}

@@ -1,0 +1,92 @@
+{
+  "idx": 190,
+  "is_report": true,
+  "incident": "Datadog multi-region outage (8 Mar 2023): an automatic systemd security update restarted systemd-networkd, deleting Cilium routes and taking tens of thousands of nodes offline across five regions.",
+  "recovery_attempts": [
+    {
+      "mechanism": "reboot affected instances (on providers that did not retire unhealthy nodes)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This meant that simply rebooting the affected instance was the correct recovery step and was much faster for stateful workloads that still had their data intact and led to an overall faster recovery.",
+      "location": "Compute capacity",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "cloud provider auto-scaling replacement of unhealthy nodes",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Other cloud providers’ auto-scaling logic immediately replaces the unhealthy node with a fresh one. Data on the unhealthy node is lost and needs to be recovered, which adds to the complexity of the task at hand.",
+      "location": "Compute capacity",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore live-data intake via separate live-data systems before historical data",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "All systems were affected to a different degree but that separation allowed us to bring our products to a functioning state earlier in the recovery process.",
+      "location": "Service recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "backfill historical data ingested but unprocessed",
+      "outcome": "worked",
+      "duration": "completed March 10, 2023, 06:25 UTC",
+      "held": "unknown",
+      "quote": "The incident was fully resolved on March 10, 2023, at 06:25 UTC once we had backfilled historical data.",
+      "location": "Chronology",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "disabled legacy security update channel",
+      "quote": "We have disabled this legacy security update channel across all affected regions so it will not happen again.",
+      "location": "Root cause"
+    },
+    {
+      "action": "systemd-networkd configured to leave routing table unchanged on restart",
+      "quote": "We have also changed the configuration of systemd-networkd so that it leaves the routing table unchanged upon restart.",
+      "location": "Root cause"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "internal monitoring alerting",
+      "worked_when_needed": "yes",
+      "quote": "We were first alerted to the issue by our internal monitoring, three minutes after the trigger of the first faulty upgrade",
+      "location": "Response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "staged blue/green change management with automatic rollback",
+      "worked_when_needed": "no",
+      "quote": "However, the base OS image we use to run Kubernetes had a legacy security update channel enabled, which caused the update to apply automatically.",
+      "location": "Root cause",
+      "epistemic_status": "inferred"
+    },
+    {
+      "protection": "regional autonomy, per-region failovers and active-active across availability zones",
+      "worked_when_needed": "no",
+      "quote": "And for good measure, each service has, in each region, failovers, active-active setups across availability zones, and extra capacity to deal with spikes during recovery. Still, we failed to imagine how they could remain indirectly related",
+      "location": "Lessons learned",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "web access restored 09:13 UTC Mar 8; all services operational Mar 9 08:58 UTC; fully resolved Mar 10 06:25 UTC",
+      "quote": "declared all services operational in all regions on March 9, 2023, 08:58 UTC"
+    },
+    "data_or_work_lost": {
+      "value": "data on replaced nodes lost and had to be recovered; historical data later backfilled",
+      "quote": "Data on the unhealthy node is lost and needs to be recovered"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At the scale of tens of thousands of nodes being replaced at once, it also created a thundering herd that tested the cloud provider’s regional rate limits in various ways, none of which was obvious ex ante.",
+  "notes": "Judgement call on unusable_rung: provider auto-scaling replacement (an existing recovery mechanism) destroyed node-local data and hit rate limits; regional failovers/active-active did not prevent the global outage (only implied, so safeguards marked inferred). Scaling compute above normal and control-plane-first ordering are named but without stated outcomes, so omitted. This snapshot is Part 1 of a 4-part series; deeper parts not in snapshot."
+}

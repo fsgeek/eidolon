@@ -1,0 +1,49 @@
+{
+  "idx": 222,
+  "is_report": true,
+  "incident": "A configuration update reduced the capacity of AWS’s Seoul EC2 DNS resolver fleet.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Prevent removal of additional healthy resolver hosts",
+      "outcome": "worked",
+      "duration": "15 minutes",
+      "held": "unknown",
+      "quote": "We identified root cause at 8:48 AM KST and we first ensured that there was no further impact by preventing additional healthy hosts from being removed from service; this took an additional 15 minutes.",
+      "location": "Root cause and recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore resolver fleet capacity",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Service was restored when the number of healthy hosts was restored to previous levels.",
+      "location": "Service disruption summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Engineering team alerting",
+      "worked_when_needed": "yes",
+      "quote": "At 8:21 AM KST, the engineering team was alerted to the DNS resolution issue within the AP-NORTHEAST-2 Region",
+      "location": "Root cause and recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "8:19 AM to 9:43 AM KST",
+      "quote": "Between 8:19 AM and 9:43 AM KST, EC2 instances experienced DNS resolution issues in the AP-NORTHEAST-2 region."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

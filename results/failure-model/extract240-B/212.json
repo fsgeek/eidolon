@@ -1,0 +1,55 @@
+{
+  "idx": 212,
+  "is_report": true,
+  "incident": "A configuration change responding to congestion routed excessive backbone traffic to Atlanta and disrupted Cloudflare service.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Change Atlanta router configuration to alleviate congestion",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In responding to that issue, a configuration change was made in Atlanta. That change started the outage at 21:12.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable the Atlanta router",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the outage was understood, the Atlanta router was disabled and traffic began flowing normally again at 21:39.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Change BGP preference for local server routes",
+      "quote": "Change the BGP local-preference for local server routes. This change will prevent a single location from attracting other locations’ traffic similarly. This change has been deployed following the incident.",
+      "location": "What happened and what we’re doing about it"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Independent edge network operation",
+      "worked_when_needed": "yes",
+      "quote": "During this period the edge network continued to operate normally.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "27 minutes of backbone outage, full recovery including logs and metrics at 22:10 UTC",
+      "quote": "Today a configuration error in our backbone network caused an outage for Internet properties and Cloudflare services that lasted 27 minutes. We saw traffic drop by about 50% across our network. Because of the architecture of our backbone this outage didn’t affect the entire Cloudflare network and was localized to certain geographies. The outage occurred because, while working on an unrelated issue with a segment of the backbone from Newark to Chicago, our network engineering team updated the configuration on a router in Atlanta to alleviate congestion. This configuration contained an error that caused all traffic across our backbone to be sent to Atlanta. This quickly overwhelmed the Atlanta router and caused Cloudflare network locations connected to the backbone to fail. The affected locations were San Jose, Dallas, Seattle, Los Angeles, Chicago, Washington, DC, Richmond, Newark, Atlanta, London, Amsterdam, Frankfurt, Paris, Stockholm, Moscow, St. Petersburg, São Paulo, Curitiba, and Porto Alegre. Other locations continued to operate normally. For the avoidance of doubt: this was not caused by an attack or breach of any kind. We are sorry for this outage and have already made a global change to the backbone configuration that will prevent it from being able to occur again. The Cloudflare Backbone Cloudflare operates a backbone between many of our data centers around the world. The backbone is a series of private lines between our data centers that we use for faster and more reliable paths between them. These links allow us to carry traffic between different data centers, without going over the public Internet. We use this, for example, to reach a website origin server sitting in New York, carrying requests over our private backbone to both San Jose, California, as far as Frankfurt or São Paulo. This additional option to avoid the public Internet allows a higher quality of service, as the private network can be used to avoid Internet congestion points. With the backbone, we have far greater control over where and how to route Internet requests and traffic than the public Internet provides. Timeline All timestamps are UTC. First, an issue occurred on the backbone link between Newark and Chicago which led to backbone congestion in between Atlanta and Washington, DC. In responding to that issue, a configuration change was made in Atlanta. That change started the outage at 21:12. Once the outage was understood, the Atlanta router was disabled and traffic began flowing normally again at 21:39. Shortly after, we saw congestion at one of our core data centers that processes logs and metrics, causing some logs to be dropped. During this period the edge network continued to operate normally. 20:25: Loss of backbone link between EWR and ORD 20:25: Backbone between ATL and IAD is congesting 21:12 to 21:39: ATL attracted traffic from across the backbone 21:39 to 21:47: ATL dropped from the backbone, service restored 21:47 to 22:10: Core congestion caused some logs to drop, edge continues operating 22:10: Full recovery, including logs and metrics"
+    },
+    "data_or_work_lost": {
+      "value": "Some logs dropped",
+      "quote": "Shortly after, we saw congestion at one of our core data centers that processes logs and metrics, causing some logs to be dropped."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In responding to that issue, a configuration change was made in Atlanta. That change started the outage at 21:12.",
+  "notes": ""
+}

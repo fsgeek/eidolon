@@ -1,0 +1,73 @@
+{
+  "idx": 144,
+  "is_report": true,
+  "incident": "DynamoDB US-East and dependent AWS services degraded after storage servers overloaded the metadata service.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Retry membership renewal automatically",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Though many storage servers’ renewal requests were succeeding, healthy storage servers that had successfully processed a membership request previously were having subsequent renewals fail and were transitioning back to an unavailable state.",
+      "location": "The DynamoDB Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Add metadata service capacity while overloaded",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Initially, we were unable to add capacity to the metadata service because it was under such high load, preventing us from successfully making the requisite administrative requests.",
+      "location": "The DynamoDB Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pause requests to shed load, then add metadata capacity and restore traffic",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we decided to pause requests to the metadata service. This action decreased retry activity, which relieved much of the load on the metadata service. With the metadata service now able to respond to administrative requests, we were able to add significant capacity. Once these adjustments were made, we were able to reactivate requests to the metadata service, put storage servers back into the customer request path, and allow normal load back on the metadata service. At 7:10am PDT, DynamoDB was restored to error rates low enough for most customers and AWS services dependent on DynamoDB to resume normal operations.",
+      "location": "The DynamoDB Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore the lingering metadata partition to full volume",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The team worked carefully and diligently to restore that metadata partition to its full traffic volume, and closed this out on Monday.",
+      "location": "The DynamoDB Event",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Reduce the AWS Console login dependency timeout",
+      "quote": "The timeout had already been changed in a version of the login code that has entered our test process. Unfortunately it wasn’t yet rolled out when the event happened. We will make this change in the coming days.",
+      "location": "Console"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Queue metadata caching",
+      "worked_when_needed": "no",
+      "quote": "While the queue information is cached within SQS, and is not in the direct path for “send-message” and “receive-message” APIs, the caches are refreshed frequently to accommodate creation, deletion, and reassignment across infrastructure. When DynamoDB finished disabling traffic at 5:45am PDT (to enable the metadata service to recover), the Simple Queue Service was unable to read this data to refresh caches, resulting in significantly elevated error rates.",
+      "location": "Simple Queue Service (SQS)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Most DynamoDB customers at 7:10am PDT Sunday; residual DynamoDB impact closed Monday",
+      "quote": "At 7:10am PDT, DynamoDB was restored to error rates low enough for most customers and AWS services dependent on DynamoDB to resume normal operations. There’s one other bit worth mentioning. After we resolved the key issue on Sunday, we were left with a low error rate, hovering between 0.15%-0.25%. We knew there would be some cleanup to do after the event, and while this rate was higher than normal, it wasn’t a rate that usually precipitates a dashboard post or creates issues for customers. As Monday progressed, we started to get more customers opening support cases about being impacted by tables being stuck in the updating or deleting stage or higher than normal error rates. We did not realize soon enough that this low overall error rate was giving some customers disproportionately high error rates. It was impacting a relatively small number of customers, but we should have posted the green-i to the dashboard sooner than we did on Monday. The issue turned out to be a metadata partition that was still not taking the amount of traffic that it should have been taking. The team worked carefully and diligently to restore that metadata partition to its full traffic volume, and closed this out on Monday."
+    },
+    "data_or_work_lost": {
+      "value": "No SQS queue data or queue descriptions were lost",
+      "quote": "No data in queues, or information describing queues was lost as a result of the event."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Initially, we were unable to add capacity to the metadata service because it was under such high load, preventing us from successfully making the requisite administrative requests.",
+  "notes": ""
+}

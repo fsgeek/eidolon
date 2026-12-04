@@ -1,0 +1,74 @@
+{
+  "idx": 140,
+  "is_report": true,
+  "incident": "An unauthorized party accessed CircleCI production and exfiltrated customer secrets in December 2022.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Revoke access for the compromised employee and restrict production access",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "On January 4, 2023, at 16:35 UTC, we shut down all access for the employee whose account was compromised. On January 4, 2023, at 18:30 UTC, we shut down production access to nearly all employees, limiting access to an extremely small group for operational issues. At no time during this investigation did we have any evidence that the credentials of any other employees or their devices had been compromised, but we took this action in order to limit the potential surface area.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rotate all potentially exposed production hosts",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Upon completion of the rotation of all production hosts on January 4, 2023 at 22:30 UTC, we were confident that we had eliminated both the attack vector and the potential of a lingering corrupted host.",
+      "location": "Communication and support for customers",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Revoke project and personal API tokens",
+      "quote": "On January 5, 2023, at 03:26 UTC, we revoked all Project API Tokens. On January 6, 2023, at 05:00 UTC, we revoked all Personal API Tokens that had been created prior to 00:00 UTC on January 5, 2023.",
+      "location": "What happened?"
+    },
+    {
+      "action": "Rotate customer Bitbucket and GitHub OAuth tokens",
+      "quote": "On January 6, 2023, at 06:40 UTC we began work with our partners at Atlassian to rotate all Bitbucket tokens on behalf of our customers. This work was completed on January 6, 2023, at 10:15 UTC. On January 7, 2023, at 07:30 UTC, we completed the rotation of GitHub OAuth tokens that we began on December 31, 2022, at 04:00 UTC.",
+      "location": "What happened?"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Antivirus detection",
+      "worked_when_needed": "no",
+      "quote": "The malware was not detected by our antivirus software.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Two-factor-backed single sign-on",
+      "worked_when_needed": "no",
+      "quote": "in order to steal a valid, 2FA-backed SSO session.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Encryption at rest",
+      "worked_when_needed": "no",
+      "quote": "Though all the data exfiltrated was encrypted at rest, the third party extracted encryption keys from a running process, enabling them to potentially access the encrypted data.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Production host rotation and customer credential remediation had separate timelines; the report gives no service downtime. Exfiltration is disclosure, with no stated data or work loss."
+}

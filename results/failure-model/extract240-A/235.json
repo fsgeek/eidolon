@@ -1,0 +1,40 @@
+{
+  "idx": 235,
+  "is_report": true,
+  "incident": "Google Code Jam automated mail system (2014) sent the registration-open email more than 20 times to many 2013 registrants due to a status-marking bug in a refactor.",
+  "recovery_attempts": [
+    {
+      "mechanism": "manually stop the mail system",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "That process repeated several dozen times before we were alerted by a contestant, and manually stopped the system.",
+      "location": "technical details",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "smaller-scale tests of the mail system",
+      "worked_when_needed": "no",
+      "quote": "We had run smaller-scale tests of the mail system, but they all finished within a minute; so the MailCheckWorker just saw a \"Sent\" notification and didn't start it again.",
+      "location": "technical details",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "GitHub gist copy of the postmortem email. Text appears possibly truncated mid-explanation (bug description reads oddly). 'Manually stopped the system' coded worked — the quote states it was stopped. Detection was by a contestant, not monitoring; not coded as a safeguard since no monitoring mechanism is named."
+}

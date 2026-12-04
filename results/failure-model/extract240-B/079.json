@@ -1,0 +1,94 @@
+{
+  "idx": 79,
+  "is_report": true,
+  "incident": "Twilio billing issued repeated credit card charges and suspended some accounts after Redis recovery dropped balance data.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart the Redis master",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Observing extreme load on the host, the redis process on redis-master was misdiagnosed as requiring a restart to recover. This caused redis-master to read an incorrect configuration file, which in turn caused Redis to attempt to recover from a non-existent AOF file, instead of the binary snapshot. As a result of that failed recovery, redis-master dropped all balance data.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore suspended accounts while billing was disabled",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "6:24 AM PDT / 13:24 UTC: Service restored to all suspended accounts. The billing system remained offline, while our engineers investigated the root cause. 11:58 AM PDT / 18:58 UTC: Billing system was brought back online. 12:36 PM PDT / 19:36 UTC: Monitoring detected a recurrence of the original billing anomalies, affecting another 0.3% of all Twilio customers. The billing system was taken offline again. Suspended accounts were immediately reactivated.",
+      "location": "Timeline / July 18, 2013",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebuild lost balances using independent double bookkeeping",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Following the shutdown of the billing system, this independent record was used to restore the account balances lost in the failed recovery of the redis-master. Once these balances were properly restored, the billing system was turned on at 11:58 AM PDT.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bring billing online after restoring balances",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "11:58 AM PDT / 18:58 UTC: Billing system was brought back online. 12:36 PM PDT / 19:36 UTC: Monitoring detected a recurrence of the original billing anomalies, affecting another 0.3% of all Twilio customers. The billing system was taken offline again.",
+      "location": "Timeline / July 18, 2013",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Refund erroneous charges",
+      "outcome": "worked",
+      "duration": "the following 24 hours",
+      "held": "unknown",
+      "quote": "2:57 PM PDT / 21:57 UTC: We began processing refunds for the erroneous credit card charges. This work continued for the following 24 hours. July 19, 2013 3:00 PM PDT / 22:00 UTC: We finished processing refunds for all erroneous credit card charges.",
+      "location": "Timeline / July 18–19, 2013",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Replace the original Redis cluster and correct the master configuration",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In the process of resolving the incident, we replaced the original redis cluster that triggered the incident. The incorrect configuration for redis-master was identified and corrected.",
+      "location": "What We’re Doing About It",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reactivate billing progressively across customer groups",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "7:10 PM PDT / July 20 02:30 UTC: The billing system was activated progressively for groups of customer accounts. 8:14 PM PDT / July 20 03:14 UTC: The billing system was activated for all customers. 9:15 PM PDT / July 20 04:15 UTC: We gave the all-clear message, and all systems were restored.",
+      "location": "Timeline / July 19, 2013",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Independent relational double bookkeeping",
+      "worked_when_needed": "yes",
+      "quote": "The billing system maintains independent double-bookkeeping for all balance data in a separate relational datastore. Following the shutdown of the billing system, this independent record was used to restore the account balances lost in the failed recovery of the redis-master.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "All systems restored at 9:15 PM PDT on July 19 according to the timeline",
+      "quote": "July 19, 2013 3:00 PM PDT / 22:00 UTC: We finished processing refunds for all erroneous credit card charges. 3:30 PM PDT / 22:30 UTC: All impacted accounts were given a credit equaling 10% of their last 30 days of Twilio spend. 7:10 PM PDT / July 20 02:30 UTC: The billing system was activated progressively for groups of customer accounts. 8:14 PM PDT / July 20 03:14 UTC: The billing system was activated for all customers. 9:15 PM PDT / July 20 04:15 UTC: We gave the all-clear message, and all systems were restored."
+    },
+    "data_or_work_lost": {
+      "value": "In-flight balances dropped by Redis and recovered from independent records",
+      "quote": "As a result of that failed recovery, redis-master dropped all balance data. In addition to forcing recovery from a non-existent AOF, an incorrect configuration also caused redis-master to boot as a slave of itself, putting it in read-only mode and preventing the billing system from updating account balances. With all account balances at zero and read-only, Twilio usage that resulted in a billing transaction (e.g. 1 cent for a SMS message or a phone call) triggered the billing system to attempt a recharge using the credit card associated with the customer’s account. This only affected accounts with auto-recharge enabled. Consequently, the billing system charged customer credit cards to increase account balances without being able to update the balances themselves. This root cause produced the billing incident of customer credit cards being charged repeatedly. At 3:28 AM PDT, the billing system monitoring reported the anomalous activity. At 4:10 AM PDT, on-call engineers responding to the incident shut down the billing system to prevent further charges. The billing system maintains independent double-bookkeeping for all balance data in a separate relational datastore. Following the shutdown of the billing system, this independent record was used to restore the account balances lost in the failed recovery of the redis-master."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "This caused redis-master to read an incorrect configuration file, which in turn caused Redis to attempt to recover from a non-existent AOF file, instead of the binary snapshot. As a result of that failed recovery, redis-master dropped all balance data.",
+  "notes": "The prose says 9:15 AM PDT while the timeline says 9:15 PM PDT and gives 04:15 UTC the following day. Taking billing offline contained incorrect charges. Status recurred after reactivation, with no statement that the rebuilt balances themselves were lost again."
+}

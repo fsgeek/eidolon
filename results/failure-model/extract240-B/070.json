@@ -1,0 +1,65 @@
+{
+  "idx": 70,
+  "is_report": true,
+  "incident": "Cloudflare DNS resolution failed for some queries after stale root-zone signatures expired.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fall back to direct root server queries on resolvers without usable cached state",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Cloudflare regularly performs rolling reboots of the servers that host our services for tasks like kernel updates that can only take effect after a full system restart. At the time of this outage, resolver server instances that were restarted between the ZONEMD change and the DNSSEC invalidation did not contribute to impact. If they had restarted during this two-week period, they would have failed to load the root zone on startup and fallen back to resolving by sending DNS queries to root servers instead. In addition, the resolver uses a technique called serve stale (RFC 8767) with the purpose of being able to continue to serve popular records from a potentially stale cache to limit the impact. A record is considered to be stale once the TTL amount of seconds has passed since the record was retrieved from upstream. This prevented a total outage; impact was mainly felt in our largest data centers which had many servers that had not restarted the 1.1.1.1 service in that timeframe.",
+      "location": "Why the impact was partial",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable stale root-zone replies using an override rule",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Initially we tried to disable the static_zone app through override rules, a mechanism that allows us to programmatically change some behavior of 1.1.1.1. The rule we deployed was: phase = pre-cache set-tag rec_disable_static For any incoming request this rule adds the tag rec_disable_static to the request. Inside the static_zone app we check for this tag and, if it’s set, we do not return a response from the cached, static root zone. However, to improve cache performance queries are sometimes forwarded to another node if the current node can’t find the response in its own cache. Unfortunately, the rec_disable_static tag is not included in the queries being forwarded to other nodes, which caused the static_zone app to continue replying with stale information until we eventually disabled the app entirely.",
+      "location": "Why the initial attempt at disabling static_zone didn’t work",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable root-zone preloading entirely",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "10:30: Stopped 1.1.1.1 from preloading the root zone file entirely.10:32: Responses returned to normal.",
+      "location": "Incident timeline and impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Serve stale cached records",
+      "worked_when_needed": "yes",
+      "quote": "Cloudflare regularly performs rolling reboots of the servers that host our services for tasks like kernel updates that can only take effect after a full system restart. At the time of this outage, resolver server instances that were restarted between the ZONEMD change and the DNSSEC invalidation did not contribute to impact. If they had restarted during this two-week period, they would have failed to load the root zone on startup and fallen back to resolving by sending DNS queries to root servers instead. In addition, the resolver uses a technique called serve stale (RFC 8767) with the purpose of being able to continue to serve popular records from a potentially stale cache to limit the impact. A record is considered to be stale once the TTL amount of seconds has passed since the record was retrieved from upstream. This prevented a total outage; impact was mainly felt in our largest data centers which had many servers that had not restarted the 1.1.1.1 service in that timeframe.",
+      "location": "Why the impact was partial",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Test parse failure handling",
+      "worked_when_needed": "no",
+      "quote": "Testing: Despite having tests in place around this problem, including tests related to unreleased changes in parsing the new ZONEMD records, we did not adequately test what happens when the root zone fails to parse. We will improve our test coverage and the related processes.",
+      "location": "Remediation and follow-up steps",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "07:00–11:00 UTC",
+      "quote": "On 4 October 2023, Cloudflare experienced DNS resolution problems starting at 07:00 UTC and ending at 11:00 UTC."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "For any incoming request this rule adds the tag rec_disable_static to the request. Inside the static_zone app we check for this tag and, if it’s set, we do not return a response from the cached, static root zone. However, to improve cache performance queries are sometimes forwarded to another node if the current node can’t find the response in its own cache. Unfortunately, the rec_disable_static tag is not included in the queries being forwarded to other nodes, which caused the static_zone app to continue replying with stale information until we eventually disabled the app entirely.",
+  "notes": "Timeline says responses normalized at 10:32 UTC and the incident closed at 11:02 UTC."
+}

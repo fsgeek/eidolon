@@ -1,0 +1,53 @@
+{
+  "idx": 73,
+  "is_report": true,
+  "incident": "Skyliner (Jan 19 and Jan 23, 2017): two short outages from heap exhaustion caused by an unbounded memoize cache in a third-party library.",
+  "recovery_attempts": [
+    {
+      "mechanism": "reboot some application instances (Jan 23)",
+      "outcome": "worked",
+      "duration": "restored by 12:56 PST (outage 12:49-12:56)",
+      "held": "unknown",
+      "quote": "Given our working hypothesis, we rebooted some of the instances and service was restored by 12:56 PST.",
+      "location": "1/23/17 paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "patched and deployed the application to fix the memoize cache leak",
+      "quote": "By 09:35 PST 1/24/17, our application was patched, deployed, and confirmed to have a stable heap size.",
+      "location": "heap dump analysis paragraph"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "external monitoring alert",
+      "worked_when_needed": "yes",
+      "quote": "Our external monitoring triggered an alert, and by 01:13 we were actively responding.",
+      "location": "1/19/17 paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "ability to secure a full JVM heap dump for diagnosis",
+      "worked_when_needed": "no",
+      "quote": "we were unable to secure a full heap dump which would allow us to examine the heap’s contents in detail.",
+      "location": "1/23/17 paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "27 minutes on Jan 19 (00:59-01:26 PST) and 7 minutes on Jan 23 (12:49-12:56 PST)",
+      "quote": "Skyliner was unavailable from 00:59 to 01:26 PST on January 19th and from 12:49 PST to 12:56 PST on January 23rd due to a memory leak in our application."
+    },
+    "data_or_work_lost": {
+      "value": "none stated (customer infrastructure and applications unaffected)",
+      "quote": "no customer infrastructure or applications were affected."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The Jan 19 restoration ('Service was fully restored at 01:26') names no mechanism, so it is not a rung. The leak recurred four days later, but that is recurrence of the cause, not stated failure of a named rung. The Jan 23 reboot held=unknown: the report does not say whether service stayed up between the reboot and the patch the next day. The heap-dump inability is a diagnostic gap, recorded as a safeguard rather than an unusable rung. The patch is a remediation. The diagnostic changes after Jan 19 (logging, SSH) are preventive."
+}

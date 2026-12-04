@@ -1,0 +1,92 @@
+{
+  "idx": 163,
+  "is_report": true,
+  "incident": "Three GitHub incidents in May 2023: Git database config change + failed rollback (May 9), App auth-token DB write latency (May 10), Git DB crash with failover lacking read replicas (May 11).",
+  "recovery_attempts": [
+    {
+      "mechanism": "May 9: revert config change / rollback",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We reverted the config change and attempted a rollback within a few minutes, but the rollback failed due to an internal infrastructure error.",
+      "location": "May 9 Git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "May 9: gradual failover of the Git database",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we completed a gradual failover, write operations were restored to the database and broad impact ended.",
+      "location": "May 9 Git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "May 9: post-incident reconciliation of Git data, website contents and pull requests for pushes during the outage",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Additional time was needed to get Git data, website-visible contents, and pull requests consistent for pushes received during the outage to achieve a full resolution.",
+      "location": "May 9 Git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "May 10: reduce load from internal and external paths (suspend sources)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we also took steps to reduce load from both internal and external paths, reducing impact to critical paths like GitHub Actions workflows.",
+      "location": "May 10 GitHub App auth token incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "May 11: automated failover of crashed Git database primary",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The failover of the primary was successful, but in this instance read replicas were not attached.",
+      "location": "May 11 git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "May 11: reattach read replicas",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated this by reattaching the read replicas and the core scenarios recovered.",
+      "location": "May 11 git database incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "May 11: recover pull request push updates",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "additional work was required to recover pull request push updates, but we were eventually able to achieve full resolution.",
+      "location": "May 11 git database incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "May 10: update API to fail requests that would trigger very large writes (temporary measure)",
+      "quote": "we are updating the API to check for the shift in installation state and will fail the request if it would trigger these large writes as a temporary measure.",
+      "location": "May 10 GitHub App auth token incident"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "May 9: majority of downtime just over an hour",
+      "quote": "The majority of downtime lasted just over an hour."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We reverted the config change and attempted a rollback within a few minutes, but the rollback failed due to an internal infrastructure error.",
+  "notes": "Aggregate report of three unrelated incidents; rungs labelled by date. Second unusable rung: May 11 automated failover succeeded for the primary but read replicas were not attached ('This failover replica failure is new'). May 9 reconciliation outcome implied but not stated -> unknown. The May 10 API change is described as in progress ('are updating'); recorded as remediation with hedging. No data loss stated; post-incident recovery of PR/push data was needed but no loss is stated."
+}

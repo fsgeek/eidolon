@@ -1,0 +1,106 @@
+{
+  "idx": 42,
+  "is_report": true,
+  "incident": "Stackdriver Oct 23, 2013 outage: 36-node Cassandra time-series cluster crashed from memory leaks; queue backpressure also blocked healthy alerting/archiving pipelines",
+  "recovery_attempts": [
+    {
+      "mechanism": "complete restart of the existing Cassandra cluster (repeated)",
+      "outcome": "failed",
+      "duration": "approximately 90 minutes",
+      "held": null,
+      "quote": "The cluster did not converge to a single view of the system. We repeated the procedure with similar results. We spent approximately 90 minutes trying to restore the existing cluster unsuccessfully.",
+      "location": "Cassandra cluster restore attempts",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "leave the inconsistent cluster running to serve reads",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We left the cluster running, even with the inconsistent view of state, to serve reads. Because we only append data in Cassandra (i.e. there are no updates), data returned from the cluster was valid, if incomplete.",
+      "location": "Cassandra cluster restore attempts",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "break dependency between the Cassandra queue and other subsystems so messages flow to alerting/archiving",
+      "outcome": "worked",
+      "duration": "approximately 11:00 AM",
+      "held": "unknown",
+      "quote": "At approximately 11:00 AM, traffic began flowing through all other subsystems. This restored our ability to generate alerting notifications for new measurements.",
+      "location": "queue dependency break",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "flush older gateway-buffered data through all subsystems except Cassandra",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "As this buffered data–some of which was more than an hour old–was pushed through the alerting pipeline, we generated some alerts in error.",
+      "location": "queue dependency break",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disaster recovery: deploy and bootstrap a new 36-node Cassandra cluster",
+      "outcome": "worked",
+      "duration": "11:30 AM to 1:30 PM",
+      "held": "unknown",
+      "quote": "By 1:30 PM, a new 36-node Cassandra cluster was deployed and bootstrapped.",
+      "location": "disaster recovery strategy",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore historical data from the archive into the new cluster",
+      "outcome": "worked",
+      "duration": "until 9am on October 26th",
+      "held": "unknown",
+      "quote": "Data restoration was completed for all users by 9am on October 26th.",
+      "location": "disaster recovery strategy",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "spill-to-disk at gateways when queues exceed threshold",
+      "worked_when_needed": "no",
+      "quote": "In this case, the Cassandra failure prevented messages from flowing to the archiving and alerting subsystems that were still operational. Clearly, this is a flaw in the system which we address further below.",
+      "location": "queue/backpressure description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "alerting pipeline handling of out-of-order data",
+      "worked_when_needed": "no",
+      "quote": "Those mechanisms failed when presented with data that was an hour or more old.",
+      "location": "queue dependency break",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "archive of all received data (S3 archival pipeline)",
+      "worked_when_needed": "yes",
+      "quote": "It should be noted that no data was lost during this incident",
+      "location": "disaster recovery strategy",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "tooling that automates provisioning/deployment of a Cassandra cluster",
+      "worked_when_needed": "unknown",
+      "quote": "We have tooling that automates the provisioning and deployment of a Cassandra cluster.",
+      "location": "disaster recovery strategy",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "alerting delayed ~1 hour; new cluster serving current data by 1:30 PM; historical data fully restored by 9am Oct 26",
+      "quote": "Additionally, alerting was delayed for approximately one hour"
+    },
+    "data_or_work_lost": {
+      "value": "no data lost; data for 9:45 am to 1:30 pm consistently unavailable during restore",
+      "quote": "It should be noted that no data was lost during this incident"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We have previously used this approach successfully. The cluster did not converge to a single view of the system.",
+  "notes": "Clear ladder: restart (failed twice) -> serve reads from inconsistent cluster (partial) -> decouple queues (worked for alerting) -> new cluster via DR tooling (worked) -> archive restore (worked, completed ~3 days later). unusable_rung=yes because the full-cluster restart had previously worked and was expected to, but failed. The tooling safeguard quote states existence only; coded 'unknown' since the report does not explicitly say this tooling was used for the new cluster, though the new cluster was deployed and bootstrapped by 1:30 PM. The archive-safeguard quote states no data loss, from which archive success is read. Time to correct service has no single stated value; multiple milestones given."
+}

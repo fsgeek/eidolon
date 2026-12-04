@@ -1,0 +1,64 @@
+{
+  "idx": 199,
+  "is_report": true,
+  "incident": "CircleCI Nov 8, 2021: non-backwards-compatible database schema change in the distribution service blocked customer jobs in a 'not running' state.",
+  "recovery_attempts": [
+    {
+      "mechanism": "rollback of the schema-change deploy",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "With the revert, the data written between deploys became unreadable and caused distribution to fail.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually deployed modification making the distributor ignore the field",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We quickly wrote, built, and manually deployed a modification that allowed the distribution system to simply ignore that field.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual scaling of primary compute cluster for thundering herd",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "When we increased provisioning for our primary compute fleet, the new nodes took longer than expected to join the fleet, which led to many of them being marked unhealthy and terminating. As a result, recovery proceeded more slowly than it should have.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "changing how the distributor reacts to unexpected data",
+      "quote": "To limit impact in a similar situation, we’re changing how our distributor reacts when encountering unexpected data.",
+      "location": "Future prevention"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "distributor retry-from-start on bad data",
+      "worked_when_needed": "no",
+      "quote": "When the distributor service looks for work, it stops if it finds bad data and tries again from the start, assuming that something has gone wrong and a retry is sufficient to recover.",
+      "location": "Background",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approx. 18:50-19:43 UTC blocked; elevated queue times until 20:19 UTC",
+      "quote": "Customer jobs were blocked in a “not running” state from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the new nodes took longer than expected to join the fleet, which led to many of them being marked unhealthy and terminating.",
+  "notes": "Rollback failed (made things differently broken). Field-ignore hotfix outcome not stated in its own sentence ('As work started to flow' follows), so coded unknown. Distributor retry safeguard coded no as inferred (retry assumption could not cope with persistent bad data). Changes under 'Future prevention' are mostly preventive; only distributor behaviour change recorded as remediation (arguably preventive)."
+}

@@ -1,0 +1,92 @@
+{
+  "idx": 47,
+  "is_report": true,
+  "incident": "Google Cloud, June 2 2019: a maintenance-automation bug descheduled network control plane jobs in multiple US locations, causing severe network congestion and packet loss for 3h19m-4h25m across GCP, G Suite and YouTube.",
+  "recovery_attempts": [
+    {
+      "mechanism": "halt the automation software responsible for the maintenance event",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As of 13:01 US/Pacific, the incident had been root-caused, and engineers halted the automation software responsible for the maintenance event.",
+      "location": "Root cause / recovery narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "re-enable network control plane; rebuild and redistribute lost configuration",
+      "outcome": "worked",
+      "duration": "13:01 to 16:10 US/Pacific; config rollout began 14:03",
+      "held": "unknown",
+      "quote": "As the network control plane was rescheduled in each location, and the relevant configuration was recreated and distributed, network capacity began to come back online. Recovery of network capacity started at 15:19, and full service was resumed at 16:10 US/Pacific time.",
+      "location": "Root cause / recovery narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "services redirect users/traffic away from affected regions",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Other Google Cloud services which depend on Google's US network were also impacted, as were several non-Cloud Google services which could not fully redirect users to unaffected regions.",
+      "location": "Summary (intro)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "backup plans for failed tooling (engineers travelling to secure facilities; deprioritising less critical traffic classes)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The defense in depth philosophy means we have robust backup plans for handling failure of such tools, but use of these backup plans (including engineers travelling to secure facilities designed to withstand the most catastrophic failures, and a reduction in priority of less critical network traffic classes to reduce congestion) added to the time spent debugging.",
+      "location": "Root cause / recovery narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cloud VPN: additional intervention to move VPN control plane out of fail-safe state",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "VPN gateways in us-west2, northamerica-northeast1 and southamerica-east1 recovered at 16:30. Additional intervention was required in us-west2, northamerica-northeast1 and southamerica-east1 to move the VPN control plane in these regions out of a fail-safe state",
+      "location": "Detailed impact: Cloud VPN",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cloud Endpoints: customer workaround setting ESP flag service_control_network_fail_open",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Customers who are running on platforms other than Google App Engine Flex can work around this by setting the ESP flag service_control_network_fail_open to true. For customers whose backend is running on Google App Engine Flex, there is no mitigation for the delayed config pushes available at this time.",
+      "location": "Detailed impact: Cloud Endpoints",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "network designed to 'fail static' without control plane",
+      "worked_when_needed": "no",
+      "quote": "The network ran normally for a short period - several minutes - after the control plane had been descheduled. After this period, BGP routing between specific impacted physical locations was withdrawn",
+      "location": "Root cause narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "multiple cluster-manager instances for resilience to single-instance failure",
+      "worked_when_needed": "no",
+      "quote": "the software initiating maintenance events had a specific bug, allowing it to deschedule multiple independent software clusters at once, crucially even if those clusters were in different physical locations.",
+      "location": "Root cause narrative",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "3 hours 19 minutes to 4 hours 25 minutes depending on region; full service resumed 16:10 US/Pacific",
+      "quote": "Recovery of network capacity started at 15:19, and full service was resumed at 16:10 US/Pacific time."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "configuration data had been lost and needed to be rebuilt and redistributed. Doing this during such a significant network configuration event, for multiple locations, proved to be time-consuming.",
+  "notes": "Lost data refers to network control plane configuration, not customer data; customer data loss not stated. Halting the automation has no stated effect on its own, coded unknown. The redirect-away rung is coded partial on the intro statement that several non-Cloud services could not fully redirect; the narrative sentence ('to allow continued serving from elsewhere') states intent only. Backup tooling plans are coded partial: used but 'added to the time spent debugging' (judgement call; could be safeguard). Fail-static behaved as designed (several minutes) but that window was insufficient; coded safeguard 'no'. Cloud Endpoints config push degradation persisted to June 4 and beyond; not treated as a separate rung. Prevention items (halt automation pending safeguards, persist config, longer fail-static) are preventive and omitted from remediations. Snapshot also contains repeated status updates (duplicated text)."
+}

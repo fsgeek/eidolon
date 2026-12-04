@@ -1,0 +1,22 @@
+{
+  "idx": 198,
+  "is_report": true,
+  "incident": "MySQL replicas serving Kickstarter traffic stopped updating after a replication inconsistency.",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The authors describe recovery followed by recurrence, with the recovery mechanism and duration undisclosed."
+}

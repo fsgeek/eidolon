@@ -1,0 +1,77 @@
+{
+  "idx": 183,
+  "is_report": true,
+  "incident": "Honeycomb September-October operational burden: ~20 issues and 5 public incidents from rapid growth, including beagle SLO processing delays and an SLO processing outage after a retriever scale-up runbook typo.",
+  "recovery_attempts": [
+    {
+      "mechanism": "manually scale up beagle when it falls behind",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Through the month, we ended up scaling up more aggressively than usual, and it kept improving at a rate below our expectations.",
+      "location": "Beagle processing delays",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Kafka scale-up: shift most impacted partitions to bigger instances",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Despite our Kafka scale-up, beagle delays happened again.",
+      "location": "Understanding beagle processing delays",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual partition balancing",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We tried some manual balancing—consumers started to catch up, but surprise! Delays got worse again.",
+      "location": "Understanding beagle processing delays",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "tune consumer buffer and throughput settings",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "We tried various settings to increase buffers and throughput over a few days, which at this point seemed to hold up.",
+      "location": "Understanding beagle processing delays",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "catch up and backfill SLO data after beagle crash loop",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we caught up, we backfilled the SLO data and all customers’ service were reestablished properly.",
+      "location": "Scaling up retrievers",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually restart stuck Kafka auto-balancer",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our Kafka cluster’s auto-balancer kept getting stuck and causing imbalances, which required time to figure out and then to monitor and manually restart.",
+      "location": "A grab bag of issues",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Previously, when beagle would warn of falling behind, we’d manually scale it up, which fixed the problem with minimal effort. Through the month, we ended up scaling up more aggressively than usual, and it kept improving at a rate below our expectations.",
+  "notes": "Summary blog covering many incidents; links to a long-form report not in the snapshot. Kafka scale-up coded failed for the beagle delays, though it did address broker network throttling (delay kept 'at around 5 minutes'); adjudicator could code partial. Manual balancing coded failed (briefly helped then worsened). Buffer tuning held=yes rests on hedged 'seemed to hold up'. The retriever scale-up following a stale runbook was the trigger of an outage, not a rung; the runbook steps were 'never tried in production'. Unusable rung (judgement): manual scale-up that previously fixed the problem no longer did."
+}

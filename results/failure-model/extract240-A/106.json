@@ -1,0 +1,43 @@
+{
+  "idx": 106,
+  "is_report": true,
+  "incident": "AppNexus outage on September 17, 2013: a data update triggered a latent double-free bug that crashed all ~900 impression bus servers worldwide, halting then degrading ad serving for about two and a half hours",
+  "recovery_attempts": [
+    {"mechanism": "restart impbus servers in AMS1 using a fresh, tested data snapshot from the internal database", "outcome": "partial",
+     "duration": "17:57 to 18:30 UTC", "held": null,
+     "quote": "By 18:30 UTC (2:30PM America/New_York), one engineering team restored enough capacity in our Amsterdam data center (AMS1) to service 50% of Amsterdam’s regular volume of direct transactions.",
+     "location": "timeline, 18:30 UTC", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "generate new snapshots in each of the other 5 data centers to bring them online", "outcome": "unknown",
+     "duration": "usually on the order of 45 minutes per snapshot", "held": null,
+     "quote": "The engineers continued their work to bring the other 5 data centers online which required generating new snapshots in each of the other data centers.",
+     "location": "paragraph beginning 'Our engineers restored service in AMS1'", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "simultaneous global deployment of fixed impbus to all 6 data centers", "outcome": "failed",
+     "duration": null, "held": null,
+     "quote": "Thus, when we did the global deploy, it failed.",
+     "location": "timeline, 19:11 UTC", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "rolling deployment of fixed impbus", "outcome": "worked",
+     "duration": "19:11 to 20:00 UTC for direct traffic; about another hour for remaining supply traffic", "held": "unknown",
+     "quote": "By 20:00 UTC (4:00PM America/New_York), we had completed the deployment and were handling 100% of direct traffic worldwide, and over the next hour or so added all remaining supply traffic.",
+     "location": "timeline, 20:00 UTC", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [],
+  "safeguards": [
+    {"protection": "Validation Engines that validate all data changes before production distribution", "worked_when_needed": "no",
+     "quote": "Further, the bug was also of a nature that it was not caught by the systems that validate all data changes going to production.",
+     "location": "timeline, 18:47 UTC", "epistemic_status": "reported_by_operator"},
+    {"protection": "automatic periodic generation of data snapshots", "worked_when_needed": "yes",
+     "quote": "in the case of AMS1 we benefited from the fact that the automatic process that periodically generates new snapshots was just completing at the time of failure. As such we had a good snapshot ready to use in AMS1.",
+     "location": "paragraph beginning 'Our engineers restored service in AMS1'", "epistemic_status": "reported_by_operator"},
+    {"protection": "deployment system built for large-scale deployments", "worked_when_needed": "no",
+     "quote": "While we originally constructed our deployment system to handle large scale deployments, our business has been growing steadily and we did not scale the deployment system in proportion to how we scaled the production server population.",
+     "location": "timeline, 19:11 UTC", "epistemic_status": "reported_by_operator"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "approximately two and a half hours (100% direct traffic by 20:00 UTC, remaining supply over the next hour or so)", "quote": "the entire incident lasting approximately two and a half hours"},
+    "data_or_work_lost": {"value": null, "quote": null}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Thus, when we did the global deploy, it failed.",
+  "notes": "The bug fix was deployed to restore service (before correct service returned), so its deployment is coded as rungs (failed global deploy, then working rolling deploy) rather than as a remediation. AMS1 snapshot restart coded partial (50% of Amsterdam direct volume). Outcome of per-DC snapshot generation not stated. Lost ad impressions/revenue not quantified; data_or_work_lost left null. Forward-looking validation/testing/recovery-process changes are preventive."
+}

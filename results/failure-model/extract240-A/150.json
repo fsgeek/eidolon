@@ -1,0 +1,56 @@
+{
+  "idx": 150,
+  "is_report": true,
+  "incident": "GitHub Oct 11 2024: DNS infrastructure at one site failed to resolve lookups after a database migration; recovery attempts cascaded; degraded Copilot, Actions, code search for ~19 hours.",
+  "recovery_attempts": [
+    {
+      "mechanism": "attempt to recover the database",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Attempts to recover the database led to cascading failures that impacted the DNS systems for that site.",
+      "location": "October 11 05:59 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "repoint the degraded DNS site to a different site",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Starting at 18:05 UTC, we attempted to resolve the issue by repointing the degraded DNS site to a different site but were unsuccessful. While this mitigation was effective at restoring connectivity within the site, it caused issues with connectivity from healthy sites back to the degraded site, so we started planning a different remediation effort.",
+      "location": "October 11 05:59 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "deploy temporary DNS resolution capabilities to the degraded site",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 20:52 UTC, the team finalized a remediation plan and began the next phase of mitigation by deploying temporary DNS resolution capabilities to the degraded site. At 21:46 UTC, DNS resolution in the degraded site began to recover and was fully healthy at 22:16 UTC.",
+      "location": "October 11 05:59 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "restore original DNS functionality within the site after public service was restored",
+      "quote": "The team also continued to restore the original functionality within the site after public service functionality was restored.",
+      "location": "October 11 05:59 UTC"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "19 hours and 12 minutes (DNS healthy 22:16 UTC; code search lingering until 01:11 UTC Oct 12)",
+      "quote": "October 11 05:59 UTC (lasting 19 hours and 12 minutes)"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Starting at 18:05 UTC, we attempted to resolve the issue by repointing the degraded DNS site to a different site but were unsuccessful. While this mitigation was effective at restoring connectivity within the site, it caused issues with connectivity from healthy sites back to the degraded site, so we started planning a different remediation effort.",
+  "notes": "Repointing coded failed: report says 'were unsuccessful' though it restored connectivity within the site (could be read as partial). Database-recovery attempts coded failed because they 'led to cascading failures'. Temporary DNS rung held unknown."
+}

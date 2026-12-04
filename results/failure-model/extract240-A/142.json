@@ -1,0 +1,32 @@
+{
+  "idx": 142,
+  "is_report": true,
+  "incident": "Google Search flagged every result with 'This site may harm your computer' after a malware-list update mistakenly included the URL '/' (Jan 31, 2009).",
+  "recovery_attempts": [
+    {
+      "mechanism": "revert the bad malware-list file (staggered rolling push)",
+      "outcome": "worked",
+      "duration": "approximately 40 minutes per user",
+      "held": "unknown",
+      "quote": "Fortunately, our on-call site reliability team found the problem quickly and reverted the file. Since we push these updates in a staggered and rolling fashion, the errors began appearing between 6:27 a.m. and 6:40 a.m. and began disappearing between 7:10 and 7:25 a.m., so the duration of the problem for any particular user was approximately 40 minutes.",
+      "location": "body, third paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approximately 40 minutes per user (errors began disappearing between 7:10 and 7:25 a.m.)",
+      "quote": "Fortunately, our on-call site reliability team found the problem quickly and reverted the file. Since we push these updates in a staggered and rolling fashion, the errors began appearing between 6:27 a.m. and 6:40 a.m. and began disappearing between 7:10 and 7:25 a.m., so the duration of the problem for any particular user was approximately 40 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Body text is in a <noscript>/<script type=text/template> block; stripped text keeps the noscript copy. 'put more robust file checks in place' is a preventive commitment, not recorded as remediation. Outcome of revert coded worked because the quote ties revert to errors disappearing; held unknown."
+}

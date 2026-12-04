@@ -1,0 +1,99 @@
+{
+  "idx": 91,
+  "is_report": true,
+  "incident": "Mandrill (Mailchimp) Postgres shard hit transaction ID wraparound and went into safety shutdown, impairing email sending for about 40 hours (Feb 2019).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Standalone-mode VACUUM of shard4",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "It quickly became apparent that the full vacuum would take many days to complete.",
+      "location": "body, after 'At 14:16 UTC we started the vacuum'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart VACUUM with configuration tweaks to speed it up",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We stopped and restarted it with configuration tweaks to speed it up significantly. Even so, we determined the runtime would extend to days or even weeks.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Dump and restore the database (omitting Search and Url tables)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The dump and restore operation looked likely to complete at a faster rate but was still disastrously slow.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Replace/expand storage volumes on Mandrill app servers running out of disk",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "running in the cloud added flexibility to our response, and we were able to expand storage for these instances quickly.",
+      "location": "'Some things went surprisingly well'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Move job-queue tables from shard4 to other live shards",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "This did not end up helping much, as the jobs which were going to be queued on shard4 generally had to write some other data to shard4.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Truncate the Search and Url tables on the locked database to free XIDs, letting vacuum finish",
+      "outcome": "worked",
+      "duration": "vacuum completed roughly an hour after truncation",
+      "held": "unknown",
+      "quote": "We executed the operation at 19:12 UTC. It worked! The vacuum completed roughly an hour after the truncation.",
+      "location": "body, 'At 16:30 UTC on February 5'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Postgres autovacuum protecting against XID wraparound",
+      "worked_when_needed": "no",
+      "quote": "The autovacuum process on shard4 likely fell behind due to the higher load, though it may have failed outright",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Postgres safety shutdown on wraparound",
+      "worked_when_needed": "yes",
+      "quote": "the XID hit the upper limit and the database went into safety shutdown mode.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Centralized exception reporting",
+      "worked_when_needed": "no",
+      "quote": "Unrelated exceptions coming in from other systems drowned it out in our centralized reporting, which slowed our detection time.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "outage 05:35 UTC Feb 4 to 22:09 UTC Feb 5 (queues back to normal 01:00 UTC Feb 6)",
+      "quote": "The outage began at 05:35 UTC on February 4, and we resolved the issue on February 5 at 22:09 UTC."
+    },
+    "data_or_work_lost": {
+      "value": "Search and Url tables deliberately truncated; loss of queued mail not stated",
+      "quote": "After verifying that this would free the associated XIDs, we decided to truncate the tables."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "It quickly became apparent that the full vacuum would take many days to complete.",
+  "notes": "Vacuum and dump/restore coded failed because stated as too slow to be usable (not literally aborted). Storage expansion was a secondary-effect rung. Held for truncation coded unknown: report says 'back to normal' by 01:00 UTC Feb 6 but not that it stayed so. New XID alerting added at 22:40 UTC is preventive, excluded. Note 'sending only 80% of queued emails' during outage. Mandrill deletes queued mail older than 48h by default; report does not say whether any was deleted."
+}

@@ -1,0 +1,81 @@
+{
+  "idx": 57,
+  "is_report": true,
+  "incident": "GitHub experienced full unavailability and intermittent network degradation during an aggregation-switch migration.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Resolve the bridge loop and restore the affected switch",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "network. The switches are specifically configured to detect this sort of problem and to protect the network by disabling links where they detect an issue, and that’s what happened in this case. We were able to quickly resolve the initial problem and return the affected B switch to service, completing the migration. Unfortunately,",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Redundant access-to-aggregation link failover",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "disconnect individual links between the access and aggregation switches and observe behavior to see if we could narrow the scope of the problem further. When we did this, we discovered another problem: The moment we disconnected one of the access/aggregation links in a redundant pair, the access switch would disable its redundant link as well. This was unexpected and meant that we did not have the ability to withstand a failure of one of our aggregation switches.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove the incompatible watchdog configuration",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we removed the misconfigured setting on our access switches we were able to continue testing links and our failover functioned as expected. We were able to remove any single switch at either the aggregation or access layer without impacting the underlying servers.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart core aggregation-switch processes to restore MAC learning",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "work around the problem. The workaround involved restarting some core processes on the aggregation switches in order to attempt to allow them to learn MAC addresses again. This workaround was successful and traffic and performance returned to normal levels.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Bridge-loop detection and link isolation",
+      "worked_when_needed": "yes",
+      "quote": "the same cabinet. Investigating further, we discovered a misconfiguration on this pair of switches that caused what’s called a “bridge loop” in the network. The switches are specifically configured to detect this sort of problem and to protect the network by disabling links where they detect an issue, and that’s what happened in this case.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Redundant aggregation links",
+      "worked_when_needed": "no",
+      "quote": "disconnected one of the access/aggregation links in a redundant pair, the access switch would disable its redundant link as well. This was unexpected and meant that we did not have the ability to withstand a failure of one of our aggregation switches.",
+      "location": "What went wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Fileserver high-availability clustering",
+      "worked_when_needed": "no",
+      "quote": "Note: I initially forgot to mention that we had a single fileserver pair offline for a large part of the day affecting a small percentage of repositories. This was a side effect of the network problems and their impact on the high-availability clustering between the fileserver nodes. My apologies",
+      "location": "Opening note",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "18 minutes fully unavailable, intermittent degradation for the entire day",
+      "quote": "On Friday, November 30th, GitHub had a rough day. We experienced 18 minutes of complete unavailability along with sporadic bursts of slow responses and intermittent errors for the entire day. I’m very sorry"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "disconnected one of the access/aggregation links in a redundant pair, the access switch would disable its redundant link as well. This was unexpected and meant that we did not have the ability to withstand a failure of one of our aggregation switches.",
+  "notes": "Network performance returned to normal after a Saturday morning maintenance. The post reports the length of hard downtime separately from degraded service. The vendor software update was still pending."
+}

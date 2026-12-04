@@ -1,0 +1,49 @@
+{
+  "idx": 100,
+  "is_report": true,
+  "incident": "Firefox hung worldwide for close to two hours after GCP silently enabled HTTP/3 on Mozilla load balancers, triggering an infinite loop in Necko HTTP/3 code via the Telemetry/viaduct path (13 Jan 2022).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Explicitly disable HTTP/3 on the GCP load balancers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We disabled HTTP/3 explicitly on GCP at 09:12 UTC. This unblocked our users",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "User workaround: disable Telemetry",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This is why users who disabled Telemetry would see this problem resolved",
+      "location": "body, viaduct explanation",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "beConservative flag preventing experimental tech (HTTP/3) for highly critical services such as updates",
+      "worked_when_needed": "unknown",
+      "quote": "Some highly critical services such as updates use a special beConservative flag that prevents the use of any experimental technology for their connections (e.g. HTTP/3).",
+      "location": "footnote 1",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "close to two hours",
+      "quote": "Firefox became unusable for close to two hours for users worldwide."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Main rung is disabling HTTP/3. Disabling Telemetry is a user-side workaround described as resolving the problem; included as a second rung, which makes this a ladder; a stricter coder might drop it and get single-rung. Held for the HTTP/3 disable coded unknown. beConservative flag: report does not say whether updates were actually protected. No remediation (code fix) quoted in the snapshot; contributing factors listed are reviews, excluded."
+}

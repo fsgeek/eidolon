@@ -1,0 +1,117 @@
+{
+  "idx": 187,
+  "is_report": true,
+  "incident": "Buildkite web dashboard outage (22 Aug 2016) after a database downgrade overloaded under US peak load, health checks failed and replacement servers could not come healthy.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Auto Scaling Group replacement of servers removed from ELB",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Due to an error in how we bootstrapped these new servers and some of our recent infrastructure changes, the health checks failed which meant no new servers could come online to replace the ones that were removed.",
+      "location": "Failing health checks",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "upgrade the database instance via AWS Console",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "We logged into the AWS Console and tried upgrading the database, but due to IAM issues AWS was experiencing, the interface wouldn’t let us make the changes.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "launch fixed AMI (not depending on the version endpoint) to test before rollout",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "When we tried to launch it, we discovered the IAM role selector wasn’t working either.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "move servers from the Agent API ELB to the dashboard ELB",
+      "outcome": "partial",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At this point we stole some servers from the Agent API and added them to the ELB that services requests for the dashboard. This allowed us to bring buildkite.com back online — although requests were slow due to the database still being under heavy load.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "launch new EC2 servers after IAM issues subsided",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Because servers had kept coming up, failing health checks, and going down again, we had reached out EC2 request limit. Our only option here was to wait it out.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "upgrade database and roll out new servers with fixed self-deploy via aws-cli",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After some time we were eventually able to upgrade the database to an instance type that could handle the load and roll out new servers that fixed self deploys. We had to use the aws-cli to do these last steps since the AWS Console was still having issues.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "revert centralized pgbouncer to per-host pgbouncer",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Since we knew the previous setup had worked well, we reverted back to that until we had capacity to investigate if the new pgbouncer setup was working.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "health check changed to not check database connectivity",
+      "quote": "We’ve switched it now to just return “OK” if it can hit the app. We don’t check database connectivity in this request anymore.",
+      "location": "Failing health checks"
+    },
+    {
+      "action": "store latest deployed revision on S3 for self-deploy",
+      "quote": "We’ve now switched to storing the latest deployed revision as file on S3 and we reference that when newly launched servers need to self-deploy.",
+      "location": "Replacement servers not going healthy"
+    },
+    {
+      "action": "fixed PagerDuty settings and manually tested calls",
+      "quote": "We’ve all done manual tests to ensure calls are getting through.",
+      "location": "Our “on-call” setup failed"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "PagerDuty phone-call alert to primary on-call",
+      "worked_when_needed": "no",
+      "quote": "Since I didn’t get a phone call (just push notifications which don’t make any sound) I didn’t get woken up.",
+      "location": "Our “on-call” setup failed",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "PagerDuty escalation policy to other team members",
+      "worked_when_needed": "no",
+      "quote": "The other team members had their phones on “silent” since they weren’t designated as the primary “on-call”, so they didn’t get woken up either.",
+      "location": "Our “on-call” setup failed",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "outage began 17:21 UTC; temporary fixes 22:28 UTC; finally recovered 23:10 UTC (about 5h49m)",
+      "quote": "We finally recovered at 23:10 UTC and spent the rest of the day working on making sure this doesn’t happen again."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We logged into the AWS Console and tried upgrading the database, but due to IAM issues AWS was experiencing, the interface wouldn’t let us make the changes.",
+  "notes": "Rich ladder: ASG replacement failed (stale AMI health check), console DB upgrade and AMI launch blocked by AWS IAM issues, new EC2 launches blocked by request limits, server-stealing gave partial restore, final DB upgrade plus server rollout via aws-cli worked. Builds continued to run during the outage (dashboard/logs/docs down). The pgbouncer revert has no stated outcome. Several unusable-rung quotes possible (ASG replacement, IAM, EC2 limits)."
+}

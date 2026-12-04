@@ -1,0 +1,119 @@
+{
+  "idx": 85,
+  "is_report": true,
+  "incident": "King's College London, Oct 2016 (PA Consulting review): replacement of a failed controller in the HP 3PAR storage system at the Strand Data Centre took the array offline with complete data loss; backups (same-array snapshots, unreliable tape) only partly recovered data.",
+  "recovery_attempts": [
+    {
+      "mechanism": "HP engineers replace the failed storage controller",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In theory the storage system should have returned to a normal state. However, the system went offline and simultaneously many of the storage disks within it started failing leading to a complete loss of data.",
+      "location": "Executive summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore from volume-level snapshot backups held on the same storage array",
+      "outcome": "unavailable",
+      "duration": "reported_by_operator",
+      "held": null,
+      "quote": "The hardware failure caused the Strand HP 3PAR storage device to lose",
+      "location": "Appendix II - back up situation",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore from Netbackup tape backups",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Unfortunately the backup systems collectively failed to provide an adequate service and some of data was lost.",
+      "location": "Executive summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore from newer independent backup system in Slough data centre",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "in a Slough data centre. This performed well",
+      "location": "Review findings - storage summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore from retained backups on a retired backup device",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "restore some useful data. This was lucky.",
+      "location": "Appendix II - back up situation",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "recreate lost data from other sources (e.g. forensic recovery)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Much effort has been expended by the College to recreate data (e.g. Admissions). However in some instances data may be lost forever.",
+      "location": "Executive summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "increased backup system capacity; moved virtual servers to Veeam with replication to the opposite site",
+      "quote": "(Note: Backup system capacity has now been increased)",
+      "location": "Recommendations table"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "same-array snapshot backups",
+      "worked_when_needed": "no",
+      "quote": "The back up data (above) was not replicated.",
+      "location": "Appendix II - back up situation",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "tape backups (Netbackup)",
+      "worked_when_needed": "no",
+      "quote": "Tape backups failed regularly and some folders were not backed up properly for",
+      "location": "Review findings - Technology management",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "independent Slough backup system",
+      "worked_when_needed": "yes",
+      "quote": "This performed well",
+      "location": "Review findings - storage summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Office 365 and KEATS hosted on separate infrastructure",
+      "worked_when_needed": "not-needed",
+      "quote": "were not impacted",
+      "location": "Review findings - storage summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "HP firmware update that would have allowed controller replacement without outage",
+      "worked_when_needed": "no",
+      "quote": "The IT team had not had the opportunity to apply this routine firmware update before the incident.",
+      "location": "Executive summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "main services restored 4 Nov 2016; shared drives restored through 11 Nov; recovery handed to operations week ending 25 Nov",
+      "quote": "All main services restored;"
+    },
+    "data_or_work_lost": {
+      "value": "some data lost, in some instances possibly permanently",
+      "quote": "However in some instances data may be lost forever."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At the time of the incident there were multiple backup systems implemented and had they performed as intended the data could have been recovered and the incident would have been annoying but not damaging.",
+  "notes": "Third-party review (PA Consulting) commissioned by the College, not the operator itself; epistemic_status coded reported_by_operator as it is the official incident report. PDF in multi-column layout (pdftotext -layout); some quotes are short because columns interleave. Snapshot 'unavailable' quote is truncated at a column break; continues 'all data that was stored in the machine. This meant that only available back ups were the tape drives.' Controller replacement is arguably the repair that triggered the outage rather than a post-failure rung; the initial controller failure had 'no user impact'. Timeline: 'Decision to delete all logical volumes' 19/10; services restored in phases 18/10-4/11. Retired-device restore noted as luck and a confidentiality concern."
+}

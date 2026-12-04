@@ -1,0 +1,58 @@
+{
+  "idx": 214,
+  "is_report": true,
+  "incident": "GitHub reported a May container registry database outage and a separate scoped-token integer overflow.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fail over the container registry database to a replica",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After performing a failover to one of our database replicas, the affected systems were properly restored.",
+      "location": "May 8 06:46 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Migrate the scoped-token foreign key from INT32 to INT64",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated this with a long-running schema migration to change the foreign key to INT64.",
+      "location": "May 16 07:17 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove invalid token records from caches",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the foreign key migration was successful, the internal engineering teams then worked to slowly remove token records stored in our cache layer that were considered invalid. After these cached records were removed, newly created API tokens were able to generate new records and API calls resumed working as expected.",
+      "location": "May 16 07:17 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Alerting and linting for integer overflow",
+      "worked_when_needed": "no",
+      "quote": "Alerting and linting are already in place to help prevent integer overflows in the database. Unfortunately, these mechanisms were not sufficient in this case due to it being a foreign key that predated our linting.",
+      "location": "May 16 07:17 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "May 8, 46 minutes; May 16, 9 hours 48 minutes",
+      "quote": "May 8 06:46 UTC (46 minutes) This incident was caused by failures in an underlying MySQL database, which caused some operations to time out for the GitHub Container registry service. During this incident, some customers viewing packages in the UI or interacting with the registry through “docker push” and “docker pull” may have experienced failures as the engineering team investigated the incident. After performing a failover to one of our database replicas, the affected systems were properly restored. Our internal engineering team is now prioritizing work that will help ensure reduced impact to customers should such underlying outages happen again. This work includes creating internal documentation, dashboards, and enhanced alerts to quickly triage the cause of operation failures. We will also continue to actively maintain and increase replicas in different regions and availability zones that serve as a line of defense against unexpected region outages. May 16 07:17 UTC (lasting 9 hours 48 minutes)"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Durations are reported separately for the two incidents."
+}

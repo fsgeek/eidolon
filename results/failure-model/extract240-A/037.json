@@ -1,0 +1,40 @@
+{
+  "idx": 37,
+  "is_report": true,
+  "incident": "GitHub Oct 9, 2020: ZooKeeper reprovisioning created a split-brain second cluster, a Kafka broker formed a second controller, causing ~10% write failures in the background job service",
+  "recovery_attempts": [
+    {
+      "mechanism": "migrate traffic and worker capacity to the secondary (redundant) job processing system",
+      "outcome": "worked",
+      "duration": "incident lasted two hours and 32 minutes",
+      "held": "unknown",
+      "quote": "While we experienced significant queue backups for some systems, the retry behavior in our clients and the presence of redundant queueing systems mitigated such issues.",
+      "location": "October 9 21:30 UTC section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "client retry behavior",
+      "worked_when_needed": "yes",
+      "quote": "the retry behavior in our clients and the presence of redundant queueing systems mitigated such issues.",
+      "location": "October 9 21:30 UTC section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "two hours and 32 minutes",
+      "quote": "October 9 21:30 UTC (lasting for two hours and 32 minutes)"
+    },
+    "data_or_work_lost": {
+      "value": "no background jobs lost",
+      "quote": "No background jobs were lost during this incident."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Very short availability-report entry. The migration to the secondary job processing system is named in 'resulting in a backup of jobs as we migrated traffic and worker capacity to our secondary job processing system'; its outcome is stated only via 'the presence of redundant queueing systems mitigated such issues', which is the quote used. 'Mitigated' could be read as partial rather than worked. How the split-brain ZooKeeper/Kafka state itself was corrected is not described. Updated provisioning checklist and planned automation are preventive, excluded."
+}

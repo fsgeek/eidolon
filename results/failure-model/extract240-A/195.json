@@ -1,0 +1,32 @@
+{
+  "idx": 195,
+  "is_report": true,
+  "incident": "Medium editor blocked typing of the Polish letter Ś because its Ctrl+S save-dialog suppression also captured Right Alt+S (mapped by Windows to Ctrl+Alt+S).",
+  "recovery_attempts": [
+    {
+      "mechanism": "patch the editor keyboard handler to block Ctrl+S only when Alt is not pressed",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We fixed this last week, and it wasn’t a lot of work.",
+      "location": "The fix",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Read from manual/195.pdf (browser capture of a republished essay, originally Medium Engineering, 2015). A bug-story essay rather than a formal postmortem; coded is_report true. Judgement call: the code patch is the only action and is what restored correct behaviour, so coded as the single rung rather than a remediation; an adjudicator could instead code no-ladder with the patch under remediations. No duration of the bug's impact stated ('A few weeks ago, someone reported')."
+}

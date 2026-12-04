@@ -1,0 +1,61 @@
+{
+  "idx": 177,
+  "is_report": true,
+  "incident": "MongoDB saturation and a faulty rollback disrupted Mailgun tracking, API, SMTP, and website service in one region on January 12, 2017.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back prior MongoDB configuration changes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The engineering team chose to rollback these changes beginning at 15:15 UTC by preparing and deploying several new pull requests. Due to human error, we both reversed these changes and inadvertently introduced a new change that caused our API and SMTP services to move from using the secondaries to the primary. As a result, our MongoDB primary server was unable to keep up with the request volume and started experiencing stability issues.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Resize MongoDB servers and impose server connection limits",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "including resizing our MongoDB servers to improve our ability to handle the larger number of connections and deployed connection limits at the server level to try to help stabilize the servers while searching for a root cause. These changes allowed us to serve approximately 75% of our typical request throughput for our API in this region",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Limit service connections to the primary and prefer secondary reads",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "we deployed limits on the number of connections our services could establish to our primary MongoDB server. We prepared these changes and began deployment at 20:28 UTC along with re-deploying our configuration changes to prefer secondary servers for reads. These configuration changes stabilized our MongoDB server and resulted in our services in this region resuming normal operations at 20:35 UTC.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Complete deployment of per-service connection limits after the outage",
+      "quote": "During this incident and after the incident had concluded, we rolled out changes across all of our services that limited the number of connections that could be opened",
+      "location": "Corrective Actions"
+    },
+    {
+      "action": "Permanently increase primary cluster capacity",
+      "quote": "We made a permanent increase in the size of our primary Mongo cluster and rolled this change out to our other data centers.",
+      "location": "Corrective Actions"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Normal operations resumed at 20:35 UTC",
+      "quote": "These configuration changes stabilized our MongoDB server and resulted in our services in this region resuming normal operations at 20:35 UTC."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Due to human error, we both reversed these changes and inadvertently introduced a new change that caused our API and SMTP services to move from using the secondaries to the primary. As a result, our MongoDB primary server was unable to keep up with the request volume and started experiencing stability issues.",
+  "notes": ""
+}

@@ -1,0 +1,40 @@
+{
+  "idx": 33,
+  "is_report": true,
+  "incident": "Basecamp 3 read-only for almost five hours (Nov 2018) after the events table hit the 32-bit integer primary-key ceiling",
+  "recovery_attempts": [
+    {
+      "mechanism": "widen table key headroom (root-cause fix applied to the tables)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "That change lifting the headroom for records from 2,147,483,647 to 9,223,372,036,854,775,807 on all tables. Which ended up being the same root-cause fix that we applied to our tables.",
+      "location": "paragraph on Ruby on Rails 5.1 default",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "application stayed available in read-only mode",
+      "worked_when_needed": "yes",
+      "quote": "That meant users could access existing messages, todo lists, and files, but no new information could be entered, and no existing information could be altered.",
+      "location": "opening paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "almost five hours (7:21am to 12:11pm CST)",
+      "quote": "Basecamp 3 was in read-only mode for almost five hours starting 7:21am CST and ending 12:11pm CST."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report does not describe the recovery steps. The only mechanism mentioned is the 'root-cause fix that we applied to our tables'; it is not stated whether this fix is what ended the outage or when it was applied, so it could be a rung or a remediation; coded as a rung with outcome unknown. Read-only mode is recorded as a safeguard (degraded availability), not a rung. Work lost (writes refused during read-only period) is not quantified or discussed; left null. The play-by-play blog record referenced in the note is not in this snapshot."
+}

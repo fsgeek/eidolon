@@ -1,0 +1,49 @@
+{
+  "idx": 188,
+  "is_report": true,
+  "incident": "A stale configuration pushed by Google’s HTTP(S) load balancer caused elevated errors.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically roll back load balancers to last known-good configuration",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "If the test fails (as it did in this case), the new master will revert all HTTP(S) Load Balancers to the last \"known good\" configuration. The combination of a mastership change, lack of access to more recent updates, and the initial test failure for the latest config caused the HTTP(S) Load Balancers to revert to the latest configuration that the master could read, which was substantially out-of-date.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Switch to a different configuration master",
+      "outcome": "partial",
+      "duration": "within one minute",
+      "held": null,
+      "quote": "They switched the configuration update process to use a different master server at 01:34 which mitigated the issue for most services within one minute.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Pre-push configuration test",
+      "worked_when_needed": "yes",
+      "quote": "When the mastership changes, it begins the next configuration push as normal by testing on a subset of HTTP(S) Load Balancers. If this test succeeds, the configuration is pushed globally to all HTTP(S) Load Balancers. If the test fails (as it did in this case)",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "22 minutes",
+      "quote": "On Wednesday 5 April 2017 from 01:13 to 01:35 PDT, requests to the Google Cloud HTTP(S) Load Balancer experienced a 25% error rate for a duration of 22 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "If the test fails (as it did in this case), the new master will revert all HTTP(S) Load Balancers to the last \"known good\" configuration. The combination of a mastership change, lack of access to more recent updates, and the initial test failure for the latest config caused the HTTP(S) Load Balancers to revert to the latest configuration that the master could read, which was substantially out-of-date.",
+  "notes": ""
+}

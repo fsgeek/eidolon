@@ -1,0 +1,54 @@
+{
+  "idx": 203,
+  "is_report": true,
+  "incident": "Google Compute Engine April 11, 2016: bugs in network configuration management pushed a config removing all GCE IP blocks, causing 18 minutes of lost inbound external connectivity in all regions.",
+  "recovery_attempts": [
+    {
+      "mechanism": "revert the most recent network configuration changes",
+      "outcome": "worked",
+      "duration": "18 minutes",
+      "held": "unknown",
+      "quote": "They did precisely what we train for, and decided to revert the most recent configuration changes made to the network even before knowing for sure what the problem was. This was the correct action, and the time from detection to decision to revert to the end of the outage was thus just 18 minutes.",
+      "location": "Incident report",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "management software 'fail safe' revert to current configuration",
+      "worked_when_needed": "no",
+      "quote": "In attempting to resolve this inconsistency the network management software is designed to ‘fail safe’ and revert to its current configuration rather than proceeding with the new configuration. However, in this instance a previously-unseen software bug was triggered",
+      "location": "Incident report",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "canary step and progressive rollout",
+      "worked_when_needed": "no",
+      "quote": "In this event, the canary step correctly identified that the new configuration was unsafe. Crucially however, a second software bug in the management software did not propagate the canary step’s conclusion back to the push process",
+      "location": "Incident report",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "anycast announcement from multiple sites (route around)",
+      "worked_when_needed": "yes",
+      "quote": "The fault tolerance built into our network design worked correctly and sent GCE traffic to the the remaining sites which were still announcing GCE IP blocks.",
+      "location": "Incident report",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "18 minutes (19:09-19:27 PT); asia-east1 VPN from 18:14",
+      "quote": "Google Compute Engine instances in all regions lost external connectivity for a total of 18 minutes, from 19:09 to 19:27 Pacific Time."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Only one mitigation (revert) named; it worked. Pre-incident safeguards (fail-safe, canary, progressive rollout) failed, but they are preventive safeguards rather than recovery rungs, so unusable_rung coded no; an adjudicator counting safeguards might code yes. held=unknown: team froze changes and monitored overnight, report says not at risk of recurrence, but does not explicitly say service stayed restored. Snapshot contains report twice plus status updates."
+}

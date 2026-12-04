@@ -1,0 +1,90 @@
+{
+  "idx": 85,
+  "is_report": true,
+  "incident": "King’s College London lost services and data when its Strand storage system failed during a controller replacement.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restore from snapshots on the Strand HP 3PAR itself",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "The hardware failure in Strand HP 3PAR lost the primary back up data, creating a reliance on secondary tape back up and these were not reliable",
+      "location": "Appendix II, p. 22",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore shared drive data from NetBackup tapes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "As the Netbackup solution did not work correctly, shared drive data was lost and had to be recreated from other sources.",
+      "location": "Appendix II, p. 22",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use independently stored Slough backups",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Other systems were backed up to a newer independent storage solution (5) that was located in a Slough data centre. This performed well",
+      "location": "Review findings, p. 9",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore retained backups from retired legacy device",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Some additional backups taken by a retired backup device of legacy systems had been retained and it was possible to restore some useful data.",
+      "location": "Appendix II, p. 22",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recreate missing data using other sources and forensic recovery",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Much effort has been expended by the College to recreate data (e.g. Admissions). However in some instances data may be lost forever.",
+      "location": "Appendix II / Executive Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Primary snapshots shared the failed SAN",
+      "worked_when_needed": "no",
+      "quote": "The hardware failure in Strand HP 3PAR lost the primary back up data, creating a reliance on secondary tape back up and these were not reliable",
+      "location": "Appendix II, p. 22",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Tape library and offsite tapes",
+      "worked_when_needed": "no",
+      "quote": "Some of the systems and shared storage were also backed up to an independent tape unit that also allowed for offsite storage of backup tapes (4). This system was overloaded and not all data was successfully backed up",
+      "location": "Review findings, p. 9",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Independent backups in Slough",
+      "worked_when_needed": "yes",
+      "quote": "Other systems were backed up to a newer independent storage solution (5) that was located in a Slough data centre. This performed well",
+      "location": "Review findings, p. 9",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "All main services restored 4/11",
+      "quote": "4/11 All main services restored; J: Drive restored"
+    },
+    "data_or_work_lost": {
+      "value": "Some data lost, potentially permanently",
+      "quote": "Unfortunately the backup systems collectively failed to provide an adequate service and some of data was lost. Much effort has been expended by the College to recreate data (e.g. Admissions). However in some instances data may be lost forever."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "As the Netbackup solution did not work correctly, shared drive data was lost and had to be recreated from other sources.",
+  "notes": "Independent post-incident review prepared for the College from interviews and records. Service restoration and wider data recovery were distinct milestones. Controller replacement triggered the outage and predated impact."
+}

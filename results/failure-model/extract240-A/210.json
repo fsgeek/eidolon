@@ -1,0 +1,94 @@
+{
+  "idx": 210,
+  "is_report": true,
+  "incident": "Allegro (Oct 23-24 2014): wrong blade server restarted by mistake; asynchronous task-processing subsystem (Gearman/Redis/Oracle) failed to restart and then accumulated a multi-million task backlog.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Re-launch the daemons after the mistaken restart",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "After re-launching daemons, the system did not start automatically, due to loss of settings.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart processing of queued tasks",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 9:20 AM, we managed to start processing queued tasks. However, we could not retrieve any new tasks from a database.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Daemon statistics/settings panel for task-retrieving daemons",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "For reasons unknown, the panel with statistics and settings of daemons retrieving tasks was unavailable.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore task retrieval from database",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 10:04 AM, task retrieving was working, but we found another problem – several million tasks waiting to be processed, which would take roughly 84 hours.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Increase efficiency of task processing",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We started with increasing the efficiency of task processing. As a result, we were able to establish new efficiency limits of the system, which are now about twice as high.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shed load: cancel scheduled release and subscribed offer alerts; remove unprocessable tasks",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we decided to cancel the release scheduled on 23rd October as well as subscribed offer alerts that were supposed to be sent on the night of 23rd October.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reset task counter to first task of 23 October",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "we set the task counter to the first task submitted on 23rd October 2014. As a result, the queue displayed only most recent tasks waiting to be processed. Moreover, this modification also fixed the administration panel of task retrieving daemons.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Monitoring of the task-processing mechanism",
+      "worked_when_needed": "no",
+      "quote": "Because the mechanism was poorly monitored, we had no idea about the problem until 8:40 AM.",
+      "location": "How did we respond?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "processing delay ended 24 October about 7:00 PM (incident began 23 October 4:19 AM)",
+      "quote": "The processing delay ended on 24th October about 7:00 PM."
+    },
+    "data_or_work_lost": {
+      "value": "cart purchases and overdue subscriptions removed from queue; newsletter partially not sent; subscribed offer alerts cancelled",
+      "quote": "We decided to remove those that could not be processed, i.e. cart purchases and overdue subscription."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "After re-launching daemons, the system did not start automatically, due to loss of settings.",
+  "notes": "The daemon settings panel is coded as an unavailable rung (a repair tool that was not available when needed); it was later fixed by the counter reset. Load-shedding outcome not stated. Lost work quote also supported by 'it partially failed to send daily newsletter with new offers.' Root cause of counter switch unknown per the report."
+}

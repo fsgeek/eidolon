@@ -1,0 +1,41 @@
+{
+  "idx": 38,
+  "is_report": true,
+  "incident": "CircleCI suspended builds and its website after learning its database was accessed during the MongoHQ breach.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Revoke potentially exposed credentials with upstream providers",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our goals were to protect our customers, to communicate what had happened with them, and only then to recover the CircleCI service after we were certain of the safety of customer code. We then began working on all potentially affected GitHub repositories. At 7:20pm we contacted GitHub security to request that the relevant OAuth tokens and SSH keys be revoked. By 9:35pm GitHub had revoked all CircleCI OAuth tokens. We continued to work with GitHub, providing lists of affected customers and SSH keys. By 11:28pm all known SSH deploy keys were revoked, and all remaining SSH user keys were revoked by 11:43pm. At 9:05pm we sent Heroku a list of all potentially affected Heroku API tokens. By 9:32pm, Heroku had revoked all their tokens.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delete caches and rotate CircleCI keys",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 11:44pm we completed the process of deleting all our caches and cycling all our keys.",
+      "location": "Our response",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Credential revocation and rotation were completed, but the report gives no outcome for the return of safe service and no confirmed exploitation of the exposed tokens."
+}

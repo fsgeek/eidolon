@@ -1,0 +1,40 @@
+{
+  "idx": 117,
+  "is_report": true,
+  "incident": "GLONASS satellites transmitted incorrect broadcast ephemerides on April 1–2, 2014.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Correct broadcasts on each satellite in succession",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Normal transmission resumed at different times for different satellites. Complete “back to normal” around 7h UT of April 2.",
+      "location": "Slide 11, GLONASS April 1st Incident in the IGS",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "IGS daily combined GPS and GLONASS processing",
+      "worked_when_needed": "yes",
+      "quote": "this is why the IGS postprocessing products were virtually not affected (orbits are based on one day of observations).",
+      "location": "Slide 9, GLONASS April 1st Incident in the IGS",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "April 1 21:00 to April 2 07:00 UTC",
+      "quote": "April 1, 21:00 GLONASS starts transmitting “infected” Broadcast messages simultaneously from all satellites. April 2, 7:00 All GLONASS satellites transmit again correct broadcast messages"
+    },
+    "data_or_work_lost": {
+      "value": "About one-third of GLONASS tracking data missing in the affected time slot",
+      "quote": "Only about 1/3 of the GLONASS tracking data were missing in the time slot April 1, 21h UT to April 2, 7h UT."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "IGS operators’ slides report observed GLONASS correction. A switch to an old release is followed by a question mark and is not established. Rough times on some figures describe individual satellites or orbit planes."
+}

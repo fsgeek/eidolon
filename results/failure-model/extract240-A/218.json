@@ -1,0 +1,72 @@
+{
+  "idx": 218,
+  "is_report": true,
+  "incident": "Bitly (May 2014): attacker used a compromised employee source-repo account to obtain credentials for offsite database backup storage and exfiltrated a backup of the user database.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Initiate response plan assuming user DB compromised, incl. protecting connected Facebook/Twitter accounts",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "it was clear that the best path forward was to assume the user database was compromised and immediately initiate our response plan, which included steps to protect our users’ connected Facebook and Twitter accounts.",
+      "location": "More Detail",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Enable two-factor authentication for all accounts on the source code repository",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We immediately enabled two-factor authentication for all Bitly accounts on the source code repository and began the process of securing the system against any additional vulnerabilities.",
+      "location": "More Detail",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Invalidate Twitter/Facebook credentials and rotate offsite-storage credentials",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Invalidated all Twitter and Facebook credentials",
+      "location": "More Detail (list)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Salted hashing of passwords (BCrypt+HMAC since Jan 2014, salted MD5 before)",
+      "worked_when_needed": "yes",
+      "quote": "Hashed passwords were exposed but plain text passwords were not. All passwords are salted and hashed.",
+      "location": "FAQ: Were passwords exposed?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Separation of production database/network from offsite backup",
+      "worked_when_needed": "yes",
+      "quote": "The production database was never compromised nor was there any unauthorized access to our production network or environment.",
+      "location": "FAQ: Were any of my Bitlinks affected or changed?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Security of offsite backup storage credentials",
+      "worked_when_needed": "no",
+      "quote": "We audited the security history for our hosted source code repository that contains the credentials for access to the offsite database backup storage and discovered an unauthorized access on an employee’s account.",
+      "location": "More Detail",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "user database backup (hashed passwords) exposed; no Bitlink data changed",
+      "quote": "Hashed passwords were exposed but plain text passwords were not."
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Read from manual/218.pdf (Wayback capture). Security breach with no service outage; mitigations listed without stated outcomes. Most bullet items (SSL rotation, 2FA, logging) are arguably preventive. Backup-credential safeguard coded 'inferred' since the report does not call it a failed safeguard explicitly."
+}

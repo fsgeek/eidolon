@@ -1,0 +1,40 @@
+{
+ "idx": 155,
+ "is_report": true,
+ "incident": "Basecamp DDoS attack (SYN flood, DNS reflection, ICMP flooding, NTP amplification, >20Gbps) on March 24, 2014 making Basecamp and other services unavailable",
+ "recovery_attempts": [
+  {
+   "mechanism": "filter traffic through a single provider and work with them to remove bogus traffic",
+   "outcome": "unknown",
+   "duration": null,
+   "held": null,
+   "quote": "Our mitigation strategy included filtering through a single provider and working with them to remove bogus traffic.",
+   "location": "opening section (attack description)",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "remediations": [],
+ "safeguards": [
+  {
+   "protection": "off-site hosted status site for customer communication",
+   "worked_when_needed": "unknown",
+   "quote": "Although we were successful at posting information to our status site (which is hosted off site), the site received more traffic than ever in the past, and it too had availability problems.",
+   "location": "Regarding the communication",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "recovery_outcome": {
+  "time_to_correct_service": {
+   "value": "attack 8:32 to about 10:12 central; access restored for everyone at 11:08",
+   "quote": "so it wasn’t until 11:08 that access was restored for everyone, everywhere."
+  },
+  "data_or_work_lost": {
+   "value": "none stated (report says no data was compromised)",
+   "quote": "To reiterate, no data was compromised in this attack."
+  }
+ },
+ "ladder_class": "no-ladder",
+ "unusable_rung": "undeterminable",
+ "unusable_rung_quote": null,
+ "notes": "Read from manual/155.pdf (browser capture); pdftotext layout wraps lines, so quotes match modulo whitespace. Only one mitigation named (provider filtering) and its effect is not stated in the quote, so outcome unknown and no-ladder. Network quarantine by other providers delayed full restoration but no mechanism to lift it is named. Status site is a communication aid, not a recovery rung; it partly worked (posting succeeded) but had availability problems, so worked_when_needed left unknown. Server upgrade of status site and vendor-shield exploration are preventive. Reader comments ignored."
+}

@@ -1,0 +1,46 @@
+{
+  "idx": 54,
+  "is_report": true,
+  "incident": "Google Cloud, Nov 12 2021: a new infrastructure feature triggered a latent bug in Google Front End / internal network load balancer code, causing failures across many Google Cloud services mainly in Europe, 00:30-02:14 US/Pacific.",
+  "recovery_attempts": [
+    {
+      "mechanism": "rollout to disable the vulnerable code path",
+      "outcome": "worked",
+      "duration": "approximately 1hr 44m",
+      "held": "unknown",
+      "quote": "The issue was fully mitigated approximately 1hr 44m later, when our engineering team completed a rollout to disable the vulnerable code path.",
+      "location": "Incident summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "root cause fix rollout",
+      "quote": "The issue will be fully prevented going forward via a root cause fix, which will complete rollout by 12 November 2021 21:00 US/Pacific.",
+      "location": "Incident summary"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "automated safety systems catching the error and slowing spread",
+      "worked_when_needed": "yes",
+      "quote": "The error was caught within 4 minutes by automated safety systems, and further spread was slowed at this point.",
+      "location": "Incident summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approximately 1hr 44m (00:30 to 02:14 US/Pacific); all products resolved by 03:38 US/Pacific",
+      "quote": "Incident began at 2021-11-12 00:30 and ended at 2021-11-12 02:14 (all times are US/Pacific)."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Preliminary report plus status updates. Status updates mention other mitigations without stated outcomes (a GFE-level mitigation for Cloud Monitoring UI 'expected to resolve this issue'; Cloud SQL workaround 'Users should retry failed operations'); omitted as rungs. Automated safety systems slowed but did not stop spread; coded safeguard 'yes' since slowing is what is stated (could be argued partial). App Engine was still recovering after the 02:14 end; full resolution stated as 03:38. Data loss not stated."
+}

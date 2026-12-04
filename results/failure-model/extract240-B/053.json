@@ -1,0 +1,58 @@
+{
+  "idx": 53,
+  "is_report": true,
+  "incident": "A SQL Server bugcheck caused Stack Exchange degradation and downtime after application failover was disabled.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Application-level read-only failover to standby SQL servers",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "However, due to a bug, application-level failovers were disabled, so Stack Overflow and the rest of the Stack Exchange network went offline completely when the primary SQL server failed.",
+      "location": "The cause of the issue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart SQL service on the primary",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "A restart of the SQL service on NY-SQL02 brought the network back online in read only mode.",
+      "location": "The cause of the issue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Return to read-write mode after SQL health checks",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once a sanity check on the SQL health was done, the sites were put back into read-write mode.",
+      "location": "The cause of the issue",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Application-level standby read-only failover",
+      "worked_when_needed": "no",
+      "quote": "However, due to a bug, application-level failovers were disabled, so Stack Overflow and the rest of the Stack Exchange network went offline completely when the primary SQL server failed.",
+      "location": "The cause of the issue",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "2 minutes to notice, 5 to locate, and 10 to restore",
+      "quote": "It took us 2 minutes to notice the issue, 5 minutes to locate the source of the issue and 10 minutes to get service restored."
+    },
+    "data_or_work_lost": {
+      "value": "Approximately 3.5 seconds worth of data may have been lost",
+      "quote": "Approximately 3.5 seconds worth of data may have been lost as uncommitted transactions were rolled back."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "However, due to a bug, application-level failovers were disabled, so Stack Overflow and the rest of the Stack Exchange network went offline completely when the primary SQL server failed.",
+  "notes": ""
+}

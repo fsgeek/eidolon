@@ -1,0 +1,82 @@
+{
+  "idx": 201,
+  "is_report": true,
+  "incident": "Square, March 16, 2017: Multipass authentication service overloaded (Redis retry loop with no backoff) after a Roster deploy, causing a widespread outage; 2FA SMS delayed afterwards.",
+  "recovery_attempts": [
+    {
+      "mechanism": "rollback of all recent software changes (Roster)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "10:23 Roster completed rollback. We believed that this would have a high probability of resolving the outage, as Multipass has a dependency on Roster and the timing of the Roster deployment lined up with the beginning of issues in Multipass. Unfortunately, this did not resolve the outage.",
+      "location": "Timeline 10:23",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart Multipass",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "10:25 We shut Multipass off and turned it back on. Our theory was that Roster put Multipass into a bad state and that restarting it would restore service. This theory was proven false.",
+      "location": "Timeline 10:25",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "remove cgroup limits / give critical services full machine access",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We began identifying key services and gave them full access to the machines that they were running on.",
+      "location": "Timeline 10:30-11:30",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "hotfix deploy to reduce Redis transaction retries",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "11:48 multipass-redis immediately recovered as the improvement rolled out. Payments began to flow normally!",
+      "location": "Timeline 11:48",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rebalance outbound SMS phone numbers with vendor",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "13:12 SMS 2FA codes began working for everyone.",
+      "location": "Timeline 12:32-13:12",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "audit other retry logic for the same flaw",
+      "quote": "Identify other areas where retry logic is used and audit them to ensure that they aren’t vulnerable to the same flaw.",
+      "location": "Action Items"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Roster active-active across datacenters",
+      "worked_when_needed": "yes",
+      "quote": "Roster continued to be available for the duration, serving out of other datacenters, as designed.",
+      "location": "Timeline 10:23",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "10:02-11:55 PDT (most services); SMS 2FA until 1:12 PM",
+      "quote": "At 11:55 a.m. PDT, service was restored for all services except SMS delivery of two-factor authentication codes. SMS recovered at 1:12 p.m. PDT."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, this did not resolve the outage.",
+  "notes": "unusable_rung=yes because the standard rollback (and restart) were expected to restore service and did not; mechanisms executed but were ineffective (wrong diagnosis), not unavailable. cgroup change outcome not stated. Action items are a mix of remediations and prevention; only one remediation recorded."
+}

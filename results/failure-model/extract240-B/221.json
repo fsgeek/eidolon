@@ -1,0 +1,50 @@
+{
+  "idx": 221,
+  "is_report": true,
+  "incident": "Stack Overflow Developer Story pages exposed users’ phone numbers and email addresses in HTML.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Correct the rendering bug",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once alerted to the bug, we immediately corrected the bug.",
+      "location": "What did we do?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Request suppression or reindexing from search engines",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "All major search engines have either suppressed this info in results, or re-crawled us at our request thus purging the information from indexes.",
+      "location": "What is the impact of the disclosure?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Request that the Internet Archive suppress affected captures",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We also notified the Internet Archive of the accidental disclosure, who obliged our request to suppress any archived URLs up to the date that the bug was corrected that could contain this information in the HTML source.",
+      "location": "What did we do?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

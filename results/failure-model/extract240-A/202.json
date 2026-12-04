@@ -1,0 +1,122 @@
+{
+  "idx": 202,
+  "is_report": true,
+  "incident": "Cloudflare Nov 2-4, 2023: power loss at Flexential PDX-04 data center took down control plane and analytics; hidden dependencies on PDX-04 defeated the high-availability cluster for some services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "high availability cluster in the other two Oregon data centers takes over",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The other two data centers running in the area would take over responsibility for the high availability cluster and keep critical services online. Generally that worked as planned. Unfortunately, we discovered that a subset of services that were supposed to be on the high availability cluster had dependencies on services exclusively running in PDX-04.",
+      "location": "Designing for Data Center Level Failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart generators at PDX-04 (Flexential)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 12:48 UTC, Flexential was able to get the generators restarted. Power returned to portions of the facility.",
+      "location": "after Designing for Data Center Level Failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "power back up Cloudflare circuits",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "When Flexential attempted to power back up Cloudflare's circuits, the circuit breakers were discovered to be faulty.",
+      "location": "after Designing for Data Center Level Failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "fail over to disaster recovery sites in Europe (with rate limits for thundering herd)",
+      "outcome": "partial",
+      "duration": "13:43-17:57 UTC",
+      "held": null,
+      "quote": "By 17:57 UTC, the services that had been successfully moved to the disaster recovery site were stable and most customers were no longer directly impacted. However, some systems still required manual configuration (e.g., Magic WAN) and some other services, largely related to log processing and some bespoke APIs, remained unavailable until we were able to restore PDX-04.",
+      "location": "disaster recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "stand up newer products (e.g. Stream) on DR sites",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "A handful of products did not properly get stood up on our disaster recovery sites.",
+      "location": "disaster recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "replace failed circuit breakers and restore utility feeds",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Flexential replaced our failed circuit breakers, restored both utility feeds, and confirmed clean power at 22:48 UTC.",
+      "location": "restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "complete bootstrap/rebuild of PDX-04 (config management servers then all servers)",
+      "outcome": "worked",
+      "duration": "config mgmt rebuild 3 hours; each server 10 minutes to 2 hours",
+      "held": "unknown",
+      "quote": "Services are now fully restored as of November 4, 2023, at 04:25 UTC.",
+      "location": "restoration",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "UPS batteries bridging to generators",
+      "worked_when_needed": "no",
+      "quote": "In reality, the batteries started to fail after only 4 minutes based on what we observed from our own equipment failing.",
+      "location": "PDX-04 power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "redundant utility feeds and 10 generators",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, in this case, the protective measure also shut down all of PDX-04’s generators.",
+      "location": "PDX-04 power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "edge queuing of analytics logs",
+      "worked_when_needed": "no",
+      "quote": "For customers that use our log push feature, your logs will not have been processed for the majority of the event, so anything you did not receive will not be recovered.",
+      "location": "restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "analytics stored in European core data centers",
+      "worked_when_needed": "yes",
+      "quote": "because we also store analytics in our European core data centers, you should see no data loss in most analytics across our dashboard and APIs.",
+      "location": "restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "global edge network independent of core",
+      "worked_when_needed": "yes",
+      "quote": "Throughout this incident, our global network continued to perform as expected.",
+      "location": "Designing for Data Center Level Failure",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Nov 2 11:44 UTC to Nov 4 04:25 UTC (most control plane restored at DR by Nov 2 17:57 UTC)",
+      "quote": "The incident lasted from November 2 at 11:44 UTC until November 4 at 04:25 UTC."
+    },
+    "data_or_work_lost": {
+      "value": "some datasets not replicated in EU have persistent gaps; unprocessed log push logs not recovered",
+      "quote": "However, some datasets which are not replicated in the EU will have persistent gaps. For customers that use our log push feature, your logs will not have been processed for the majority of the event, so anything you did not receive will not be recovered."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "some critical systems had non-obvious dependencies that made them unavailable.",
+  "notes": "Generator restart and breaker replacement were performed by the facility provider (Flexential); Cloudflare reports these, partly from unofficial accounts. Rate limits during DR turn-up: outcome not separately stated, folded into DR rung. Two parallel tracks for products not on DR (reimplement on DR / migrate to HA) have no stated outcome, omitted. Edge log queuing coded 'no' because logs were lost though design expected them to queue. Code Orange items are preventive, not remediations."
+}

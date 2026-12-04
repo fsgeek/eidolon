@@ -1,0 +1,98 @@
+{
+  "idx": 171,
+  "is_report": true,
+  "incident": "Honeycomb’s ingest cache lost updates and MySQL locked up, causing a total outage on July 25, 2023.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Switch writes back to the previous Retriever cluster with a feature flag",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we flipped only the writes back to the other cluster by toggling a feature flag—a flag we had used often without issues—so we could update the stamps and bypass the bug we still had to address. This did not fix it.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Block Shepherd ingest traffic with circuit breakers",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We set up circuit-breakers and denied all Shepherd traffic with a 5xx error to protect the database.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Try to recover the original database host",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We then tried to save the database host, but it was hard locked.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over the database to a replica",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We had to fail over to a replica instead, which brought the database back up, along with all services that depend on it.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reload the schema cache by manually editing write timestamps",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We then manually updated the ‘last written’ timestamp of all schemas that had seen traffic in the last day and marked it as “now” so the schema store would reload it all—manually reloading all data in the cache. This introduced incorrect data in parts of our UI that tell you how fresh data is.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove the circuit breaker and restart remaining query hosts",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We then brought ingest back fully by removing the circuit-breaker, and restored full querying capacity given some hosts required extra restarts—the database faults made them fail some internal checks. Honeycomb was healthy again.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Remove the code that could disable cache writes",
+      "quote": "we have already removed all code that could disable writes behind the cache.",
+      "location": "Corrective actions"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Feature flag for switching which cluster writes cache updates",
+      "worked_when_needed": "no",
+      "quote": "whenever we switched the flag, any host that was told to stop never tried again even if the flag was switched back.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Database replica for failover",
+      "worked_when_needed": "yes",
+      "quote": "We had to fail over to a replica instead, which brought the database back up, along with all services that depend on it.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1:40 p.m. to 2:48 p.m. UTC",
+      "quote": "It impacted all user-facing components from 1:40 p.m. UTC to 2:48 p.m. UTC, during which no data could be processed or accessed."
+    },
+    "data_or_work_lost": {
+      "value": "New data during the outage was lost if users had not buffered it for replay",
+      "quote": "For the duration of the outage, no new data could be ingested. If our users or customers did not buffer this data to disk somewhere to replay it later, it is gone for good."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "we flipped only the writes back to the other cluster by toggling a feature flag—a flag we had used often without issues—so we could update the stamps and bypass the bug we still had to address. This did not fix it.",
+  "notes": ""
+}

@@ -1,0 +1,115 @@
+{
+  "idx": 56,
+  "is_report": true,
+  "incident": "High concurrent load caused a series of Fortnite disruptions affecting matchmaking, accounts, and presence.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Manually fail over the matchmaking database primary",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "This issue does not recover and the db process soon becomes unresponsive, at which point we need to perform a manual primary failover in order to restore functionality. During these outages this procedure was being repeated multiple times per hour. Each failover causing a brief window of matchmaking instability followed by recovery.",
+      "location": "MCP database latency",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll back MCP thread-pool settings",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "However once deployed to our live environment, we noticed requests experiencing increased latency (double ms average to double seconds) that was not present in our pre-production environments. This was diagnosed as db connection pool starvation via real-time cpu sampling through a diagnostics endpoint. In order to quickly remediate the issue we rolled back to our previous thread pool configuration.",
+      "location": "MCP thread configuration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Send token verification to JVM when the cache path fails",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Our memcached component started failing under the load due to network and connection saturation. Nginx was next in line and got stuck on timing out Memcached calls (100ms) quickly running out of free worker threads and becoming unable to serve other traffic. Including health-check calls. All the verify calls have fallen through to JVM layer with added +100ms memcached timeouts and added to Redis load. Missed health check requests caused the load balancer to pull all the nodes out of rotation effectively imposing full service downtime.",
+      "location": "Account Service outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over XMPP to the standby cluster",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Unfortunately, Game Services and Account Service instability significantly increased the effect of the leak. And at 22:00 UTC on Sunday we started losing cluster nodes and disconnecting players. A decision was made to immediately failover to a stand-by cluster via green/blue deployment strategy, when we instantly flip all the traffic to another set of endpoints. Unfortunately, landrush of reconnecting people at the time has effectively killed one of the Friends Service load balancers paralyzing our ability to setup presence flow on new connections. Impact: As a result, though people did actually connect to XMPP, the UI showed everyone as offline due to missing presence flow. Effectively, a “dark room” situation.",
+      "location": "XMPP outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Provision replacement Friends Service load balancer capacity",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Friends Service internal load balancer - the one on critical path for XMPP - got overloaded and pushed into an error state. ELB could not quickly recover due to specifics of failover process and outdated network configuration - ELB subnet was short on free IPs to provision replacement.",
+      "location": "XMPP outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shift components away from capacity-constrained subnets",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We run in multiple availability zones in cloud providers for our core services and our standard subnets are /24 giving us 251 usable IPs per subnet. Multiple factors such as shared subnets, instance changes and scaling across many services caused us to run out of IPs. While we were able to shift many components without any interruption, due to other events described above, it caused extended load balancer recovery times.",
+      "location": "Available IP exhaustion",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Increase cloud service limits",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "While capacity limits caused no disruption to the game, we had to react quickly to adjust some of our services limits. Fortunately our monitoring alerted us quickly and we were able to make the necessary changes. The limit we hit was the total instance limit in the region, which would affect our ability to scale our services in the entire region. We have also hit several API rate limits and we cover our corrective actions in the next steps section.",
+      "location": "Cloud capacity limits and throttling",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "JVM-layer saturation protection",
+      "worked_when_needed": "no",
+      "quote": "Nginx in front of the Java application was saturated, and traffic was limited to the application. Hence all our JVM-level protection from situations like this didn’t help.",
+      "location": "Account Service outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "In-match resilience to account-service unavailability",
+      "worked_when_needed": "yes",
+      "quote": "Good news though is that this had moderate impact on players in match due to resiliency measures we have in place.",
+      "location": "Account Service outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Load-balancer health-check isolation",
+      "worked_when_needed": "no",
+      "quote": "Missed health check requests caused the load balancer to pull all the nodes out of rotation effectively imposing full service downtime.",
+      "location": "Account Service outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Limit monitoring",
+      "worked_when_needed": "yes",
+      "quote": "While capacity limits caused no disruption to the game, we had to react quickly to adjust some of our services limits. Fortunately our monitoring alerted us quickly and we were able to make the necessary changes. The limit we hit was the total instance limit in the region, which would affect our ability to scale our services in the entire region. We have also hit several API rate limits and we cover our corrective actions in the next steps section.",
+      "location": "Cloud capacity limits and throttling",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Friends Service internal load balancer - the one on critical path for XMPP - got overloaded and pushed into an error state. ELB could not quickly recover due to specifics of failover process and outdated network configuration - ELB subnet was short on free IPs to provision replacement.",
+  "notes": "The report summarizes six incidents and supplies separate outage windows for Account Service and XMPP."
+}

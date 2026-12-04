@@ -1,0 +1,53 @@
+{
+  "idx": 141,
+  "is_report": true,
+  "incident": "A misconfigured lifetime caused deletion of one UniSuper Google Cloud VMware Engine private cloud in May 2024.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Rebuild the private cloud and restore data from unaffected backups using third-party tools",
+      "outcome": "worked",
+      "duration": "over several days",
+      "held": "unknown",
+      "quote": "The customer and Google teams worked 24x7 over several days to recover the customer’s GCVE Private Cloud, restore the network and security configurations, restore its applications, and recover data to restore full operations. This was assisted by the customer’s robust and resilient architectural approach to managing risk of outage or failure. Data backups that were stored in Google Cloud Storage in the same region were not impacted by the deletion, and, along with third party backup software, were instrumental in aiding the rapid restoration.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Correct deletion behavior for the provisioning workflow",
+      "quote": "We corrected the system behavior that sets GCVE Private Clouds for deletion for such deployment workflows.",
+      "location": "Remediation"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Google Cloud Storage backups and third-party backup software",
+      "worked_when_needed": "yes",
+      "quote": "Data backups that were stored in Google Cloud Storage in the same region were not impacted by the deletion, and, along with third party backup software, were instrumental in aiding the rapid restoration.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Advance deletion notification",
+      "worked_when_needed": "no",
+      "quote": "No customer notification was sent because the deletion was triggered as a result of a parameter being left blank by Google operators using the internal tool, and not due a customer deletion request. Any customer-initiated deletion would have been preceded by a notification to the customer.",
+      "location": "Blank input parameter led to unintended behavior",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Over several days",
+      "quote": "The customer and Google teams worked 24x7 over several days to recover the customer’s GCVE Private Cloud, restore the network and security configurations, restore its applications, and recover data to restore full operations."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The operator describes a joint rebuild and backup restore, with no separate outcomes for restoration substeps."
+}

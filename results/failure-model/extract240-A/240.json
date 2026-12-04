@@ -1,0 +1,62 @@
+{
+  "idx": 240,
+  "is_report": true,
+  "incident": "AWS S3 US-EAST-1 disruption Feb 28 2017: mistyped playbook command removed too many servers from index and placement subsystems, requiring full restarts",
+  "recovery_attempts": [
+    {
+      "mechanism": "full restart of S3 index subsystem (with metadata integrity safety checks)",
+      "outcome": "worked",
+      "duration": "by 12:26PM PST partial (GET/LIST/DELETE), fully recovered by 1:18PM PST; took longer than expected",
+      "held": "unknown",
+      "quote": "By 1:18PM PST, the index subsystem was fully recovered and GET, LIST, and DELETE APIs were functioning normally.",
+      "location": "Summary (second paragraph)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "full restart/recovery of S3 placement subsystem",
+      "outcome": "worked",
+      "duration": "finished recovery at 1:54PM PST",
+      "held": "unknown",
+      "quote": "The placement subsystem began recovery when the index subsystem was functional and finished recovery at 1:54PM PST. At this point, S3 was operating normally.",
+      "location": "Summary (second paragraph)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "modified capacity-removal tool to remove capacity more slowly and refuse to go below minimum capacity",
+      "quote": "We have modified this tool to remove capacity more slowly and added safeguards to prevent capacity from being removed when it will take any subsystem below its minimum required capacity level.",
+      "location": "We are making several changes as a result of this operational event"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "S3 subsystems designed to tolerate removal/failure of significant capacity",
+      "worked_when_needed": "no",
+      "quote": "Removing a significant portion of the capacity caused each of these systems to require a full restart.",
+      "location": "Summary (first paragraph)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Service Health Dashboard for status communication",
+      "worked_when_needed": "no",
+      "quote": "we were unable to update the individual services’ status on the AWS Service Health Dashboard (SHD) because of a dependency the SHD administration console has on Amazon S3",
+      "location": "SHD paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "9:37AM PST to 1:54PM PST (S3 operating normally); dependent services needed additional time",
+      "quote": "finished recovery at 1:54PM PST. At this point, S3 was operating normally."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Both rungs (index restart, placement restart) worked but were slower than expected: 'the process of restarting these services and running the necessary safety checks to validate the integrity of the metadata took longer than expected' - an adjudicator could read 'not as expected' as unusable_rung=yes/undeterminable; I coded no because the rungs were available and worked. Whether the two sequential subsystem restarts count as two rungs or one ('restart S3') is a judgement call; if one, class would be single-rung. The capacity-tolerance design failing is recorded as a safeguard, not a rung. SHD failover to Twitter/banner is communication, not restoration, so not a rung. Tool modification coded as remediation (removes the cause); SHD multi-region and cell partitioning are preventive, omitted. Page has heavy AWS site chrome; title text is garbled-duplicated in snapshot."
+}

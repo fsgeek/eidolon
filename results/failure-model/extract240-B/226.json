@@ -1,0 +1,47 @@
+{
+  "idx": 226,
+  "is_report": true,
+  "incident": "Impersonation led to malicious packages being accepted by the JCenter repository.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Ban the impersonating account and remove its malicious packages and links",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we saw the blog, we immediately banned the fake user from Bintray and removed the malicious packages created by them, including any links to these packages in JCenter",
+      "location": "Remediation",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Package inclusion review for impersonation",
+      "worked_when_needed": "no",
+      "quote": "The Support team members who were reviewing the inclusion request failed to detect the impersonation and approved the package to be included in JCenter.",
+      "location": "Course of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Community abuse reporting to operator monitoring",
+      "worked_when_needed": "no",
+      "quote": "Apparently these abuse report messages did not reach our monitoring system, due to a technical failure, causing the Bintray team not to receive the reports.",
+      "location": "Course of events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

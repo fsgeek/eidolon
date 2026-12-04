@@ -1,0 +1,28 @@
+{
+  "idx": 145,
+  "is_report": true,
+  "incident": "incident.io incident IDs jumped by 32 after a Postgres primary upgrade/promotion, because followers expose sequence values pre-logged up to 32 ahead (2021).",
+  "recovery_attempts": [],
+  "remediations": [
+    {
+      "action": "replaced Postgres sequences with a before-insert trigger computing MAX(external_id)+1 per organisation",
+      "quote": "We’ve since moved to a different approach which enforces the behaviour we want more explicitly when creating incidents, and we learned something along the way.",
+      "location": "What can we do about it?"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "none (no data missing or misattributed)",
+      "quote": "Whilst No data had gone missing, or been misattributed, it was confusing for customers, and we needed to get to the bottom of it."
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "A correctness anomaly (non-contiguous IDs), not an outage; no mitigation rungs described, only a later design change. Whether existing skipped IDs were corrected is not stated."
+}

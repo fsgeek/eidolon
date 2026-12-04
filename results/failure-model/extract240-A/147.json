@@ -1,0 +1,70 @@
+{
+  "idx": 147,
+  "is_report": true,
+  "incident": "Google Cloud June 12 2025: a policy change with blank fields replicated globally and crashed Service Control (null pointer, no feature flag), causing global 503s on Google/Google Cloud APIs; us-central1 slow to recover due to herd effect on Spanner.",
+  "recovery_attempts": [
+    {
+      "mechanism": "roll out the 'red-button' to disable the failing policy serving path (bypass quota check)",
+      "outcome": "partial",
+      "duration": "rollout completed within ~40 minutes",
+      "held": null,
+      "quote": "To recover we bypassed the offending quota check, which allowed recovery in most regions within 2 hours. However, the quota policy database in us-central1 became overloaded, resulting in much longer recovery in that region.",
+      "location": "Mini Incident Report, Description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "throttle Service Control task creation and route traffic to multi-regional databases in us-central1",
+      "outcome": "worked",
+      "duration": "up to ~2h 40 mins",
+      "held": "unknown",
+      "quote": "It took up to ~2h 40 mins to fully resolve in us-central-1 as we throttled task creation to minimize the impact on the underlying infrastructure and routed traffic to multi-regional databases to reduce the load. At that point, Service Control and API serving was fully recovered across all regions.",
+      "location": "Incident Report, What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "pre-built red-button kill switch for the new policy serving path",
+      "worked_when_needed": "yes",
+      "quote": "Within 40 minutes of the incident, the red-button rollout was completed, and we started seeing recovery across regions, starting with the smaller ones first.",
+      "location": "Incident Report, What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "region-by-region binary rollout",
+      "worked_when_needed": "no",
+      "quote": "This code change and binary release went through our region by region rollout, but the code path that failed was never exercised during this rollout due to needing a policy change that would trigger the code.",
+      "location": "Incident Report, What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "randomized exponential backoff on Service Control restarts",
+      "worked_when_needed": "no",
+      "quote": "Service Control did not have the appropriate randomized exponential backoff implemented to avoid this.",
+      "location": "Incident Report, What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cloud Service Health status communication",
+      "worked_when_needed": "no",
+      "quote": "We posted our first incident report to Cloud Service Health about ~1h after the start of the crashes, due to the Cloud Service Health infrastructure being down due to this outage.",
+      "location": "Incident Report, How did we communicate?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Duration: 3 hours (primary); dashboard incident window 10:51-18:18 PDT including residual product impact",
+      "quote": "Duration: 3 hours"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Judgement calls: the red-button coded partial (worked in most regions; us-central1 needed further action), throttling/rerouting coded worked. unusable_rung coded 'no': the red-button was available and worked; us-central1 delay came from herd effect (missing backoff), and the status page being down is a communication tool, not a recovery mechanism. An adjudicator could argue 'yes' via missing backoff or status-page outage. Residual product recoveries (Dataflow backlog, Vertex AI) have unspecified mechanisms and are not coded. Change freeze after recovery is preventive."
+}

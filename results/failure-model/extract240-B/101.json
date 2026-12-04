@@ -1,0 +1,137 @@
+{
+  "idx": 101,
+  "is_report": true,
+  "incident": "Reddit was unavailable after a Kubernetes upgrade disrupted networking on a critical legacy cluster.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Immediately downgrade Kubernetes as a direct rollback",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Kubernetes has no supported downgrade procedure. Because a number of schema and data migrations are performed automatically by Kubernetes during an upgrade, there’s no reverse path defined. Downgrades thus require a restore from a backup and state reload!",
+      "location": "It Begins",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delete the stuck Calico controller pod for recreation",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The quick fix for this is to just delete the pod, and it gets recreated and we move on. No such luck, not the problem here.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart Calico Typha pods",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Next, we decided to restart calico-typha. This was one of the spots that got interesting. We deleted the pods, and waited for them to restart… and they didn’t. The new pods didn’t get created immediately. We waited a couple minutes, no new pods.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll the Kubernetes control plane",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In the interest of trying to get things unstuck, we issued a rolling restart of the control plane components. No change.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shut down and restart the entire control plane",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We turned the whole control plane off, all of it, and turned it back on again. We didn’t have a lot of hope that this would turn things around, and it didn’t.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove the OPA admission webhook configuration",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Since it was down anyway, we took this opportunity to delete its webhook configurations. The timeouts disappeared instantly… But the cluster didn’t recover.",
+      "location": "It’s Definitely Not A Feature, It’s A Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore the first control plane node from pre-upgrade backup",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The restore for the first node was completed successfully, and we were back in business. Within moments, nodes began coming online as the cluster autoscaler sprung back to life.",
+      "location": "Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Launch replacement control plane instances",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We brought up the next two and ran into our next sticking point: AWS capacity was exhausted for our control plane instance type. This further delayed our response, as canceling a ‘terraform apply` can have strange knock-on effects with state and we didn’t want to run the risk of making things even worse. Eventually, the nodes launched, and we began trying to join them.",
+      "location": "Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Join replacement nodes with the original restore certificates",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The next hitch: The new nodes wouldn’t join. Every single time, they’d get stuck, with no error, due to being unable to connect to etcd on the first node.",
+      "location": "Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Generate valid replacement certificates and join additional nodes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "we were able to generate new certificates that worked. New members joined successfully. We had a working, high-availability control plane again.",
+      "location": "Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Ramp traffic gradually and re-enable stopped legacy services",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "From 1%, we took small increments: 5%, 10%, 20%, 35%, 55%, 80%, 100%. The site was (mostly) live, again. Some particularly touchy legacy services had been stopped manually to ensure they wouldn’t misbehave when traffic returned, and we carefully turned those back on. Success! The outage was over.",
+      "location": "Let ‘Er Rip",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Pre-upgrade cluster backup",
+      "worked_when_needed": "yes",
+      "quote": "Restoring from a backup is scary, and we hate it. The process we have for this is laden with pitfalls and must be improved. Fortunately, it worked!",
+      "location": "TL;DR",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Independent logging agent",
+      "worked_when_needed": "yes",
+      "quote": "our logging agent was unaffected. Our metrics are entirely k8s native, but our logs are very low-level. So we had the logs preserved and were able to dig into them.",
+      "location": "A little self-reflection",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "314-minute outage",
+      "quote": "during the afternoon of March 14th during US hours, you may have seen our unfortunate Snoo during the 314-minute outage Reddit faced"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The next hitch: The new nodes wouldn’t join. Every single time, they’d get stuck, with no error, due to being unable to connect to etcd on the first node.",
+  "notes": "The restored node needed a certificate correction to recover high availability. The published report does not explicitly establish a permanent post-incident fix to route-reflector configuration."
+}

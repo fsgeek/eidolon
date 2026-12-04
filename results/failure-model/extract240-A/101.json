@@ -1,0 +1,142 @@
+{
+  "idx": 101,
+  "is_report": true,
+  "incident": "Reddit 314-minute outage on Pi day 2023 after a Kubernetes 1.23->1.24 upgrade broke Calico route reflectors keyed on the removed 'master' node label.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Immediate revert/downgrade of the upgrade",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Kubernetes has no supported downgrade procedure.",
+      "location": "body, revert discussion",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart components suspected of being stuck",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We tried restarts of components, thinking perhaps some of them had gotten stuck in an infinite loop or a leaked connection from a pool that wasn’t recovering on its own.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delete stuck calico-kube-controllers pod (known CRI-O quick fix)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The quick fix for this is to just delete the pod, and it gets recreated and we move on. No such luck, not the problem here.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart calico-typha by deleting pods",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We deleted the pods, and waited for them to restart… and they didn’t.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rolling restart of control plane components",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we issued a rolling restart of the control plane components. No change.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Turn whole control plane off and on again",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We didn’t have a lot of hope that this would turn things around, and it didn’t.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delete OPA admission webhook configurations",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The timeouts disappeared instantly… But the cluster didn’t recover.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore control plane from backup (procedure rewritten live)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The restore for the first node was completed successfully, and we were back in business.",
+      "location": "'Let ‘Er Rip' section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Generate new TLS certificates so new control plane nodes could join",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "we were able to generate new certificates that worked. New members joined successfully.",
+      "location": "'Let ‘Er Rip' section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Gradual traffic ramp from 1% to 100%",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The site was (mostly) live, again.",
+      "location": "'Let ‘Er Rip' section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Backup taken as standard part of upgrade procedure",
+      "worked_when_needed": "yes",
+      "quote": "Restoring from a backup is scary, and we hate it. The process we have for this is laden with pitfalls and must be improved. Fortunately, it worked!",
+      "location": "summary bullets",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Low-level logging agent independent of k8s",
+      "worked_when_needed": "yes",
+      "quote": "our logging agent was unaffected.",
+      "location": "'A little self-reflection' section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "In-cluster metrics",
+      "worked_when_needed": "no",
+      "quote": "the affected cluster had completely lost all metrics",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "CDN edge metrics intentionally separated",
+      "worked_when_needed": "yes",
+      "quote": "the above graph shows stats at our CDN edge, which is intentionally separated",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "314 minutes",
+      "quote": "during the 314-minute outage Reddit faced"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Kubernetes has no supported downgrade procedure.",
+  "notes": "Backup restore worked but procedure was outdated (written for EOL k8s version and Docker) and had to be rewritten live; AWS capacity for control-plane instance type was exhausted, delaying the rung. Terminating worker nodes was preparation, not coded. Traffic ramp coded partial because quote says '(mostly) live'. Initial joining of new nodes failed (TLS hostname mismatch) before certs were regenerated. Architectural changes are preventive, excluded."
+}

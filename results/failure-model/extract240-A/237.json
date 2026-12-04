@@ -1,0 +1,76 @@
+{
+  "idx": 237,
+  "is_report": true,
+  "incident": "BBC Online outage 19-21 July 2014: metadata database overload plus a failed caching-layer pool made iPlayer and the BBC homepage unavailable or degraded over a weekend.",
+  "recovery_attempts": [
+    {
+      "mechanism": "restore the failed caching layer pool",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "We used the emergency page a number of times during the weekend, eventually leaving it up until we were confident that we had completely stabilised the cache.",
+      "location": "caching layer paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "switch BBC homepage to emergency (simplified) mode",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "It was this failure that resulted in us switching the homepage to its emergency mode (“Due to technical problems, we are displaying a simplified version of the BBC Homepage”).",
+      "location": "caching layer paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reboot of metadata service",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "restoring the service itself is not as simple as rebooting it (turning it off and on again is the ultimate solution to most problems)",
+      "location": "metadata service paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "significant remedial work on metadata system Saturday afternoon/evening",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "After that work was complete we were in a walking wounded state that allowed close to normal operation for much of the site, though BBC iPlayer remained down on a number of devices.",
+      "location": "metadata service paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "planned full restoration of the service on Monday morning",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "By the time we were ready to do that we were entering the peak period on Sunday evening, so rather than risk the service further, we chose instead to do it on Monday morning.",
+      "location": "metadata service paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "product-level caching of metadata that can serve content while revalidating",
+      "worked_when_needed": "yes",
+      "quote": "In many cases the metadata is cached at the product level, and can continue to serve content while attempting to revalidate.",
+      "location": "impact paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "restoring the service itself is not as simple as rebooting it (turning it off and on again is the ultimate solution to most problems)",
+  "notes": "Cache restoration: failure 'has repeated a number of times' (quote: 'The failure was a complex one (we’re still doing the forensics on it), and it has repeated a number of times.'), so held=no; worked is supported by 'completely stabilised the cache'. unusable_rung=yes is a judgement call resting on reboot being the usual remedy but not sufficient here; 'undeterminable' is defensible. The two-datacentre hot-hot configuration ('expectation that we can run at any time from either one') is never said to have been used or to have failed — not coded. Monday full restoration outcome not stated (only that this weekend's programmes 'are available now'). Reduced catch-up availability for programmes aired 12-13 July is an availability effect, not data loss; data_or_work_lost left null."
+}

@@ -1,0 +1,80 @@
+{
+  "idx": 157,
+  "is_report": true,
+  "incident": "Slack client connections failed on February 22, 2022 after cache churn overloaded a Vitess datastore.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Throttle client boot requests",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We applied a restrictive throttle and it worked, to some degree. The number of errors we were servicing was reduced, and users with booted clients began to see more normal Slack performance. This was still not an ideal situation, but it was the best mitigation we had available at the time.",
+      "location": "Throttling load to Slack",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Raise the boot rate limit by a large increment",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We then attempted to increase the number of client boot operations permitted. However, our initial attempt increased the limit by too much. Database load increased again beyond sustainable limits and we observed the number of failed requests to Slack rising. We were forced to reduce the client boot rate limit once more",
+      "location": "Throttling load to Slack",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pause Consul agent restarts",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Early in the incident we had paused the Consul agent restart operation that had triggered the problem, even though at that point we had not suspected that the Consul restarts were related to the incident. However, by then it didn’t make a difference",
+      "location": "Cascading failure in the cache and datastore tiers",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Optimize the query, read from replicas, and gradually raise the client boot limit",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The inefficient query was modified to read from Vitess only the data that was missing from memcached, rather than reading from every shard on each miss. Because the GDM data is immutable and thus can tolerate staleness, the query was also updated to read from replicas as well as Vitess primaries. The caches began to refill and hit-rates increased, reducing load on the database. We were able to slowly increase the client boot rate limit back to normal traffic levels while maximizing database goodput, until we had fully restored service.",
+      "location": "Cascading failure in the cache and datastore tiers",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Replace the scatter query with one against the channel-sharded table",
+      "quote": "We have modified the problematic scatter query to read from a table that is sharded by channel.",
+      "location": "Learnings"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Caching group direct message data",
+      "worked_when_needed": "no",
+      "quote": "With a significant portion of the cache unavailable, nearly all users needed to successfully query every shard of the keyspace. These queries are fast, but during this incident we simply had too many of them. The database was overwhelmed as the read load increased superlinearly in relation to the percentage of cache misses. Most queries to the channel membership-sharded-by-user Vitess tables were timing out, which meant that the cache could not be filled.",
+      "location": "Scatter queries and datastore load",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Exponential retry backoff with jitter",
+      "worked_when_needed": "no",
+      "quote": "Slack’s clients use retries with exponentially increasing backoff periods and jitter, to reduce the impact of retries in an overload situation. However, automated retries still contributed to the load on the system.",
+      "location": "Cascading failure in the cache and datastore tiers",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Early in the incident we had paused the Consul agent restart operation that had triggered the problem, even though at that point we had not suspected that the Consul restarts were related to the incident. However, by then it didn’t make a difference",
+  "notes": ""
+}

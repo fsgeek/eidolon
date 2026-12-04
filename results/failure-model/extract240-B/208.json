@@ -1,0 +1,63 @@
+{
+  "idx": 208,
+  "is_report": true,
+  "incident": "An intrusion at BrowserStack exposed some customer information and led the operator to take services offline temporarily.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Block unauthorized database access",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "On receiving the alerts, we checked the logs, saw an unrecognized IP, and blocked it right away.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Take the service offline and rotate AWS keys and passwords",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "After taking down the service, we revoked all the existing AWS keys and passwords, and generated new ones immediately, as an added security measure.",
+      "location": "Security measures taken to mitigate and prevent further incidents",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Database monitoring alerts",
+      "worked_when_needed": "yes",
+      "quote": "His copy operation locked the database table, which raised alerts on our monitoring system.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Production web server patch",
+      "worked_when_needed": "yes",
+      "quote": "In addition, our production web server logs indicate that we were experiencing shellshock attempts, but they failed because the production web server has the necessary patches to foil all such attempts.",
+      "location": "What was the extent of the damage?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Security patch on inactive prototype server",
+      "worked_when_needed": "no",
+      "quote": "it did not have the appropriate patch installed.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Several hours",
+      "quote": "This involved temporarily taking down the service, as we scrutinized each component carefully. This inconvenienced our users for several hours"
+    },
+    "data_or_work_lost": {
+      "value": "All user data remained intact; some user data was copied",
+      "quote": "Our database logs confirmed that user data was partially copied, but no user test history was compromised. Therefore all user data remains wholly intact."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

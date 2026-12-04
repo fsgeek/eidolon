@@ -1,0 +1,49 @@
+{
+  "idx": 226,
+  "is_report": true,
+  "incident": "A user impersonating Jake Wharton got a package with malicious code included in JCenter (July 2017); abuse reports in Feb 2018 were lost; removed after a public blog post in Dec 2018.",
+  "recovery_attempts": [
+    {
+      "mechanism": "community abuse reports via Bintray reporting system",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Apparently these abuse report messages did not reach our monitoring system, due to a technical failure, causing the Bintray team not to receive the reports.",
+      "location": "Course of events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "ban the impersonating user and remove the malicious packages and JCenter links",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we saw the blog, we immediately banned the fake user from Bintray and removed the malicious packages created by them, including any links to these packages in JCenter",
+      "location": "We tackled the issue on two levels",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Support team review of JCenter inclusion requests (impersonation checks)",
+      "worked_when_needed": "no",
+      "quote": "The Support team members who were reviewing the inclusion request failed to detect the impersonation and approved the package to be included in JCenter.",
+      "location": "Course of events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Apparently these abuse report messages did not reach our monitoring system, due to a technical failure, causing the Bintray team not to receive the reports.",
+  "notes": "Judgement call: the abuse-reporting path is coded as a failed rung (it is the expected mechanism for getting malicious content removed after the failure began, and it was unavailable when used in Feb 2018). If the adjudicator treats it as detection/safeguard only, this becomes single-rung and unusable_rung could arguably remain yes (mechanism expected but did not work). Monitoring alerts, refreshed inclusion process and moderation team are preventive. Incident spanned ~17 months (July 2017 to Dec 2018); no explicit time to correct service stated."
+}

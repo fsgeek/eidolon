@@ -1,0 +1,58 @@
+{
+  "idx": 141,
+  "is_report": true,
+  "incident": "Google Cloud GCVE incident (May 2024): blank parameter in operator provisioning tool gave UniSuper's GCVE Private Cloud a default 1-year term; it was auto-deleted without notification.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Recover Private Cloud, network/security config, applications and data from GCS backups and third-party backup software",
+      "outcome": "worked",
+      "duration": "24x7 over several days",
+      "held": "unknown",
+      "quote": "Data backups that were stored in Google Cloud Storage in the same region were not impacted by the deletion, and, along with third party backup software, were instrumental in aiding the rapid restoration.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Corrected system behavior that set Private Clouds for deletion",
+      "quote": "We corrected the system behavior that sets GCVE Private Clouds for deletion for such deployment workflows.",
+      "location": "Remediation"
+    },
+    {
+      "action": "Deprecated the internal tool that triggered the event",
+      "quote": "We deprecated the internal tool that triggered this sequence of events.",
+      "location": "Remediation"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Customer backups in Google Cloud Storage",
+      "worked_when_needed": "yes",
+      "quote": "Data backups that were stored in Google Cloud Storage in the same region were not impacted by the deletion",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Advance notification before deletion",
+      "worked_when_needed": "no",
+      "quote": "No customer notification was sent because the deletion was triggered as a result of a parameter being left blank by Google operators using the internal tool, and not due a customer deletion request.",
+      "location": "Blank input parameter led to unintended behavior",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "several days",
+      "quote": "The customer and Google teams worked 24x7 over several days to recover the customer’s GCVE Private Cloud, restore the network and security configurations, restore its applications, and recover data to restore full operations."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Vendor-written account (Google), not by the affected customer. Single combined recovery rung. Deletion notification was a preventive safeguard that did not fire; not a recovery rung, so unusable_rung=no. 'robust and resilient architectural approach' of the customer is not specific enough to code as a safeguard."
+}

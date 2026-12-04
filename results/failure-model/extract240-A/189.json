@@ -1,0 +1,90 @@
+{
+  "idx": 189,
+  "is_report": true,
+  "incident": "AAIB serious incident: Boeing 737 G-TAWG departed Birmingham (21 Jul 2020) with load sheet 1,244 kg under actual mass because an upgraded check-in system classed adult females titled 'Miss' as children.",
+  "recovery_attempts": [
+    {
+      "mechanism": "manual daily correction of bookings, changing adult females titled 'Miss' to 'Ms' for next day's flights",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "changing all adult females with the title ‘Miss’ to ‘Ms’, which overcame the problem.",
+      "location": "Airline IT system",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "software adaptation automatically changing 'Miss' to 'Ms' (implemented 17 July 2020)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "This adaptation was only capable of changing bookings before check-in. Any passenger bookings with the title Miss already checked in, including online up to 24 hours before departure, would not be amended.",
+      "location": "Airline IT system",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "request that check-in and gate staff double-check female passengers' status",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Ground Operations had requested that the check-in-staff pay particular attention to female passengers and double check that they showed in the system as females and not as children",
+      "location": "Airline IT system",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "upgrade of the load sheet system",
+      "quote": "An upgrade of the system producing load sheets was carried out to prevent reoccurrence.",
+      "location": "Conclusion"
+    },
+    {
+      "action": "formalised booking-check procedure by Customer Care Executive",
+      "quote": "A formalised procedure for a Customer Care Executive to check bookings was instituted on 24 July 2020.",
+      "location": "Safety action"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "flight crew cross-check of load sheet against flight plan",
+      "worked_when_needed": "no",
+      "quote": "After a brief discussion, the flight crew decided that they were content with the load sheet",
+      "location": "The incident flight",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "last-minute change (LMC) 500 kg threshold requiring a new load sheet",
+      "worked_when_needed": "no",
+      "quote": "which was more than the 500 kg LMC weight difference above which a new load sheet should have been produced, had the weight discrepancy been identified.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "user acceptance testing of the upgrade",
+      "worked_when_needed": "no",
+      "quote": "No specific test scenarios looking at passenger titles were examined in the UAT.",
+      "location": "Airline IT system",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "performance margin on takeoff thrust",
+      "worked_when_needed": "yes",
+      "quote": "This meant the safe operation of the aircraft was not compromised.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "none stated; safe operation not compromised, no injuries or damage",
+      "quote": "This meant the safe operation of the aircraft was not compromised."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "A combination of the teams not working over the weekend and the ‘online’ check-in being open early on Monday 20 July, 24 hours ahead of the flight, meant the incorrectly allocated passenger weights were not corrected.",
+  "notes": "Non-IT-ops domain (aviation safety bulletin) but a genuine incident report. Failure began 10 July 2020 (first flight after upgrade). Manual correction worked initially ('overcame the problem') but held = no: it was not performed over the weekend, so the incident flight's weights were not corrected. Software adaptation partial by its stated limitation; a 20 July 'fix' to it may also have prevented it working (report hedges: 'possibly'). Staff double-check request has no stated outcome. Post-incident daily checks and formal procedures are remediation/preventive. Time to correct service not stated."
+}

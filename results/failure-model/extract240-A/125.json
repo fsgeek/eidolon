@@ -1,0 +1,56 @@
+{
+  "idx": 125,
+  "is_report": true,
+  "incident": "Parity multi-sig wallet exploit, 19 July 2017: unguarded library functions let an attacker take over three multi-sig wallets and move their ETH; the White Hat Group used the same exploit to secure the remaining vulnerable wallets",
+  "recovery_attempts": [
+    {
+      "mechanism": "White Hat Group used the same exploit to commandeer and secure the other vulnerable multi-sig wallets",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "3 multi-sig wallets were exploited from of a total of 596 vulnerable multi-sig wallets (the rest were commandeered by the White Hat Group)",
+      "location": "Opening section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disabled the broken code by unregistering the on-chain registered resource",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We already disabled the use of the broken code (it requires use of an on-chain registered resource which we were able to quickly unregister), which means future multi-sig wallets created in all versions of Parity Wallet have no known exploits.",
+      "location": "Opening section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "peer review of sensitive (contract) code changes, with two or more expert reviews",
+      "worked_when_needed": "no",
+      "quote": "It was erroneously tagged as a (purely) UI change and thus received only one review before merge.",
+      "location": "HOW DID THE BUG ESCAPE NOTICE?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "later audit by a Solidity expert",
+      "worked_when_needed": "no",
+      "quote": "A later audit by a Solidity expert also missed the issue.",
+      "location": "HOW DID THE BUG ESCAPE NOTICE?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "balances of three multi-sig wallets holding large ETH balances moved to the attacker",
+      "quote": "three wallet accounts holding large balances of ETH have been compromised and the balances moved into accounts held by the attacker."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "This is a security incident, not a service outage. The White Hat rescue was done by a third party, and the report gives only its stated intention to return control to the owners, not that control was returned. Unregistering the resource protects future wallets, so it is arguably a containment/remediation rather than a restoring rung; coded as a rung because it acted while the exploit was live. No mechanism to recover the stolen funds is named, so recovery of the funds is not addressed. Review and audit are coded as failed safeguards, not rungs. Planned process changes (Solidity-expert review, CoreVeto, bug bounty) are preventive."
+}

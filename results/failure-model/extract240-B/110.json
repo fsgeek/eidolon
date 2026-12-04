@@ -1,0 +1,40 @@
+{
+  "idx": 110,
+  "is_report": true,
+  "incident": "Chef Supermarket suffered intermittent unresponsiveness and cookbook download issues shortly after launch.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Add application servers and replace them with larger instances",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We added new instances and changed the instance type we were using in production. We now have five m3.xlarge instances serving traffic.",
+      "location": "Stabilization Steps",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Load-balancer health check timeouts",
+      "worked_when_needed": "no",
+      "quote": "The health check timeouts were set too low to be effective. We ended up in a state where nodes were being taken out of the pool causing a domino effect. As one node would be pulled out, the other nodes would see a significant increase in traffic, causing them to time out and fall out of the pool.",
+      "location": "Health Check Timeouts",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The report identifies increased server capacity as the stabilization step. Its separate corrective action list is prospective."
+}

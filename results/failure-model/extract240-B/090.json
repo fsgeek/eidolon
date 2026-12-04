@@ -1,0 +1,49 @@
+{
+  "idx": 90,
+  "is_report": true,
+  "incident": "A leap second triggered panics in Cloudflare RRDNS and caused some CNAME resolutions to fail.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Deploy RRDNS fix for negative elapsed times, in stages after canary checks",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The fix we applied prevents the recording of negative values in server selection. Restarting all the RRDNS servers then fixed any recurrence of the problem. Timeline The following is the complete timeline of the events around the leap second bug. 2017-01-01 00:00 UTC Impact starts2017-01-01 00:10 UTC Escalated to engineers2017-01-01 00:34 UTC Issue confirmed2017-01-01 00:55 UTC Mitigation deployed to one canary node and confirmed2017-01-01 01:03 UTC Mitigation deployed to canary data center and confirmed2017-01-01 01:23 UTC Fix deployed in most impacted data center2017-01-01 01:45 UTC Fix being deployed to major data centers2017-01-01 01:48 UTC Fix being deployed everywhere2017-01-01 02:50 UTC Fix rolled out to most of the affected data centers2017-01-01 06:45 UTC Impact ends This chart shows error rates for each Cloudflare data center (some data centers were more affected than others) and the rapid drop in errors as the fix was deployed",
+      "location": "The one character fix / Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart all RRDNS servers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "Restarting all the RRDNS servers then fixed any recurrence of the problem.",
+      "location": "The one character fix",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Go recover panic handling",
+      "worked_when_needed": "yes",
+      "quote": "This panic was caught using the recover feature of the Go language. The net effect was that some DNS resolutions to some Cloudflare managed web properties failed.",
+      "location": "Opening",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "00:00 to 06:45 UTC on January 1, 2017",
+      "quote": "2017-01-01 00:00 UTC Impact starts2017-01-01 00:10 UTC Escalated to engineers2017-01-01 00:34 UTC Issue confirmed2017-01-01 00:55 UTC Mitigation deployed to one canary node and confirmed2017-01-01 01:03 UTC Mitigation deployed to canary data center and confirmed2017-01-01 01:23 UTC Fix deployed in most impacted data center2017-01-01 01:45 UTC Fix being deployed to major data centers2017-01-01 01:48 UTC Fix being deployed everywhere2017-01-01 02:50 UTC Fix rolled out to most of the affected data centers2017-01-01 06:45 UTC Impact ends"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

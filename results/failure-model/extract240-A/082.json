@@ -1,0 +1,40 @@
+{
+  "idx": 82,
+  "is_report": true,
+  "incident": "Google Cloud Filestore, Sept 13 2022: an internal Google service overloaded the Filestore API, triggering global quota throttling so all read-only API calls failed with 429 for ~3 hours.",
+  "recovery_attempts": [
+    {
+      "mechanism": "shut down/pause the malfunctioning internal service overloading the API",
+      "outcome": "worked",
+      "duration": "10:33 to 10:42 US/Pacific",
+      "held": "unknown",
+      "quote": "Google engineers started shutting down the internal service overloading our APIs at 10:33 and the issue was completely resolved at 10:42.",
+      "location": "INCIDENT REPORT - Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "global limit on Filestore API requests to limit impact in overload scenarios",
+      "worked_when_needed": "no",
+      "quote": "Filestore enforces a global limit on API requests to limit impact in overload scenarios. The outage was triggered when an internal Google service managing a large number of GCP projects malfunctioned and overloaded the Filestore API with requests, causing global throttling of the Filestore API.",
+      "location": "INCIDENT REPORT - Root Cause",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "3 hours, 12 minutes (full report); mini report says 3 hours, 04 minutes",
+      "quote": "an issue with Google Cloud Filestore resulted in all read-only API requests failing for a period of 3 hours, 12 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Duration differs: full report 07:30 start / 3h12m, mini report and header 07:38 start / 3h04m. Most of the outage was time to identify; alert at 07:47, mitigation 10:33. 'Workaround: None at this time' in status updates is a customer workaround statement, not a rung. Global quota safeguard coded no/inferred: it throttled as designed but converted local overload into global impact. Action items (remove global quotas, better alerting) are preventive; not remediations. Mutate operations kept succeeding."
+}

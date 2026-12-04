@@ -1,0 +1,85 @@
+{
+  "idx": 239,
+  "is_report": true,
+  "incident": "A CrowdStrike Falcon content update crashed affected Windows hosts.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Revert the problematic content update",
+      "outcome": "partial",
+      "duration": "78 minutes from release",
+      "held": null,
+      "quote": "The defect in the content update was reverted on Friday, July 19, 2024 at 05:27 UTC. Systems coming online after this time, or that did not connect during the window, were not impacted.",
+      "location": "What Happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restore affected hosts with customers and partners",
+      "outcome": "worked",
+      "duration": "within hours for restored systems",
+      "held": "unknown",
+      "quote": "CrowdStrike began working with customers and partners to bring systems online as quickly as possible, initially through manual remediation. These efforts enabled the systems to come back online within hours following the initial incident.",
+      "location": "How did CrowdStrike engage with customers and partners to minimize impact?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use automated recovery techniques",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "On July 22, 2024, CrowdStrike introduced automated techniques to accelerate remediation.",
+      "location": "How did CrowdStrike engage with customers and partners to minimize impact?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Have already-affected hosts receive the reverted update through ordinary boot",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "If hosts are still crashing and unable to stay online to receive the Channel File update, the remediation steps below can be used.",
+      "location": "How Do I Remediate Impacted Hosts?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Fix logic error in the Content Validator",
+      "quote": "A logic error in our Content Validator (software that performs control checks on content before deployment) has also been fixed",
+      "location": "Has this issue been fixed?"
+    },
+    {
+      "action": "Add bounds checking in the Content Interpreter",
+      "quote": "Enhance bounds checking in the Content Interpreter for Rapid Response Content in Channel File 291. Bounds checking was added on July 25, 2024, with general availability expected August 9, 2024. These fixes are being backported to all Windows sensor versions 7.11 and above through a sensor software hotfix release.",
+      "location": "What We Did and What’s Next"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Predeployment Content Validator",
+      "worked_when_needed": "no",
+      "quote": "Due to a bug in the Content Validator, one of the two Template Instances passed validation despite containing problematic content data.",
+      "location": "What Happened on July 19, 2024?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Content Interpreter exception handling",
+      "worked_when_needed": "no",
+      "quote": "This unexpected exception could not be gracefully handled, resulting in a Windows operating system crash (BSOD).",
+      "location": "What Happened on July 19, 2024?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "If hosts are still crashing and unable to stay online to receive the Channel File update, the remediation steps below can be used.",
+  "notes": "The snapshot contains an executive summary and preliminary incident review. It gives a 78-minute exposure window and relative sensor counts, with full customer-system recovery time unstated. Generic recovery guidance has no stated incident result."
+}

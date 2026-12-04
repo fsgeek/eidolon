@@ -1,0 +1,130 @@
+{
+  "idx": 176,
+  "is_report": true,
+  "incident": "EVE Online could not start its production cluster after a July 15, 2015 deployment.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reboot deployment tooling and redeploy",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Our first snag was our deployment tool taking a very long time to deploy the server package, eventually erroring out and being rebooted shortly before 11.30. At this time we messaged a delay in startup but still didn’t expect anything out of the ordinary – tools can occasionally just fail, timeouts happen and we simply deployed again, this time successfully. Server startup was first attempted at 11.42, by 11.46 we had 12 (out of ~250) nodes reporting that they were stuck, preventing a successful startup.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart the production cluster",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "our first port of call was the oldest trick in the IT book – “turn it off and on again”. Startup went faster this time around, but we were still faced with 41 nodes stuck",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Redo the full deployment with developer-only access",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "and do a full do-over of the deployment to rule out any locks, conflicts or human error from the first time around. All our suspicions at this time were directly on the environment as being the cause, as the code was working on a test server and none of the data was giving off any red flags. Unfortunately, 2 startups later, we were no closer to having a healthy server online",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Replace the Polaris orchestrator host",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "the server normally hosting the Polaris node was removed from the cluster. A node on a different physical server was chosen as a replacement. This change was an attempt to eliminate any hardware/software failures that might be specific to a single server, however no improvement was seen in the next start-up attempt.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Test a rollback to the previous build",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our test of the rollback was confirmed to work, but we still didn’t believe the code to be the issue",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable suspect interfaces and CREST services, rename package, and retry",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we went ahead and disabled the interface. On the TQ side, we disabled CREST and associated services to rule out everything we could, made a change to the name of the server package so we could ensure there hadn’t been bad overwrites, and tried again. At 14.21 startup had completed, with 53 nodes stuck at “-1” status.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Temporarily clear sovereignty records before restarting",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The script ran, the tables were confirmed to be empty, and at 16.33 we anxiously watched the progression of the start-up sequence -4 -3 -2 -1 ... 0 She's up! This was great news. Now we had to figure out why clearing out the reinforcement and vulnerability data allowed the server to start up cleanly. Opening in this state was not an option",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove the configurable capital delay",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We submitted a code change that removed the configurable capital delay and should have eliminated the possibility of this causing a deadlock. During the next startup at 18.12 we were met with 51 nodes at “-1”",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable campaign loading at startup",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We decided to completely remove campaign loading at start-up. The consequence of this was that the background spawning of command nodes wouldn't happen, but otherwise the sovereignty structures should load up as normal. Note that this is not intended as an actual fix, instead it is to give us a new data point about what conditions cause a successful/failed start-up. This experimental change (Hotfix#2) did indeed get us started up at 19.15",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Delay campaign loading and run it asynchronously",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We also tried re-enabling the campaign loading (that we had previously disabled in Hotfix#2), but delayed it and let it run asynchronously to the rest of the start-up. At this point we were hit with some slight snags, with Perforce sync hangs causing delays in our build system, and some unrelated data storage issues, but with every hotfix we were getting closer and closer… to pizza, which mercifully arrived at 19.48 while our 3rd hotfix was deploying. TQ failed to start up again with this change",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove logging in the campaign system and restart",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Hotfix #5 was requested at 21.48, containing what we believed would mitigate the issue. All logging within the campaign system was entirely removed, but otherwise the code was mostly unchanged. If this change led to a successful startup, we would be close to being able to re-open TQ. It was deployed to TQ at 22.07. We had a good startup by 22.22 and able to begin VIP checks to ensure that no sovereignty data had been damaged by our experiments. One problem was found with a duplicate campaign, but that was easy enough to clean away. We brought CREST back online at 22.38 and lifted VIP to open TQ to all players at 22.41.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Preproduction testing",
+      "worked_when_needed": "no",
+      "quote": "the test servers that we had previously applied the update to had started correctly and were behaving normally, and we assumed it would be a very standard 15-20 minute deployment. Our first snag was our deployment tool taking a very long time to deploy the server package, eventually erroring out and being rebooted shortly before 11.30. At this time we messaged a delay in startup but still didn’t expect anything out of the ordinary – tools can occasionally just fail, timeouts happen and we simply deployed again, this time successfully. Server startup was first attempted at 11.42, by 11.46 we had 12 (out of ~250) nodes reporting that they were stuck, preventing a successful startup.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "699 minutes",
+      "quote": "On July 15th we were inaccessible to players for 699 minutes"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "our first port of call was the oldest trick in the IT book – “turn it off and on again”. Startup went faster this time around, but we were still faced with 41 nodes stuck",
+  "notes": ""
+}

@@ -1,0 +1,41 @@
+{
+  "idx": 113,
+  "is_report": true,
+  "incident": "Unannounced Azure CosmosDB API change (partition key became required) caused Metrist's CosmosDB service monitor to fail creating containers in East US and Central US (partial outage of the monitor), Sept 2022",
+  "recovery_attempts": [
+    {
+      "mechanism": "updated the outdated Azure SDK",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Updating our outdated SDK – no change.",
+      "location": "Determining the Change",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "explicitly set the PartitionKey in the container-creation code (plus similar changes to InsertItem and DeleteItem checks)",
+      "outcome": "worked",
+      "duration": "it still took a full morning to fully debug and fix this all",
+      "held": "unknown",
+      "quote": "However, manually setting the PartitionKey with a simple .WithPartitionKey(“/id”) was all it needed to start working.",
+      "location": "The Solution",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Updating our outdated SDK – no change.",
+  "notes": "The failed rung is a trial fix (SDK update) rather than a pre-existing recovery mechanism; coded unusable_rung=yes on the literal 'did not work' reading, but an adjudicator could argue 'no' since nothing pre-provisioned failed. Other 'no change' items (throughput values, default 400, whether containers could be created) are diagnostic checks, not mitigations, and were omitted. The PartitionKey change is both the restoring action and the cause fix; coded as a rung because it restored the monitor. No end time stated for correct service (partial outage ran from Sept 14 at least to Sept 21). Incident is to the author's own monitoring product, caused by a third-party provider change."
+}

@@ -1,0 +1,1836 @@
+{
+ "A002": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A003": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A004": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A005": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "A006": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A007": {
+  "status": "ok",
+  "quotes": 16,
+  "missing": []
+ },
+ "A008": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A009": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A010": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A012": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "A013": {
+  "status": "ok",
+  "quotes": 20,
+  "missing": []
+ },
+ "A014": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A015": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A016": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A018": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A019": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A020": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A021": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A022": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A024": {
+  "status": "ok",
+  "quotes": 15,
+  "missing": []
+ },
+ "A025": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A026": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A027": {
+  "status": "ok",
+  "quotes": 15,
+  "missing": []
+ },
+ "A028": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A030": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A031": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A032": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A033": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A034": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A036": {
+  "status": "ok",
+  "quotes": 19,
+  "missing": []
+ },
+ "A037": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A038": {
+  "status": "ok",
+  "quotes": 0,
+  "missing": []
+ },
+ "A041": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A042": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "A045": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A046": {
+  "status": "ok",
+  "quotes": 16,
+  "missing": []
+ },
+ "A047": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A049": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A050": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A051": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A052": {
+  "status": "ok",
+  "quotes": 20,
+  "missing": []
+ },
+ "A053": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A054": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A055": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "A056": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A057": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A059": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A060": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A061": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A062": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A063": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A064": {
+  "status": "ok",
+  "quotes": 14,
+  "missing": []
+ },
+ "A065": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A066": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A067": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A069": {
+  "status": "missing",
+  "quotes": 14,
+  "missing": [
+   "Users were told that they should visually confirm the proper turntable alignment until further notice (which occurred three months later).",
+   "The subsequent recall of the multiple microswitch logic network did not really solve the problem.",
+   "To avoid accidental use of this key, the key cap must be re- moved and the switch contacts fixed in the open position with electrical tape or other insulating material."
+  ]
+ },
+ "A070": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A071": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A072": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "A073": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A076": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A077": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A078": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A079": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A080": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "A082": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A084": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A085": {
+  "status": "ok",
+  "quotes": 15,
+  "missing": []
+ },
+ "A086": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A088": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A090": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A091": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A092": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A096": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A097": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A098": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A099": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A100": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A101": {
+  "status": "ok",
+  "quotes": 16,
+  "missing": []
+ },
+ "A102": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A103": {
+  "status": "ok",
+  "quotes": 14,
+  "missing": []
+ },
+ "A104": {
+  "status": "ok",
+  "quotes": 23,
+  "missing": []
+ },
+ "A106": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A107": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A108": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A109": {
+  "status": "ok",
+  "quotes": 20,
+  "missing": []
+ },
+ "A110": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A112": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "A113": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A116": {
+  "status": "ok",
+  "quotes": 0,
+  "missing": []
+ },
+ "A117": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A118": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A119": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A121": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A124": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A125": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A128": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A129": {
+  "status": "ok",
+  "quotes": 16,
+  "missing": []
+ },
+ "A131": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A133": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A134": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A136": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A137": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A139": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A140": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A141": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A142": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A143": {
+  "status": "ok",
+  "quotes": 14,
+  "missing": []
+ },
+ "A144": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A145": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A146": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "A147": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A148": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A150": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A151": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A152": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A153": {
+  "status": "ok",
+  "quotes": 20,
+  "missing": []
+ },
+ "A154": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A155": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A156": {
+  "status": "ok",
+  "quotes": 18,
+  "missing": []
+ },
+ "A157": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A159": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A160": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A161": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A162": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A163": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A165": {
+  "status": "ok",
+  "quotes": 24,
+  "missing": []
+ },
+ "A166": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "A167": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A168": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A169": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A171": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "A172": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A173": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A174": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A175": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A176": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A177": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A178": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A181": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A183": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A184": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A185": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A187": {
+  "status": "ok",
+  "quotes": 14,
+  "missing": []
+ },
+ "A188": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A189": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A190": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A191": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "A192": {
+  "status": "ok",
+  "quotes": 15,
+  "missing": []
+ },
+ "A194": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A195": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "A196": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A197": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A198": {
+  "status": "ok",
+  "quotes": 0,
+  "missing": []
+ },
+ "A199": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A200": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A201": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A202": {
+  "status": "ok",
+  "quotes": 15,
+  "missing": []
+ },
+ "A203": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "A207": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A208": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "A210": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "A211": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A212": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A214": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A216": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "A217": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A218": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A219": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A220": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A221": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A222": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "A223": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "A226": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "A228": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A233": {
+  "status": "ok",
+  "quotes": 20,
+  "missing": []
+ },
+ "A235": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "A237": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "A238": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "A239": {
+  "status": "ok",
+  "quotes": 14,
+  "missing": []
+ },
+ "A240": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B002": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B003": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B004": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B005": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "B006": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B007": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B008": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B009": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "B010": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B012": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B013": {
+  "status": "missing",
+  "quotes": 25,
+  "missing": [
+   "AGTPP black started unit # 2 at 1302 hrs. Extension of Startup Power to Tripura: AGTPP extended power to Tripura at 1308 hrs though 132 kV AGTPP \u2013 Agartala-I. AGTPP power was extended to Mizoram & south Assam at 1315 hrs & 1323 hrs respectively. Then, power was extended to Khliehriat (Meghalaya), Khandong (PH) & Kopili (PH) at 1334 hrs, 1326 hrs, and 1337 hrs respectively. Kopili & Khandong synchronized their units at 1408 hrs & 1412 hrs respectively. LTPS (Assam) received start up power from NTPS at 1312 hrs. At 1402 hrs 132 kV NTPS \u2013 Tinsukia was charged. LTPS extended its power to Mariani (Assam) at 1413 hrs. Meghalaya black started Umiam Stage -1 unit # 2 at 1350 hrs. Extension of Startup Power to Loktak: AGTPP system extended power to Loktak at 1355 hrs through 132 kV Jiribam \u2013 Loktak II. Loktak synchronised unit # 3 at 1402 hrs. Extension of Power to Manipur: Loktak extended power to Manipur at 1403 hrs through 132 kV Loktak \u2013 Imphal(PG)-Imphal(S). Extension of Power to Nagaland: Then, power was extended to Nagaland at 1418 hrs through 132 kV Imphal \u2013 Dimapur(PG) \u2013 Dimapur(s). Kopili extended power to Misa at 1413 hrs. Misa extended power to Samaguri(Assam) & Dimapur(PG) at 1422 hrs & 1427 hrs respectively. Samaguri extended power to Balipara (PG) at 1429 hrs. Again, Samaguri extended power to Sarusajai through 220 kV Samaguri \u2013 Sarusajai -I 1426 hrs.Then power was extended to Guwahati (Assam) & Langpi at 1428 hrs & 1435 hrs respectively. Langpi Unit # 1 synchronized at 1456 hrs. Balipara extended power to Gohpur (Assam) & Itanagar (Arunachal) through 132 kV Balipara \u2013 Gohpur \u2013 Nirjuli at 1458 hrs & 1500 hrs respectively. With this 75 % of NER load was restored."
+  ]
+ },
+ "B014": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B015": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B016": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B018": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B019": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B020": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "B021": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "B022": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B024": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B025": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B026": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B027": {
+  "status": "ok",
+  "quotes": 20,
+  "missing": []
+ },
+ "B028": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B030": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B031": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B032": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B033": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B034": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B036": {
+  "status": "ok",
+  "quotes": 16,
+  "missing": []
+ },
+ "B037": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B038": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B041": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B042": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "B045": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B046": {
+  "status": "ok",
+  "quotes": 18,
+  "missing": []
+ },
+ "B047": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "B049": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B050": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B051": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B052": {
+  "status": "ok",
+  "quotes": 21,
+  "missing": []
+ },
+ "B053": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B054": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B055": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B056": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B057": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B059": {
+  "status": "missing",
+  "quotes": 11,
+  "missing": [
+   "15:18: We clear the error counts (crm resource cleanup) in Pacemaker to prompt it to rediscover the state of the Postgres instances. Doing so has no effect. The cluster will not promote the synchronous replica."
+  ]
+ },
+ "B060": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B061": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B062": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B063": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "B064": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "B065": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B066": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B067": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B069": {
+  "status": "missing",
+  "quotes": 9,
+  "missing": [
+   "Again, the machine shut down in the same manner. The operator repeated this process four times after the original attempt\u2014the display showing NO DOSE delivered to the patient each time.",
+   "Users were told that they should visually confirm the proper turntable alignment until further notice (which occurred three months later).",
+   "The FDA audited AECL\u2019s subsequent modifications, and after the modifications were made, the users were told they could return to normal operating procedures."
+  ]
+ },
+ "B070": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B071": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B072": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B073": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B076": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "B077": {
+  "status": "ok",
+  "quotes": 14,
+  "missing": []
+ },
+ "B078": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B079": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "B080": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "B082": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B084": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B085": {
+  "status": "missing",
+  "quotes": 11,
+  "missing": [
+   "As the Netbackup solution did not work correctly, shared drive data was lost and had to be recreated from other sources.",
+   "Some additional backups taken by a retired backup device of legacy systems had been retained and it was possible to restore some useful data.",
+   "4/11 All main services restored; J: Drive restored"
+  ]
+ },
+ "B086": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B088": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B090": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B091": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B092": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B096": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "B097": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B098": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B099": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B100": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B101": {
+  "status": "ok",
+  "quotes": 15,
+  "missing": []
+ },
+ "B102": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B103": {
+  "status": "missing",
+  "quotes": 12,
+  "missing": [
+   "We attempted to add 1,200 servers to our web tier between 7:01am PST and 7:15am PST. Timeline of the beginning of the incident. Unfortunately, our scale-up did not work as intended."
+  ]
+ },
+ "B104": {
+  "status": "ok",
+  "quotes": 17,
+  "missing": []
+ },
+ "B106": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B107": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B108": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B109": {
+  "status": "ok",
+  "quotes": 19,
+  "missing": []
+ },
+ "B110": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B112": {
+  "status": "missing",
+  "quotes": 11,
+  "missing": [
+   "We pinned builds to prevent deployments from triggering issues again, and went to rest. A few stayed behind to investigate, and found a critical clue about how Shepherd\u2019s cache works. Each Shepherd worker that receives customer data validates it against dataset schemas. For performance reasons, each Shepherd maintains an in-memory cache of schemas. Every time the cache was updated, a lock was acquired. And the lock was table-wide. When a missing entry was backfilled, the cache could cause unrelated requests to pile up. This could explain \u201cshark fin\u201d graphs, but not what would suddenly trigger this bad state. Past experience always involved the database being overtaxed, which wasn\u2019t the case here. Despite having pinned versions, a deployment went through and the shark fin pattern resumed."
+  ]
+ },
+ "B113": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B116": {
+  "status": "ok",
+  "quotes": 0,
+  "missing": []
+ },
+ "B117": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B118": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B119": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B121": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B124": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B125": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B128": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B129": {
+  "status": "ok",
+  "quotes": 15,
+  "missing": []
+ },
+ "B131": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B133": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "B134": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B136": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B137": {
+  "status": "missing",
+  "quotes": 9,
+  "missing": [
+   "Because of this, existing capacity that is already a part of the SDC architecture is able to boot, even when the control plane is not fully available such as during this event.",
+   "We removed the throttles when we identified this was causing the compute nodes to boot more slowly. This enabled most customer instances to come online over the following 20-30 minutes.",
+   "The mitigation for this is for an operator to simply initiate another reboot, which we performed on those afflicted nodes as soon as we identified them."
+  ]
+ },
+ "B139": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B140": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B141": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B142": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B143": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B144": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B145": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B146": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "B147": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B148": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B150": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B151": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B152": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B153": {
+  "status": "ok",
+  "quotes": 19,
+  "missing": []
+ },
+ "B154": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B155": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B156": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B157": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B159": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B160": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B161": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B162": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B163": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B165": {
+  "status": "ok",
+  "quotes": 25,
+  "missing": []
+ },
+ "B166": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B167": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B168": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B169": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B171": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B172": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B173": {
+  "status": "ok",
+  "quotes": 12,
+  "missing": []
+ },
+ "B174": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B175": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B176": {
+  "status": "ok",
+  "quotes": 14,
+  "missing": []
+ },
+ "B177": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B178": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B181": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B183": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B184": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B185": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B187": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B188": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B189": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B190": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B191": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B192": {
+  "status": "ok",
+  "quotes": 11,
+  "missing": []
+ },
+ "B194": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B195": {
+  "status": "ok",
+  "quotes": 1,
+  "missing": []
+ },
+ "B196": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B197": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B198": {
+  "status": "ok",
+  "quotes": 0,
+  "missing": []
+ },
+ "B199": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B200": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B201": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B202": {
+  "status": "ok",
+  "quotes": 13,
+  "missing": []
+ },
+ "B203": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B207": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B208": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B210": {
+  "status": "ok",
+  "quotes": 10,
+  "missing": []
+ },
+ "B211": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B212": {
+  "status": "ok",
+  "quotes": 7,
+  "missing": []
+ },
+ "B214": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B216": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B217": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B218": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B219": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B220": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B221": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B222": {
+  "status": "ok",
+  "quotes": 4,
+  "missing": []
+ },
+ "B223": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ },
+ "B226": {
+  "status": "ok",
+  "quotes": 3,
+  "missing": []
+ },
+ "B228": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B233": {
+  "status": "ok",
+  "quotes": 16,
+  "missing": []
+ },
+ "B235": {
+  "status": "ok",
+  "quotes": 2,
+  "missing": []
+ },
+ "B237": {
+  "status": "ok",
+  "quotes": 6,
+  "missing": []
+ },
+ "B238": {
+  "status": "ok",
+  "quotes": 8,
+  "missing": []
+ },
+ "B239": {
+  "status": "ok",
+  "quotes": 9,
+  "missing": []
+ },
+ "B240": {
+  "status": "ok",
+  "quotes": 5,
+  "missing": []
+ }
+}

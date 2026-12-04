@@ -1,0 +1,40 @@
+{
+  "idx": 55,
+  "is_report": true,
+  "incident": "A missing production configuration variable caused authentication errors for some Heroku Git push requests.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Propagate the configuration variable and restart affected Git processes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once I realized that, I ran the script to transmit the configuration variables to the instances, killed the impacted processes, which restarted using the updated configuration variables, and the problem was resolved.",
+      "location": "Houston, we have a problem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Production HTTP error alerting",
+      "worked_when_needed": "yes",
+      "quote": "So I went to lunch, but came back a few minutes later as an alert had gone off.",
+      "location": "Houston, we have a problem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The staging rollout had its configuration applied; the production batch did not."
+}

@@ -1,0 +1,47 @@
+{
+  "idx": 78,
+  "is_report": true,
+  "incident": "AWS Lambda invocation failures in Northern Virginia affected Lambda and dependent AWS services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Scale down the Lambda Frontend fleet below the defect threshold",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "As an immediate mitigation, engineers were able to confirm that traffic levels had subsided, and initiated a scale down of the Lambda Frontend fleet to a level that no longer triggered the latent software defect. By 1:30 PM PDT, new Lambda function invocations began to see recovery. By 1:45 PM PDT, Lambda was fully recovered for synchronous function invocations.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Process the asynchronous event backlog",
+      "outcome": "worked",
+      "duration": "Between 1:45 PM and 3:37 PM PDT",
+      "held": "unknown",
+      "quote": "Between 1:45 PM and 3:37 PM PDT, Lambda completed processing the backlog of asynchronous events from various event sources, consistent with customer specified event source specific retry policies. By 3:37 PM PDT, the AWS Lambda service had resumed normal operations, and all services dependent on Lambda were operating normally.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Resolve and deploy the latent scaling bug fix globally",
+      "quote": "We immediately disabled the scaling activities for the Lambda Frontend fleet activities that triggered the event, while we worked to address the latent bug that caused the issue; this bug has since been resolved and deployed to all Regions.",
+      "location": "Issue Summary"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "11:49 AM PDT to 3:37 PM PDT on June 13th, 2023",
+      "quote": "Starting at 11:49 AM PDT on June 13th, 2023, customers experienced increased error rates and latencies for Lambda function invocations within the Northern Virginia (US-EAST-1) Region. Some other AWS services – including Amazon STS, AWS Management Console, Amazon EKS, Amazon Connect, and Amazon EventBridge – also experienced increased error rates and latencies as a result of the degraded Lambda function invocations. Lambda function invocations began to return to normal levels at 1:45 PM PDT, and all affected services had fully recovered by 3:37 PM PDT."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The page repeats the article. The scaling down restored synchronous use first, followed by completion of asynchronous backlog. Disabling future scale-up is preventive in the report."
+}

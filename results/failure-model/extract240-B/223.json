@@ -1,0 +1,59 @@
+{
+  "idx": 223,
+  "is_report": true,
+  "incident": "Incident.io experienced intermittent database and cache timeouts following its cloud migration.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Increase database connection lifetime and use a static connection pool",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We mostly fixed the DB timeouts by fixing our connection pooling, so that it wasn't opening hundreds of connections per second.",
+      "location": "/inc spike in connection timeouts",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Increase cache idle connection pool from 2 to 20",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We mostly fixed the cache timeouts by increasing the connection pool size from 2 to 20; therefore massively reducing the number of new connections which need to be opened.",
+      "location": "OK, so what’s actually going on?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Replace managed Memcached with an instance inside Kubernetes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The first blue line is when we made that switch, and you’ll notice it didn’t really seem to make much difference:",
+      "location": "Taking back control",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fix the database query that generated duplicate outbound requests",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Guess when the fix for that got merged? You got it—the second blue line in the image above marks when that fix landed in production, and all the database connection and cache issues pretty much disappeared. This suggested that it was highly likely that there weren’t any fundamental issues with GKE or GCP networking. We therefore figured it was more likely that we'd got ourselves into a really bad place by trying to do so many network calls in parallel as a result of the bad query. The frustrating question, though, was why? Why would doing lots of external network calls unrelated to our database or our cache lead to an increase in Postgres and Memcache connection and request timeouts!? This could take a while… So, although the database seemed OK now, the cache errors still hadn’t gone away entirely, so we dug deeper.",
+      "location": "Meanwhile, a few desks away",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The first blue line is when we made that switch, and you’ll notice it didn’t really seem to make much difference:",
+  "notes": "The operator reported residual errors. The Dataplane V2 explanation was a diagnosis and disabling it was considered but not attempted."
+}

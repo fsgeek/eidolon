@@ -1,0 +1,87 @@
+{
+  "idx": 134,
+  "is_report": true,
+  "incident": "Cloudflare 'Cloudbleed' (Feb 2017): HTML parser buffer overrun leaked uninitialized memory (cookies, tokens, POST bodies) into HTTP responses, some cached by search engines.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Global kill of Email Obfuscation feature",
+      "outcome": "partial",
+      "duration": "47 minutes after receiving details",
+      "held": null,
+      "quote": "The Email Obfuscation feature had been changed on February 13 and was the primary cause of the leaked memory, thus disabling it quickly stopped almost all memory leaks.",
+      "location": "paragraph before 'Root cause of the bug'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Global kill of Automatic HTTPS Rewrites",
+      "outcome": "worked",
+      "duration": "3h05m after receiving details",
+      "held": "unknown",
+      "quote": "Within a few seconds, those features were disabled worldwide. We confirmed we were not seeing memory leakage via test URIs and had Google double check that they saw the same thing.",
+      "location": "paragraph before 'Root cause of the bug'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Implement global kill for Server-Side Excludes and deploy patch fleet-wide",
+      "outcome": "worked",
+      "duration": "roughly three hours",
+      "held": "unknown",
+      "quote": "We quickly identified the problem and turned off three minor Cloudflare features (email obfuscation, Server-side Excludes and Automatic HTTPS Rewrites) that were all using the same HTML parser chain that was causing the leakage. At that point it was no longer possible for memory to be returned in an HTTP response.",
+      "location": "introduction",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Purge leaked memory from search engine caches",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The leaked memory has been purged with the help of the search engines.",
+      "location": "External impact and cache clearing",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "SAFE_CHAR explicit pointer checks deployed globally",
+      "quote": "2017-02-20 2159 SAFE_CHAR fix deployed globally",
+      "location": "Detailed Timeline"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "SSL termination in isolated NGINX instance",
+      "worked_when_needed": "yes",
+      "quote": "Cloudflare has always terminated SSL connections through an isolated instance of NGINX that was not affected by this bug.",
+      "location": "introduction",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Per-feature global kill switches",
+      "worked_when_needed": "yes",
+      "quote": "Every feature Cloudflare ships has a corresponding feature flag, which we call a ‘global kill’.",
+      "location": "paragraph before 'Root cause of the bug'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Global kill switch for Server-Side Excludes",
+      "worked_when_needed": "no",
+      "quote": "We then discovered that a third feature, Server-Side Excludes, was also vulnerable and did not have a global kill switch (it was so old it preceded the implementation of global kills).",
+      "location": "paragraph before 'Root cause of the bug'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "under 7 hours to complete mitigation globally; initial mitigation in 47 minutes",
+      "quote": "we were completely finished globally in under 7 hours with an initial mitigation in 47 minutes."
+    },
+    "data_or_work_lost": {
+      "value": "none stated (data leaked/exposed, not lost)",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We then discovered that a third feature, Server-Side Excludes, was also vulnerable and did not have a global kill switch (it was so old it preceded the implementation of global kills).",
+  "notes": "Security/data-exposure incident rather than availability; 'correct service' read as no further leakage. SSE kill outcome is supported only by the intro sentence covering all three features. Email Obfuscation kill coded partial ('almost all'). Cache purge is a data-cleanup mitigation; it occurred before public disclosure but its timing relative to 'correct service' is ambiguous. Feature re-enable on 2017-02-21 not coded."
+}

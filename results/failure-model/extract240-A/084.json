@@ -1,0 +1,56 @@
+{
+  "idx": 84,
+  "is_report": true,
+  "incident": "PagerDuty, April 13 2013: degradation at a peering point shared by two AWS regions took two of three datacenters offline; notification dispatch lost quorum for 18 minutes.",
+  "recovery_attempts": [
+    {
+      "mechanism": "bring back the failed notification dispatch node",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 8:13am, an attempt is made to bring back the failed node but with no success",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually restart failed coordinator processes",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "During the outage, most of the failed coordinator processes were restarted manually.",
+      "location": "Remediation plans",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "three-datacenter deployment designed to survive loss of one datacenter",
+      "worked_when_needed": "no",
+      "quote": "Since we consider an AWS region as a datacenter, and having both of them fail at the same time, we weren’t able to remain available with only our last remaining datacenter.",
+      "location": "Introduction",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "events API remained accepting events",
+      "worked_when_needed": "yes",
+      "quote": "however, during this time, our events API was still able to accept events.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "18 minutes without notification dispatch (8:35am-8:53am)",
+      "quote": "PagerDuty wasn’t able to dispatch notifications for 18 minutes between 8:35am and 8:53am"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "During the post-mortem analysis, our engineers also determined that a misconfiguration on our coordinator service prevented us from recovering quickly.",
+  "notes": "Recovery to quorum at 8:53am is stated but not attributed to a specific action; the manual coordinator restarts are the likely mechanism but the report does not state their outcome, so coded unknown (not counted toward ladder). Unusable: datacenter redundancy did not hold because two DCs shared a peering point, and a coordinator misconfiguration slowed recovery. Events API safeguard is a partial-availability observation. Queued notifications were processed after quorum, so no stated loss."
+}

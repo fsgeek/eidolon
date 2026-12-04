@@ -1,0 +1,32 @@
+{
+  "idx": 145,
+  "is_report": true,
+  "incident": "incident.io customer incident identifiers skipped ahead after promotion of a PostgreSQL follower.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Replace sequences with an insert trigger deriving the next identifier",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We’ve since moved to a different approach which enforces the behaviour we want more explicitly when creating incidents",
+      "location": "What can we do about it?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "No data went missing or was misattributed",
+      "quote": "No data had gone missing, or been misattributed"
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report states a replacement for the identifier generation method and gives no distinct restoration outcome or elapsed time."
+}

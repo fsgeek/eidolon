@@ -1,0 +1,157 @@
+{
+ "idx": 156,
+ "is_report": true,
+ "incident": "Discord outage (Oct 13, 2017): GCP auto-migration dropped a Redis primary, API instances mishandled failover, and a cascade through real-time services forced a full service restart",
+ "recovery_attempts": [
+  {
+   "mechanism": "Redis HA cluster automatic failover to secondary node",
+   "outcome": "worked",
+   "duration": "14:01 to 14:02",
+   "held": "unknown",
+   "quote": "Engineers identify that the previous primary for this Redis cluster is completely unavailable, and that the cluster has properly failed over to the secondary node.",
+   "location": "Sequence of Events, 14:02",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "rolling restart of all API instances to resolve Redis connection issues",
+   "outcome": "failed",
+   "duration": "14:11 to 14:15",
+   "held": null,
+   "quote": "Engineers continue to observe abnormal latency on our API endpoints, and continue to investigate.",
+   "location": "Sequence of Events, 14:16",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "correct misconfigured edge caching rule for expensive API route",
+   "outcome": "unknown",
+   "duration": null,
+   "held": null,
+   "quote": "The misconfiguration is corrected.",
+   "location": "Sequence of Events, between 14:18 and 14:57",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "disable problematic API endpoint on upstream edge network",
+   "outcome": "unknown",
+   "duration": null,
+   "held": null,
+   "quote": "The API endpoint causing problems is disabled on our upstreams edge network, as its contents cannot be cached while the endpoint is unavailable.",
+   "location": "Sequence of Events, between 14:18 and 14:57",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "recover overloaded Cassandra cluster",
+   "outcome": "worked",
+   "duration": null,
+   "held": "unknown",
+   "quote": "The Cassandra cluster is recovered, and resumes normal service.",
+   "location": "Sequence of Events, between 14:18 and 14:57",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "second rolling restart of all API instances",
+   "outcome": "worked",
+   "duration": "by 14:57",
+   "held": "no",
+   "quote": "14:57 - All previous known issues are resolved and the API returns to a nominal state.",
+   "location": "Sequence of Events, 14:57",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "forcefully remove misbehaving guilds node from the service hashring",
+   "outcome": "unknown",
+   "duration": "15:50",
+   "held": null,
+   "quote": "Engineers forcefully remove the node from the services hashring, which they hope will force the server to properly decommission itself.",
+   "location": "Sequence of Events, 15:50",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "forcefully restart the misbehaving guilds node",
+   "outcome": "worked",
+   "duration": "15:52",
+   "held": "unknown",
+   "quote": "Engineers decide to forcefully restart the misbehaving node, which succeeds.",
+   "location": "Sequence of Events, 15:52",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "blacklist traffic relying on failing push system to reduce load",
+   "outcome": "unknown",
+   "duration": "from 16:19",
+   "held": null,
+   "quote": "Another engineer begins to blacklist various pieces of traffic that rely on the system in an attempt to reduce load.",
+   "location": "Sequence of Events, 16:19",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "correct improperly set API reconnect setting",
+   "outcome": "unknown",
+   "duration": "16:20 to 16:32",
+   "held": null,
+   "quote": "This improperly configured API setting is corrected.",
+   "location": "Sequence of Events, between 16:20 and 16:32",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "full service restart forcing all users to reconnect",
+   "outcome": "worked",
+   "duration": "16:07 decision to 16:52 full restoration",
+   "held": "unknown",
+   "quote": "16:52 - Service is fully restored at this point.",
+   "location": "Sequence of Events, 16:52",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "remediations": [
+  {
+   "action": "modified the behavior of the improperly cached route",
+   "quote": "We've modified the behavior of the improperly cached route to handle this type of error properly in the future, without degrading other services.",
+   "location": "Action Items / Response"
+  }
+ ],
+ "safeguards": [
+  {
+   "protection": "highly-available Redis cluster with secondary node",
+   "worked_when_needed": "yes",
+   "quote": "the cluster has properly failed over to the secondary node.",
+   "location": "Sequence of Events, 14:02",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "protection": "API instance handling of Redis failover",
+   "worked_when_needed": "no",
+   "quote": "forcing the cluster to rebalance and trigger known issues with the way our API instances handle Redis failover.",
+   "location": "Summary",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "protection": "various system safeguards against cascading failure",
+   "worked_when_needed": "no",
+   "quote": "These nodes triggered a cascading failure within the system, despite the various safeguards we have in place.",
+   "location": "Investigation and Analysis",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "protection": "API setting allowing users to quickly and safely reconnect",
+   "worked_when_needed": "no",
+   "quote": "Engineers realize that due to human error, an important API setting for allowing users to quickly and safely reconnect to Discord is improperly set.",
+   "location": "Sequence of Events, between 16:20 and 16:32",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "recovery_outcome": {
+  "time_to_correct_service": {
+   "value": "14:01 to 16:52 PDT (about 2h51m); full restart reconnected clients over about 20 minutes",
+   "quote": "16:52 - Service is fully restored at this point."
+  },
+  "data_or_work_lost": {
+   "value": null,
+   "quote": null
+  }
+ },
+ "ladder_class": "ladder",
+ "unusable_rung": "yes",
+ "unusable_rung_quote": "forcing the cluster to rebalance and trigger known issues with the way our API instances handle Redis failover.",
+ "notes": "Redis failover itself worked but API instances could not use it (known bug) - coded unusable yes on that, also reconnect setting misconfigured and cascade safeguards failed. First rolling restart coded failed from the 14:16 line (latency persisted); could be argued partial. Second restart held=no because new anomaly at 15:41 led to a full restart (cascade arguably related; report says cause of cascade not known). Hashring removal outcome implied unsuccessful (they then restarted the node) but not stated, so unknown. Planned Redis failover fix and library update are not yet deployed; only the cached-route change coded as remediation. Data loss not discussed."
+}

@@ -1,0 +1,83 @@
+{
+ "idx": 160,
+ "is_report": true,
+ "incident": "Duo DUO1 deployment authentication latency and timeouts on Aug 29, 2018 (and related Aug 20 outage) caused by capacity exhaustion and database request queue backlog",
+ "recovery_attempts": [
+  {
+   "mechanism": "reroute traffic and disable scheduled jobs (Aug 20)",
+   "outcome": "unknown",
+   "duration": null,
+   "held": null,
+   "quote": "At that time, we rerouted traffic and disabled scheduled jobs in response to unexpected platform load, but a software rollback and subsequent service restart was ultimately necessary to resolve the issue.",
+   "location": "Details, August 20th",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "software rollback and service restart (Aug 20)",
+   "outcome": "worked",
+   "duration": null,
+   "held": "no",
+   "quote": "Given that a new software release had recently been deployed to DUO1 and a rollback resolved the issue",
+   "location": "Details, August 20th",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "apply request limits to manage inbound requests (Aug 29)",
+   "outcome": "failed",
+   "duration": null,
+   "held": null,
+   "quote": "we applied request limits to our platform in an effort to manage an influx of inbound requests and stabilize the platform, but these efforts proved ineffective.",
+   "location": "Details, August 29th",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "flush request queues on each application server (Aug 29)",
+   "outcome": "worked",
+   "duration": null,
+   "held": "unknown",
+   "quote": "Once this problem was identified, these queues were flushed on each application server and things immediately began to stabilize.",
+   "location": "Details, August 29th",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "remediations": [
+  {
+   "action": "patched and redeployed software after Aug 20 review",
+   "quote": "As part of incident follow-up, we reviewed the deployed software, found opportunities to improve performance, then patched and redeployed the software.",
+   "location": "Details, August 20th"
+  },
+  {
+   "action": "implemented a max limit on the database-connection request queue",
+   "quote": "On August 29th, we implemented a max limit to this queue.",
+   "location": "Details"
+  },
+  {
+   "action": "migrated customer accounts off DUO1 to add capacity",
+   "quote": "We have already migrated a number of customer accounts off of DUO1 since August 29th, which has provided additional available capacity.",
+   "location": "Details, short and medium term"
+  }
+ ],
+ "safeguards": [
+  {
+   "protection": "request limiting",
+   "worked_when_needed": "no",
+   "quote": "we determined that limiting was ineffective because of the way our application queues requests while waiting for a database connection.",
+   "location": "Details, August 29th",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "recovery_outcome": {
+  "time_to_correct_service": {
+   "value": "14:11 to 15:13 UTC on August 29, 2018 (about 62 minutes)",
+   "quote": "From 14:11 to 15:13 UTC on August 29th, 2018, the DUO1 deployment experienced performance degradation"
+  },
+  "data_or_work_lost": {
+   "value": null,
+   "quote": null
+  }
+ },
+ "ladder_class": "ladder",
+ "unusable_rung": "yes",
+ "unusable_rung_quote": "we applied request limits to our platform in an effort to manage an influx of inbound requests and stabilize the platform, but these efforts proved ineffective.",
+ "notes": "Report covers Aug 29 incident primarily with Aug 20 outage as context; rungs from both included. Aug 29 alone is a two-rung ladder (limits failed, queue flush worked). Aug 20 reroute/disable-jobs coded unknown: the quote implies but does not state they failed. Aug 20 rollback coded held=no because the same root cause recurred Aug 29 (report links both); could be argued unknown since it was a separate incident nine days later after a patch. Queue max limit was implemented Aug 29, possibly same day; coded as remediation. Database capacity doubling and re-architecture are planned, not coded."
+}

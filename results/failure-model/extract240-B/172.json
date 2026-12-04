@@ -1,0 +1,47 @@
+{
+  "idx": 172,
+  "is_report": true,
+  "incident": "Leaderboarded.com’s production database was accidentally deleted on October 17, 2020.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restore a DigitalOcean backup",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "After 5 minutes of blind panic, I took the website into maintenance mode and worked on restoring a backup. At around 11:15pm CET, 30 minutes after the disaster, I went back online, however 7 hours of scoreboard data was gone forever",
+      "location": "Opening account",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Daily DigitalOcean database backups",
+      "worked_when_needed": "yes",
+      "quote": "Thankfully my database is a managed database from DigitalOcean, which means they automatically do backups once a day. After 5 minutes of blind panic, I took the website into maintenance mode and worked on restoring a backup. At around 11:15pm CET, 30 minutes after the disaster, I went back online",
+      "location": "Opening account",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Local-only protection for database reset",
+      "worked_when_needed": "no",
+      "quote": "The host is hardcoded to localhost, so it should only connect to the developer machine. However, the connection was initialized with the live database due to an incorrect environment variable setting.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "30 minutes to return online",
+      "quote": "At around 11:15pm CET, 30 minutes after the disaster, I went back online"
+    },
+    "data_or_work_lost": {
+      "value": "Scoreboards created or scores added between 15:47 and 23:21 CET on October 17",
+      "quote": "any scoreboards created or scores added on the 17th October 2020 between 15:47 CET and 23:21 CET have been lost."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

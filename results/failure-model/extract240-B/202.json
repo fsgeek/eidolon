@@ -1,0 +1,108 @@
+{
+  "idx": 202,
+  "is_report": true,
+  "incident": "A data-center power failure disrupted Cloudflare’s control plane and analytics, while network and security services continued to operate.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Use UPS batteries to bridge the generator outage",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "These batteries are supposedly sufficient to power the facility for approximately 10 minutes. That time is meant to be enough to bridge the gap between the power going out and the generators automatically starting up. If Flexential could get the generators or a utility feed restored within 10 minutes then there would be no interruption. In reality, the batteries started to fail after only 4 minutes based on what we observed from our own equipment failing. And it took Flexential far longer than 10 minutes to get the generators restored.",
+      "location": "Informed Speculation On What Happened Next",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart backup generators",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 12:48 UTC, Flexential was able to get the generators restarted. Power returned to portions of the facility. In order to not overwhelm the system, when power is restored to a data center it is typically done gradually by powering back on one circuit at a time. Like the circuit breakers in a residential home, each customer is serviced by redundant breakers. When Flexential attempted to power back up Cloudflare's circuits, the circuit breakers were discovered to be faulty.",
+      "location": "Disaster Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Serve traffic from two surviving data centers in the high-availability cluster",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The other two data centers running in the area would take over responsibility for the high availability cluster and keep critical services online. Generally that worked as planned. Unfortunately, we discovered that a subset of services that were supposed to be on the high availability cluster had dependencies on services exclusively running in PDX-04.",
+      "location": "Designing for Data Center Level Failure",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over control-plane services to Europe",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "By 17:57 UTC, the services that had been successfully moved to the disaster recovery site were stable and most customers were no longer directly impacted. However, some systems still required manual configuration (e.g., Magic WAN) and some other services, largely related to log processing and some bespoke APIs, remained unavailable until we were able to restore PDX-04.",
+      "location": "Disaster Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rate limit the request surge at the disaster recovery site",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We implemented rate limits to get the request volume under control. During this period, customers of most products would have seen intermittent errors when making modifications through our dashboard or API. By 17:57 UTC, the services that had been successfully moved to the disaster recovery site were stable and most customers were no longer directly impacted.",
+      "location": "Disaster Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Replace failed circuit breakers and restore the utility feeds",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Flexential replaced our failed circuit breakers, restored both utility feeds, and confirmed clean power at 22:48 UTC.",
+      "location": "Some Products and Features Delayed Restart",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bootstrap PDX-04 from configuration management servers through dependent services",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This involved a manual process of bringing our configuration management servers online to begin the restoration of the facility. Rebuilding these took 3 hours. From there, our team was able to bootstrap the rebuild of the rest of the servers that power our services. Each server took between 10 minutes and 2 hours to rebuild. While we were able to run this in parallel across multiple servers, there were inherent dependencies between services that required some to be brought back online in sequence. Services are now fully restored as of November 4, 2023, at 04:25 UTC.",
+      "location": "Some Products and Features Delayed Restart",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Redundant utility and generator power",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, in this case, the protective measure also shut down all of PDX-04’s generators. This meant that the two sources of power generation for the facility — both the redundant utility lines as well as the 10 generators — were offline.",
+      "location": "Informed Speculation On What Happened Next",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Out-of-band network management",
+      "worked_when_needed": "no",
+      "quote": "When we weren't able to reach the routers directly or through out-of-band management",
+      "location": "Attempting to Restore Power",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Analytics replicas in Europe",
+      "worked_when_needed": "yes",
+      "quote": "For most customers, because we also store analytics in our European core data centers, you should see no data loss in most analytics across our dashboard and APIs.",
+      "location": "Some Products and Features Delayed Restart",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "November 2 at 11:44 UTC to November 4 at 04:25 UTC",
+      "quote": "The incident lasted from November 2 at 11:44 UTC until November 4 at 04:25 UTC."
+    },
+    "data_or_work_lost": {
+      "value": "Persistent gaps in some non-EU-replicated datasets and unrecoverable log pushes",
+      "quote": "However, some datasets which are not replicated in the EU will have persistent gaps. For customers that use our log push feature, your logs will not have been processed for the majority of the event, so anything you did not receive will not be recovered."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At 12:48 UTC, Flexential was able to get the generators restarted. Power returned to portions of the facility. In order to not overwhelm the system, when power is restored to a data center it is typically done gradually by powering back on one circuit at a time. Like the circuit breakers in a residential home, each customer is serviced by redundant breakers. When Flexential attempted to power back up Cloudflare's circuits, the circuit breakers were discovered to be faulty.",
+  "notes": ""
+}

@@ -1,0 +1,69 @@
+{
+  "idx": 191,
+  "is_report": true,
+  "incident": "BigQuery Storage Write API elevated error rates in US multi-region for 5 hours (13-14 Oct 2022) from a deadlock bug in an internal streaming RPC library under increased traffic.",
+  "recovery_attempts": [
+    {
+      "mechanism": "automation increased memory on stuck instances",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Google’s automated systems automatically tried increasing memory on the stuck instances at 13 October 23:40 US/Pacific, and Google engineers manually increased the maximum number of Write API instances from 200 to 1000, however neither of them resolved the issue.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually increase maximum Write API instances from 200 to 1000 and keep adding resources",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Google’s automated systems automatically tried increasing memory on the stuck instances at 13 October 23:40 US/Pacific, and Google engineers manually increased the maximum number of Write API instances from 200 to 1000, however neither of them resolved the issue.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart the stuck instances",
+      "outcome": "worked",
+      "duration": "03:20 to 04:30 US/Pacific",
+      "held": "unknown",
+      "quote": "This action commenced between 14 October 03:20 US/Pacific and 04:30 US/Pacific. The issue was fully mitigated on 14 October 2022 04:30 US/ Pacific.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fixed bug in internal RPC library",
+      "quote": "Fix the bug in Google’s internal RPC library (COMPLETED)",
+      "location": "Remediation and Prevention"
+    },
+    {
+      "action": "fixed Write API cascading deadlock bug",
+      "quote": "Fix the bug in the Write API which caused the cascading deadlock (COMPLETED)",
+      "location": "Remediation and Prevention"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "internal alerting",
+      "worked_when_needed": "yes",
+      "quote": "The issue was brought to our attention through internal alert on 13 October 2022 23:47 US/Pacific",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "5 hours",
+      "quote": "BigQuery Storage WriteAPI observed elevated error rates in the US Multi-Region for a period of 5 hours."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Google’s internal automation correctly kicked in and attempted to resolve the issue by increasing memory and scaling up more instances. But because of the bug in the Write API, the existing instances remained stuck",
+  "notes": "Two failed rungs share one quote sentence. The scale-up attempts were not useless per se (mini report says mitigated by 'appropriately increasing resources and manually restarting old tasks'), but the full report states neither resolved the issue; restart was the effective rung. Additional resources added 02:30-02:50 folded into the manual scale-up rung."
+}

@@ -1,0 +1,101 @@
+{
+  "idx": 136,
+  "is_report": true,
+  "incident": "Instapaper outage (Feb 9-14, 2017): MySQL RDS bookmarks table hit 2TB ext3 file-size limit, blocking writes; backups subject to same limit.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restore from RDS automated backups",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "However, since those backups are all filesystem snapshots, they’re also subject to the 2TB file size limit.",
+      "location": "Backups",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Full database dump (for dump-and-restore)",
+      "outcome": "partial",
+      "duration": "24 hours, then 10 hours",
+      "held": null,
+      "quote": "When it became clear the dump would take far too long (first effort took 24 hours, second effort with parallelization took 10 hours), we began executing on a contingency plan",
+      "location": "Limited service restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Contingency instance with limited archive access",
+      "outcome": "partial",
+      "duration": "roughly six hours to build",
+      "held": null,
+      "quote": "This short-term solution launched into production after 31 hours of downtime.",
+      "location": "Limited service restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Aurora read replica of old database",
+      "outcome": "unknown",
+      "duration": "about 24 hours",
+      "held": null,
+      "quote": "The read replica completed in about 24 hours.",
+      "location": "Data restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Import dumps into new MySQL RDS instance and rebuild secondary indexes",
+      "outcome": "partial",
+      "duration": "8 hours import; ~16 hours per index",
+      "held": null,
+      "quote": "After realizing that the secondary index creation was taking an unacceptably long time",
+      "location": "Data restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Amazon engineer rsync from failed ext3 filesystem to new ext4 filesystem",
+      "outcome": "worked",
+      "duration": "roughly 8 hours",
+      "held": "unknown",
+      "quote": "The rsync ran in roughly 8 hours, which ultimately got us a new, ext4-backed database instance with all of the data and indexing restored.",
+      "location": "Data restoration",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Replicate from temporary production DB and promote new ext4 database to master",
+      "outcome": "worked",
+      "duration": "replication roughly three hours",
+      "held": "unknown",
+      "quote": "We performed the restoration without losing any of our users’ older articles, changes made to more recent articles or articles saved after recovering from the outage.",
+      "location": "Full service restoration",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "RDS automated daily backups (10 days retained)",
+      "worked_when_needed": "no",
+      "quote": "However, since those backups are all filesystem snapshots, they’re also subject to the 2TB file size limit.",
+      "location": "Backups",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Disaster recovery plan for filesystem-level failure",
+      "worked_when_needed": "no",
+      "quote": "We didn’t have a good disaster recovery plan in the event our MySQL instance failed with a critical filesystem issue that all of our backups were also subject to.",
+      "location": "Limited service restoration",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "31 hours downtime; full recovery completed Feb 14 (about five days of limited access)",
+      "quote": "Even if we had executed perfectly, from the moment we diagnosed the issue to the moment we had a fully rebuilt database, the total downtime would have been at least 10 hours. Of course, that’s significantly less than the 31 hours of total downtime and five days of limited access"
+    },
+    "data_or_work_lost": {
+      "value": "none",
+      "quote": "We performed the restoration without losing any of our users’ older articles, changes made to more recent articles or articles saved after recovering from the outage."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "However, since those backups are all filesystem snapshots, they’re also subject to the 2TB file size limit.",
+  "notes": "Backup restore coded 'unavailable' as a rung because the report frames backups as the expected recovery path that was blocked. Dump coded partial: it completed and fed the import but was too slow to restore service. New-MySQL-import path coded partial: data imported but indexes 'unacceptably long', superseded by rsync. Aurora replica completed but its use is not stated. Contingency instance partial (limited archives). Final rung held unknown."
+}

@@ -1,0 +1,40 @@
+{
+  "idx": 82,
+  "is_report": true,
+  "incident": "Google Cloud Filestore read-only API requests failed globally due to throttling.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Manually shut down the internal service overloading the Filestore APIs",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the nature and scope of the issue became clear, Google engineers started shutting down the internal service overloading our APIs at 10:33 and the issue was completely resolved at 10:42.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Global API limit designed to reduce overload impact",
+      "worked_when_needed": "no",
+      "quote": "Filestore enforces a global limit on API requests to limit impact in overload scenarios. The outage was triggered when an internal Google service managing a large number of GCP projects malfunctioned and overloaded the Filestore API with requests, causing global throttling of the Filestore API.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "3 hours, 12 minutes",
+      "quote": "On Tuesday, 13 September 2022 07:30 US/Pacific, an issue with Google Cloud Filestore resulted in all read-only API requests failing for a period of 3 hours, 12 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The final incident report gives 07:30 start and 3 hours, 12 minutes. The preliminary mini report gives 07:38 and 3 hours, 04 minutes. No customer workaround was named."
+}

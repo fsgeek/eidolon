@@ -1,0 +1,115 @@
+{
+  "idx": 192,
+  "is_report": true,
+  "incident": "Gentoo GitHub organization compromised (28 Jun 2018) via a guessed admin password; attacker removed developers and pushed malicious commits; GitHub org unavailable to Gentoo for about 5 days.",
+  "recovery_attempts": [
+    {
+      "mechanism": "escalate to GitHub to freeze/hide the organization",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "GitHub failed to block access to the repositories via git, resulting in the malicious commits being externally accessible.",
+      "location": "What went badly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "revoke access for the compromised account across Gentoo properties",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Note: During the access revocation, some hosts were missed.",
+      "location": "Action items",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "force-push over malicious commits to restore repository state",
+      "outcome": "worked",
+      "duration": "06:57-06:59 UTC 2018-06-29",
+      "held": "unknown",
+      "quote": "Gentoo has regained control of the Gentoo GitHub Organization and has reverted the bad commits and defaced content.",
+      "location": "Incident summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore past pull requests",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "GitHub can't fix it for us, so users have to open new pull requests.",
+      "location": "Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore organization settings from backup",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "We did not have a backup copy of the Gentoo GitHub Organization detail.",
+      "location": "What went badly",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "rotated credentials for compromised account",
+      "quote": "action-item: Rotate credentials for compromised account.",
+      "location": "Action items"
+    },
+    {
+      "action": "required 2FA for the GitHub organization",
+      "quote": "Done: Gentoo GitHub Organization currently requires 2FA to join.",
+      "location": "Action items"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "primary repositories hosted on Gentoo infrastructure, GitHub only a mirror",
+      "worked_when_needed": "yes",
+      "quote": "so the gentoo-hosted infrastructure was not impacted by this incident.",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "backup of GitHub organization detail",
+      "worked_when_needed": "no",
+      "quote": "We did not have a backup copy of the Gentoo GitHub Organization detail.",
+      "location": "What went badly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "credential revocation procedures",
+      "worked_when_needed": "no",
+      "quote": "Credential revocation procedures were incomplete.",
+      "location": "What went badly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "technical guards preventing malicious rm -rf from executing",
+      "worked_when_needed": "unknown",
+      "quote": "however this code was unlikely to be executed by end users due to various technical guards in place.",
+      "location": "Impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "GitHub audit logs",
+      "worked_when_needed": "yes",
+      "quote": "GitHub provided audit logs that helped map out the incident.",
+      "location": "What went well",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approximately 5 days",
+      "quote": "Approximately 5 days of GitHub being unavailable for Gentoo use."
+    },
+    "data_or_work_lost": {
+      "value": "all past pull requests disconnected from commits and closed",
+      "quote": "All past pull requests were apparently disconnected from their original commits and closed."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We did not have a backup copy of the Gentoo GitHub Organization detail.",
+  "notes": "Security incident. Freeze coded partial: GitHub hid the org quickly ('had a function to hide the impacted organization') but git access to malicious commits remained. Backup listed both as unavailable rung and safeguard. Gentoo-hosted master was the authoritative copy, so repository content itself was recoverable; PR history was not."
+}

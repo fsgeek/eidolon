@@ -1,0 +1,82 @@
+{
+  "idx": 134,
+  "is_report": true,
+  "incident": "Cloudflare edge servers leaked process memory in some HTTP responses in 2016–2017.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Disable Email Obfuscation using its global kill",
+      "outcome": "partial",
+      "duration": "47 minutes after receiving details of the problem",
+      "held": null,
+      "quote": "We activated the Email Obfuscation global kill 47 minutes after receiving details of the problem and the Automatic HTTPS Rewrites global kill 3h05m later. The Email Obfuscation feature had been changed on February 13 and was the primary cause of the leaked memory, thus disabling it quickly stopped almost all memory leaks.",
+      "location": "Parsing and modifying HTML on the fly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable Automatic HTTPS Rewrites using its global kill",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "the Automatic HTTPS Rewrites global kill 3h05m later. The Email Obfuscation feature had been changed on February 13 and was the primary cause of the leaked memory, thus disabling it quickly stopped almost all memory leaks. Within a few seconds, those features were disabled worldwide. We confirmed we were not seeing memory leakage via test URIs and had Google double check that they saw the same thing.",
+      "location": "Parsing and modifying HTML on the fly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use an existing global kill for Server-Side Excludes",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "We then discovered that a third feature, Server-Side Excludes, was also vulnerable and did not have a global kill switch",
+      "location": "Parsing and modifying HTML on the fly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Patch in a global kill for Server-Side Excludes and disable affected features",
+      "outcome": "worked",
+      "duration": "roughly three hours to deploy the patch",
+      "held": "unknown",
+      "quote": "We quickly identified the problem and turned off three minor Cloudflare features (email obfuscation, Server-side Excludes and Automatic HTTPS Rewrites) that were all using the same HTML parser chain that was causing the leakage. At that point it was no longer possible for memory to be returned in an HTTP response.",
+      "location": "Parsing and modifying HTML on the fly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Purge leaked responses from search caches",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The infosec team worked to identify URIs in search engine caches that had leaked memory and get them purged. With the help of Google, Yahoo, Bing and others, we found 770 unique URIs that had been cached and which contained leaked memory. Those 770 unique URIs covered 161 unique domains. The leaked memory has been purged with the help of the search engines.",
+      "location": "External impact and cache clearing",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Deploy the parser bounds-check fix globally",
+      "quote": "2017-02-20 2159 SAFE_CHAR fix deployed globally",
+      "location": "Detailed Timeline"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Isolated SSL termination",
+      "worked_when_needed": "yes",
+      "quote": "Cloudflare customer SSL private keys were not leaked. Cloudflare has always terminated SSL connections through an isolated instance of NGINX that was not affected by this bug.",
+      "location": "Incident introduction",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Under 7 hours globally, with initial mitigation in 47 minutes",
+      "quote": "we were completely finished globally in under 7 hours with an initial mitigation in 47 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We then discovered that a third feature, Server-Side Excludes, was also vulnerable and did not have a global kill switch",
+  "notes": "Leak containment, search-cache cleanup, and full feature re-enablement have separate milestones. The report describes disclosure rather than data or work loss."
+}

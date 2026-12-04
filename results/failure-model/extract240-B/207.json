@@ -1,0 +1,94 @@
+{
+  "idx": 207,
+  "is_report": true,
+  "incident": "CircleCI database operations backed up, delaying Linux builds and leaving some builds in inconsistent states.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Use standard tools to manage demand and improve utilization",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Our operations team identified that our standard tools for managing increasing demand were not having the expected impact.",
+      "location": "What We Saw",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll back recent changes",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We identified a couple of changes that required additional work but had performed well in evaluation and rolled them back. Unfortunately, by that time the queued DB operations were backed up enough that the impact of the changes could not be isolated",
+      "location": "Increasing DB Load",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over to another database primary",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Once our DB had enough queued DB operations that it wasn't showing signs of catching up, we failed over to a different primary to kill off those operations and assess the load based on the new conditions. Initially this created a bit of headroom for operations, but queued operations returned relatively quickly, albeit at a lower level.",
+      "location": "Killing Queued DB Operations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use existing queue promotion code",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Relying on our normal code to manage promotion from one queue to the next led to flooding the queue",
+      "location": "Only Half the Problem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Force blocked builds into the runnable state and automate the task in batches",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We started just manually forcing builds through into the runnable state, then quickly built some tools to automate pushing the existing builds through in batches.",
+      "location": "Only Half the Problem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Update scheduling throttles to process the backlog faster",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Then we had to update the throttling code to improve the behavior. At that point we could get back to moving more builds into the runnable state.",
+      "location": "New Bottleneck",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce load using dedicated incident tools",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "In this incident, we had the experience to start reducing load on the system right away to pull it back from the catastrophic failure mode, but we didn't have any tools on hand with which to do it.",
+      "location": "Where We Missed",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Build scheduling throttles",
+      "worked_when_needed": "no",
+      "quote": "Then we learned that the throttles we had built into our build scheduling code to back off during failure were actually triggering as a result of some standard conditions, causing them to back off when we wanted them to be working double time.",
+      "location": "New Bottleneck",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Wednesday 20:17 UTC identified; last leftover builds ran Thursday at 14:20 UTC",
+      "quote": "WEDNESDAY 20:17 UTC: Our operations team identified that our standard tools for managing increasing demand were not having the expected impact. Capacity was available in the system but not being used to run builds, resulting in a rising queue of builds. The issue was escalated to engineering for investigation. WEDNESDAY 21:02 UTC: Queues continued to rise after initial evaluation and attempts to improve utilization. It became clear that overall system load was preventing dequeueing of builds and the incident was identified on our status page. We turned attention to any recent changes in the platform that could have introduced a significant increase in load. Increasing DB Load Our initial efforts focused on changes that would have led to the increased load that we were seeing. There was no direct correlation with anything that had just pushed, but early afternoon PDT on Wednesdays is our busiest time, so we looked back further for anything that might have changed recently and not mattered until such a busy time. We identified a couple of changes that required additional work but had performed well in evaluation and rolled them back. Unfortunately, by that time the queued DB operations were backed up enough that the impact of the changes could not be isolated and we were left with rolling back anything suspicious to try to get things under control. Killing Queued DB Operations THURSDAY 00:11 UTC: Once our DB had enough queued DB operations that it wasn't showing signs of catching up, we failed over to a different primary to kill off those operations and assess the load based on the new conditions. Initially this created a bit of headroom for operations, but queued operations returned relatively quickly, albeit at a lower level. Only Half the Problem THURSDAY 07:00 UTC: All builds that were marked by the system as runnable were being run in a timely manner. Unfortunately, at this point we thought our work was done and we published an update saying so, and asked for anyone seeing issues to contact us. We got way more response than we anticipated and dug back in. THURSDAY 08:00 UTC: It turned out that between some work we had done to get builds out of the way and some sustained load, we had builds that were being blocked from moving into the runnable state and now that had to be resolved. Relying on our normal code to manage promotion from one queue to the next led to flooding the queue, so we needed to find a way to batch that task. We started just manually forcing builds through into the runnable state, then quickly built some tools to automate pushing the existing builds through in batches. New Bottleneck THURSDAY 09:00 UTC: We worked to bring up excess capacity to handle the backlog and push builds in as fast as we could. Then we learned that the throttles we had built into our build scheduling code to back off during failure were actually triggering as a result of some standard conditions, causing them to back off when we wanted them to be working double time. First, we had to add new metrics to debug the problem. Then we had to update the throttling code to improve the behavior. At that point we could get back to moving more builds into the runnable state. Too Quiet THURSDAY 12:00 UTC: As the night wore on in California, we became a bit robotic in our attempts to get the build queue down and dropped the ball on updating our status for three hours. This shouldn't have happened and we're sorry for not keeping up with the flow of updates for those for whom these were working hours. Finally THURSDAY 14:20 UTC: The last of the leftover builds were run and we were down to processing new inbound traffic."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Our operations team identified that our standard tools for managing increasing demand were not having the expected impact.",
+  "notes": ""
+}

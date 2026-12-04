@@ -1,58 +1,64 @@
 {
- "scored_reports": 25,
- "classified": 30,
+ "scored_reports": 181,
+ "classified": 240,
  "source_status": {
-  "excluded": 5,
-  "included": 25
+  "excluded": 48,
+  "included": 181,
+  "disputed": 6,
+  "duplicate": 5
  },
  "source_type_kappa": {
-  "observed": 1.0,
-  "chance": 0.722,
-  "kappa": 1.0
+  "observed": 0.975,
+  "chance": 0.611,
+  "kappa": 0.936
  },
  "ladder_class_kappa": {
-  "observed": 0.88,
-  "chance": 0.502,
-  "kappa": 0.759
+  "observed": 0.895,
+  "chance": 0.552,
+  "kappa": 0.765
  },
  "unusable_kappa": {
-  "observed": 0.96,
-  "chance": 0.44,
-  "kappa": 0.929
+  "observed": 0.873,
+  "chance": 0.47,
+  "kappa": 0.76
  },
  "M1_ladder": [
-  15,
-  25,
+  120,
+  181,
   [
-   0.407,
-   0.766
+   0.591,
+   0.728
   ]
  ],
  "M2_unusable": [
-  15,
-  23,
+  108,
+  165,
   [
-   0.449,
-   0.812
+   0.579,
+   0.723
   ]
  ],
  "M3": {
-  "time_agreed": 17,
-  "data_agreed": 10,
-  "paired_n": 19,
-  "time_only": 9,
-  "data_only": 3,
-  "mcnemar_p": 0.146
+  "time_agreed": 126,
+  "data_agreed": 56,
+  "paired_n": 144,
+  "time_only": 72,
+  "data_only": 8,
+  "mcnemar_p": 0.0
  },
  "M4_not_held": [
-  4,
-  20,
+  21,
+  153,
   [
-   0.081,
-   0.416
+   0.092,
+   0.201
   ]
  ],
- "final": false,
+ "final": true,
+ "Q1": "holds",
+ "Q2": "holds",
+ "Q3": "holds",
+ "Q4": "holds",
  "disagreements": [
   [
    2,
@@ -68,6 +74,86 @@
    30,
    "single-rung",
    "ladder"
+  ],
+  [
+   41,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   50,
+   "no-ladder",
+   "ladder"
+  ],
+  [
+   54,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   71,
+   "ladder",
+   "single-rung"
+  ],
+  [
+   78,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   84,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   88,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   90,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   110,
+   "no-ladder",
+   "single-rung"
+  ],
+  [
+   131,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   178,
+   "no-ladder",
+   "single-rung"
+  ],
+  [
+   188,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   197,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   203,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   212,
+   "single-rung",
+   "ladder"
+  ],
+  [
+   226,
+   "ladder",
+   "single-rung"
   ]
  ]
 }

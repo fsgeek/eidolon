@@ -1,0 +1,94 @@
+{
+  "idx": 96,
+  "is_report": true,
+  "incident": "A surge of GitHub hooks overloaded CircleCI’s database and stalled build queues.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Throttle hooks at the load balancer",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "A quick attempt at this proved ill-advised: when we reduced capacity to throttle the hooks naturally they significantly outnumbered our customer traffic, making it impossible for our customers to reach us and effectively shutting down our site.",
+      "location": "Deleting the queue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use parts of new scheduling infrastructure",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Next we attempted to use parts of our new build scheduling infrastructure that produces much less load on the system than the current. But the database was too backed up for that to make a difference.",
+      "location": "Deleting the queue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Step down database primary and promote secondary",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In an effort to at least flush the database operations, we triggered a stepdown and promoted a secondary. Unfortunately, this didn't work - the new primary was quickly overwhelmed by activity.",
+      "location": "Extended failure mode",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable automatic build re-enqueueing and terminate builders",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we turned off automatic re-enqueueing of builds on infrastructure failures and started killing builder machines.",
+      "location": "Clearing the DB",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Live patch production to disable queries and repair code",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Here, this allowed us to disable queries, fix bugs and otherwise swap out and disable undesirable code when needed.",
+      "location": "Sidenote: live patching and LISP",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Drain usage and run queues with scripts",
+      "outcome": "worked",
+      "duration": "over an hour for the script to drain the usage queue, and an additional 30 minutes to drain the run queue",
+      "held": "unknown",
+      "quote": "It took over an hour for the script to drain the usage queue, and an additional 30 minutes to drain the run queue. During this time we disabled requeuing of builds. From here on we had control over our DB and the queue, and were able to run builds again.",
+      "location": "Draining build queue",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Switch to new database hardware",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The switch to the new DB hardware is complete. Builds are running again: if your builds are stuck, please reach out to us",
+      "location": "July 7 22:26 UTC Update",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Live production patch tooling",
+      "worked_when_needed": "yes",
+      "quote": "We've built tooling over the last few years to automate this across the hundreds of machines we run at a particular time. This has saved us a number of times in the past, turning many potential-crise into mere blips. Here, this allowed us to disable queries, fix bugs and otherwise swap out and disable undesirable code when needed.",
+      "location": "Sidenote: live patching and LISP",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "service normal by July 8, 03:42 UTC",
+      "quote": "Nearly all stuck builds have been cleared, and service has resumed to normal. We’re continuing to monitor very closely, and happy to help to help if anything looks amiss (contact us in-app or at sayhi@circleci.com). Posted Jul 08, 2015 - 03:42 UTC"
+    },
+    "data_or_work_lost": {
+      "value": "all queued jobs canceled",
+      "quote": "We’ve canceled all queued jobs."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Unfortunately, this didn't work - the new primary was quickly overwhelmed by activity.",
+  "notes": "Build processing resumed before the hardware cutover, but stuck builds and the cutover continued before normal operation. The cutover was part of returning to normal."
+}

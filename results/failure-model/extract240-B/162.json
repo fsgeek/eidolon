@@ -1,0 +1,47 @@
+{
+  "idx": 162,
+  "is_report": true,
+  "incident": "A denial-of-service attack disrupted GitHub.com on February 28, 2018.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Shift traffic to Akamai and apply border filtering",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "the decision was made to move traffic to Akamai, who could help provide additional edge network capacity. At 17:26 UTC the command was initiated via our ChatOps tooling to withdraw BGP announcements over transit providers and announce AS36459 exclusively over our links to Akamai. Routes reconverged in the next few minutes and access control lists mitigated the attack at their border. Monitoring of transit bandwidth levels and load balancer response codes indicated a full recovery at 17:30 UTC.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Akamai filtering and transit capacity",
+      "worked_when_needed": "yes",
+      "quote": "Routes reconverged in the next few minutes and access control lists mitigated the attack at their border.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "On-call network anomaly monitoring",
+      "worked_when_needed": "yes",
+      "quote": "At 17:21 UTC our network monitoring system detected an anomaly in the ratio of ingress to egress traffic and notified the on-call engineer",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "17:21 to 17:30 UTC; intermittent from 17:26 UTC",
+      "quote": "GitHub.com was unavailable from 17:21 to 17:26 UTC and intermittently unavailable from 17:26 to 17:30 UTC"
+    },
+    "data_or_work_lost": {
+      "value": "No risk to integrity of user data",
+      "quote": "at no point was the confidentiality or integrity of your data at risk."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Directing traffic to Akamai and filtering there formed a single operational mitigation. A further traffic shift occurred after reported recovery."
+}

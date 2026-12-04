@@ -1,0 +1,80 @@
+{
+  "idx": 148,
+  "is_report": true,
+  "incident": "A Destiny 2 inventory corruption bug required player-account rollbacks on January 28 and February 11, 2020.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll back character data after the first incident",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "which caused all players to lose currency and materials on January 28th with the launch of Hotfix 2.7.1, and resulted in player account rollbacks. With today’s incident, we have taken similar steps and rolled back accounts to the state they were in as of 8:30 AM PST",
+      "location": "Introduction and Server Configurations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Hot-patch server settings and restart WorldServers to override faulty code",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "This involved making a change to a server setting to override the game code used to process character data and then restarting the WorldServers to pick up that change. Fast forward again to today, February 11th, when we rolled out the 2.7.1.1 update coinciding with the launch of Crimson Days. After launch, some of the WorldServers once again crashed on startup because of a high volume of servers starting simultaneously. Once again we manually restarted those servers and thought everything was fine. We were wrong. Unbeknownst to us, this crash resulted in those WorldServers not applying the previous character data corruption fix.",
+      "location": "Server Configurations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restart the WorldServers that crashed at launch",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Once again we manually restarted those servers and thought everything was fine. We were wrong. Unbeknownst to us, this crash resulted in those WorldServers not applying the previous character data corruption fix. This meant that a small percentage of WorldServers were running the old code and the bug that was corrupting character data.",
+      "location": "Server Configurations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore character data from the pre-hotfix backup",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "With today’s incident, we have taken similar steps and rolled back accounts to the state they were in as of 8:30 AM PST (before the launch of 2.7.1.1).",
+      "location": "Introduction",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Roll permanent character-corruption fix into the next executable update",
+      "quote": "The permanent fix for character corruption will be rolled into the next update as an executable change, removing the need for the configuration override.",
+      "location": "Preventive Measures"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Server version verification",
+      "worked_when_needed": "no",
+      "quote": "We have verification systems that detect these sorts of version misconfigurations, but the WorldServer crashes and subsequent manual restarts caused the servers to also skip the verification process.",
+      "location": "Server Configurations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Backup taken before the update",
+      "worked_when_needed": "yes",
+      "quote": "With today’s incident, we have taken similar steps and rolled back accounts to the state they were in as of 8:30 AM PST (before the launch of 2.7.1.1).",
+      "location": "Introduction",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Character account changes after about 8:30 AM PST rolled back in the February incident",
+      "quote": "With today’s rollback, all character accounts will now be in the state they were at around 8:30 AM PST."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Once again we manually restarted those servers and thought everything was fine. We were wrong. Unbeknownst to us, this crash resulted in those WorldServers not applying the previous character data corruption fix. This meant that a small percentage of WorldServers were running the old code and the bug that was corrupting character data.",
+  "notes": "The server configuration override applied in January was skipped on some restarted servers in February. The February rollback point is stated, with no recovery duration."
+}

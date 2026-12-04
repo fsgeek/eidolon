@@ -1,0 +1,32 @@
+{
+  "idx": 195,
+  "is_report": true,
+  "incident": "Medium’s editor intercepted the Windows key combination for typing the Polish letter Ś.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Change the save shortcut check to allow the Polish key combination",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We fixed this last week, and it wasn’t a lot of work.",
+      "location": "The fix",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

@@ -1,0 +1,94 @@
+{
+ "idx": 154,
+ "is_report": true,
+ "incident": "GitHub Availability Report July 2024: four incidents (Webhooks config change; Copilot resource deletion by partner cleanup job; Copilot Chat outage during provider maintenance; upstream network issue affecting Actions/Copilot/Pages)",
+ "recovery_attempts": [
+  {
+   "mechanism": "repair the configuration that removed authentication from Webhooks background job requests (July 5)",
+   "outcome": "worked",
+   "duration": "16:31 to 18:08 UTC",
+   "held": "unknown",
+   "quote": "Webhooks delivery resumed once the configuration was repaired.",
+   "location": "July 5 00:53 16:31 UTC (lasting 97 minutes)",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "service deployment to fix crash-looping background job API layer (July 5 secondary issue)",
+   "outcome": "worked",
+   "duration": "18:21 to 21:14 UTC",
+   "held": "unknown",
+   "quote": "This was resolved with a service deployment.",
+   "location": "July 5 00:53 16:31 UTC (lasting 97 minutes)",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "reroute Copilot Chat traffic (July 13)",
+   "outcome": "partial",
+   "duration": "01:00 to 02:00 UTC",
+   "held": "unknown",
+   "quote": "We rerouted Copilot Chat traffic between 01:00 and 02:00 UTC, reducing Copilot Chat error rates to below 6%.",
+   "location": "July 13 00:01 UTC (lasting 19 hours and 26 minutes)",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "stop the partner's resource cleanup job and restore deleted resources (July 13)",
+   "outcome": "partial",
+   "duration": null,
+   "held": "unknown",
+   "quote": "The job was stopped in time to preserve some resources, allowing GitHub to mitigate the impact while resources were being restored.",
+   "location": "July 13 00:01 UTC (lasting 19 hours and 26 minutes)",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "geo-replication of backend resource across regions (July 18)",
+   "outcome": "failed",
+   "duration": null,
+   "held": null,
+   "quote": "This resource is configured for geo-replication, but the replication configuration prevented resiliency when one region was unavailable.",
+   "location": "July 18 22:47 UTC (lasting 231 minutes)",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "update the replication configuration to allow requests while one region unavailable (July 18)",
+   "outcome": "worked",
+   "duration": "July 18 22:38 to full recovery 2:38 UTC July 19",
+   "held": "unknown",
+   "quote": "Updating the replication configuration mitigated the impact by allowing successful requests while one region was unavailable.",
+   "location": "July 18 22:47 UTC (lasting 231 minutes)",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "reroute Copilot Chat and Completions requests to other regions (July 18)",
+   "outcome": "unknown",
+   "duration": "20 minutes (Chat), 45 minutes (Completions)",
+   "held": null,
+   "quote": "Copilot Chat requests were routed to other regions after 20 minutes while Copilot Completions requests took 45 minutes to reroute.",
+   "location": "July 18 22:47 UTC (lasting 231 minutes)",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "remediations": [],
+ "safeguards": [
+  {
+   "protection": "geo-replication of central US backend resource",
+   "worked_when_needed": "no",
+   "quote": "This resource is configured for geo-replication, but the replication configuration prevented resiliency when one region was unavailable.",
+   "location": "July 18 22:47 UTC (lasting 231 minutes)",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "recovery_outcome": {
+  "time_to_correct_service": {
+   "value": "per incident: 97 minutes (July 5), 19 hours 26 minutes (July 13), 149 minutes (July 16), 231 minutes (July 18)",
+   "quote": "July 13 00:01 UTC (lasting 19 hours and 26 minutes)"
+  },
+  "data_or_work_lost": {
+   "value": "code scanning autofix dropped suggested fixes 00:01-12:38 UTC July 13; otherwise none stated",
+   "quote": "GitHub code scanning autofix dropped suggested fixes between 00:01 UTC and 12:38 UTC"
+  }
+ },
+ "ladder_class": "ladder",
+ "unusable_rung": "yes",
+ "unusable_rung_quote": "This resource is configured for geo-replication, but the replication configuration prevented resiliency when one region was unavailable.",
+ "notes": "Multi-incident monthly report; rungs pooled across four incidents (July 16 has no stated mitigation). July 18 alone has two rungs (geo-replication failed, replication-config update worked), so ladder/unusable hold even per-incident. July 5 initial fix followed by a 'secondary issue' with different symptom; held left unknown rather than no. July 18 rerouting coded unknown because the quote states timing, not effect. Heading time for July 5 ('00:53 16:31') appears garbled in source. Post-incident items (dashboards, alerts, circuit breaking) are preventive, not remediations."
+}

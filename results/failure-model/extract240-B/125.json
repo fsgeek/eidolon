@@ -1,0 +1,49 @@
+{
+  "idx": 125,
+  "is_report": true,
+  "incident": "A Parity multi-signature wallet vulnerability led to theft from three wallets.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Secure other vulnerable wallets to prevent further theft",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "secure the other compromised wallets within Ethereum, with the stated intention of returning control to the original owners.",
+      "location": "Opening summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable the broken multi-signature wallet code for future wallet creation",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We already disabled the use of the broken code (it requires use of an on-chain registered resource which we were able to quickly unregister), which means future multi-sig wallets created in all versions of Parity Wallet have no known exploits.",
+      "location": "Opening summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Solidity audit of modified multi-signature code",
+      "worked_when_needed": "no",
+      "quote": "A later audit by a Solidity expert also missed the issue.",
+      "location": "HOW DID THE BUG ESCAPE NOTICE?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Balances from three wallets moved to attacker accounts",
+      "quote": "three wallet accounts holding large balances of ETH have been compromised and the balances moved into accounts held by the attacker."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Securing remaining wallets was reported, while returning control to owners was an intention and the disposition of stolen balances was unresolved at publication. The disabling action restored safe future wallet creation as described. No expected operational recovery mechanism is reported failing."
+}

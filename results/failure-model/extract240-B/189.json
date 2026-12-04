@@ -1,0 +1,71 @@
+{
+  "idx": 189,
+  "is_report": true,
+  "incident": "A reservation-system title mapping understated passenger weights on an aircraft load sheet.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Manually correct adult passengers’ titles before flights",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "A manual solution for correcting the problem was quickly identified that involved a team identifying upcoming flights, checking each booking, and changing all adult females with the title ‘Miss’ to ‘Ms’, which overcame the problem.",
+      "location": "Airline IT system",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically correct titles before check-in",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The upgrade programmers adapted a piece of software, which changed the title of any adult female from Miss to Ms automatically, and this was implemented on 17 July 2020. This adaptation was only capable of changing bookings before check-in. Any passenger bookings with the title Miss already checked in, including online up to 24 hours before departure, would not be amended.",
+      "location": "Airline IT system",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Provide manual booking corrections during the weekend",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "A combination of the teams not working over the weekend and the ‘online’ check-in being open early on Monday 20 July, 24 hours ahead of the flight, meant the incorrectly allocated passenger weights were not corrected.",
+      "location": "Airline IT system",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Upgrade the system producing load sheets",
+      "quote": "An upgrade of the system producing load sheets was carried out to prevent reoccurrence.",
+      "location": "Conclusion"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Weekend coverage and preflight manual correction",
+      "worked_when_needed": "no",
+      "quote": "A combination of the teams not working over the weekend and the ‘online’ check-in being open early on Monday 20 July, 24 hours ahead of the flight, meant the incorrectly allocated passenger weights were not corrected.",
+      "location": "Airline IT system",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Crew load-sheet review",
+      "worked_when_needed": "no",
+      "quote": "After a brief discussion, the flight crew decided that they were content with the load sheet",
+      "location": "The incident flight",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "A combination of the teams not working over the weekend and the ‘online’ check-in being open early on Monday 20 July, 24 hours ahead of the flight, meant the incorrectly allocated passenger weights were not corrected.",
+  "notes": "The report covers repeated effects of the same reservation system fault. Flight continued normally; the July 21 load sheet remained wrong."
+}

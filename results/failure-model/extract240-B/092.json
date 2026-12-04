@@ -1,0 +1,71 @@
+{
+  "idx": 92,
+  "is_report": true,
+  "incident": "A power interruption and server boot failures took GitHub’s Redis clusters and dependent application processes offline.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Cold-boot affected servers after draining residual power",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "One group of engineers split off to work with the on-site facilities technicians to bring these servers back online by draining the flea power to bring them up from a cold state so the disks would be visible.",
+      "location": "The Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebuild Redis clusters and restore data on standby hardware",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Another group began rebuilding the affected Redis clusters on alternate hardware. These efforts were complicated by a number of crucial internal systems residing on the offline hardware. This made provisioning new servers more difficult. Once the Redis cluster data was restored onto standby equipment, we were able to bring the Redis-server processes back online.",
+      "location": "The Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recover application servers into the HAProxy backend pool",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Internal checks showed application processes recovering, and a healthy response from the application servers allowed our HAProxy load balancers to return these servers to the backend server pool. After verifying site operation, the maintenance page was removed and we moved to status yellow.",
+      "location": "The Event",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Update fleet firmware for missing drives after power cycling",
+      "quote": "We identified the hardware issue resulting in servers being unable to view their own drives after power-cycling as a known firmware issue that we are updating across our fleet.",
+      "location": "Future Work"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "ChatOps redundancy",
+      "worked_when_needed": "no",
+      "quote": "We do have redundancy built into our ChatOps systems, but this failure still caused some amount of confusion and delay at the very beginning of our response.",
+      "location": "The Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Disaster mitigation for critical data",
+      "worked_when_needed": "yes",
+      "quote": "We are grateful that much of the disaster mitigation work put in place by our engineers was successful in guaranteeing that all of your code, issues, pull requests, and other critical data remained safe and secure.",
+      "location": "The Event",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "two hours and six minutes",
+      "quote": "After verifying site operation, the maintenance page was removed and we moved to status yellow. This occurred two hours and six minutes after the initial outage."
+    },
+    "data_or_work_lost": {
+      "value": "no data loss",
+      "quote": "The following hours were spent confirming that all systems were performing normally, and verifying there was no data loss from this incident."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Raising DDoS defenses addressed a suspected attack that investigation ruled out. ChatOps redundancy impaired response, while the application restore steps recorded here have no stated unusability."
+}

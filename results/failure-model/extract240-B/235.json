@@ -1,0 +1,40 @@
+{
+  "idx": 235,
+  "is_report": true,
+  "incident": "A Code Jam mail worker repeatedly sent the same registration notification.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Manually stop the mail system after contestant alert",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "That process repeated several dozen times before we were alerted by a contestant, and manually stopped the system.",
+      "location": "So what was the bug?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Pre-release email system tests",
+      "worked_when_needed": "no",
+      "quote": "We had run smaller-scale tests of the mail system, but they all finished within a minute",
+      "location": "So what was the bug?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

@@ -1,0 +1,117 @@
+{
+  "idx": 69,
+  "is_report": true,
+  "incident": "Therac-25 radiation therapy machine (AECL) massively overdosed six patients between June 1985 and January 1987 due to software race conditions and a reliance on software in place of hardware interlocks (Leveson, Safeware appendix).",
+  "recovery_attempts": [
+    {
+      "mechanism": "instruct users to visually confirm turntable alignment (interim, after Hamilton)",
+      "outcome": "unknown",
+      "duration": "until further notice (about three months)",
+      "held": null,
+      "quote": "Users were told that they should visually confirm the proper turntable alignment until further notice (which occurred three months later).",
+      "location": "3.2 Ontario Cancer Foundation, July 1985",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "AECL microswitch / turntable-position modification and recall after Hamilton",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The subsequent recall of the multiple microswitch logic network did not really solve the problem.",
+      "location": "3.6.1 The Yakima Software 'Bug' (FDA's Ed Miller, conference-call notes)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "interim fix: remove the cursor-up key cap and tape the switch contacts open",
+      "outcome": "unknown",
+      "duration": "effective immediately, until further notice",
+      "held": null,
+      "quote": "To avoid accidental use of this key, the key cap must be re- moved and the switch contacts fixed in the open position with electrical tape or other insulating material.",
+      "location": "3.5.4 The Government and User Response, AECL letter of April 15, 1986",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "software and hardware changes to be retrofitted after the Tyler accidents",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "(but which had not yet been installed) would have prevented the Yakima accident.",
+      "location": "3.6 Yakima Valley Memorial Hospital, January 1987",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "FDA/Canada recommendation to shut down all Therac-25s until permanent modifications",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "the FDA would recom- mend that all Therac-25s be shutdown until permanent modifications could be made.",
+      "location": "3.6.2 Manufacturer, Government, and User Response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "final corrective action plan (CAP): hardware interlocks, single-pulse shutdown, turntable potentiometer, software fixes",
+      "outcome": "worked",
+      "duration": "more than two years after the Tyler accidents to complete",
+      "held": "yes",
+      "quote": "No Therac-25 accidents have been reported since the final corrective ac- tion plan was implemented.",
+      "location": "end of section 3, before 4 Causal Factors",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "partial fix of the Tyler bending-magnet flag race",
+      "quote": "Part of the problem was fixed after the accident by clearing the bending magnet variable at the end of Magnet (after all the magnets have been set) instead of at the end of Ptime.",
+      "location": "3.5.3 The Software 'Bug'"
+    },
+    {
+      "action": "Yakima Class3 overflow fix",
+      "quote": "the program is changed so that the Class3 variable is set to some fixed nonzero value each time through Set Up Test instead of being incremented.",
+      "location": "3.6.1 The Yakima Software 'Bug'"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "ion chambers measuring delivered dose",
+      "worked_when_needed": "no",
+      "quote": "they thus became saturated and gave an indication of a low dosage.",
+      "location": "4 Causal Factors, Lack of Defensive Design",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "audio and video monitors of the treatment room",
+      "worked_when_needed": "no",
+      "quote": "On this day, the video display was unplugged and the audio monitor was broken.",
+      "location": "3.4 East Texas Cancer Center, March 1986",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "software upper-collimator position check (Class3/Chkcol)",
+      "worked_when_needed": "no",
+      "quote": "on every 256th pass through Set Up Test, the upper collimator will not be checked and an upper collimator fault will not be detected.",
+      "location": "3.6.1 The Yakima Software 'Bug'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "independent hardware protective circuits (Therac-20, same software bug)",
+      "worked_when_needed": "yes",
+      "quote": "The protective circuits do not allow the beam to turn on, so there is no danger of radiation exposure to a patient.",
+      "location": "3.5.2 Related Therac-20 Problems",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "full CAP implementation not complete until more than two years after the Tyler accidents",
+      "quote": "The full CAP implementation, including an extensive safety analysis, was not complete until more than two years after the Tyler accidents."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "(but which had not yet been installed) would have prevented the Yakima accident.",
+  "notes": "Text from tesseract OCR (pdftotext output was garbage); quotes are verbatim from the OCR, including line-break hyphenation ('re- moved', 'recom- mend', 'ac- tion'). This is a safety accident series, not a service outage: the 'failure' is the unsafe machine and 'correct service' is taken as safe operation, which arrived only with the final CAP; on that reading the CAP is the restoring rung rather than a post-recovery remediation. An adjudicator may instead treat the CAP and the per-bug fixes as remediations, which would make this single-rung or no-ladder. The 'failed' microswitch fix rests on an FDA official's 'did not really solve the problem' and on Leveson's 'Fixing each individual software flaw as it was found did not solve the safety problems of the device.' The 'unavailable' Tyler retrofit quote is cut by an OCR page header; the preceding words are 'the software and hardware changes to be retrofitted following the Tyler accident nine months earlier'. The harm was patient injury and death, not data loss, so data_or_work_lost is null. Therac-20 interlocks are a different machine, recorded as a contrasting safeguard."
+}

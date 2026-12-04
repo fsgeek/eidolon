@@ -1,0 +1,110 @@
+{
+  "idx": 51,
+  "is_report": true,
+  "incident": "A presence server soft lock caused cascading Discord session failures and recurring connectivity issues.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Roll out API connection and message limits for the reconnect surge",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 12:30 after a period of investigation, engineers work on two code patches to our API servers. These patches introduce limitations on connections and message sending meant to assist in “rebooting” and reconnecting all of Discord’s clients.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot real-time service and reconnect clients",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "At 13:44 our status page is updated to reflect our decision to “reboot” Discord, and at 13:45 engineers began the reboot process. By 13:56 service has mostly recovered, the majority of clients have reconnected, and engineers were able to enable sending of messages.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Prioritize recovering sessions while leaving presence alone",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The decision is made to ignore the presence cluster for the time being, and work on correcting the state of sessions. For the most part, Discord functions for users at this point. Due to a side effect of the way direct messages work, DMs are able to be sent but are not delivered to recipients at this time.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot the presence service alone",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 16:04 engineers attempt to reboot and recover the presence service, however this causes further issues within the sessions cluster, effectively repeating the same issues from the first incident.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable message sending to shed load",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Engineers yet again globally disable message sending in an attempt to shed load.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot faulty VM onto another physical host",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This misbehaving server is rebooted, which forces the VM to land on another physical host and resolves the soft-lock issues.",
+      "location": "Sequence of Events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot real-time service after faulty host isolation",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We've isolated the issue to within the GCP hypervisor causing a soft-cpu lock on one of our services - causing a cascading failure throughout our system which triggered us to have to do a full-restart of our realtime services. We're actively investigating why the failure cascaded throughout the system - however Discord is operating as normal again.",
+      "location": "Resolved",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Upgrade presence servers to fix the split-brain bug",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "During the outage, engineers were able to roll out upgrades to our presence server (which had previously been untouched for almost a year). These changes fix the split-brain bug previously mentioned, and include other planned upgrades.",
+      "location": "Action Items / Response",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Presence-cluster handling of a lost node",
+      "worked_when_needed": "no",
+      "quote": "Although we had previously opened an issue which Google has actively been investigating, they’ve escalated it to P0 after this incident. These soft lockups fully stalled the network stack of that machine for upwards of 20 seconds. Unfortunately due to a bug that was fixed but not yet deployed, the presence cluster did not properly handle the lost node, and instead caused the entire cluster to split brain.",
+      "location": "Investigation and Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Session message buffering",
+      "worked_when_needed": "no",
+      "quote": "The failure of the individual presence node caused all the Erlang processes living in our session service to attempt a reconnection to the aforementioned presence service. The effect of millions of processes reconnecting quickly overloaded the remaining presence servers and slowed the system to a halt. Our session servers were built to help users maintain persistent connections over choppy or unreliable internet connections. As such, they are built to buffer and retransmit messages to clients when a client disconnects for brief periods. This buffering mechanism works great, and is one of the reasons Discord is so responsive even when participating in many large servers. However, during this incident ⅓ of all user connections halted the sending of messages to clients due to the dependency on our presence service. The events and messages for these connections quickly filled the in-memory buffers of our session servers and caused many of them to run out of memory and fail. Due to the way Erlang works, the throughput and contention on these servers also prevented our engineers from being able to thoroughly investigate or mitigate these effects.",
+      "location": "Investigation and Analysis",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Resolved at 16:54 PDT",
+      "quote": "The status page is updated at 16:54 to indicate the incident has been resolved."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At 16:04 engineers attempt to reboot and recover the presence service, however this causes further issues within the sessions cluster, effectively repeating the same issues from the first incident.",
+  "notes": "There were two waves of impact. No total duration for both waves is stated."
+}

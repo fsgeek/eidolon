@@ -1,0 +1,46 @@
+{
+  "idx": 161,
+  "is_report": true,
+  "incident": "Google Compute Engine public-IP connectivity for new and migrated resources failed after load-balancer updates stalled in January 2017.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart load-balancer programming jobs and batch pending changes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "To resolve the issue, Google engineers restarted the jobs responsible for programming changes to the network load balancers. After restarting, the problematic changes were processed in a batch, which no longer reached the inefficient code path. From this point updates could be processed and normal traffic resumed. This fix was applied zone by zone between 11:36 and 12:42.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Improve the slow configuration code path",
+      "quote": "As a long term resolution, the inefficient code path is being improved",
+      "location": "Remediation and Prevention"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Canary validation of address changes",
+      "worked_when_needed": "no",
+      "quote": "The application of updates to this configuration exposed an inefficient code path which resulted in the canary timing out. From this point all changes of public addressing were queued behind these changes that could not proceed past the testing phase.",
+      "location": "Root Cause",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "10:36 to 12:42 as stated in the final report",
+      "quote": "between 10:36 and 12:42 PDT were unavailable via their public IP addresses until the end of that period."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The final report gives 12:42, while an earlier status update gives 12:45 for GCE and 12:50 for VPN."
+}

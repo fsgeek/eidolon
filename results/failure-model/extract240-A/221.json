@@ -1,0 +1,50 @@
+{
+  "idx": 221,
+  "is_report": true,
+  "incident": "Stack Overflow Developer Story CV pages exposed users' email addresses and phone numbers in HTML source (2016-10-11 to 2016-11-28); indexed by search engines and archived.",
+  "recovery_attempts": [
+    {
+      "mechanism": "immediate fix of the bug exposing PII in page source",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The bug was immediately fixed, and we spent quite a bit of time working with all major search engines and archival services",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "request search engines to suppress/re-crawl to purge disclosed info from indexes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "All major search engines have either suppressed this info in results, or re-crawled us at our request thus purging the information from indexes.",
+      "location": "post body (search engines)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "request Internet Archive to suppress archived URLs",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We also notified the Internet Archive of the accidental disclosure, who obliged our request to suppress any archived URLs up to the date that the bug was corrected that could contain this information in the HTML source.",
+      "location": "post body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Data-exposure incident, not an outage. Treated the bug fix as a rung (it ended ongoing exposure before 'correct service' i.e. no PII exposure) rather than a remediation; adjudicator may disagree. Search-engine/archive purging treated as data-exposure mitigations. Comments below the post (disputing scope of exposure) ignored as page discussion. Time to correct service: discovered 2016-11-28 and 'immediately fixed' but no duration stated. Code audits/PII identification are preventive."
+}

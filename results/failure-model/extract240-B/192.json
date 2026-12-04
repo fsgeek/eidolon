@@ -1,0 +1,90 @@
+{
+  "idx": 192,
+  "is_report": true,
+  "incident": "Gentoo lost administrative control of its GitHub organization and repositories were altered.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Freeze and hide the Gentoo organization",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "GitHub failed to block access to the repositories via git, resulting in the malicious commits being externally accessible. Gentoo had to force-push over them as soon as this was discovered that.",
+      "location": "What went badly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Force-push to restore repositories",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Gentoo has regained control of the Gentoo GitHub Organization and has reverted the bad commits and defaced content.",
+      "location": "Incident summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore compromised account access after resetting its password",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "13:05 GitHub unlocks the compromised account and resets the password. 14:14 Compromised account holder regains account access",
+      "location": "2018-06-29 timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Unhide the organization",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "11:46 GitHub responds and unlocks the Gentoo GitHub Organization, making it publicly visible once again,",
+      "location": "2018-07-03 timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recover old pull requests through GitHub",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "All past pull requests were apparently disconnected from their original commits and closed. GitHub can't fix it for us, so users have to open new pull requests.",
+      "location": "Impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Gentoo-hosted authoritative mirror",
+      "worked_when_needed": "yes",
+      "quote": "They were only present on the GitHub-hosted repositories, and never present on the Gentoo-hosted master repositories.",
+      "location": "Known malicious content",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Backup of organization detail",
+      "worked_when_needed": "no",
+      "quote": "We did not have a backup copy of the Gentoo GitHub Organization detail.",
+      "location": "What went badly",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "GitHub audit logs",
+      "worked_when_needed": "yes",
+      "quote": "GitHub provided audit logs that helped map out the incident.",
+      "location": "What went well",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Approximately 5 days",
+      "quote": "Approximately 5 days of GitHub being unavailable for Gentoo use."
+    },
+    "data_or_work_lost": {
+      "value": "All past pull requests apparently disconnected and closed, requiring resubmission",
+      "quote": "All past pull requests were apparently disconnected from their original commits and closed. GitHub can't fix it for us, so users have to open new pull requests."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "All past pull requests were apparently disconnected from their original commits and closed. GitHub can't fix it for us, so users have to open new pull requests.",
+  "notes": ""
+}

@@ -1,0 +1,92 @@
+{
+  "idx": 86,
+  "is_report": true,
+  "incident": "Windows Azure Compute and dependent services were disrupted by a leap-day certificate bug and by a recovery package incompatibility.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart and reinitialize timed-out VMs",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "When a GA doesn’t connect within that timeout, the HA reinitializes the VM’s OS and restarts it. If a clean VM (one in which no customer code has executed) times out its GA connection three times in a row, the HA decides that a hardware problem must be the cause since the GA would otherwise have reported an error. The HA then reports to the FC that the server is faulty and the FC moves it to a state called Human Investigate (HI). As part of its standard autonomic failure recovery operations for a server in the HI state, the FC will service heal any VMs that were assigned to the failed server by reincarnating them to other servers. In a case like this, when the VMs are moved to available servers the leap day bug will reproduce during GA initialization, resulting in a cascade of servers that move to HI. To prevent a cascading software bug from causing the outage of an entire cluster, the FC has an HI threshold, that when hit, essentially moves the whole cluster to a similar HI state. At that point the FC stops all internally initiated software updates and automatic service healing is disabled. This state, while degraded, gives operators the opportunity to take control and repair the problem before it progresses further. The Leap Day Bug in Action The leap day bug immediately triggered at 4:00PM PST, February 28th (00:00 UST February 29th) when GAs in new VMs tried to generate certificates. Storage clusters were not affected because they don’t run with a GA, but normal application deployment, scale-out and service healing would have resulted in new VM creation. At the same time many clusters were also in the midst of the rollout of a new version of the FC, HA and GA. That ensured that the bug would be hit immediately in those clusters and the server HI threshold hit precisely 75 minutes (3 times 25 minute timeout) later at 5:15PM PST.",
+      "location": "The Leap Day Bug / The Leap Day Bug in Action",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically service-heal VMs onto other hosts",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "As part of its standard autonomic failure recovery operations for a server in the HI state, the FC will service heal any VMs that were assigned to the failed server by reincarnating them to other servers. In a case like this, when the VMs are moved to available servers the leap day bug will reproduce during GA initialization, resulting in a cascade of servers that move to HI.",
+      "location": "The Leap Day Bug",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll out fixed guest agent and re-enable management",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We next initiated rollout of the GA to one production cluster and that completed successfully at 2:11AM PST, at which time we pushed the fix to all clusters. As clusters were updated we restored service management functionality for them and at 5:23AM PST we announced service management had been restored to the majority of our clusters. Secondary Outage When service management was disabled, most of the clusters either were already running the latest FC, GA and HA versions or almost done with their rollouts. Those clusters were completely repaired.",
+      "location": "The Leap Day Bug in Action / Secondary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Blast rollback of controller and host agent with fixed guest agent on seven clusters",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 2:47 AM PST on the 29th, we pushed the incompatible combination of components to those seven clusters and every VM, including ones that had been healthy previously, causing them to become disconnected from the network.",
+      "location": "Secondary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Blast corrected host agent package",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Given the impact on these seven clusters, we chose to blast out the fix starting at 5:40 AM PST. The clusters were largely operational again by 8:00 AM PST, but a number of servers were in corrupted states as a result of the various transitions.",
+      "location": "Secondary Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restore and validate remaining servers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Developers and operations staff worked furiously through the rest of the day manually restoring and validating these servers. As clusters and services were brought back online we provided updates to the dashboard, and posted the last incident update to the Windows Azure dashboard that all Windows Azure services were healthy at 2:15 AM PST, March 1st.",
+      "location": "Secondary Outage",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Human Investigate cluster threshold for containing cascades",
+      "worked_when_needed": "yes",
+      "quote": "the critical alarms on the updating clusters automatically stopped the updates and alerted operations staff to the problem.",
+      "location": "The Leap Day Bug in Action",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Status dashboard redundancy",
+      "worked_when_needed": "no",
+      "quote": "This dashboard is run on two different internal infrastructures, Windows Azure and Microsoft.com, to deal with the catastrophic failure of either system. It is also geo-replicated to deal with geographic specific incidents. However, the dashboard experienced intermittent availability issues due to exceptionally high volume and fail-over/load balancing that was taking place.",
+      "location": "Response",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "2:15 AM PST, March 1st",
+      "quote": "all Windows Azure services were healthy at 2:15 AM PST, March 1st."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At 2:47 AM PST on the 29th, we pushed the incompatible combination of components to those seven clusters and every VM, including ones that had been healthy previously, causing them to become disconnected from the network.",
+  "notes": "Worldwide service management disablement contained further impact. The fully repaired clusters and seven partially updated clusters followed different paths."
+}

@@ -1,0 +1,56 @@
+{
+  "idx": 45,
+  "is_report": true,
+  "incident": "A Cloudflare CDN release caused HTTP 530 errors for a subset of requests dependent on Tiered Cache behavior.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Remove the initially identified data center from production",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "2022-10-25 11:20: After an investigation, a single small data center is pinpointed as the source of the issue and removed from production while teams investigate the issue there.",
+      "location": "Timeline 11:20",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll back the CDN release",
+      "outcome": "worked",
+      "duration": "87 minutes",
+      "held": "unknown",
+      "quote": "We confirmed a bad release was responsible by rolling back the release in a data center at 17:03 UTC. After the rollback, we observed a drop in 530 errors. After this confirmation, an accelerated global rollback began and the 530s started to decrease. Impact ended once the release was reverted in all data centers configured as Tiered Cache upper tiers at 18:04 UTC.",
+      "location": "Incident timeline and impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Release testing",
+      "worked_when_needed": "no",
+      "quote": "Because of the complexity of our system and a blind spot in our tests, we did not spot this when the change was released to our test environment.",
+      "location": "Opening summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Customer alerts on 500 errors",
+      "worked_when_needed": "yes",
+      "quote": "2022-10-25 10:35: An individual customer alert fires, indicating an increase in 500 error codes.",
+      "location": "Timeline 10:35",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "almost six hours in total",
+      "quote": "The impact lasted for almost six hours in total."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The single-site rollback was a diagnostic canary for the same release rollback. Impact ended before full deployment of the rollback."
+}

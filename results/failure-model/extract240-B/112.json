@@ -1,0 +1,103 @@
+{
+  "idx": 112,
+  "is_report": true,
+  "incident": "Honeycomb ingestion failed repeatedly as its Shepherd caching system and Refinery came under load.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Wait for the familiar failure pattern to self-resolve",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Prior experience had us expecting it to self-resolve within 15 minutes, but this time it was a persistent, metastable failure loop.",
+      "location": "The events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Sample more aggressively to stabilize Refinery",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "We decided to do more aggressive sampling in an attempt to stabilize the Refinery cluster by keeping less data. This seemed to work, but sampling aggressively was impacting our ability to observe the system. Not long after, OOM errors recurred in both Shepherd and Refinery.",
+      "location": "The events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale Shepherd vertically to use fewer hosts",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We tried to scale Shepherd up vertically to reduce their number, a known recipe. Nothing worked.",
+      "location": "The events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pin builds to prevent further deployments",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We pinned builds to prevent deployments from triggering issues again, and went to rest. A few stayed behind to investigate, and found a critical clue about how Shepherd’s cache works. Each Shepherd worker that receives customer data validates it against dataset schemas. For performance reasons, each Shepherd maintains an in-memory cache of schemas. Every time the cache was updated, a lock was acquired. And the lock was table-wide. When a missing entry was backfilled, the cache could cause unrelated requests to pile up. This could explain “shark fin” graphs, but not what would suddenly trigger this bad state. Past experience always involved the database being overtaxed, which wasn’t the case here. Despite having pinned versions, a deployment went through and the shark fin pattern resumed.",
+      "location": "The events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Force Shepherd scale-down to break crash loop",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We then forced a scale-down of Shepherds to disrupt the pattern, but the autoscaler decided we had too few Shepherds—crashlooping demands a lot of CPU—and instead added more of them.",
+      "location": "The events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce contention in the cache hot path",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We tried to reduce contention on the cache hot path and also pre-fill the cache before Shepherd hosts accept traffic.",
+      "location": "The events",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pre-fill the Shepherd cache before accepting traffic",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "We still don’t know what triggered all of this, we just know that it was fixed by the cache pre-fill. We are confident the fix worked and is effective because it’s been through a lot, and we reverted most of the other temporary fixes.",
+      "location": "On the solution found",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Add Refinery hosts to handle heavier Shepherd load",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We pinned builds to maintain ingest stability and fixed Refinery by adding more hosts to its pool to sustain the heavier load from Shepherd. Once everything was stable (though not optimal), everyone went to sleep.",
+      "location": "The events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Manifest build pins as a deployment hold",
+      "worked_when_needed": "no",
+      "quote": "Despite having pinned versions, a deployment went through and the shark fin pattern resumed. While build artifacts get pinned through a manifest, service definitions are exempt from that mechanism.",
+      "location": "The events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "over eight hours and a half, not all consecutive",
+      "quote": "This outage took out a serious portion of our ingest data for over eight hours and a half, not all consecutive, and involved about 10 engineers."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Despite having pinned versions, a deployment went through and the shark fin pattern resumed.",
+  "notes": "The report describes interruption of ingestion but gives no separate permanent data loss finding. Later outage is explicitly unrelated."
+}

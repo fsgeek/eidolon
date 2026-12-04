@@ -1,0 +1,62 @@
+{
+  "idx": 238,
+  "is_report": true,
+  "incident": "A database migration interacting with PGAudit caused intermittent incident.io failures and a short full database outage.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Terminate stuck PGAudit processes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Our monitoring quickly alerted us to the issue and we initially attempted to resolve it by killing the offending PGAudit processes, but they wouldn't respond to timeout signals, preventing the locks from being released.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart the primary database",
+      "outcome": "worked",
+      "duration": "just under 2 minutes of database unavailability",
+      "held": "unknown",
+      "quote": "When these timeouts continued climbing and further attempts to kill the PGAudit process also failed, we decided to restart the database. This would forcibly end the stuck process, but also result in hard downtime of the database for a short period. We decided to take this action swiftly and pre-emptively, rather than risk continued disruption. This resulted in our primary database being unavailable for just under 2 minutes, between 14:25 UTC and 14:27 UTC. Key elements of our infrastructure are designed to handle this scenario, and so, importantly, no on-call alerts or escalations were dropped during this period. Moving forward After restoring service",
+      "location": "What happened / Moving forward",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Disable and then remove PGAudit",
+      "quote": "After restoring service, we temporarily disabled and then completely removed the PGAudit extension",
+      "location": "Moving forward"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Monitoring alerts",
+      "worked_when_needed": "yes",
+      "quote": "Our monitoring quickly alerted us to the issue",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Independent on-call alerts and escalations",
+      "worked_when_needed": "yes",
+      "quote": "Key elements of our infrastructure are designed to handle this scenario, and so, importantly, no on-call alerts or escalations were dropped during this period.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "14:16 to 14:27 UTC, with full outage 14:25 to 14:27 UTC",
+      "quote": "On Wednesday, April 9, 2025, between 14:16 and 14:27 UTC, our systems experienced intermittent availability issues. The incident culminated in a 2-minute database outage from 14:25 to 14:27 UTC across our product, though on-call alerts and escalations remained operational."
+    },
+    "data_or_work_lost": {
+      "value": "No on-call alerts or escalations dropped",
+      "quote": "no on-call alerts or escalations were dropped during this period."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Our monitoring quickly alerted us to the issue and we initially attempted to resolve it by killing the offending PGAudit processes, but they wouldn't respond to timeout signals, preventing the locks from being released.",
+  "notes": ""
+}

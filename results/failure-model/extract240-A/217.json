@@ -1,0 +1,67 @@
+{
+  "idx": 217,
+  "is_report": true,
+  "incident": "GitHub (Feb-Mar 2026, aggregate post): several incidents incl. Feb 9 overload of auth/user-management DB cluster, Feb 2 Actions hosted-runner outage across all regions, Mar 5 Redis failover leaving no writable primary for Actions orchestration.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Block extra load further up the stack (Feb 9)",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "we needed to block the extra load further up the stack, and we didn't have sufficiently granular switches to identify which traffic we needed to block at that level.",
+      "location": "On Monday, February 9 ...",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatic traffic shift to healthy regions for Actions hosted runners (Feb 2)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We also had two significant instances where our failover solution was either insufficient or didn't function correctly",
+      "location": "Actions hosted runners had a significant outage on February 2",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automated Redis cluster failover (Mar 5)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The failover performed as expected, but a latent configuration issue meant the failover left the cluster in a state with no writable primary. With writes failing and failover not available as a mitigation",
+      "location": "Another impactful incident for Actions occurred on March 5",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually correct Redis cluster state (Mar 5)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "we had to correct the state manually to mitigate.",
+      "location": "Another impactful incident for Actions occurred on March 5",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Sufficiently granular alarms",
+      "worked_when_needed": "no",
+      "quote": "we didn't have sufficiently granular alarms to detect the looming issue.",
+      "location": "On Saturday, February 7 ...",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "With writes failing and failover not available as a mitigation, we had to correct the state manually to mitigate.",
+  "notes": "Aggregate CTO post covering multiple incidents; no durations or recovery times stated. The Feb 2 traffic-shift rung's failure is stated generically ('failover solution was either insufficient or didn't function correctly') covering both Feb 2 and Mar 5; Feb 2 text says the event 'affecting all regions' defeated regional traffic shifting. Load-blocking coded 'unavailable' (granular switches lacking) rather than failed. Manual Redis correction outcome not explicitly stated. Ladder rests on rungs from different incidents."
+}

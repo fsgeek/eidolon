@@ -1,0 +1,164 @@
+{
+  "idx": 109,
+  "is_report": true,
+  "incident": "An EBS server memory leak in AWS US East caused stuck volumes and degraded EC2, RDS and ELB.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically fail over EBS requests to healthy storage servers",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "This caused the system to begin to failover from the degraded servers to healthy servers. However, because many of the servers became memory-exhausted at the same time, the system was unable to find enough healthy servers to failover to, and more volumes became stuck.",
+      "location": "The Primary Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce EBS failover rate to relieve fleet load",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "the team made adjustments to reduce the failover rate. These adjustments removed load from the service, and by 11:35AM PDT, the system began automatically recovering many volumes. By 1:40PM PDT, about 60% of the affected volumes had recovered.",
+      "location": "The Primary Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Free memory consumed by misbehaving EBS agents",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "by freeing the excess memory consumed by the misbehaving collection agent. At this point, the system was able to recover most of the remaining stuck volumes; and by 4:15PM PDT, nearly all affected volumes were restored and performing normally.",
+      "location": "The Primary Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Apply aggressive EC2/EBS API throttling",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The service APIs were still handling the vast majority of customer requests to launch and terminate instances and make other changes to their EC2 and EBS resources, but many customers experienced high levels of throttling on calls to describe their resources",
+      "location": "Impact on the EC2 and EBS APIs",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Relax the aggressive API throttling",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "This throttling policy was in effect until 2:33PM PDT, after which we reduced the level of throttling considerably.",
+      "location": "Impact on the EC2 and EBS APIs",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically promote the Multi-AZ RDS standby",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "During the course of the event, almost all of the Multi-AZ instances were promoted to their standby in a healthy Availability Zone, and were available to handle database requests after integrity checks were completed. However, a single digit percentage of Multi-AZ RDS instances in the affected Availability Zone did not failover automatically due to two different software bugs.",
+      "location": "Impact on Amazon RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restore RDS instances with stuck I/O",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The first group of RDS instances that did not failover as expected encountered an uncommon stuck I/O condition, which the automatic failover logic did not handle correctly. These instances required operator action and were fully restored by 11:30 AM PDT.",
+      "location": "Impact on Amazon RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore underlying EBS volumes for RDS databases blocked from failover",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Database instances affected by this condition were restored once the associated EBS volumes had performance restored.",
+      "location": "Impact on Amazon RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recover single-AZ load balancers through EBS restoration or replacement",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "These affected load balancers recovered as soon as the ELB system was able to provision additional EBS volumes in the affected Availability Zone, or in some cases, when the EBS volumes on which particular load balancers relied, were restored. By 1:10PM PDT, the majority of affected Single-AZ load balancers had recovered, and by 3:30PM PDT, most of the remaining load balancers had also been recovered. Recovery of the last remaining load balancers was then slowed by an issue encountered by the ELB recovery workflows. ELB uses Elastic IP addresses (EIPs) to reliably route traffic to load balancer instances. EIPs are consumed as new load balancers are created and as existing load balancers are scaled. The increased demand for EIPs from the ELB recovery workflows (and the overall increase of customer activity during this period) caused ELB to consume all of the EIPs that were available to it. This stalled the recovery workflows and delayed recovery of the final affected load balancers.",
+      "location": "Impact on Amazon Elastic Load Balancing",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually recover impaired load balancers and remove Elastic IP shortage",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The team continued to manually recover the remaining impaired load balancers and was able to remediate the EIP shortage at 9:50PM PDT.",
+      "location": "Impact on Amazon Elastic Load Balancing",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Shift multi-AZ ELB traffic away from impaired zone",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "By 11:49AM PDT, the ELB service shifted customer traffic away from the impaired Availability Zone for most load balancers with multiple Availability Zone applications. This allowed applications behind these load balancers to serve traffic from their instances in other, unaffected Availability Zones. Unfortunately, a bug in the traffic shifting functionality incorrectly mapped a small number of the affected load balancers and therefore didn’t shift traffic correctly.",
+      "location": "Impact on Amazon Elastic Load Balancing",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Correct ELB mapping for remaining balancers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "These load balancers continued to send a portion of the customer requests to the affected Availability Zone until the issue was identified and corrected at 12:45PM PDT.",
+      "location": "Impact on Amazon Elastic Load Balancing",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Develop and roll out fix for the Multi-AZ RDS stuck I/O failover bug",
+      "quote": "These instances required operator action and were fully restored by 11:30 AM PDT. We have developed a fix for this bug and are in the process of rolling it out.",
+      "location": "Impact on Amazon RDS"
+    },
+    {
+      "action": "Develop fix for leaked memory in the EBS collection agent",
+      "quote": "next week, we will begin deploying a fix for the memory leak issue.",
+      "location": "The Primary Event"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "EBS memory monitoring",
+      "worked_when_needed": "no",
+      "quote": "While we monitor aggregate memory consumption on each EBS Server, our monitoring failed to alarm on this memory leak.",
+      "location": "The Primary Event",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Multi-AZ RDS standby protection",
+      "worked_when_needed": "no",
+      "quote": "a single digit percentage of Multi-AZ RDS instances in the affected Availability Zone did not failover automatically due to two different software bugs.",
+      "location": "Impact on Amazon RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Customer redundancy across Availability Zones",
+      "worked_when_needed": "yes",
+      "quote": "The primary event only affected EBS volumes in a single Availability Zone, so those customers running with adequate capacity in other Availability Zones in the US East Region were able to tolerate the event with limited impact to their applications.",
+      "location": "Impact on the EC2 and EBS APIs",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Nearly all affected EBS volumes normal by 4:15PM PDT",
+      "quote": "by 4:15PM PDT, nearly all affected volumes were restored and performing normally."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the system was unable to find enough healthy servers to failover to, and more volumes became stuck.",
+  "notes": "Almost all affected Single-AZ RDS instances were restored by 6:35PM PDT, and the ELB IP shortage was cleared at 9:50PM PDT. The report does not give a single complete regional recovery duration. Some failover logic deliberately blocked promotion of out-of-date copies."
+}

@@ -1,0 +1,46 @@
+{
+  "idx": 181,
+  "is_report": true,
+  "incident": "CircleCI UI and build triggering outage (April 4, 2025, ~1h33m) caused by a WAF rule manually changed outside Terraform blocking legitimate traffic.",
+  "recovery_attempts": [
+    {
+      "mechanism": "revert the problematic WAF rule on affected CloudFront distributions",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "01:49 : Our monitoring confirmed that error rates decreased across all affected services as traffic was properly routed again.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "stricter IAM policies preventing direct modification of IaC-managed infrastructure",
+      "quote": "We have implemented stricter IAM policies that prevent direct modification of infrastructure managed by our infrastructure-as-code pipeline.",
+      "location": "Future Prevention and Process Improvement"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "automated Terraform drift detection",
+      "worked_when_needed": "yes",
+      "quote": "Drift detection identified the exact configuration change that caused the issue despite the confusion and led directly to the resolution of the incident.",
+      "location": "Root Cause Analysis",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approximately 1 hour and 33 minutes",
+      "quote": "On April 4, 2025, from 00:16 to 01:49 UTC (approximately 1 hour and 33 minutes), CircleCI experienced a service disruption"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "held=yes from '02:59 : The incident was officially closed after a period of monitoring confirmed stable operation.' Drift detection was slow (~80 minutes) but worked. The IAM change is arguably preventive rather than remediation of the cause; listed as remediation since it closes the misconfiguration that allowed the change."
+}

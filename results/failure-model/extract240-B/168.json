@@ -1,0 +1,82 @@
+{
+  "idx": 168,
+  "is_report": true,
+  "incident": "MySQL load and query contention degraded GitHub services in four incidents on March 16–23, 2022.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fail over to a healthy database replica on March 16",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "We were able to recover by failing over to a healthy replica and started investigations into traffic patterns at peak load related to query performance during these times. March 17 13:46 UTC (lasting 2 hours and 28 minutes) The following day, we saw the same peak traffic pattern and load on mysql1.",
+      "location": "March 16",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Proactively fail over mysql1 on March 17",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we decided to proactively failover before the issue escalated. Unfortunately, this caused a new load pattern that introduced connectivity issues on the new failed-over primary",
+      "location": "March 17",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reset application-to-database connections",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "applications were once again unable to connect to mysql1 while we worked to reset these connections.",
+      "location": "March 17",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over database primary during March 22 and March 23 incidents",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "we needed to again perform a primary failover in order to recover. March 23 14:49 UTC (lasting 2 hours and 51 minutes) We again saw a recurrence of load characteristics that caused client connections to fail and again performed a primary failover in order to recover.",
+      "location": "March 22–23",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Throttle webhook traffic",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In order to reduce load, we throttled webhook traffic",
+      "location": "March 23",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Implement database index to fix the main query performance problem",
+      "quote": "We were able to identify the load pattern during this incident and subsequently implemented an index to fix the main performance problem.",
+      "location": "March 17"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Primary-replica high availability",
+      "worked_when_needed": "yes",
+      "quote": "Our MySQL clusters use a classic primary-replica set up for high-availability where a single node primary is able to accept writes, while the rest of the cluster consists of replica nodes that serve read traffic. We were able to recover by failing over to a healthy replica",
+      "location": "March 16",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "this caused a new load pattern that introduced connectivity issues on the new failed-over primary",
+  "notes": "The report provides separate incident durations. Failover was repeated on multiple days."
+}

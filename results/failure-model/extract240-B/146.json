@@ -1,0 +1,22 @@
+{
+  "idx": 146,
+  "is_report": true,
+  "incident": "A crates.io deployment temporarily removed the DNS record for static.crates.io in January 2023.",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Estimated 10-15 minutes for DNS failure; normal traffic by 9:40 UTC",
+      "quote": "static.crates.io failed to resolve for an estimated time of 10-15 minutes. Users experienced build failures during this time, because crates could not be downloaded. Around 9:30 UTC, the DNS record started to get propagated again and by 9:40 UTC traffic had returned to normal levels."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The in-progress deployment finished and restored DNS without a separate mitigation attempt."
+}

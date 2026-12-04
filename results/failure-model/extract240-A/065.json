@@ -1,0 +1,56 @@
+{
+  "idx": 65,
+  "is_report": true,
+  "incident": "Okta (Mar 2022) account of the January 2022 compromise of a Sitel third-party support engineer's machine via RDP; screenshots later published by LAPSUS$.",
+  "recovery_attempts": [
+    {
+      "mechanism": "terminate the support engineer's Okta sessions and suspend the account (containment)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The Okta Service Desk terminated the user’s Okta sessions and suspended the account until the root cause of suspicious activity could be identified and remediated.",
+      "location": "Timeline (times in UTC), January 21, 2022, at 00:28",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reset the account",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "out of an abundance of caution, we reset the account and notified Sitel who engaged a leading forensic firm to perform an investigation.",
+      "location": "paragraph beginning 'On January 20, 2022, the Okta Security team was alerted'",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "MFA challenge on the Okta account",
+      "worked_when_needed": "yes",
+      "quote": "The target did not accept an MFA challenge, preventing access to the Okta account.",
+      "location": "Timeline, January 20, 2022, 23:18",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "least-privilege design of the SuperUser support application",
+      "worked_when_needed": "unknown",
+      "quote": "This is an application built with least privilege in mind to ensure that support engineers are granted only the specific access they require to perform their roles.",
+      "location": "paragraph on support engineer access",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Security compromise, not a service outage; no service interruption is described, so 'correct service' is not well defined. The containment steps are recorded as rungs but the report never states their outcome, so they are 'unknown'. The report claims 'the Okta service has not been breached'; the attacker controlled the machine through an RDP session regardless of the account suspension, which the report does not tie to the containment step. Up to 366 customer tenants were potentially accessed; no data loss is stated."
+}

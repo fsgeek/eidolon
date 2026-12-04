@@ -1,0 +1,87 @@
+{
+  "idx": 62,
+  "is_report": true,
+  "incident": "Azure Storage outage Nov 19, 2014: a performance configuration change rolled out across most regions at once exposed an infinite-loop bug in Blob Front-Ends, taking down storage and dependent services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "revert the configuration change",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Once the issue was detected, the configuration change was reverted promptly. However, the Blob Front-Ends had entered into an infinite loop triggered by the update, and couldn’t refresh the configuration without a restart.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "deploy validated mitigation steps (restart of storage front ends)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Once the mitigation steps were deployed, most of customers started seeing the availability improvement across regions at 11/19/2014 11:45:00 AM UTC.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "help remaining subset of customers (e.g. IaaS VM connectivity) take final steps to recover",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The incident has now been resolved and we are seeing normal activity in the system.",
+      "location": "Update: 11/22/2014",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "use Twitter/social media and portal messages for customer communication while Service Health Dashboard impaired",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As a mitigation, we leveraged Twitter and other social media forums.",
+      "location": "Communications and support",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fix infinite loop bug in Blob Front-Ends before re-rollout (planned)",
+      "quote": "Fix the infinite loop bug in the CPU reduction improvement from the Blob Front-Ends before it is rolled out into production.",
+      "location": "Next Steps"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "flighting (staged testing on a subset of production)",
+      "worked_when_needed": "no",
+      "quote": "During the rollout we discovered an issue that resulted in storage blob front ends going into an infinite loop, which had gone undetected during flighting.",
+      "location": "Wednesday, November 19, 2014 post",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "standard protocol of incremental batch rollout",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately the issue was wide spread, since the update was made across most regions in a short period of time due to operational error, instead of following the standard protocol of applying production changes in incremental batches.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Service Health Dashboard for status communication",
+      "worked_when_needed": "no",
+      "quote": "There was an Azure infrastructure issue that impacted our ability to provide timely updates via the Service Health Dashboard.",
+      "location": "Communications and support",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "start 11/19/2014 00:51 UTC; restored 11/19/2014 11:45 UTC for most customers; subset resolved by 11/22/2014 update",
+      "quote": "11/19/2014 11:45:00 AM (UTC)"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "However, the Blob Front-Ends had entered into an infinite loop triggered by the update, and couldn’t refresh the configuration without a restart. This caused the recovery to take longer.",
+  "notes": "Rollback coded failed because by itself it could not take effect without a restart (it was presumably a necessary part of the eventual fix). Restart/mitigation coded partial: 'most of customers' improved, with a VM subset still affected. Communication via Twitter is a communications mitigation, not service restoration; included with unknown outcome, adjudicator may drop. Time-to-correct quote is the 'Date and Time Service was Restored' table value. Snapshot contains both the 11/19 blog post and a later 11/22 update."
+}

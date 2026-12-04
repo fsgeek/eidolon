@@ -1,0 +1,107 @@
+{
+  "idx": 171,
+  "is_report": true,
+  "incident": "Honeycomb total outage (July 25, 2023): a feature-flag bug stopped schema timestamp writes, the ingest cache degraded, the main MySQL database deadlocked and the whole system crashed.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Flip writes back to the other Retriever cluster via feature flag",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we flipped only the writes back to the other cluster by toggling a feature flag—a flag we had used often without issues—so we could update the stamps and bypass the bug we still had to address. This did not fix it.",
+      "location": "Incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Targeted restart of the query engine cluster",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "we wrote a command to restart our query engine’s cluster without interfering with other critical features (querying and alerting). But right before the command was ready, the database seized up, we ran out of connections, and our entire system crashed.",
+      "location": "Incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Circuit-breakers denying all Shepherd ingest traffic to protect the database",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We set up circuit-breakers and denied all Shepherd traffic with a 5xx error to protect the database.",
+      "location": "Incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Save the hung database host",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We then tried to save the database host, but it was hard locked.",
+      "location": "Incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over the database to a replica",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We had to fail over to a replica instead, which brought the database back up, along with all services that depend on it.",
+      "location": "Incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually update 'last written' timestamps to force schema cache reload",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "manually reloading all data in the cache. This introduced incorrect data in parts of our UI that tell you how fresh data is.",
+      "location": "Incident narrative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Remove circuit-breaker and restart Retriever hosts (some needing extra restarts)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We then brought ingest back fully by removing the circuit-breaker, and restored full querying capacity given some hosts required extra restarts—the database faults made them fail some internal checks. Honeycomb was healthy again.",
+      "location": "Incident narrative",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Completed migration and removed all code that could disable writes behind the cache",
+      "quote": "our migration is complete and we have already removed all code that could disable writes behind the cache.",
+      "location": "aftermath"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Schema cache protecting the main database",
+      "worked_when_needed": "no",
+      "quote": "Our schema cache protects this database, and the ingestion of data is required to keep the cache warm.",
+      "location": "contributing factors",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Customer-side buffering of telemetry to disk for replay",
+      "worked_when_needed": "unknown",
+      "quote": "If our users or customers did not buffer this data to disk somewhere to replay it later, it is gone for good.",
+      "location": "aftermath",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1 hour 8 minutes (1:40 p.m. to 2:48 p.m. UTC)",
+      "quote": "It impacted all user-facing components from 1:40 p.m. UTC to 2:48 p.m. UTC, during which no data could be processed or accessed."
+    },
+    "data_or_work_lost": {
+      "value": "all data sent during the outage not ingested (lost unless customers buffered it)",
+      "quote": "For the duration of the outage, no new data could be ingested. If our users or customers did not buffer this data to disk somewhere to replay it later, it is gone for good."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We then tried to save the database host, but it was hard locked.",
+  "notes": "Rungs span the pre-crash degradation (from the overnight SLO burn) and the total outage. The feature-flag flip failed because of a latent bug (hosts told to stop never resumed). The restart command was never applied because the crash came first; coded 'unavailable'. Failover was delayed by a belief it would be costly. Cache-reload rung coded partial since it introduced incorrect freshness data in the UI. The schema cache safeguard quote itself does not state it failed; that it stopped working is stated elsewhere ('As our cache mostly stopped working')."
+}

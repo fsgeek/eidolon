@@ -1,0 +1,71 @@
+{
+  "idx": 61,
+  "is_report": true,
+  "incident": "Allegro down ~20 minutes on July 18, 2018 when a PLN 1 phone offer drew 200-300% traffic and excessive resource reservations prevented scaling out services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "autoscaler scaling out services",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "During the outage, autoscaler did not respond quickly enough to rising traffic and we had to scale up manually.",
+      "location": "What is going on inside a service...",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manually add more Search service instances",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We manually added even more instances, but the resource reservations created previously prevented us from scaling up as far as to decrease response times significantly.",
+      "location": "timeline around noon",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "add more resources to the cluster and shut down non-critical services to free CPU and memory",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "before 12:15 we started adding more resources to the cluster. At the same time, we started shutting down some non-critical services in order to free CPU and memory. Around 12:20, the situation was fully under control",
+      "location": "timeline 12:15-12:20",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fix misconfigured circuit breaker failure threshold",
+      "quote": "Apart from fixing this, we are also adding an additional layer of circuit breakers directly after the frontend service.",
+      "location": "circuit breaker paragraph"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "circuit breaker between services",
+      "worked_when_needed": "no",
+      "quote": "one of the circuit breakers between our services was not correctly configured: the failure threshold for triggering it was set to a high value which we didn’t reach even during such a serious surge in traffic.",
+      "location": "circuit breaker paragraph",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "rate limiters",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately, the coverage of the site by rate limiters was not complete, so while some pages were protected very well, others were not.",
+      "location": "rate limiter paragraph",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "twenty minutes",
+      "quote": "On July 18th, 2018, at noon, Allegro went down and was unavailable for twenty minutes."
+    },
+    "data_or_work_lost": {
+      "value": "some phone purchase transactions aborted (later allowed to complete)",
+      "quote": "to buyers who managed to buy the phone at the low price but whose transactions were aborted as the system went down."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "During the outage, autoscaler did not respond quickly enough to rising traffic and we had to scale up manually.",
+  "notes": "Source is hard-wrapped; quotes match modulo line breaks. Autoscaler coded partial (it did spin up instances but too slowly); manual scaling coded failed against its goal of lowering response times. Adding resources and shutting down non-critical services are reported together with one outcome; coded as one combined rung. Rate limiters coded 'no' though they partly worked (coverage incomplete). Pre-emptive manual scale-out of Listing at 11:15 was before the failure, not coded. Letting aborted buyers finish transactions afterwards is post-recovery restitution, not a rung or remediation. Circuit-breaker fix quote states the fix indirectly ('Apart from fixing this')."
+}

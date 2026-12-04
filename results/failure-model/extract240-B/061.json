@@ -1,0 +1,79 @@
+{
+  "idx": 61,
+  "is_report": true,
+  "incident": "A promotion traffic spike and excess resource reservations blocked Allegro scaling and took the site down.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatic scaling of overloaded services",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "As response times increase, the autoscaler tries to scale up the service. On the other hand, instances whose health endpoint can’t respond within a specified timeout, are automatically shut down. During the outage, autoscaler did not respond quickly enough to rising traffic and we had to scale up manually. There were also some bad interactions between the autoscaler scaling services up and the cluster watchdog killing off unresponsive instances.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually scale Search and related services",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "This caused a decrease in traffic to the backend services. It was still quite high, though, and autoscaler started to spin up new instances of Search service. We manually added even more instances, but the resource reservations created previously prevented us from scaling up as far as to decrease response times significantly.",
+      "location": "Outage timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Add cluster resources and shut down noncritical services to free capacity",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Increased response times caused some Opbox instances to not report their health status to the cluster correctly and at 12:05 the cluster started killing off unresponsive instances. While automated and manual scaling efforts continued, before 12:15 we started adding more resources to the cluster. At the same time, we started shutting down some non-critical services in order to free CPU and memory. Around 12:20, the situation was fully under control and Allegro became responsive again.",
+      "location": "Outage timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Circuit breaker between services",
+      "worked_when_needed": "no",
+      "quote": "fails anyway. In such a situation, a circuit breaker should prevent further requests, but as we found out during postmortem analysis, one of the circuit breakers between our services was not correctly configured: the failure threshold for triggering it was set to a high value which we didn’t reach even during such a serious surge in traffic. Apart from fixing this, we are also adding an additional",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Traffic rate limiters",
+      "worked_when_needed": "no",
+      "quote": "The role of rate limiters is to cut off incoming traffic which displays suspicious patterns before it even enters the system. Such rate limiters did in fact kick in and were the cause of many “blank pages” seen by our users during the outage. Unfortunately, the coverage of the site by rate limiters was not complete, so while some pages were protected very well, others were not. The “blank page” had an internal retry, so a user looking at such a page was actually still generating requests to the system once in a while, further increasing the load.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cluster watchdog and autoscaler interaction",
+      "worked_when_needed": "no",
+      "quote": "As response times increase, the autoscaler tries to scale up the service. On the other hand, instances whose health endpoint can’t respond within a specified timeout, are automatically shut down. During the outage, autoscaler did not respond quickly enough to rising traffic and we had to scale up manually. There were also some bad interactions between the autoscaler scaling services up and the cluster watchdog killing off unresponsive instances.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Service isolation allowed noncritical shutdown",
+      "worked_when_needed": "yes",
+      "quote": "Using microservices, we were able to scale different parts of the system differently which made it possible to use the available cluster more effectively. Loose coupling and separation of concerns between the services allowed us to safely shut down those parts of the system which were not critical in order to make room for more instances of the critical services.",
+      "location": "Closing remarks",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "twenty minutes",
+      "quote": "On July 18th, 2018, at noon, Allegro went down and was unavailable for twenty minutes."
+    },
+    "data_or_work_lost": {
+      "value": "Some low-price purchase transactions were aborted",
+      "quote": "In order to make up for the issues and apologize, we made it possible to finish the transaction afterwards to buyers who managed to buy the phone at the low price but whose transactions were aborted as the system went down."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "As response times increase, the autoscaler tries to scale up the service. On the other hand, instances whose health endpoint can’t respond within a specified timeout, are automatically shut down. During the outage, autoscaler did not respond quickly enough to rising traffic and we had to scale up manually. There were also some bad interactions between the autoscaler scaling services up and the cluster watchdog killing off unresponsive instances.",
+  "notes": "Some customers whose purchase was interrupted were permitted to complete the transaction later."
+}

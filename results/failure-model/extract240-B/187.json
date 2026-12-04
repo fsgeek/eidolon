@@ -1,0 +1,94 @@
+{
+  "idx": 187,
+  "is_report": true,
+  "incident": "A downsized database overloaded and unhealthy replacement servers left the Buildkite dashboard unavailable.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically replace unhealthy dashboard servers",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Normally when servers are removed from the ELB due to health check failures, they’re replaced with new ones. When the new ones have finished launching, the ELB starts performing health checks. Due to an error in how we bootstrapped these new servers and some of our recent infrastructure changes, the health checks failed which meant no new servers could come online to replace the ones that were removed.",
+      "location": "Failing health checks",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Upgrade RDS through the AWS console",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "We logged into the AWS Console and tried upgrading the database, but due to IAM issues AWS was experiencing, the interface wouldn’t let us make the changes.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Launch servers with updated AMI via console",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "We needed to push out a new AMI to our servers that didn’t reference https://buildkite.com/_secret/version . We made the necessary changes, built the AMI and decided to test it out before deploying it to the rest of our infrastructure. When we tried to launch it, we discovered the IAM role selector wasn’t working either. We kept getting “Internal server error” in the AWS Console",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reassign Agent API servers to the dashboard load balancer",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At this point we stole some servers from the Agent API and added them to the ELB that services requests for the dashboard. This allowed us to bring buildkite.com back online — although requests were slow due to the database still being under heavy load.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Retry EC2 launches after IAM recovery",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Once the IAM issues had subsided we tried launching new EC2 servers, but we got hit by another AWS issue: EC2 request limits. Because servers had kept coming up, failing health checks, and going down again, we had reached out EC2 request limit. Our only option here was to wait it out.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Upgrade RDS and deploy corrected servers via AWS CLI",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After some time we were eventually able to upgrade the database to an instance type that could handle the load and roll out new servers that fixed self deploys. We had to use the aws-cli to do these last steps since the AWS Console was still having issues.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Return to per-host pgbouncer",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Along with upgrading the database, we also took this opportunity to remove the centralized pgbouncer server. We previously used to have pgbouncer installed on each host and pool from there. Since we knew the previous setup had worked well, we reverted back to that until we had capacity to investigate if the new pgbouncer setup was working.",
+      "location": "AWS issues prevented us from fixing anything",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "PagerDuty on-call calls and escalation",
+      "worked_when_needed": "no",
+      "quote": "Since I didn’t get a phone call (just push notifications which don’t make any sound) I didn’t get woken up. We have escalation policies setup so if someone doesn’t acknowledge a PagerDuty alert it goes to someone else. The other team members had their phones on “silent” since they weren’t designated as the primary “on-call”, so they didn’t get woken up either.",
+      "location": "Our “on-call” setup failed",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "17:21 to 23:10 UTC",
+      "quote": "On the 22nd of August 2016 at 17:21 UTC, Buildkite suffered a severe unplanned outage. During this period Buildkite was still able to run builds and update GitHub/Bitbucket Pull Request statuses, but no one was able to login, view build logs or read documentation. This is a full account of what happened, what changes we’ve made and lessons we learned. What a morning… The Buildkite team are currently based out of Melbourne, Australia — which meant we were all asleep when we first went offline (3:21 AM AEST). Usually if this happens our primary on-call person would get a phone call from PagerDuty letting them know that Buildkite is having problems, but due to mis-configured settings on PagerDuty and our phones being on “silent”, that didn’t happen. We woke up at 21:00 UTC almost 4 hours after we went offline to see our phones full of emails, tweets and Slack messages letting us know Buildkite was down. Many expletives were yelled as we all raced out of bed, opened laptops, and started figuring out what was going on. SMS from Tim this morning when he discovered the outage It took us a while to figure out what was going on, and at 22:28 UTC we made some temporary fixes to get buildkite.com back online. Although we were able to start servicing web requests, our response times were really bad and some requests were just getting dropped. We finally recovered at 23:10 UTC"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Normally when servers are removed from the ELB due to health check failures, they’re replaced with new ones. When the new ones have finished launching, the ELB starts performing health checks. Due to an error in how we bootstrapped these new servers and some of our recent infrastructure changes, the health checks failed which meant no new servers could come online to replace the ones that were removed.",
+  "notes": ""
+}

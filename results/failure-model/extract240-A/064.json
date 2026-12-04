@@ -1,0 +1,116 @@
+{
+  "idx": 64,
+  "is_report": true,
+  "incident": "GitHub.com outages Sept 10-11, 2012: migration load triggered Pacemaker/Percona automated MySQL failovers to a cold node; next day a Pacemaker segfault on leaving maintenance mode partitioned the cluster and elected an out-of-date master, causing data drift and downtime.",
+  "recovery_attempts": [
+    {
+      "mechanism": "automated failover of 'active' MySQL role by Percona Replication Manager",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At the time of this failover, the new database selected for the ‘active’ role had a cold InnoDB buffer pool and performed rather poorly.",
+      "location": "Monday, September 10th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "enable Pacemaker maintenance-mode to stop health checks and automatic failover",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "At this point, I decided to disable all health checks by enabling Pacemaker’s maintenance-mode; an operating mode in which no health checks or automatic failover actions are performed. Performance on the site slowly recovered as the buffer pool slowly reached normal levels.",
+      "location": "Monday, September 10th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disable maintenance-mode to let Pacemaker/PRM fix stale standby replication",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Upon attempting to disable maintenance-mode, a Pacemaker segfault occurred that resulted in a cluster state partition.",
+      "location": "Tuesday, September 11th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "power off out-of-date node 'c' to end partition and stop data drift",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After confirming that the out-of-date database node was properly terminated, our operations team began to recover the state of the cluster on the ‘a’ and ‘b’ nodes.",
+      "location": "Tuesday, September 11th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "change cluster state on nodes a and b",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The original attempt to disable maintenance-mode was not reflected in the cluster state at this time, and subsequent attempts to make changes to the cluster state were unsuccessful.",
+      "location": "Tuesday, September 11th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart Pacemaker/Heartbeat, start MySQL on node 'a' as active",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "MySQL was successfully started on the ‘a’ node and assumed the ‘active’ role.",
+      "location": "Tuesday, September 11th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "scale status site dynos from 8 to 64 to 90",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "This had a negative effect since we were running an old development database addon (shared database).",
+      "location": "Status Downtime on Tuesday, September 11th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "bring production database online for status site with Heroku Support",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once this database was online we saw an immediate improvement to the availability of the status site.",
+      "location": "Status Downtime on Tuesday, September 11th",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "remove leaked dashboard events and audit incorrectly routed repositories",
+      "quote": "We’ve removed all of the leaked events, and performed an audit of all repositories incorrectly routed during this window.",
+      "location": "Tuesday, September 11th"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "cluster configured to require majority agreement before acting",
+      "worked_when_needed": "no",
+      "quote": "Despite having configured the cluster to require a majority of machines to agree on the state of the cluster before taking action, two simultaneous master election decisions were attempted without proper coordination.",
+      "location": "Tuesday, September 11th",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "status site hosted on Heroku to ensure availability during outage",
+      "worked_when_needed": "no",
+      "quote": "We host our status site on Heroku to ensure its availability during an outage. However, during our downtime on Tuesday our status site experienced some availability issues.",
+      "location": "Status Downtime on Tuesday, September 11th",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "one hour and 46 minutes of downtime plus another hour of significantly degraded performance (across two outages)",
+      "quote": "GitHub.com suffered two outages early this week that resulted in one hour and 46 minutes of downtime and another hour of significantly degraded performance."
+    },
+    "data_or_work_lost": {
+      "value": "data drift: MySQL/Redis cross-store ids out of sync for records created in the window; events shown on wrong dashboards; 16 private repositories exposed for seven minutes",
+      "quote": "the cross-data-store foreign key relationships became out of sync for records created during this window."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Upon attempting to disable maintenance-mode, a Pacemaker segfault occurred that resulted in a cluster state partition.",
+  "notes": "Two linked outages treated as one report. Automated failover is both the cause and a failed recovery mechanism ('The automated failover of our main production database could be described as the root cause'); coded as a failed rung. Maintenance-mode coded worked/held=no because its side effect (standby not replicating) led to Tuesday's incident. Powering off node 'c' deliberately took down all DB access; coded worked only for its stated purpose (termination confirmed). Status-site rungs are a sub-incident (status page availability). Cleanup of leaked events/audit recorded as remediation though it repairs data effects rather than the cause; adjudicator may reclassify. Pacemaker config change to manual-only failover is preventive, not recorded. Source status section is hard-wrapped; quotes match modulo line breaks."
+}

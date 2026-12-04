@@ -1,0 +1,98 @@
+{
+  "idx": 63,
+  "is_report": true,
+  "incident": "Six February 2026 incidents impacted GitHub features, including Dependabot, hosted compute, Git operations, and Git LFS archive downloads.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Fail over the Dependabot database cluster",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "From January 31, 2026, 00:30 UTC, to February 2, 2026, 18:00 UTC, Dependabot service was degraded and failed to create 10% of automated pull requests. This was due to a cluster failover that connected to a read-only database.",
+      "location": "February 02 17:41 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Pause Dependabot queues while traffic is rerouted and restart failed jobs",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated the incident by pausing Dependabot queues until traffic was properly routed to healthy clusters. All failed jobs were identified and restarted.",
+      "location": "February 02 17:41 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll back compute provider storage policies and process runner backlog",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This outage was caused by a loss in telemetry that cascaded to mistakenly applying security policies to backend storage accounts in our underlying compute provider. Those policies blocked access to critical VM metadata, causing all VM create, delete, reimage, and other operations to fail. More information is available here. This was mitigated by rolling back the policy changes, which started at 22:15 UTC. As VMs came back online, our runners worked through the backlog of requests that hadn’t timed out.",
+      "location": "February 02 19:03 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable asynchronous cache rewrites and restart Git HTTPS proxy",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Our investigation determined that both incidents shared the same underlying cause: a configuration change to a user settings caching mechanism caused a large volume of cache rewrites to occur simultaneously. In the first incident, asynchronous rewrites overwhelmed a shared infrastructure component responsible for coordinating background work, which led to cascading failures and connection exhaustion in the service proxying Git operations over HTTPS. We mitigated this incident by disabling async cache rewrites and restarting the affected Git proxy service across multiple datacenters.",
+      "location": "February 09 16:19 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable the remaining source of cache rewrites and restart Git HTTPS proxy again",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The second incident arose when an additional source of cache updates, not addressed by the initial mitigation, introduced a high volume of synchronous writes. This caused replication delays, resulting in a similar cascade of failures and again leading to connection exhaustion in the Git HTTPS proxy. We mitigated by disabling the source of the cache rewrites and again restarting Git proxy.",
+      "location": "February 09 19:01 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Apply corrected LFS network settings manually",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We mitigated the incident by manually applying the corrected network setting.",
+      "location": "February 12 10:38 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Optimize caching to avoid write amplification and enable self-throttling",
+      "quote": "We optimized the caching mechanism to avoid write amplification and added self-throttling during bulk updates.",
+      "location": "February 09 follow-up"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Codespaces alert severity",
+      "worked_when_needed": "no",
+      "quote": "Alerts detected the issue but did not have the appropriate severity, leading to delayed detection and response.",
+      "location": "February 12 07:53 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Hosted compute telemetry",
+      "worked_when_needed": "no",
+      "quote": "This outage was caused by a loss in telemetry that cascaded to mistakenly applying security policies to backend storage accounts in our underlying compute provider.",
+      "location": "February 02 19:03 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Some GitHub Actions jobs timed out awaiting hosted runners",
+      "quote": "During this time, actions jobs queued and timed out while waiting to acquire a hosted runner."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "From January 31, 2026, 00:30 UTC, to February 2, 2026, 18:00 UTC, Dependabot service was degraded and failed to create 10% of automated pull requests. This was due to a cluster failover that connected to a read-only database.",
+  "notes": "This is a monthly report with separate durations. No named mitigation is given for the Codespaces authorization-claim incident."
+}

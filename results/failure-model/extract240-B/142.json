@@ -1,0 +1,32 @@
+{
+  "idx": 142,
+  "is_report": true,
+  "incident": "Google Search incorrectly flagged all results as potentially harmful on January 31, 2009.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Revert the updated harmful-site list file",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Fortunately, our on-call site reliability team found the problem quickly and reverted the file. Since we push these updates in a staggered and rolling fashion, the errors began appearing between 6:27 a.m. and 6:40 a.m. and began disappearing between 7:10 and 7:25 a.m., so the duration of the problem for any particular user was approximately 40 minutes.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Approximately 40 minutes for any particular user",
+      "quote": "the duration of the problem for any particular user was approximately 40 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

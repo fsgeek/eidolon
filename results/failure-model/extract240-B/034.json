@@ -1,0 +1,65 @@
+{
+  "idx": 34,
+  "is_report": true,
+  "incident": "Network partitions delayed Yeller exception processing and prevented user and billing writes.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart firewall software",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "In the meantime, to rule out the issue being on my side, I took several steps, restarting my firewall software, and mitigating the impact of the network partition as much as possible.",
+      "location": "What Went Wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rolling restart of the cluster",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "After a careful rolling restart of the cluster (to minimize customer impact), the network partition was resolved (at 0930UTC).",
+      "location": "What Went Wrong?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually replay timed-out exception writes",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The first was processing delays on exactly 42 exceptions. Some of these exceptions took up to 7 hours to be processed and show up for users. These exceptions ran into riak write timeouts, and had to be manually reprocessed by me.",
+      "location": "What impact did it have?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Monitoring and paging",
+      "worked_when_needed": "yes",
+      "quote": "On the alerting and monitoring front, I was paged within seconds of the network partition being in place.",
+      "location": "What Went Well?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Read availability of user-data store",
+      "worked_when_needed": "yes",
+      "quote": "whilst Yeller couldn’t change user data during this partition, the website remained available for reads, and users could still see their exceptions.",
+      "location": "What Went Well?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "nearly 19 hours of delayed processing",
+      "quote": "Yeller had nearly 19 hours of delayed processing, and I only posted a few status updates in that time."
+    },
+    "data_or_work_lost": {
+      "value": "No exceptions dropped as far as the operator could tell",
+      "quote": "As far as I can tell, no exceptions were dropped during this time"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

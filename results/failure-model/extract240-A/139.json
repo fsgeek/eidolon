@@ -1,0 +1,85 @@
+{
+  "idx": 139,
+  "is_report": true,
+  "incident": "Stack Overflow outage (Mar 31, 2015): April Fools StackEgg feature AJAX traffic plus 15s keep-alive saturated HAProxy concurrent-session cap; 6-minute public outage.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Raise HAProxy frontend concurrent-session limit",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Upon identifying the bottleneck, we raised the concurrent sessions limit to relieve immediate pressure",
+      "location": "main text",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable StackEgg on Stack Overflow externally",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "13:42:19 StackEgg disabled on Stack Overflow externally due to load",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Flip StackEgg into Employee-only mode",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "13:44:30 Flipping StackEgg into Employee overloads the web tier",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Turn StackEgg fully off manually in database",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "13:46:13 StackEgg is turned fully off manually in database\n13:47:00 Pingdom reports Stack Overflow online",
+      "location": "Timeline for March 31st",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce StackEgg HTTP requests (embed data, more websockets) together with raised limit",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "These simultaneous adjustments greatly reduced load on the load balancers but still kept us around 60,000 sessions at times of peak traffic. However, this was enough to address the issue on 2015-03-31 (UTC).",
+      "location": "main text",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Lower HTTP Keep-Alive from 15s to 5s",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "This dropped our sessions from about 59,500 down to ~19,000 where we remain stable.",
+      "location": "main text",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "HAProxy 40,000 concurrent-session cap (CPU protection)",
+      "worked_when_needed": "unknown",
+      "quote": "In order to maintain sanity and prevent CPU overload, we cap our concurrent sessions at 40,000 in HAProxy on the frontend affected by the issue.",
+      "location": "main text",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "6 minutes public outage",
+      "quote": "This resulted in a 6 minute public outage on Stack Overflow."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "13:44:30 Flipping StackEgg into Employee overloads the web tier",
+  "notes": "Timeline-only outcomes: the DB kill-switch rung's 'worked' rests on two adjacent timeline lines (DB kill at 13:46:13, Pingdom online at 13:47:00); the causal link is by adjacency. The request-reduction rung held=no because sessions approached 60,000 again the next morning and a further rung was needed. The limit raise preceded the 13:41 outage; its own outcome is not stated. unusable_rung=yes rests on the Employee-mode flip overloading the web tier."
+}

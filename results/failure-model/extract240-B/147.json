@@ -1,0 +1,63 @@
+{
+  "idx": 147,
+  "is_report": true,
+  "incident": "Google Cloud and related services saw widespread API errors after malformed quota policy metadata triggered Service Control crash loops on June 12, 2025.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Disable the faulty quota check with the red-button rollout",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "To recover we bypassed the offending quota check, which allowed recovery in most regions within 2 hours. However, the quota policy database in us-central1 became overloaded, resulting in much longer recovery in that region.",
+      "location": "Mini Incident Report",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Throttle task creation and route to multi-regional databases",
+      "outcome": "worked",
+      "duration": "up to ~2h 40 mins in us-central-1",
+      "held": "unknown",
+      "quote": "It took up to ~2h 40 mins to fully resolve in us-central-1 as we throttled task creation to minimize the impact on the underlying infrastructure and routed traffic to multi-regional databases to reduce the load. At that point, Service Control and API serving was fully recovered across all regions.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Emergency policy serving kill switch",
+      "worked_when_needed": "yes",
+      "quote": "Within 40 minutes of the incident, the red-button rollout was completed, and we started seeing recovery across regions, starting with the smaller ones first.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Randomized exponential startup backoff",
+      "worked_when_needed": "no",
+      "quote": "as Service Control tasks restarted, it created a herd effect on the underlying infrastructure it depends on (i.e. that Spanner table), overloading the infrastructure. Service Control did not have the appropriate randomized exponential backoff implemented to avoid this.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Cloud Service Health incident reporting infrastructure",
+      "worked_when_needed": "no",
+      "quote": "We posted our first incident report to Cloud Service Health about ~1h after the start of the crashes, due to the Cloud Service Health infrastructure being down due to this outage.",
+      "location": "How did we communicate?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "2025-06-12 10:51 to 18:18 US/Pacific including residual impact",
+      "quote": "Incident began at 2025-06-12 10:51 and ended at 2025-06-12 18:18 (all times are US/Pacific)."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Within some of our larger regions, such as us-central-1, as Service Control tasks restarted, it created a herd effect on the underlying infrastructure it depends on (i.e. that Spanner table), overloading the infrastructure. Service Control did not have the appropriate randomized exponential backoff implemented to avoid this.",
+  "notes": "The final report separates API recovery from product backlogs. The status entry records the last product recovery."
+}

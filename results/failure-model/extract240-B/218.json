@@ -1,0 +1,50 @@
+{
+  "idx": 218,
+  "is_report": true,
+  "incident": "An unauthorized source repository access preceded apparent exposure of a static offsite Bitly database backup.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Invalidate Twitter and Facebook credentials",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Invalidated all Twitter and Facebook credentials",
+      "location": "Actions after breach",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rotate offsite storage credentials",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Rotated all credentials for our offsite storage systems",
+      "location": "Actions after breach",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Enable two-factor authentication on the hosted source repository",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We immediately enabled two-factor authentication for all Bitly accounts on the source code repository",
+      "location": "Response narrative",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Hashed passwords exposed; production data and redirects were unchanged",
+      "quote": "Hashed passwords were exposed but plain text passwords were not. All passwords are salted and hashed. If you registered, logged in or changed your password after January 8th, 2014, your password was converted to be hashed with BCrypt and HMAC using a unique salt. Before that, it was salted MD5. Were any of my Bitlinks affected or changed? No. The production database was never compromised nor was there any unauthorized access to our production network or environment. The data was from an offsite static backup. There was no risk of any data, including redirects, being changed."
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report describes containment actions and confirms non-impact to production. It does not attribute restoration to a particular action."
+}

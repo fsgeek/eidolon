@@ -1,0 +1,61 @@
+{
+  "idx": 178,
+  "is_report": true,
+  "incident": "Sentry security incident (June 12, 2016): S3 bucket of partial database backups had misconfigured ACLs allowing any authenticated AWS user access; no access found.",
+  "recovery_attempts": [
+    {
+      "mechanism": "revoke all permissions and credentials for the affected S3 bucket",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 10:20 we confirmed the issue, and immediately revoked all permissions and credentials for the affected bucket as we began our investigation.",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rotate internal SSO provider credentials and invalidate linked identities",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 10:47 based on the data stored in our backups, we began to rotate internal credentials for our SSO providers (Google and GitHub). This process was completed at 11:14",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "forcefully expire all pre-existing user passwords",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 15:12 we forcefully expired all pre- existing passwords and began contacting all customers who might be affected.",
+      "location": "timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "moved to less guessable bucket names and corrected ACLs",
+      "quote": "At 12:40 we completed moving to more secure (less guessable) bucket names and confirmed new ACLs matched the behavior we were originally expecting.",
+      "location": "timeline"
+    },
+    {
+      "action": "pre-encrypt backups before sending to S3",
+      "quote": "At 16:49 we pushed out code that pre-encrypts our backups prior to sending them to S3",
+      "location": "timeline"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "no data accessed by a third party",
+      "quote": "confirmed that no database backups had been accessed by a third party."
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Read from manual/178.pdf. Security exposure, not a service outage; actions are containment, not restoration of service, and none has a stated outcome beyond completion, so coded unknown and no-ladder. Forced password expiration was later reversed ('We have also removed the forced expiration flag on any account which was pending'). PDF line break in 'pre- existing' kept verbatim as in pdftotext output. Bucket rename/ACL fix and backup encryption treated as remediations."
+}

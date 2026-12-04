@@ -1,0 +1,76 @@
+{
+  "idx": 128,
+  "is_report": true,
+  "incident": "CircleCI workflows and job starts or cancellations degraded following a workflows database upgrade.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Retry queued calls to the workflows database",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "calls to the database from the workflows service would get sent to a queue and retried over a 10 minute period. We expected to see the queues grow slightly during and immediately after the upgrade. At 22:08, when the blue/green deployment was complete, we verified queries being served. At 22:17, we identified increased latency in the workflows service, as well as some errors from jobs being dropped due to exhausting their 10 minute retries.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart workflow service pods",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "the team restarted the workflows pods to ensure they were all connecting to the correct database.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Upsize database and disable non-critical operations",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The team immediately upsized the database and disabled any non business critical operations on the database.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale workflows to one pod while database statistics rebuild",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 23:00, the workflows service was scaled down to a single pod to give the database capacity to recover while the statistics table was rebuilt. At 23:10, the team observed the workflows queue backing up due to the reduction in pods as expected but also did not see an improvement in database performance.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Re-enable writes to the old database and restore it as primary",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "At 23:19, the team decided to re-enable writes on the old database and reinstate its primary status to restore service to customers sooner. This work completed at 23:29. The team continued to monitor the workflows queue. At 23:45 it was determined that the workflow queue was back to normal operating levels, and no further errors were observed.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Ten-minute queued database call retries",
+      "worked_when_needed": "no",
+      "quote": "calls to the database from the workflows service would get sent to a queue and retried over a 10 minute period. We expected to see the queues grow slightly during and immediately after the upgrade. At 22:08, when the blue/green deployment was complete, we verified queries being served. At 22:17, we identified increased latency in the workflows service, as well as some errors from jobs being dropped due to exhausting their 10 minute retries.",
+      "location": "What Happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "22:08 UTC to 23:45 UTC",
+      "quote": "On April 3, 2025, from 22:08 UTC to 23:45 UTC, CircleCI customers experienced increased latency and some failures with starting and canceling workflows and jobs."
+    },
+    "data_or_work_lost": {
+      "value": "Some jobs dropped after exhausting their retries",
+      "quote": "some errors from jobs being dropped due to exhausting their 10 minute retries."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At 23:10, the team observed the workflows queue backing up due to the reduction in pods as expected but also did not see an improvement in database performance.",
+  "notes": "The title and detailed narrative give April 4, while the summary says April 3. The time window agrees."
+}

@@ -1,0 +1,49 @@
+{
+  "idx": 162,
+  "is_report": true,
+  "incident": "GitHub.com unavailable for ~5 minutes and intermittently for 4 more due to a 1.35Tbps memcached-amplification DDoS (Feb 28, 2018).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Shift traffic to Akamai: withdraw BGP announcements over transit providers and announce AS36459 exclusively over Akamai links; Akamai ACLs filtered the attack",
+      "outcome": "worked",
+      "duration": "about 4 minutes (17:26 to 17:30 UTC)",
+      "held": "unknown",
+      "quote": "At 17:26 UTC the command was initiated via our ChatOps tooling to withdraw BGP announcements over transit providers and announce AS36459 exclusively over our links to Akamai. Routes reconverged in the next few minutes and access control lists mitigated the attack at their border. Monitoring of transit bandwidth levels and load balancer response codes indicated a full recovery at 17:30 UTC.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Withdraw routes to internet exchanges to shift an additional 40Gbps away from the edge",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "At 17:34 UTC routes to internet exchanges were withdrawn as a follow-up to shift an additional 40Gbps away from our edge.",
+      "location": "The incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Expanded own transit capacity (more than doubled over the past year)",
+      "worked_when_needed": "unknown",
+      "quote": "We’ve more than doubled our transit capacity during that time, which has allowed us to withstand certain volumetric attacks without impact to users.",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "unavailable 17:21-17:26 UTC, intermittently unavailable 17:26-17:30 UTC; full recovery at 17:30 UTC",
+      "quote": "Monitoring of transit bandwidth levels and load balancer response codes indicated a full recovery at 17:30 UTC."
+    },
+    "data_or_work_lost": {
+      "value": "none stated (report says confidentiality/integrity of data never at risk)",
+      "quote": "To note, at no point was the confidentiality or integrity of your data at risk."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Read from manual/162.pdf (162.raw is only a redirect stub). Only one rung has a stated outcome; the IX route withdrawal at 17:34 came after the stated full recovery and has no stated outcome. Held=unknown: a second 400Gbps spike after 18:00 UTC is mentioned but the report does not say whether service was affected. Own transit capacity was presumably insufficient for this attack (decision to move to Akamai once inbound exceeded 100Gbps) but the report does not state it failed, so not coded as an unusable rung. Next-steps items are preventive and not recorded as remediations."
+}

@@ -1,0 +1,105 @@
+{
+  "idx": 51,
+  "is_report": true,
+  "incident": "Discord, March 20 2017: CPU soft lockups on a presence server (GCP hypervisor) caused a presence cluster split-brain and a thundering herd from sessions, OOM-crashing session servers; outage recurred after initial recovery.",
+  "recovery_attempts": [
+    {
+      "mechanism": "deploy API patches limiting connections and message sending to enable a controlled 'reboot'",
+      "outcome": "worked",
+      "duration": "12:30 to 13:35",
+      "held": "unknown",
+      "quote": "Although we’re pleased with the result and believe the initial choice was correct, issues with recently added configuration code caused this process to take much longer than expected.",
+      "location": "Analysis (thundering herd paragraph)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "globally disable message sending and fully 'reboot' Discord (reconnect all clients)",
+      "outcome": "worked",
+      "duration": "13:41 to 13:56",
+      "held": "no",
+      "quote": "By 13:56 service has mostly recovered, the majority of clients have reconnected, and engineers were able to enable sending of messages.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "ignore the presence cluster and correct the state of sessions",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "For the most part, Discord functions for users at this point. Due to a side effect of the way direct messages work, DMs are able to be sent but are not delivered to recipients at this time.",
+      "location": "Timeline (14:54)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reboot and recover the presence service",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 16:04 engineers attempt to reboot and recover the presence service, however this causes further issues within the sessions cluster, effectively repeating the same issues from the first incident.",
+      "location": "Timeline (16:04)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "globally disable message sending again to shed load",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Engineers yet again globally disable message sending in an attempt to shed load.",
+      "location": "Timeline (16:04)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "reboot the misbehaving presence server so its VM lands on another physical host",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This misbehaving server is rebooted, which forces the VM to land on another physical host and resolves the soft-lock issues.",
+      "location": "Timeline (16:10)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "second full 'reboot' and reconnect of all Discord clients",
+      "outcome": "worked",
+      "duration": "16:24 to 16:40",
+      "held": "unknown",
+      "quote": "By 16:40 service is mostly recovered and message sending is enabled.",
+      "location": "Timeline (16:24)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "rolled out presence server upgrades fixing the split-brain bug (during the outage)",
+      "quote": "During the outage, engineers were able to roll out upgrades to our presence server (which had previously been untouched for almost a year). These changes fix the split-brain bug previously mentioned",
+      "location": "Action items"
+    },
+    {
+      "action": "hard limit on in-flight sessions-to-presence connections plus fast-fail mechanism, deployed 1AM Tuesday",
+      "quote": "These changes were deployed at 1AM on Tuesday.",
+      "location": "Action items"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "presence cluster handling of a lost node",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately due to a bug that was fixed but not yet deployed, the presence cluster did not properly handle the lost node, and instead caused the entire cluster to split brain.",
+      "location": "Root cause analysis",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "first recovery ~13:56; recurrence 14:52; mostly recovered 16:40; resolved on status page 16:54",
+      "quote": "By 16:40 service is mostly recovered and message sending is enabled. The status page is updated at 16:54 to indicate the incident has been resolved."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At 16:04 engineers attempt to reboot and recover the presence service, however this causes further issues within the sessions cluster, effectively repeating the same issues from the first incident.",
+  "notes": "First full reboot held = no: the presence server soft-locked again at 14:52 and the incident recurred. The API-patch rung's outcome rests on 'we're pleased with the result'; it was delayed by configuration-code issues (could be coded partial). The 16:04 message-sending disable has no stated effect. Presence upgrades were rolled out during the outage but are a cause fix, so recorded as remediation; timing relative to service restoration is not stated. Also notable: Erlang contention 'prevented our engineers from being able to thoroughly investigate or mitigate these effects' (supports unusable_rung). DMs not delivered for a period; whether any messages were lost is not stated."
+}

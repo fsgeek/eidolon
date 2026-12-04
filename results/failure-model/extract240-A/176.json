@@ -1,0 +1,113 @@
+{
+  "idx": 176,
+  "is_report": true,
+  "incident": "EVE Online Tranquility cluster failed to start after a patch deployment on July 15, 2015 (nodes stuck at startup due to a logging channel), 699 minutes of downtime.",
+  "recovery_attempts": [
+    {
+      "mechanism": "redeploy server package after deployment tool error",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "tools can occasionally just fail, timeouts happen and we simply deployed again, this time successfully.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart the cluster ('turn it off and on again')",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Startup went faster this time around, but we were still faced with 41 nodes stuck in their “-1” state.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "full do-over of the deployment under VIP access",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Unfortunately, 2 startups later, we were no closer to having a healthy server online",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rollback to the previous day's build (tested, not applied to TQ)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our test of the rollback was confirmed to work, but we still didn’t believe the code to be the issue",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "move Polaris orchestration node to a different physical server",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "A node on a different physical server was chosen as a replacement. This change was an attempt to eliminate any hardware/software failures that might be specific to a single server, however no improvement was seen in the next start-up attempt.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "disable management NIC, disable CREST, rename server package and restart",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 14.21 startup had completed, with 53 nodes stuck at “-1” status.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "empty sovereignty campaign records from the database (backed up to temp tables) and restart",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Opening in this state was not an option, considering we had just effectively deleted a day’s worth of sovereignty campaigns, so investigations continued.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "code change removing configurable capital delay (suspected deadlock)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "During the next startup at 18.12 we were met with 51 nodes at “-1” – back to the drawing board",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Hotfix#3: delayed asynchronous campaign loading",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "TQ failed to start up again with this change",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Hotfix #5: remove all logging in the campaign system",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We had a good startup by 22.22 and able to begin VIP checks to ensure that no sovereignty data had been damaged by our experiments.",
+      "location": "Incident",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "699 minutes",
+      "quote": "On July 15th we were inaccessible to players for 699 minutes"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Startup went faster this time around, but we were still faced with 41 nodes stuck in their “-1” state.",
+  "notes": "Many steps were partly diagnostic experiments; Hotfix#2 (removing campaign loading, started up at 19.15) was explicitly 'not intended as an actual fix' and is omitted. Rollback was tested and confirmed to work on a test environment but never applied to production: outcome unknown. Unusable rung = standard restart (and redeploy) expected to work but did not; judgement call - these are ordinary mechanisms rather than a provisioned fallback. Players were let back in at 22.41 ('lifted VIP to open TQ to all players at 22.41'). Data loss not stated; a duplicate campaign was found and cleaned."
+}

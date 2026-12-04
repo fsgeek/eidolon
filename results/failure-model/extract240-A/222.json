@@ -1,0 +1,41 @@
+{
+  "idx": 222,
+  "is_report": true,
+  "incident": "AWS Seoul (ap-northeast-2) EC2 DNS resolution failures on 2018-11-22, 8:19-9:43 AM KST, after a config update removed the minimum-healthy-hosts setting for the resolver fleet.",
+  "recovery_attempts": [
+    {
+      "mechanism": "prevent additional healthy hosts from being removed from service",
+      "outcome": "worked",
+      "duration": "15 minutes",
+      "held": "unknown",
+      "quote": "we first ensured that there was no further impact by preventing additional healthy hosts from being removed from service; this took an additional 15 minutes.",
+      "location": "Summary (English)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore resolver fleet capacity to previous levels",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Service was restored when the number of healthy hosts was restored to previous levels.",
+      "location": "Summary (English)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "8:19 AM to 9:43 AM KST",
+      "quote": "Between 8:19 AM and 9:43 AM KST, EC2 instances experienced DNS resolution issues in the AP-NORTHEAST-2 region."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Page has Korean and English versions; quotes taken from English. 'We have immediately validated and ensured that every AWS region has the correct capacity settings' is a post-incident check of other regions, coded as preventive (neither rung nor remediation). Semantic config validation and throttling are preventive. Data loss not discussed; null."
+}

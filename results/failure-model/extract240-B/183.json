@@ -1,0 +1,85 @@
+{
+  "idx": 183,
+  "is_report": true,
+  "incident": "Honeycomb reported multiple ingest, SLO processing and query disruptions during rapid growth.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Manually restart Kafka auto-balancer",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our Kafka cluster’s auto-balancer kept getting stuck and causing imbalances, which required time to figure out and then to monitor and manually restart.",
+      "location": "A grab bag of issues",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale up Beagle manually",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Through the month, we ended up scaling up more aggressively than usual, and it kept improving at a rate below our expectations.",
+      "location": "Beagle processing delays",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Move Kafka partitions to larger instances",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we fast-tracked the migration of the most impacted partitions by shifting them to bigger instances and then move the rest slowly over days. We had a small hiccup over the long transition, where the data Honeycomb users see was delayed. We posted a public status for this since it was customer-impacting , but kept the delay at around 5 minutes for the worst of it. Understanding beagle processing delays Despite our Kafka scale-up, beagle delays happened again.",
+      "location": "Kafka scale-up",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Balance partitions manually",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We tried some manual balancing—consumers started to catch up, but surprise! Delays got worse again.",
+      "location": "Understanding beagle processing delays",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Tune Kafka consumer buffers and throughput",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We tried various settings to increase buffers and throughput over a few days, which at this point seemed to hold up.",
+      "location": "Understanding beagle processing delays",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Backfill SLO data after catch-up",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we caught up, we backfilled the SLO data and all customers’ service were reestablished properly.",
+      "location": "Scaling up retrievers",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Kafka rebalancer",
+      "worked_when_needed": "no",
+      "quote": "Some of the beagle processing delays were due to the rebalancer failing without us noticing",
+      "location": "Kafka scale-up",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We tried some manual balancing—consumers started to catch up, but surprise! Delays got worse again.",
+  "notes": "This retrospective covers multiple related events. Repeated scaling and delays are grouped by mechanism."
+}

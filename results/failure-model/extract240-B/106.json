@@ -1,0 +1,74 @@
+{
+  "idx": 106,
+  "is_report": true,
+  "incident": "An internal data update crashed AppNexus impression bus servers worldwide and interrupted ad serving.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart impression bus with known-good Amsterdam snapshot",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By 18:30 UTC (2:30PM America/New_York), one engineering team restored enough capacity in our Amsterdam data center (AMS1) to service 50% of Amsterdam’s regular volume of direct transactions. When we refer to “direct transactions,” we mean traffic that comes to us directly from ad tags in pages, versus traffic that comes through inter-exchange supply sources. We prioritize direct traffic because failure to service direct traffic results in broken pages, whereas ignoring inter-exchange supply means that we will not be participating in those auctions. In that case, a non-AppNexus buyer will win the auction and an advertisement will be served without any negative impact on the end user experience. Our engineers restored service in AMS1 using a new snapshot of data from the internal database.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Generate known-good snapshots for the other five data centers",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The engineers continued their work to bring the other 5 data centers online which required generating new snapshots in each of the other data centers.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy fixed impression bus simultaneously to all data centers",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "While we originally constructed our deployment system to handle large scale deployments, our business has been growing steadily and we did not scale the deployment system in proportion to how we scaled the production server population. Thus, when we did the global deploy, it failed.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Deploy the fixed impression bus in rolling fashion and reopen traffic",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The teams dealt with this, turning it into a rolling deploy, which further added delay to the restart process. By 20:00 UTC (4:00PM America/New_York), we had completed the deployment and were handling 100% of direct traffic worldwide, and over the next hour or so added all remaining supply traffic.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Periodic database snapshots",
+      "worked_when_needed": "yes",
+      "quote": "in the case of AMS1 we benefited from the fact that the automatic process that periodically generates new snapshots was just completing at the time of failure. As such we had a good snapshot ready to use in AMS1.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Validation Engines for candidate data changes",
+      "worked_when_needed": "no",
+      "quote": "the bug was also of a nature that it was not caught by the systems that validate all data changes going to production.",
+      "location": "What happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approximately two and a half hours",
+      "quote": "the entire incident lasting approximately two and a half hours."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Thus, when we did the global deploy, it failed.",
+  "notes": ""
+}

@@ -1,0 +1,47 @@
+{
+  "idx": 45,
+  "is_report": true,
+  "incident": "Cloudflare, Oct 25 2022: a CDN release adding distributed tracing to Tiered Cache cleared control headers, causing HTTP 530 errors for ~5% of requests at peak for almost six hours.",
+  "recovery_attempts": [
+    {
+      "mechanism": "remove a single small data center from production while investigating",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "After an investigation, a single small data center is pinpointed as the source of the issue and removed from production while teams investigate the issue there.",
+      "location": "Timeline, 2022-10-25 11:20",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rollback of the faulty CDN release (first in Atlanta, then accelerated global rollback)",
+      "outcome": "worked",
+      "duration": "87 minutes",
+      "held": "unknown",
+      "quote": "After the rollback, we observed a drop in 530 errors. After this confirmation, an accelerated global rollback began and the 530s started to decrease. Impact ended once the release was reverted in all data centers configured as Tiered Cache upper tiers at 18:04 UTC.",
+      "location": "Incident timeline and impact",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "fixed the bug (control headers cleared by tracing wrapper)",
+      "quote": "in addition to the fixing the bug",
+      "location": "Remediation and follow-up steps"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "impact lasted almost six hours; impact ended 18:04 UTC (rollback complete in upper tiers)",
+      "quote": "Impact ended once the release was reverted in all data centers configured as Tiered Cache upper tiers at 18:04 UTC."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Only the rollback has a stated outcome. Removing the small data center at 11:20 has no stated effect (issue later spread with the rollout), coded unknown. Rollback duration '87 minutes' from intro ('we expedited a rollback which completed in 87 minutes'). unusable_rung coded no because nothing is reported as unavailable or failing; the DC removal outcome is simply unstated, so an adjudicator could argue undeterminable. Misdiagnosis (internal DNS suspected) delayed the rollback but is not a rung failure. Listed follow-ups (test coverage, alerting, release staging) are preventive and omitted."
+}

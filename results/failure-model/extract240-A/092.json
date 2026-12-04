@@ -1,0 +1,78 @@
+{
+  "idx": 92,
+  "is_report": true,
+  "incident": "Brief power disruption in GitHub's primary data center rebooted ~25% of servers; a hardware class failed to see its disks and app processes could not start without Redis, causing 2h06m outage (Jan 28 2016).",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reboot/restart of affected servers and application processes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "These explained that the lack of backend capacity was a result of processes failing to start due to our Redis clusters being offline.",
+      "location": "body, 'As the minutes ticked by'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Drain flea power with on-site technicians to cold-start servers whose drives were not recognized",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "One group of engineers split off to work with the on-site facilities technicians to bring these servers back online by draining the flea power to bring them up from a cold state so the disks would be visible.",
+      "location": "body, 'By this point, we had a fairly clear picture'",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebuild Redis clusters on alternate/standby hardware",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the Redis cluster data was restored onto standby equipment, we were able to bring the Redis-server processes back online.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Updating firmware across fleet for the known drive-visibility issue",
+      "quote": "We identified the hardware issue resulting in servers being unable to view their own drives after power-cycling as a known firmware issue that we are updating across our fleet.",
+      "location": "follow-up section"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Redundancy in ChatOps systems",
+      "worked_when_needed": "no",
+      "quote": "We do have redundancy built into our ChatOps systems, but this failure still caused some amount of confusion and delay at the very beginning of our response.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Distribution of Redis cluster members across racks",
+      "worked_when_needed": "no",
+      "quote": "resulted in several clusters experiencing reboots of all of their member servers, despite the clusters’ members being distributed across different racks.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Disaster mitigation work protecting data",
+      "worked_when_needed": "yes",
+      "quote": "much of the disaster mitigation work put in place by our engineers was successful in guaranteeing that all of your code, issues, pull requests, and other critical data remained safe and secure.",
+      "location": "body",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "two hours and six minutes",
+      "quote": "This occurred two hours and six minutes after the initial outage."
+    },
+    "data_or_work_lost": {
+      "value": "none stated (data verified safe)",
+      "quote": "verifying there was no data loss from this incident."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "These efforts were complicated by a number of crucial internal systems residing on the offline hardware. This made provisioning new servers more difficult.",
+  "notes": "DDoS defenses raised early were a misdiagnosis response; no outcome on restoring service stated, so excluded. Restart rung is the automatic reboot/process start, coded failed. Flea-power drain outcome not stated. unusable_rung yes: provisioning tooling degraded because it lived on the failed hardware (also the reboot path failed); ChatOps redundancy partially failed. ChatOps safeguard 'no' is a judgement (it existed but did not prevent delay)."
+}

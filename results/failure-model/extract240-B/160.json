@@ -1,0 +1,70 @@
+{
+  "idx": 160,
+  "is_report": true,
+  "incident": "Duo’s DUO1 deployment had authentication latency and timeouts on August 29, 2018 after an August 20 capacity incident.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reroute traffic and disable scheduled jobs",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we rerouted traffic and disabled scheduled jobs in response to unexpected platform load, but a software rollback and subsequent service restart was ultimately necessary to resolve the issue.",
+      "location": "August 20",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll back the release and restart service",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "a software rollback and subsequent service restart was ultimately necessary to resolve the issue.",
+      "location": "August 20",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Limit incoming requests",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we applied request limits to our platform in an effort to manage an influx of inbound requests and stabilize the platform, but these efforts proved ineffective.",
+      "location": "August 29",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Flush request queues across application servers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "these queues were flushed on each application server and things immediately began to stabilize.",
+      "location": "August 29",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Patch and redeploy release to improve software performance",
+      "quote": "As part of incident follow-up, we reviewed the deployed software, found opportunities to improve performance, then patched and redeployed the software.",
+      "location": "August 20 follow-up"
+    },
+    {
+      "action": "Migrate customer accounts to relieve DUO1 capacity",
+      "quote": "We have already migrated a number of customer accounts off of DUO1 since August 29th, which has provided additional available capacity.",
+      "location": "Details"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "14:11 to 15:13 UTC on August 29, 2018",
+      "quote": "From 14:11 to 15:13 UTC on August 29th, 2018, the DUO1 deployment experienced performance degradation"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "we applied request limits to our platform in an effort to manage an influx of inbound requests and stabilize the platform, but these efforts proved ineffective.",
+  "notes": "The report includes August 20 and August 29 responses. The stated time here is for the August 29 incident."
+}

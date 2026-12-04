@@ -1,0 +1,78 @@
+{
+  "idx": 137,
+  "is_report": true,
+  "incident": "Joyent us-east-1 outage (May 27, 2014): operator mistyped a remote reboot command, rebooting every server in the data center simultaneously.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Remove TFTP boot-server throttles",
+      "outcome": "worked",
+      "duration": "20-30 minutes",
+      "held": "unknown",
+      "quote": "to boot more slowly. This enabled most customer instances to come online over the following 20-30 minutes.",
+      "location": "What Happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Re-reboot legacy nodes that failed to obtain DHCP lease",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The mitigation for this is for an operator to simply initiate another reboot, which we performed on those afflicted",
+      "location": "What Happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manual recovery of stateful control-plane components",
+      "outcome": "worked",
+      "duration": "1 hour and 17 minutes of API downtime",
+      "held": "unknown",
+      "quote": "The us-east-1 API was available and the service was fully restored by 2014-05-27T21:30Z (1 hour and 17 minutes of downtime).",
+      "location": "What Happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Immediate fixes to operator tooling input validation (begun)",
+      "quote": "We have already begun putting in place a number of immediate fixes to",
+      "location": "Next Steps"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "DHCP/TFTP state cache allowing boot without control plane",
+      "worked_when_needed": "yes",
+      "quote": "Because of this, existing capacity that is already a part of the SDC architecture is able to boot, even when the control plane is not fully available such as",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Control plane stateful components designed for 2F+1 failures",
+      "worked_when_needed": "no",
+      "quote": "handle 2F+1 failures of any stateful system, rebooting the data center resulted in complete failure of all these components, and they",
+      "location": "following page",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Reboot tool input validation",
+      "worked_when_needed": "no",
+      "quote": "Unfortunately the tool in question does not have enough input validation to prevent this from happening",
+      "location": "What Happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1 hour 17 minutes for API; customer instances 20 to 149 minutes",
+      "quote": "The us-east-1 API was available and the service was fully restored by 2014-05-27T21:30Z (1 hour and 17 minutes of downtime)."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "handle 2F+1 failures of any stateful system, rebooting the data center resulted in complete failure of all these components, and they",
+  "notes": "Read from manual/137.pdf (Wayback browser capture); 137.raw is a 404. pdftotext interleaves share-button debris mid-sentence, so quotes are kept within single clean lines (some quotes are therefore sentence fragments). Re-reboot of NIC-affected nodes: performed, outcome not stated in the quote (implied by the 149-minute max downtime), coded unknown. Unusable-rung basis: control-plane self-recovery (designed for 2F+1 failures) could not bring itself online and needed manual recovery; the report says this is partially by design. The 'fully restored' quote is attached to the manual control-plane recovery rung by context."
+}

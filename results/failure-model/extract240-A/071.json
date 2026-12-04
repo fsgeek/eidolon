@@ -1,0 +1,74 @@
+{
+  "idx": 71,
+  "is_report": true,
+  "incident": "GitHub (Feb 19-27, 2020): four disruptions totalling 8h14m from load on the mysql1 cluster and ProxySQL overload, worsened by misconfigured file-descriptor limits.",
+  "recovery_attempts": [
+    {
+      "mechanism": "reuse the Feb 19 remediation steps to restore ProxySQL/mysql1 (Feb 20 event)",
+      "outcome": "worked",
+      "duration": "event lasted 47 minutes",
+      "held": "unknown",
+      "quote": "we were able to use the same remediation steps as in the previous incident to restore the system to a working state.",
+      "location": "2020, February 20 21:31 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "remediation of the Feb 25 ProxySQL degradation",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Because connections remained above the critical threshold after remediation, the system fell back into a degraded state.",
+      "location": "2020, February 25 16:36 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "raise the ProxySQL file descriptor limit to 1048576 during remediation",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "During remediation, we also encountered a race condition between our process manager and service configurations which slowed our ability to change our file limit to 1048576.",
+      "location": "2020, February 25 16:36 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "suspend further master-promotion maintenance events",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We suspended further maintenance events of this type as we investigated how this system failed.",
+      "location": "2020, February 20 21:31 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "freeze production deployments for three days",
+      "outcome": "worked",
+      "duration": "three days",
+      "held": null,
+      "quote": "We decided to freeze production deployments for three days to address short-term hotspotting as a result of the final incident on February 27. This helped us stabilize GitHub.com.",
+      "location": "section after the incident timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "partitioned the 'abilities' table domain to a new cluster with Vitess",
+      "quote": "These changes reduced load on the mysql1 cluster master by 20 percent, and queries per second by 15 percent.",
+      "location": "data partitioning section"
+    }
+  ],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "degraded service for a total of eight hours and 14 minutes over four events",
+      "quote": "resulted in degraded service for a total of eight hours and 14 minutes over four distinct events."
+    },
+    "data_or_work_lost": {
+      "value": "none stated",
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Because connections remained above the critical threshold after remediation, the system fell back into a degraded state.",
+  "notes": "Four separate events. GitHub uses 'remediation' for in-incident mitigation; those are coded as rungs. The Feb 25 remediation is coded worked/held=no because 'fell back into a degraded state' implies a temporary recovery; the quote does not say it outright. An adjudicator could prefer 'partial'. The file-limit change is 'partial' because the race condition slowed it; the report does not say it failed. unusable_rung=yes is a judgement call on the remediation that did not hold (a weaker reading would make it undeterminable). The three-day deploy freeze may be post-recovery stabilization and not a pre-recovery rung; its timing relative to service return is unclear. The Feb 19 and Feb 27 recovery mechanisms are not described. The abilities-table partitioning came days after the incidents, so it is a remediation."
+}

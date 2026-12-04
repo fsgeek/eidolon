@@ -1,0 +1,22 @@
+{
+  "idx": 38,
+  "is_report": true,
+  "incident": "CircleCI (Oct 2014): database hosted at MongoHQ accessed by attackers; CircleCI shut down site and builds and revoked tokens/keys as a precaution",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "This is a security-breach response report, not an availability recovery. All described actions are containment (shut down website and builds at 7:13pm, revoke OAuth tokens/SSH keys/API tokens with GitHub, Heroku, Amazon, delete caches and cycle keys by 11:44pm, notify users). None restores service or data, so none is coded as a rung. Service restoration is only mentioned as 'To restart your builds, sign into CircleCI, and follow our guide.' with no time or outcome. Whether data was exfiltrated or exploited is not known ('We have no evidence that these keys and tokens were exploited'); data_or_work_lost left null. An adjudicator taking a broader view of 'mitigation' could code the revocations as worked rungs (e.g. 'By 9:35pm GitHub had revoked all CircleCI OAuth tokens.'), which would make this a ladder with unusable_rung=no."
+}

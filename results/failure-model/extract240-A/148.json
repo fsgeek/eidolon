@@ -1,0 +1,78 @@
+{
+  "idx": 148,
+  "is_report": true,
+  "incident": "Destiny 2 Feb 11 2020: after Hotfix 2.7.1.1, some WorldServers that crashed on startup and were manually restarted skipped the character-corruption fix and its version verification, causing players to lose currency and materials; game taken down and all characters rolled back from backup.",
+  "recovery_attempts": [
+    {
+      "mechanism": "manually restart WorldServers that crashed on startup after the 2.7.1.1 launch",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Once again we manually restarted those servers and thought everything was fine. We were wrong.",
+      "location": "Server Configurations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "take the game down",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "The team began investigating immediately and took the game down at 10:30 AM PST.",
+      "location": "Server Configurations (later page)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore all character data from the backup taken just before the 2.7.1.1 patch (account rollback)",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "With today’s rollback, all character accounts will now be in the state they were at around 8:30 AM PST.",
+      "location": "closing paragraphs after Preventive Measures",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "server-side configuration override patch for the 2.7.1 corruption bug, applied by restarting WorldServers (Jan 28 incident); later found not applied on crashed/restarted servers",
+      "quote": "To fix that issue quickly, we applied a patch to the servers instead of trying to get a full build of the game code deployed.",
+      "location": "Server Configurations"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "version-misconfiguration verification systems",
+      "worked_when_needed": "no",
+      "quote": "We have verification systems that detect these sorts of version misconfigurations, but the WorldServer crashes and subsequent manual restarts caused the servers to also skip the verification process.",
+      "location": "Server Configurations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "post-deploy manual login testing by test teams",
+      "worked_when_needed": "no",
+      "quote": "Because we have hundreds of servers in our retail environment, every manual test we performed was (un)lucky enough to hit the “good” servers, and all of them missed the small percentage of servers that were in a bad state.",
+      "location": "Server Configurations",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "character data backup taken before the patch",
+      "worked_when_needed": "yes",
+      "quote": "the team decided that our best path forward – rather than trying to identify each affected account and risk missing something in the process – was to restore all character data from the backup that took place just before the 2.7.1.1 patch rolled out.",
+      "location": "Server Configurations (later page)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "a small percentage of players lost currency and materials; all characters rolled back to their ~8:30 AM PST state",
+      "quote": "we have taken similar steps and rolled back accounts to the state they were in as of 8:30 AM PST (before the launch of 2.7.1.1)."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We have verification systems that detect these sorts of version misconfigurations, but the WorldServer crashes and subsequent manual restarts caused the servers to also skip the verification process.",
+  "notes": "Read from manual/148.pdf (148.raw is just a 'Bungie.net' stub). Judgement call: the manual restart of crashed WorldServers is coded as a failed rung (it brought servers up but silently without the corruption fix, re-introducing the bug); one could instead treat it as cause, which would make this single-rung. Taking the game down is containment with no stated outcome. Rollback held unknown. Time to correct service not stated (Hotfix 2.7.1.2 planned Feb 13 is a remediation of the root cause, not coded since future). Report also covers the Jan 28 (2.7.1) incident, which was also resolved by rollback; that rollback is mentioned but not coded separately. Rollback implies loss of progress after 8:30 AM PST but this is not stated explicitly."
+}

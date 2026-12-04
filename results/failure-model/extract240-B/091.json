@@ -1,0 +1,85 @@
+{
+  "idx": 91,
+  "is_report": true,
+  "incident": "Mandrill email sending degraded after PostgreSQL transaction ID wraparound forced a database shard into write shutdown.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Run and retune standalone full vacuum",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "It quickly became apparent that the full vacuum would take many days to complete. We stopped and restarted it with configuration tweaks to speed it up significantly. Even so, we determined the runtime would extend to days or even weeks. Our highest estimate was 40 days—far too long for our customers to have reduced ability to send emails.",
+      "location": "Worst Case Scenario",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Dump and restore database, omitting the largest tables",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We began to dump and restore the database while the vacuum was in progress. The dump and restore operation looked likely to complete at a faster rate but was still disastrously slow.",
+      "location": "Worst Case Scenario",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Expand app-server storage",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "A lot of second-order impacts were related to disk queues filling up—running in the cloud added flexibility to our response, and we were able to expand storage for these instances quickly.",
+      "location": "What We Learned",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Move some job queues from shard4 to live shards",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We then moved these to other live shards to allow normal processing of jobs. This did not end up helping much, as the jobs which were going to be queued on shard4 generally had to write some other data to shard4.",
+      "location": "Worst Case Scenario",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Truncate Search and Url tables and finish vacuum",
+      "outcome": "worked",
+      "duration": "roughly an hour after the truncation",
+      "held": "unknown",
+      "quote": "After verifying that this would free the associated XIDs, we decided to truncate the tables. We executed the operation at 19:12 UTC. It worked! The vacuum completed roughly an hour after the truncation.",
+      "location": "Getting Creative",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Send backlog and drain queues",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Sending from the backlog began at 21:36 UTC. By 22:40 UTC, we had new alerting in place for XID wraparound, and by 01:00 UTC on February 6 the queues were down and we were back to normal.",
+      "location": "Getting Creative",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Autovacuum to prevent wraparound",
+      "worked_when_needed": "no",
+      "quote": "The autovacuum process on shard4 likely fell behind due to the higher load, though it may have failed outright—we are unable to determine for certain which occurred. Either way, at 05:35 UTC on February 4, the XID hit the upper limit and the database went into safety shutdown mode.",
+      "location": "Wraparound Protection Triggered",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "05:35 UTC February 4 to 22:09 UTC February 5",
+      "quote": "The outage began at 05:35 UTC on February 4, and we resolved the issue on February 5 at 22:09 UTC."
+    },
+    "data_or_work_lost": {
+      "value": "Search and Url tables truncated",
+      "quote": "it would be possible to run the app without the Search and Url tables. We then discussed whether it would be possible to drop those tables on the locked database. After verifying that this would free the associated XIDs, we decided to truncate the tables. We executed the operation at 19:12 UTC. It worked!"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We began to dump and restore the database while the vacuum was in progress. The dump and restore operation looked likely to complete at a faster rate but was still disastrously slow.",
+  "notes": "Queues were normal by 01:00 UTC February 6. 40 days was an estimate. The report describes a 48-hour expiration policy without stating that queued mail expired in this event."
+}

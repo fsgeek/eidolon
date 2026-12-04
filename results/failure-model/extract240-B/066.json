@@ -1,0 +1,67 @@
+{
+  "idx": 66,
+  "is_report": true,
+  "incident": "An attacker accessed Heroku systems and obtained OAuth tokens, repository content, account data, and pipeline configuration.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Disable the identified compromised user’s account and token",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Within three hours, we took action and disabled the identified compromised user’s OAuth token and GitHub account.",
+      "location": "Incident Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revoke Heroku Dashboard GitHub integration tokens and block issuance",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "When this was detected, we notified customers on April 15, 2022, revoked all existing tokens from the Heroku Dashboard GitHub integration, and prevented new OAuth tokens from being created.",
+      "location": "Incident Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rotate customer accounts after credential data was exfiltrated",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Further investigation determined that the actor accessed and exfiltrated data from the database storing usernames and uniquely hashed and salted passwords for customer accounts. While the passwords were hashed and salted, we made the decision to rotate customer accounts on May 5, 2022, out of an abundance of caution due to not all of the customers having multi-factor authentication (MFA) enabled at the time and potential for password reuse.",
+      "location": "Incident Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Apply containment measures, rotate credentials, re-encrypt, restrict access, and monitor",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "Over the course of our investigation we implemented a production moratorium and disabled or rotated credentials of other critical accounts. We engaged our third party incident response partner for additional assistance on April 14, 2022. We worked with our threat intelligence partners across the industry to gain additional insight into this actor’s activity, which allowed us to expand our investigation, improve detection, and implement additional security controls that were targeted at preventing the threat actor from gaining any further unauthorized access. We engaged GitHub on an ongoing basis for information and checked for other potentially compromised assets, credentials, and tokens. We took further proactive measures, including additional credential and key rotation, re-encryption, disabling internal automation, installing more threat detection tools, and shutting down non-essential systems. The diligent response efforts, including enhanced detection, comprehensive mitigation, and detailed investigation effectively disrupted the threat actor’s established infrastructure and eliminated their ability to continue their unauthorized access. We have continuous monitoring in place and have no evidence of any unauthorized access to Heroku systems by this actor since April 14, 2022.",
+      "location": "Incident Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Continuous monitoring following containment",
+      "worked_when_needed": "yes",
+      "quote": "We have continuous monitoring in place and have no evidence of any unauthorized access to Heroku systems by this actor since April 14, 2022.",
+      "location": "Incident Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": "Customer account data, stored customer OAuth tokens, repository content, and pipeline configuration were copied",
+      "quote": "On April 13, 2022, GitHub notified our security team of a potential security issue they identified on April 12, 2022, and we immediately launched an investigation. Within three hours, we took action and disabled the identified compromised user’s OAuth token and GitHub account. We began investigating how the user’s OAuth token was compromised and determined that, on April 7, 2022, a threat actor obtained access to a Heroku database and downloaded stored customer GitHub integration OAuth tokens. According to GitHub, the threat actor began enumerating metadata about customer repositories with the downloaded OAuth tokens on April 8, 2022. On April 9, 2022, the threat actor downloaded a subset of the Heroku private GitHub repositories from GitHub, containing some Heroku source code. Additionally, according to GitHub, the threat actor accessed and cloned private repositories stored in GitHub owned by a small number of our customers. When this was detected, we notified customers on April 15, 2022, revoked all existing tokens from the Heroku Dashboard GitHub integration, and prevented new OAuth tokens from being created. We began investigating how the threat actor gained initial access to the environment and determined it was obtained by leveraging a compromised token for a Heroku machine account. We determined that the unidentified threat actor gained access to the machine account from an archived private GitHub repository containing Heroku source code. We assessed that the threat actor accessed the repository via a third-party integration with that repository. We continue to work closely with our partners, but have been unable to definitively confirm the third-party integration that was the source of the attack. Further investigation determined that the actor accessed and exfiltrated data from the database storing usernames and uniquely hashed and salted passwords for customer accounts. While the passwords were hashed and salted, we made the decision to rotate customer accounts on May 5, 2022, out of an abundance of caution due to not all of the customers having multi-factor authentication (MFA) enabled at the time and potential for password reuse. As the investigation continued, we confirmed that on the same day the threat actor exfiltrated the GitHub OAuth tokens, they also downloaded data from another database that stores pipeline-level config vars for Review Apps and Heroku CI. Once detected on May 16, 2022, we notified impacted customers privately on May 18, 2022, and provided remediation instructions. During this time, we placed further restrictions on token permissions, database access, and architecture changes."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The reported outcome concerns loss of confidentiality and cessation of unauthorized access. The investigation window does not measure restoration of affected integrations."
+}

@@ -1,0 +1,50 @@
+{
+  "idx": 108,
+  "is_report": true,
+  "incident": "AWS Direct Connect disruption in Tokyo (AP-NORTHEAST-1) on September 2, 2021: a latent network-device OS defect triggered by a new protocol and specific customer packets caused devices in one network layer to fail, producing packet loss and intermittent connectivity for about six hours",
+  "recovery_attempts": [
+    {"mechanism": "normal automated processes that remove failed network devices", "outcome": "failed",
+     "duration": null, "held": null,
+     "quote": "While these devices were not correctly forwarding traffic, they were not being removed from the network through the normal automated processes that monitor and remove failed network devices.",
+     "location": "second paragraph (event narrative)", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "engineers manually remove impacted devices from service so redundant healthy devices carry traffic", "outcome": "worked",
+     "duration": null, "held": "no",
+     "quote": "While the removal of additional devices provided temporary remediation, several other network devices subsequently began to experience the same failure, resulting in network congestion, connectivity issues, or elevated packet loss for Direct Connect customers.",
+     "location": "second paragraph (event narrative)", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "reset failed devices and slowly bring them back into service", "outcome": "failed",
+     "duration": null, "held": null,
+     "quote": "Engineers attempted several mitigations, such as resetting failed devices and slowly bringing them back into service, but the failures continued and the engineers were unable to maintain adequate healthy capacity to fully mitigate the customer impact.",
+     "location": "second paragraph (event narrative)", "epistemic_status": "reported_by_operator"},
+    {"mechanism": "disable the new protocol (first in one AZ, then across the Tokyo Region)", "outcome": "worked",
+     "duration": "from about 12:00 PM JST; customers recovering by 12:30 PM JST; normal by 1:42 PM JST", "held": "unknown",
+     "quote": "Customers started reporting recovery to their applications by 12:30 PM JST and by 1:42 PM JST affected networking devices were restored to a stable operational state and the Direct Connect service returned to normal operations.",
+     "location": "second paragraph (event narrative)", "epistemic_status": "reported_by_operator"}
+  ],
+  "remediations": [
+    {"action": "identified the latent defect in the network device OS and developed an enhanced detection/remediation, applied carefully to other Regions",
+     "quote": "We have also developed an enhanced way to detect and remediate this issue before customer impact, as we carefully apply this change to all other AWS Regions.",
+     "location": "third paragraph (root cause)"}
+  ],
+  "safeguards": [
+    {"protection": "multiple network layers each with many redundant network devices", "worked_when_needed": "no",
+     "quote": "the failures continued and the engineers were unable to maintain adequate healthy capacity to fully mitigate the customer impact.",
+     "location": "second paragraph (event narrative)", "epistemic_status": "reported_by_operator"},
+    {"protection": "AWS VPN as customer back-up to Direct Connect", "worked_when_needed": "yes",
+     "quote": "All other forms of network connectivity, including traffic between Availability Zones, internet connectivity to the Region, and AWS Virtual Private Network (VPN) connectivity (which some customers use as a back-up to Direct Connect) were not impacted.",
+     "location": "first paragraph (summary)", "epistemic_status": "reported_by_operator"},
+    {"protection": "internal alarms / automation detecting elevated failure rate", "worked_when_needed": "yes",
+     "quote": "Our automation instead noticed a higher rate of failed devices than normal and alerted engineers to investigate and take remediation action.",
+     "location": "second paragraph (event narrative)", "epistemic_status": "reported_by_operator"},
+    {"protection": "staged lab testing and slow controlled production rollout of network OS changes", "worked_when_needed": "no",
+     "quote": "Over the last 8 months, this new protocol and the operating system have been gradually released to production in all AWS Regions and has been serving Direct Connect customer traffic without any indication of the latent issue.",
+     "location": "third paragraph (root cause)", "epistemic_status": "inferred"}
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {"value": "7:30 AM JST to 1:42 PM JST (about 6 hours 12 minutes)", "quote": "Customers started seeing recovery by 12:30 PM JST and by 1:42 PM JST, connectivity issues were fully resolved."},
+    "data_or_work_lost": {"value": null, "quote": null}
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "While these devices were not correctly forwarding traffic, they were not being removed from the network through the normal automated processes that monitor and remove failed network devices.",
+  "notes": "Page text appears twice in the snapshot (duplicate rendering). Manual device removal coded worked/held=no because the report calls it 'temporary remediation' followed by recurrence. Disabling the protocol: 'stable operational state' is suggestive but not an explicit statement that service stayed restored, so held=unknown. The staged-rollout safeguard is coded 'inferred' because the report does not say it failed, only that it did not surface the latent issue. The OS-defect detection work after the event is listed as remediation; 'We are confident that there will be no additional customer impact' is a forward claim."
+}

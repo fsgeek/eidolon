@@ -1,0 +1,67 @@
+{
+  "idx": 223,
+  "is_report": true,
+  "incident": "incident.io after migrating to Google Cloud saw Postgres and memcached connection timeouts, ultimately traced to GKE Dataplane V2 (anetd) CPU load from rapid TCP connection churn.",
+  "recovery_attempts": [
+    {
+      "mechanism": "double Postgres max connection lifespan and make connection pools static",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We mostly fixed the DB timeouts by fixing our connection pooling, so that it wasn't opening hundreds of connections per second.",
+      "location": "Smoking gun / recap list",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "increase memcache MaxIdleConns from 2 to 20",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We mostly fixed the cache timeouts by increasing the connection pool size from 2 to 20; therefore massively reducing the number of new connections which need to be opened.",
+      "location": "Smoking gun / recap list",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "move from Google-hosted memcached to self-hosted memcached in Kubernetes",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The first blue line is when we made that switch, and you’ll notice it didn’t really seem to make much difference",
+      "location": "memcached section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "fix the accidental database join causing thousands of duplicate external network calls",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "So, although the database seemed OK now, the cache errors still hadn’t gone away entirely, so we dug deeper.",
+      "location": "after the runaway query fix",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "memcache client 100ms network timeout (fail fast rather than delay responses)",
+      "worked_when_needed": "unknown",
+      "quote": "we don't want to delay responses on the basis of the cache being unavailable.",
+      "location": "memcached section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The first blue line is when we made that switch, and you’ll notice it didn’t really seem to make much difference",
+  "notes": "Judgement calls: (1) The connection-pool change was first described as 'Phew, back to normal' but later summarised as 'mostly fixed' and 'Regardless of our mitigations, the problem persisted'; coded partial. (2) unusable_rung=yes rests on the self-hosted memcached switch, which was expected ('in theory') to reduce timeouts but made no difference; it is a diagnostic/experimental rung rather than a pre-existing recovery mechanism, so 'undeterminable' is defensible. (3) Turning off Dataplane V2 was considered and rejected, not attempted; not coded as a rung. (4) Report never states service fully restored; final fix (limiting outbound concurrency) is described as a takeaway, not a completed action. Safeguard item is weak (timeout design) — coded unknown."
+}

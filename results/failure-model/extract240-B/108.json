@@ -1,0 +1,74 @@
+{
+  "idx": 108,
+  "is_report": true,
+  "incident": "An AWS Direct Connect network-device fault disrupted connectivity to the Tokyo Region.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatically remove affected devices from the network",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "While these devices were not correctly forwarding traffic, they were not being removed from the network through the normal automated processes that monitor and remove failed network devices.",
+      "location": "English incident chronology",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually remove affected network devices",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "While the removal of additional devices provided temporary remediation, several other network devices subsequently began to experience the same failure, resulting in network congestion, connectivity issues, or elevated packet loss for Direct Connect customers.",
+      "location": "English incident chronology",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reset failed devices and gradually return them to service",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Engineers attempted several mitigations, such as resetting failed devices and slowly bringing them back into service, but the failures continued and the engineers were unable to maintain adequate healthy capacity to fully mitigate the customer impact.",
+      "location": "English incident chronology",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable the new network protocol in Tokyo",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "Engineers started disabling this new protocol in a single Availability Zone to monitor and establish sustained recovery, while in parallel preparing the change to be deployed across the Tokyo Region. Customers started reporting recovery to their applications by 12:30 PM JST and by 1:42 PM JST affected networking devices were restored to a stable operational state and the Direct Connect service returned to normal operations.",
+      "location": "English incident chronology",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Automated faulty device detection and removal",
+      "worked_when_needed": "no",
+      "quote": "While these devices were not correctly forwarding traffic, they were not being removed from the network through the normal automated processes that monitor and remove failed network devices.",
+      "location": "English incident chronology",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "AWS VPN as a Direct Connect backup",
+      "worked_when_needed": "unknown",
+      "quote": "AWS Virtual Private Network (VPN) connectivity (which some customers use as a back-up to Direct Connect) were not impacted.",
+      "location": "English opening summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "7:30 AM JST to 1:42 PM JST",
+      "quote": "Beginning 7:30 AM JST, Direct Connect customers began to experience intermittent connectivity issues and elevated packet loss for their traffic destined towards the Tokyo Region. This was caused by the failure of a subset of network devices on one of the network layers along the network path from Direct Connect edge locations to the Datacenter network in the Tokyo Region, where customers’ Virtual Private Clouds (VPCs) reside. Customers started seeing recovery by 12:30 PM JST and by 1:42 PM JST, connectivity issues were fully resolved."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "While these devices were not correctly forwarding traffic, they were not being removed from the network through the normal automated processes that monitor and remove failed network devices.",
+  "notes": "The report is bilingual and repeated in the page. VPN remained available, with no stated activation in this incident."
+}

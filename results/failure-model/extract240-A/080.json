@@ -1,0 +1,22 @@
+{
+  "idx": 80,
+  "is_report": true,
+  "incident": "GoCardless: ~15 seconds of API downtime when a schema migration's foreign-key constraint waited for an AccessExclusive lock behind a long-running read, queueing all queries on a heavily used table.",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "around 15 seconds",
+      "quote": "These lasted for around 15 seconds, at which point the migration went through and our API came back up."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Service self-recovered when the migration acquired its lock; no mitigation action was taken. Re-running migrations against a backup was investigation, not recovery. Advice (lock_timeout, logging) is generic recommendation, not stated as an implemented remediation."
+}

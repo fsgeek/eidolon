@@ -1,0 +1,53 @@
+{
+  "idx": 185,
+  "is_report": true,
+  "incident": "Google Cloud backbone fiber-path component failure caused 20 minutes of inter-region packet loss (20 May 2022).",
+  "recovery_attempts": [
+    {
+      "mechanism": "automatic rerouting of backbone traffic onto alternate links (third-best path, since second-best path was mid-augmentation)",
+      "outcome": "worked",
+      "duration": "13:47 to 14:06 US/Pacific (about 20 minutes)",
+      "held": "unknown",
+      "quote": "automatically routed the traffic through alternate links. The traffic rerouting completed on Friday, 20 May 2022 at 14:06 US/Pacific, mitigating the issue.",
+      "location": "REMEDIATION AND PREVENTION",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "complete augmentation of the regional network topology to restore fast reroute onto second-best path",
+      "quote": "In this network region, we intend to complete the augmentation by 11 July 2022, which will return the network to the intended topology where any single fiber path failure can be rerouted quickly onto the second-best path.",
+      "location": "REMEDIATION AND PREVENTION"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "automated repair mechanisms that detect bandwidth loss and reroute",
+      "worked_when_needed": "yes",
+      "quote": "While our automated mechanisms worked as intended and recovered the traffic without manual intervention",
+      "location": "REMEDIATION AND PREVENTION",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "second-best backbone path for fast reroute",
+      "worked_when_needed": "no",
+      "quote": "the second-best path has not completed its augmentation. This meant some traffic needed to reroute onto the third-best path, which led to an extended traffic migration period.",
+      "location": "ROOT CAUSE",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "20 minutes",
+      "quote": "Google Cloud Networking experienced intermittent packet loss for traffic between multiple cloud regions for a duration of 20 minutes."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "the second-best path has not completed its augmentation. This meant some traffic needed to reroute onto the third-best path, which led to an extended traffic migration period.",
+  "notes": "Judgement call: the reroute is coded as one automatic rung that worked; the unavailable second-best path is treated as an expected reroute option that was not available (safeguard 'no', unusable_rung yes) rather than as a separate rung. If an adjudicator treats 'second-best path' as its own rung (unavailable), this becomes a ladder. Some services (Cloud Storage) impacted until 14:17. No data loss stated."
+}

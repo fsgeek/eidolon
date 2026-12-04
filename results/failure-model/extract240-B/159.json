@@ -1,0 +1,72 @@
+{
+  "idx": 159,
+  "is_report": true,
+  "incident": "A backbone maintenance command disconnected Meta data centers globally and caused DNS route withdrawal on October 4, 2021.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reach data centers through primary or out-of-band network",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Our primary and out-of-band network access was down",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Send engineers onsite to restart systems and restore backbone connectivity",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "we sent engineers onsite to the data centers to have them debug the issue and restart the systems. But this took time, because these facilities are designed with high levels of physical and system security in mind. They’re hard to get into, and once you’re inside, the hardware and routers are designed to be difficult to modify even when you have physical access to them. So it took extra time to activate the secure access protocols needed to get people onsite and able to work on the servers. Only then could we confirm the issue and bring our backbone back online. Once our backbone network connectivity was restored across our data center regions, everything came back up with it.",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Stage workload restoration and manage increasing load",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "Experience from these drills gave us the confidence and experience to bring things back online and carefully manage the increasing loads. In the end, our services came back up relatively quickly without any further systemwide failures.",
+      "location": "Storm drills",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Audit of backbone maintenance commands",
+      "worked_when_needed": "no",
+      "quote": "Our systems are designed to audit commands like these to prevent mistakes like this, but a bug in that audit tool prevented it from properly stopping the command.",
+      "location": "Incident trigger",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Out-of-band network access",
+      "worked_when_needed": "no",
+      "quote": "Our primary and out-of-band network access was down",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Storm exercises for restarting services after major failures",
+      "worked_when_needed": "yes",
+      "quote": "Experience from these drills gave us the confidence and experience to bring things back online and carefully manage the increasing loads. In the end, our services came back up relatively quickly without any further systemwide failures.",
+      "location": "Storm drills",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Our primary and out-of-band network access was down",
+  "notes": ""
+}

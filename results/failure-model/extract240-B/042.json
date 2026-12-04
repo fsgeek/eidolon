@@ -1,0 +1,90 @@
+{
+  "idx": 42,
+  "is_report": true,
+  "incident": "Stackdriver lost chart data availability and delayed alerts after Cassandra failed and backpressure blocked other pipelines.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restart the original Cassandra cluster",
+      "outcome": "failed",
+      "duration": "approximately 90 minutes",
+      "held": null,
+      "quote": "Due to the widespread failure in the Cassandra ring, we did not attempt to restore the cluster incrementally. We instead attempted a complete restart of the cluster, hoping that all the nodes would bootstrap and agree on the configuration of the cluster. We have previously used this approach successfully. The cluster did not converge to a single view of the system. We repeated the procedure with similar results. We spent approximately 90 minutes trying to restore the existing cluster unsuccessfully. We left the cluster running, even with the inconsistent view of state, to serve reads. Because we only append data in Cassandra (i.e. there are no updates), data returned from the cluster was valid, if incomplete.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Decouple the Cassandra queue from other pipelines",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The Cassandra cluster hosting the time series data that is displayed in charts failed. Backpressure from the queue feeding Cassandra propagated to other queues in the same message broker. Because of our design for responding to congested queues, independent, healthy, functioning pipelines–most notably for alerting–were not served with new messages, degrading service even further. We restored most services by allowing messages to be delivered other subsystems independently, despite the problem on the Cassandra queue. When attempts to restore the Cassandra cluster failed, we deployed a new Cassandra cluster and restored historical data to the cluster from an archive of all data to restore service fully.",
+      "location": "TL;DR",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Serve existing reads from the old Cassandra cluster",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We left the cluster running, even with the inconsistent view of state, to serve reads. Because we only append data in Cassandra (i.e. there are no updates), data returned from the cluster was valid, if incomplete.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Build a replacement Cassandra cluster and replay historical data from archive",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The Cassandra cluster hosting the time series data that is displayed in charts failed. Backpressure from the queue feeding Cassandra propagated to other queues in the same message broker. Because of our design for responding to congested queues, independent, healthy, functioning pipelines–most notably for alerting–were not served with new messages, degrading service even further. We restored most services by allowing messages to be delivered other subsystems independently, despite the problem on the Cassandra queue. When attempts to restore the Cassandra cluster failed, we deployed a new Cassandra cluster and restored historical data to the cluster from an archive of all data to restore service fully.",
+      "location": "TL;DR",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Flush buffered messages to healthy pipelines",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "When we saw that the quick restart was not going to be sufficient to return us to a normal operating mode, we broke the dependency between the queue feeding Cassandra and other subsystems. At approximately 11:00 AM, traffic began flowing through all other subsystems. This restored our ability to generate alerting notifications for new measurements. We also began to flush the older data that was buffered at the gateways through all subsystems except to Cassandra. As this buffered data–some of which was more than an hour old–was pushed through the alerting pipeline, we generated some alerts in error. The alerting pipeline is designed to handle data that is out of order on small time scales. Those mechanisms failed when presented with data that was an hour or more old.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Spill to disk to protect the broker during congestion",
+      "worked_when_needed": "no",
+      "quote": "A failure of the indexing path led to an increase in the size of one queue. The growth of that queue was not properly isolated. Memory in the broker began to grow. Our design to limit the impact of one slow queue in the message broker spilled all data to disk and stopped publishing any messages to the broker. This design choice was made to protect the message broker during heavy load. This approach, however, kept messages from being processed by subsystems that were still healthy and functioning.",
+      "location": "Analysis",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Tolerance for late alerts",
+      "worked_when_needed": "no",
+      "quote": "The alerting pipeline is designed to handle data that is out of order on small time scales. Those mechanisms failed when presented with data that was an hour or more old.",
+      "location": "Postmortem",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Historical archive",
+      "worked_when_needed": "yes",
+      "quote": "When attempts to restore the Cassandra cluster failed, we deployed a new Cassandra cluster and restored historical data to the cluster from an archive of all data to restore service fully.",
+      "location": "TL;DR",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "All users' data restored by 9am on October 26th",
+      "quote": "Data restoration was completed for all users by 9am on October 26th."
+    },
+    "data_or_work_lost": {
+      "value": "no data was lost",
+      "quote": "It should be noted that no data was lost during this incident"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We spent approximately 90 minutes trying to restore the existing cluster unsuccessfully.",
+  "notes": "New data was available before the historical backfill was complete."
+}

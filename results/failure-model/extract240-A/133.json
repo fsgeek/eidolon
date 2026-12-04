@@ -1,0 +1,99 @@
+{
+  "idx": 133,
+  "is_report": true,
+  "incident": "PythonAnywhere outage (Jul 7, 2020): EBS volume failure on file server livefile1 blocked file access, taking down site and hosted user programs.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Stop/start file server to move to new hardware (normal procedure)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "However, when we tried to start the machine again, it failed to start – in the sense that AWS did not appear to be provisioning new hardware for it at all.",
+      "location": "16:16",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Re-provision file server onto new hardware with AWS support",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We were able to log into the machine, but there were clearly still problems. The kernel errors that we had seen before the re-provision were still present, and the attached storage was inaccessible.",
+      "location": "16:52",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revive failed EBS volume (AWS support escalation)",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "They finally reported that it was unrecoverable at 19:19, so it was good that we did not wait.",
+      "location": "17:25",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebuild file server volumes from snapshots of DRBD backup server volumes",
+      "outcome": "worked",
+      "duration": "17:25 to ~18:33 UTC",
+      "held": "yes",
+      "quote": "within ten minutes we were able to see that the volumes were mounted and all files were there.",
+      "location": "18:23",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot servers to clear timed-out NFS mounts (test on own web server, then rolling reboot)",
+      "outcome": "worked",
+      "duration": "18:45 to 19:46 UTC",
+      "held": "unknown",
+      "quote": "The rolling reboot had completed. By this stage, all sites that were on file servers that had not been affected by the outage were up and running normally again, and could be reloaded as normal.",
+      "location": "19:46",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Tricks to warm up new snapshot-created volumes",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We monitored and tried various tricks to get the volumes warmed up, in parallel with attempts to get the busier sites up and running faster.",
+      "location": "20:38",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "EBS volume redundancy (first level)",
+      "worked_when_needed": "no",
+      "quote": "This issue was caused by a failure at the first level of that redundancy hierarchy; an EBS volume had multiple component failures",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Real-time DRBD mirroring to backup servers",
+      "worked_when_needed": "yes",
+      "quote": "Synchronization with the backup server started, and within a minute or so everything was synced up",
+      "location": "18:23",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Existing plans for storage failure",
+      "worked_when_needed": "no",
+      "quote": "While we did have plans in place to handle this kind of issue, those plans turned out not to be as good as they should have been.",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "16:06 to 21:24 UTC for all sites (own site back 18:53; full file speed 23:50)",
+      "quote": "All sites were up and running again. File access was still somewhat slow for files that had not been accessed before, but in general everything was back to normal."
+    },
+    "data_or_work_lost": {
+      "value": "none",
+      "quote": "Because all of the data that we store on behalf of our users is backed up and mirrored, no data was lost or at risk"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "However, when we tried to start the machine again, it failed to start – in the sense that AWS did not appear to be provisioning new hardware for it at all.",
+  "notes": "Clear ladder. The planned rung 'promote backup server' was considered and rejected, not attempted, so not coded. Re-provision rung: the hardware move eventually succeeded with AWS help but did not restore service, coded failed. Volume rebuild held=yes based on mirror sync and subsequent recovery; the slowness from cold volumes was a performance issue, not a relapse. No remediations performed in the report (only plans)."
+}

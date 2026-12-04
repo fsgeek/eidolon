@@ -1,0 +1,41 @@
+{
+  "idx": 119,
+  "is_report": true,
+  "incident": "Amazon S3 lost request-processing capacity in the United States and Europe after corruption spread through its internal state messages.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reduce system load in stages",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We reduced system load in several stages, but it had no impact on restoring system health.",
+      "location": "8:55am PDT",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Halt inter-server communication and request processing, clear state, then restart",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 10:32am PDT, after exploring several options, we determined that we needed to shut down all communication between Amazon S3 servers, shut down all components used for request processing, clear the system's state, and then reactivate the request processing components. By 11:05am PDT, all server-to-server communication was stopped, request processing components shut down, and the system's state cleared. By 2:20pm PDT, we'd restored internal communication between all Amazon S3 servers and began reactivating request processing components concurrently in both the US and EU. At 2:57pm PDT, Amazon S3's EU location began successfully completing customer requests. The EU location came back online before the US because there are fewer servers in the EU. By 3:10pm PDT, request rates and error rates in the EU had returned to normal. At 4:02pm PDT, Amazon S3's US location began successfully completing customer requests, and request rates and error rates had returned to normal by 4:58pm PDT.",
+      "location": "10:32am to 4:58pm PDT",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "US request and error rates normal by 4:58pm PDT",
+      "quote": "At 4:02pm PDT, Amazon S3's US location began successfully completing customer requests, and request rates and error rates had returned to normal by 4:58pm PDT."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "We reduced system load in several stages, but it had no impact on restoring system health.",
+  "notes": "Errors began rising at 8:40am PDT. EU request and error rates returned to normal by 3:10pm PDT. The report specifies corruption of internal state messages. It gives no customer object loss outcome. Missing internal checksums were an absent preventative control, while object checksums were described separately."
+}

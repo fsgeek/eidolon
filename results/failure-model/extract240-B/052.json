@@ -1,0 +1,187 @@
+{
+  "idx": 52,
+  "is_report": true,
+  "incident": "A DynamoDB DNS failure in US-EAST-1 propagated to EC2, load balancing, and other AWS services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Automatic DNS Enactor plan repair",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Additionally, because the active plan was deleted, the system was left in an inconsistent state that prevented subsequent plan updates from being applied by any DNS Enactors.",
+      "location": "DynamoDB",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use global table replicas in other regions",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Customers with DynamoDB global tables were able to successfully connect to and issue requests against their replica tables in other Regions, but experienced prolonged replication lag to and from the replica tables in the N. Virginia (us-east-1) Region.",
+      "location": "DynamoDB",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Temporarily restore internal DynamoDB access and tooling",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "By 1:15 AM, the temporary mitigations that were applied enabled some internal services to connect to DynamoDB and repaired key internal tooling that unblocked further recovery.",
+      "location": "DynamoDB",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restore DynamoDB DNS information",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By 2:25 AM, all DNS information was restored, and all global tables replicas were fully caught up by 2:32 AM. Customers were able to resolve the DynamoDB endpoint and establish successful connections as cached DNS records expired between 2:25 AM and 2:40 AM. This completed recovery from the primary service disruption event.",
+      "location": "DynamoDB",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically reestablish EC2 droplet leases",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At this point, DWFM had entered a state of congestive collapse and was unable to make forward progress in recovering droplet leases.",
+      "location": "Amazon EC2",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Throttle incoming work and selectively restart EC2 workflow managers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "At 2:25 AM PDT, with the recovery of the DynamoDB APIs, DWFM began to re-establish leases with droplets across the EC2 fleet. Since any droplet without an active lease is not considered a candidate for new EC2 launches, the EC2 APIs were returning “insufficient capacity errors” for new incoming EC2 launch requests. DWFM began the process of reestablishing leases with droplets across the EC2 fleet; however, due to the large number of droplets, efforts to establish new droplet leases took long enough that the work could not be completed before they timed out. Additional work was queued to reattempt establishing the droplet lease. At this point, DWFM had entered a state of congestive collapse and was unable to make forward progress in recovering droplet leases. Since this situation had no established operational recovery procedure, engineers took care in attempting to resolve the issue with DWFM without causing further issues. After attempting multiple mitigation steps, at 4:14 AM engineers throttled incoming work and began selective restarts of DWFM hosts to recover from this situation. Restarting the DWFM hosts cleared out the DWFM queues, reduced processing times, and allowed droplet leases to be established. By 5:28 AM, DWFM had established leases with all droplets within the N. Virginia (us-east-1) Region and new launches were once again starting to succeed, although many requests were still seeing “request limit exceeded” errors due to the request throttling that had been introduced to reduce overall request load.",
+      "location": "Amazon EC2",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce load on Network Manager to catch up configuration propagation",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "When a new EC2 instance is launched, a system called Network Manager propagates the network configuration that allows the instance to communicate with other instances within the same Virtual Private Cloud (VPC), other VPC network appliances, and the Internet. At 5:28 AM PDT, shortly after the recovery of DWFM, Network Manager began propagating updated network configurations to newly launched instances and instances that had been terminated during the event. Since these network propagation events had been delayed by the issue with DWFM, a significant backlog of network state propagations needed to be processed by Network Manager within the N. Virginia (us-east-1) Region. As a result, at 6:21 AM, Network Manager started to experience increased latencies in network propagation times as it worked to process the backlog of network state changes. While new EC2 instances could be launched successfully, they would not have the necessary network connectivity due to the delays in network state propagation. Engineers worked to reduce the load on Network Manager to address network configuration propagation times and took action to accelerate recovery. By 10:36 AM, network configuration propagation times had returned to normal levels, and new EC2 instance launches were once again operating normally.",
+      "location": "Amazon EC2",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Gradually remove EC2 request throttles",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The final step towards EC2 recovery was to fully remove the request throttles that had been put in place to reduce the load on the various EC2 subsystems. As API calls and new EC2 instance launch requests stabilized, at 11:23 AM PDT our engineers began relaxing request throttles as they worked towards full recovery. At 1:50 PM, all EC2 APIs and new EC2 instance launches were operating normally.",
+      "location": "Amazon EC2",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatic availability-zone DNS failover for NLB",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Our monitoring systems detected this at 6:52 AM, and engineers began working to remediate the issue. The alternating health check results increased the load on the health check subsystem, causing it to degrade, resulting in delays in health checks and triggering automatic AZ DNS failover to occur. For multi-AZ load balancers, this resulted in capacity being taken out of service. In this case, an application experienced increased connection errors if the remaining healthy capacity was insufficient to carry the application load. At 9:36 AM, engineers disabled automatic health check failovers for NLB, allowing all available healthy NLB nodes and backend targets to be brought back into service. This resolved the increased connection errors to affected load balancers. Shortly after EC2 recovered, we re-enabled automatic DNS health check failover at 2:09 PM.",
+      "location": "Network Load Balancer (NLB)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable automatic NLB health check failovers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 9:36 AM, engineers disabled automatic health check failovers for NLB, allowing all available healthy NLB nodes and backend targets to be brought back into service. This resolved the increased connection errors to affected load balancers.",
+      "location": "Network Load Balancer (NLB)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore failed Lambda SQS polling and process backlog",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We restored this subsystem at 4:40 AM and processed all message backlogs by 6:00 AM.",
+      "location": "Other AWS Services — Lambda",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Throttle asynchronous Lambda work and subsequently drain backlogs",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Between October 19 at 11:51 PM PDT and October 20 at 2:15 PM PDT, customers experienced API errors and latencies for Lambda functions in the N. Virginia (us-east-1) Region. Initially, DynamoDB endpoint issues prevented function creation and updates, caused processing delays for SQS/Kinesis event sources and invocation errors. By 2:24 AM, service operations recovered except for SQS queue processing, which remained impacted because an internal subsystem responsible for polling SQS queues failed and did not recover automatically. We restored this subsystem at 4:40 AM and processed all message backlogs by 6:00 AM. Starting at 7:04 AM, NLB health check failures triggered instance terminations leaving a subset of Lambda internal systems under-scaled. With EC2 launches still impaired, we throttled Lambda Event Source Mappings and asynchronous invocations to prioritize latency-sensitive synchronous invocations. By 11:27 AM, sufficient capacity was restored, and errors subsided. We then gradually reduced throttling and processed all backlogs by 2:15 PM, and normal service operations resumed.",
+      "location": "Other AWS Services — Lambda",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Stem Redshift node replacement backlog and replace instances",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Between October 19 at 11:47 PM PDT and October 20 at 2:21 AM PDT, customers experienced API errors when creating and modifying Redshift clusters or issuing queries against existing clusters in the N. Virginia (us-east-1) Region. Redshift query processing relies on DynamoDB endpoints to read and write data from clusters. As DynamoDB endpoints recovered, Redshift query operations resumed and by 2:21 AM, Redshift customers were successfully querying clusters as well as creating and modifying cluster configurations. However, some Redshift compute clusters remained impaired and unavailable for querying after the DynamoDB endpoints were restored to normal operations. As credentials expire for cluster nodes without being refreshed, Redshift automation triggers workflows to replace the underlying EC2 hosts with new instances. With EC2 launches impaired, these workflows were blocked, putting clusters in a “modifying” state that prevented query processing and making the cluster unavailable for workloads. At 6:45 AM, our engineers took action to stop the workflow backlog from growing and when Redshift clusters started to launch replacement instances at 2:46 PM, the backlog of workflows began draining. By 4:05 AM PDT October 21, AWS operators completed restoring availability for clusters impaired by replacement workflows. In addition to cluster availability impairment, between October 19 at 11:47 PM and October 20 at 1:20 AM, Amazon Redshift customers in all AWS Regions were unable to use IAM user credentials for executing queries due to a Redshift defect that used an IAM API in the N. Virginia (us-east-1) Region to resolve user groups. As a result, IAM’s impairment during this period caused Redshift to be unable to execute these queries. Redshift customers in AWS Regions who use “local” users to connect to their Redshift clusters were unaffected.",
+      "location": "Other AWS Services — Redshift",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Fail over AWS Support Center to an alternate region",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Between October 19 at 11:48 PM PDT and October 20 at 2:40 AM PDT, customers were unable to create, view, and update support cases through the AWS Support Console and API. While the Support Center successfully failed over to another region as designed, a subsystem responsible for account metadata began providing responses that prevented legitimate users from accessing the AWS Support Center. While we have designed the Support Center to bypass this system if responses were unsuccessful, in this event, this subsystem was returning invalid responses. These invalid responses resulted in the system unexpectedly blocking legitimate users from accessing support case functions. The issue was mitigated at 2:40 AM, and we took additional actions to prevent recurrence at 2:58 AM.",
+      "location": "Other AWS Services — Support Center",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Bypass the unavailable account metadata service",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Between October 19 at 11:48 PM PDT and October 20 at 2:40 AM PDT, customers were unable to create, view, and update support cases through the AWS Support Console and API. While the Support Center successfully failed over to another region as designed, a subsystem responsible for account metadata began providing responses that prevented legitimate users from accessing the AWS Support Center. While we have designed the Support Center to bypass this system if responses were unsuccessful, in this event, this subsystem was returning invalid responses. These invalid responses resulted in the system unexpectedly blocking legitimate users from accessing support case functions. The issue was mitigated at 2:40 AM, and we took additional actions to prevent recurrence at 2:58 AM.",
+      "location": "Other AWS Services — Support Center",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Global table cross-region replication",
+      "worked_when_needed": "yes",
+      "quote": "By 2:25 AM, all DNS information was restored, and all global tables replicas were fully caught up by 2:32 AM.",
+      "location": "DynamoDB",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Automatic NLB health check failover",
+      "worked_when_needed": "no",
+      "quote": "Our monitoring systems detected this at 6:52 AM, and engineers began working to remediate the issue. The alternating health check results increased the load on the health check subsystem, causing it to degrade, resulting in delays in health checks and triggering automatic AZ DNS failover to occur. For multi-AZ load balancers, this resulted in capacity being taken out of service. In this case, an application experienced increased connection errors if the remaining healthy capacity was insufficient to carry the application load. At 9:36 AM, engineers disabled automatic health check failovers for NLB, allowing all available healthy NLB nodes and backend targets to be brought back into service. This resolved the increased connection errors to affected load balancers. Shortly after EC2 recovered, we re-enabled automatic DNS health check failover at 2:09 PM.",
+      "location": "Network Load Balancer (NLB)",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Automatic Lambda SQS poller recovery",
+      "worked_when_needed": "no",
+      "quote": "By 2:24 AM, service operations recovered except for SQS queue processing, which remained impacted because an internal subsystem responsible for polling SQS queues failed and did not recover automatically.",
+      "location": "Other AWS Services — Lambda",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Support Center account metadata bypass",
+      "worked_when_needed": "no",
+      "quote": "Between October 19 at 11:48 PM PDT and October 20 at 2:40 AM PDT, customers were unable to create, view, and update support cases through the AWS Support Console and API. While the Support Center successfully failed over to another region as designed, a subsystem responsible for account metadata began providing responses that prevented legitimate users from accessing the AWS Support Center. While we have designed the Support Center to bypass this system if responses were unsuccessful, in this event, this subsystem was returning invalid responses. These invalid responses resulted in the system unexpectedly blocking legitimate users from accessing support case functions. The issue was mitigated at 2:40 AM, and we took additional actions to prevent recurrence at 2:58 AM.",
+      "location": "Other AWS Services — Support Center",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "11:48 PM PDT October 19 to 2:20 PM PDT October 20",
+      "quote": "While the event started at 11:48 PM PDT on October 19 and ended at 2:20 PM PDT on October 20, there were three distinct periods of impact to customer applications."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "Additionally, because the active plan was deleted, the system was left in an inconsistent state that prevented subsequent plan updates from being applied by any DNS Enactors.",
+  "notes": "The overall window is from the opening summary; impaired Redshift replacement workflows persisted beyond it."
+}

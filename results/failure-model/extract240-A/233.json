@@ -1,0 +1,180 @@
+{
+  "idx": 233,
+  "is_report": true,
+  "incident": "AWS US-East-1 single Availability Zone power loss on 2012-06-29 during an electrical storm when one datacenter's generators failed to provide stable voltage; EC2, EBS, RDS, ELB and regional control planes affected.",
+  "recovery_attempts": [
+    {
+      "mechanism": "automatic transfer to backup generator power",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "In the other, the generators started successfully, but each generator independently failed to provide stable voltage as they were brought into service.",
+      "location": "Power event description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "UPS ride-through",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "As onsite personnel worked to stabilize the primary and backup power generators, the UPS systems were depleting and servers began losing power at 8:04pm PDT.",
+      "location": "Power event description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "transfer back to restored utility power",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "Shortly thereafter, utility power was restored and our datacenter personnel transferred the datacenter back to utility power. The utility power in the Region failed a second time at 7:57pm PDT.",
+      "location": "Power event description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "second automatic transfer to generator power",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Again, all rooms of this one facility failed to successfully transfer to generator power while all of our other datacenters in the Region continued to operate without customer impact.",
+      "location": "Power event description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual stabilization of generators and UPS restart",
+      "outcome": "worked",
+      "duration": "power restored 8:14-8:24pm PDT",
+      "held": "yes",
+      "quote": "Ten minutes later, the backup generator power was stabilized, the UPSs were restarted, and power started to be restored by 8:14pm PDT. At 8:24pm PDT, the full facility had power to all racks.",
+      "location": "Power event description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restart of EC2 instances",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The vast majority of these instances came back online between 11:15pm PDT and just after midnight. Time for the completion of this recovery was extended by a bottleneck in our server booting process.",
+      "location": "EC2 impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "EBS volume recovery (impaired-state processing of volumes)",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "By 2:45am PDT, 90% of outstanding volumes had been turned over to customers.",
+      "location": "EBS impact",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "rapid failover of EC2/EBS control-plane datastore to new primary",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "The duration of the recovery time for the EC2 and EBS control planes was the result of our inability to rapidly fail over to a new primary datastore.",
+      "location": "Control planes",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "hand-managed failover of control-plane datastore",
+      "outcome": "worked",
+      "duration": "8:04pm to 9:10pm PDT",
+      "held": "unknown",
+      "quote": "At 9:10pm PDT, control plane functionality was restored for the Region.",
+      "location": "Control planes",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "ELB control-plane traffic shifts away from affected AZ",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Because the ELB control plane currently manages requests for the US East-1 Region through a shared queue, it fell increasingly behind in processing these requests; and pretty soon, these requests started taking a very long time to complete.",
+      "location": "ELB",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Multi-AZ RDS automatic failover to standby",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "However, a small number of Multi-AZ RDS instances did not complete failover, due to a software bug.",
+      "location": "RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "manual intervention to complete remaining Multi-AZ RDS failovers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The majority of remaining Multi-AZ failovers were completed by 11:00pm PDT.",
+      "location": "RDS",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "bringing Single-AZ RDS instances back online after power-up",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "By 10pm PDT, a large number of the affected Single-AZ RDS instances had been brought online. There were many remaining instances which required EBS to recover storage volumes.",
+      "location": "RDS",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "generator equipment to be repaired, recertified and retested, or replaced (planned)",
+      "quote": "The equipment will be repaired, recertified by the manufacturer, and retested at full load onsite or it will be replaced entirely.",
+      "location": "Power event description"
+    },
+    {
+      "action": "fix for Multi-AZ RDS failover bug (in test, planned rollout)",
+      "quote": "To address the issues we had with some Multi-AZ RDS Instances failovers, we have a mitigation for the bug in test and will be rolling it out in production in the coming weeks.",
+      "location": "RDS"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "backup power systems in other US East-1 datacenters",
+      "worked_when_needed": "yes",
+      "quote": "Backup systems in those datacenters responded as designed, resulting in no loss of power or customer impact.",
+      "location": "Power event description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "generator backup in the affected datacenter",
+      "worked_when_needed": "no",
+      "quote": "Again, all rooms of this one facility failed to successfully transfer to generator power",
+      "location": "Power event description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "datastore failsafe flipping to read-only mode on primary power loss",
+      "worked_when_needed": "unknown",
+      "quote": "To protect against datastore corruption, currently when the primary copy loses power, the system automatically flips to a read-only mode in the other Availability Zones",
+      "location": "Control planes",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Multi-AZ RDS failsafe requiring manual intervention",
+      "worked_when_needed": "yes",
+      "quote": "This triggered a failsafe which required manual intervention to complete the failover.",
+      "location": "RDS",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In the other, the generators started successfully, but each generator independently failed to provide stable voltage as they were brought into service.",
+  "notes": "Many service-specific recovery threads; no single time-to-correct-service stated (power 8:24pm, control plane 9:10pm, EC2 ~midnight, EBS 90% by 2:45am). Transfer back to utility worked but utility failed again at 7:57pm (held=no). Generators later 'operated flawlessly ... for just over 30 hours' supports held=yes for manual stabilization. ELB traffic shifts coded failed (backlogged, very slow) — 'partial' also defensible. Multi-AZ RDS failsafe worked_when_needed=yes is a judgement (it triggered as designed). Remediations listed are planned, not stated as done. Single-AZ RDS data loss is described only hypothetically ('where backups have been turned off'), so data_or_work_lost left null. Other unusable rungs also present: rapid datastore failover unavailable; Multi-AZ RDS failover bug."
+}

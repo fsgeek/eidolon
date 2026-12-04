@@ -1,0 +1,49 @@
+{
+  "idx": 88,
+  "is_report": true,
+  "incident": "An expired intermediate signing certificate disabled Firefox add-ons.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Deliver the fix through Normandy Studies",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "As I mentioned previously, once we had a fix, we decided to deliver it via the Studies system (this is one part of a system we internally call “Normandy”). The Studies system isn’t an obvious choice for this kind of deployment because it was intended for deploying experiments, not code fixes. Moreover, because Studies permission is coupled to Telemetry, this meant that some users needed to enable Telemetry in order to get the fix",
+      "location": "Code Delivery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Release system add-on revisions and point releases",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Over the weeks following the incident, we released a large number of fixes, including eight versions of the system add-on and six dot releases. In some cases this was necessary because older deployment targets needed a separate fix. In other cases it was a result of defects in an earlier fix, which we then had to patch up in subsequent work.",
+      "location": "Incomplete Fixes",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "QA coverage for certificate expiration",
+      "worked_when_needed": "no",
+      "quote": "the Firefox QA plan didn’t incorporate testing for certificate expiration (or generalized testing of how the browser will behave at future dates) and therefore the problem wasn’t detected.",
+      "location": "Root Cause Analysis",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "In other cases it was a result of defects in an earlier fix, which we then had to patch up in subsequent work.",
+  "notes": "The timing of correct service for all user cohorts is undisclosed. Some later fix versions repaired defects in prior fixes. Slower Balrog and dot release options were discussed for initial delivery."
+}

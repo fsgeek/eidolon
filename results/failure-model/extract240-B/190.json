@@ -1,0 +1,85 @@
+{
+  "idx": 190,
+  "is_report": true,
+  "incident": "A simultaneous legacy OS update interrupted Datadog connectivity across five regions.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reboot affected instances where cloud autoscaling left them in place",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Some cloud providers’ auto-scaling logic correctly identify the affected node as unhealthy but do not initiate the immediate retirement of the node. This meant that simply rebooting the affected instance was the correct recovery step and was much faster for stateful workloads that still had their data intact and led to an overall faster recovery.",
+      "location": "Compute capacity",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Automatically replace unhealthy nodes with fresh instances",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Other cloud providers’ auto-scaling logic immediately replaces the unhealthy node with a fresh one. Data on the unhealthy node is lost and needs to be recovered, which adds to the complexity of the task at hand.",
+      "location": "Compute capacity",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Scale compute capacity with cloud providers above normal",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "In fact, working with each cloud provider, we scaled the compute capacity to a higher level than normal in order to accommodate the processing of real-time and historical data at the same time. Once compute capacity was ready",
+      "location": "Recovery",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore regional control planes before Kubernetes clusters",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once we had raw compute capacity at our disposal, we had to pay attention to the order of recovery: each region’s internal control plane, whose role is to keep all Kubernetes clusters healthy, had to be recovered before the hundreds of Kubernetes clusters that power the platform could be repaired. When the regional control plane was fully restored, the various compute teams could fan out and make sure that each cluster was healthy enough to let the services running on it be repaired by other teams.",
+      "location": "Compute capacity",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore real-time processing first",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "We focused our initial efforts on restoring normal ingestion and processing for real-time telemetry data so that our customers could use the platform, even with limited access to historical data. Once real-time data was usable, we switched our recovery efforts to historical data that had been ingested but left unprocessed at the beginning of the outage.",
+      "location": "Response",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Backfill historical data",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The incident was fully resolved on March 10, 2023, at 06:25 UTC once we had backfilled historical data.",
+      "location": "Chronology",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Separate live and historical data systems",
+      "worked_when_needed": "yes",
+      "quote": "Most of our services use one system to intake and serve live data (meaning the last 15 minutes or the last 24 hours, depending on the product) and a separate system to serve historical data. All systems were affected to a different degree but that separation allowed us to bring our products to a functioning state earlier in the recovery process.",
+      "location": "Service recovery",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "March 9, 2023, 08:58 UTC for all services operational; March 10, 2023, 06:25 UTC for full resolution",
+      "quote": "We continued our recovery efforts, and declared all services operational in all regions on March 9, 2023, 08:58 UTC. The incident was fully resolved on March 10, 2023, at 06:25 UTC once we had backfilled historical data."
+    },
+    "data_or_work_lost": {
+      "value": "Data on automatically replaced unhealthy nodes lost and needed recovery",
+      "quote": "Data on the unhealthy node is lost and needs to be recovered"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

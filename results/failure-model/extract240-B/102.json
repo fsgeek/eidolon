@@ -1,0 +1,32 @@
+{
+  "idx": 102,
+  "is_report": true,
+  "incident": "GitHub.com became inaccessible when a database configuration change made its production read-only endpoint unreachable.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Revert database configuration change",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "We mitigated the incident by reverting the configuration change and confirming restored connectivity to our databases. At 23:38 UTC, traffic resumed and all services recovered to full health. Out of an abundance of caution, we continued to monitor before resolving the incident at 00:30 UTC on August 15.",
+      "location": "August 14 23:02 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "36 minutes",
+      "quote": "August 14 23:02 UTC (lasting 36 minutes)"
+    },
+    "data_or_work_lost": {
+      "value": "no data loss or corruption",
+      "quote": "There was no data loss or corruption during this incident."
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

@@ -1,0 +1,81 @@
+{
+ "idx": 159,
+ "is_report": true,
+ "incident": "Facebook global outage (Oct 4, 2021): a maintenance command took down all backbone connections; DNS servers withdrew BGP advertisements, making Facebook unreachable",
+ "recovery_attempts": [
+  {
+   "mechanism": "remote access to data centers via primary and out-of-band network",
+   "outcome": "unavailable",
+   "duration": null,
+   "held": null,
+   "quote": "Our primary and out-of-band network access was down, so we sent engineers onsite to the data centers to have them debug the issue and restart the systems.",
+   "location": "main text, paragraph on obstacles",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "internal tools normally used to investigate and resolve outages",
+   "outcome": "unavailable",
+   "duration": null,
+   "held": null,
+   "quote": "the total loss of DNS broke many of the internal tools we’d normally use to investigate and resolve outages like this.",
+   "location": "main text, two large obstacles",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "send engineers onsite to debug and restart systems, bringing the backbone back online",
+   "outcome": "worked",
+   "duration": "took extra time to activate secure access protocols",
+   "held": "unknown",
+   "quote": "Only then could we confirm the issue and bring our backbone back online.",
+   "location": "main text, onsite access paragraph",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "mechanism": "carefully staged bring-up of services managing increasing load (informed by storm drills)",
+   "outcome": "worked",
+   "duration": null,
+   "held": "yes",
+   "quote": "In the end, our services came back up relatively quickly without any further systemwide failures.",
+   "location": "main text, storm drills paragraph",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "remediations": [],
+ "safeguards": [
+  {
+   "protection": "command audit tool to prevent mistaken commands",
+   "worked_when_needed": "no",
+   "quote": "Our systems are designed to audit commands like these to prevent mistakes like this, but a bug in that audit tool prevented it from properly stopping the command.",
+   "location": "main text",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "protection": "storm drills simulating major failures",
+   "worked_when_needed": "yes",
+   "quote": "Experience from these drills gave us the confidence and experience to bring things back online and carefully manage the increasing loads.",
+   "location": "main text, storm drills paragraph",
+   "epistemic_status": "reported_by_operator"
+  },
+  {
+   "protection": "physical and system security hardening of data centers (slowed recovery)",
+   "worked_when_needed": "not-needed",
+   "quote": "it was interesting to see how that hardening slowed us down as we tried to recover from an outage caused not by malicious activity, but an error of our own making.",
+   "location": "closing paragraphs",
+   "epistemic_status": "reported_by_operator"
+  }
+ ],
+ "recovery_outcome": {
+  "time_to_correct_service": {
+   "value": null,
+   "quote": null
+  },
+  "data_or_work_lost": {
+   "value": null,
+   "quote": null
+  }
+ },
+ "ladder_class": "ladder",
+ "unusable_rung": "yes",
+ "unusable_rung_quote": "Our primary and out-of-band network access was down",
+ "notes": "Out-of-band access and internal tooling were expected recovery paths and were unavailable; onsite intervention worked but was slowed by security hardening. DNS servers withdrawing BGP is a designed health behaviour that worsened impact; not coded as a safeguard outcome. Security hardening coded not-needed (it is a security protection, not a recovery one) - judgement call. No duration or data loss stated in this snapshot."
+}

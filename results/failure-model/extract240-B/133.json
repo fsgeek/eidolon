@@ -1,0 +1,108 @@
+{
+  "idx": 133,
+  "is_report": true,
+  "incident": "PythonAnywhere sites and jobs were disrupted after a storage volume failed on July 7, 2020.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Stop and start the file server to move it to new hardware",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "our normal procedure for server hardware failure is to stop the machine and then start it up again. This makes the machine vacate the physical hardware that it is currently on, and then come up on new hardware. This normally happens quickly, and so we kicked that process off. However, when we tried to start the machine again, it failed to start – in the sense that AWS did not appear to be provisioning new hardware for it at all.",
+      "location": "16:16",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reprovision the file server with AWS support",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "with their help we were able to get the machine provisioned onto new hardware and booting up by 16:47. 16:52¶ We were able to log into the machine, but there were clearly still problems. The kernel errors that we had seen before the re-provision were still present, and the attached storage was inaccessible.",
+      "location": "16:34–16:52",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Attempt to revive the failed volume",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "We attempted various ways to revive it. 17:25¶ AWS support escalated the issue with the volume to a higher-level tech support team. We decided that we should in parallel start working on recovering the file server from its backup volumes, as it appeared that it was uncertain whether the volume could be recovered, and that it would take some time to do even if it was possible. (They finally reported that it was unrecoverable at 19:19",
+      "location": "17:18–17:25",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Rebuild the file server volumes from snapshots of the real-time mirror",
+      "outcome": "worked",
+      "duration": "within ten minutes",
+      "held": "unknown",
+      "quote": "livefile1 had the new volumes attached, and we were logged in and checking everything out. The server needed to do a full filesystem check before the storage was available, but within ten minutes we were able to see that the volumes were mounted and all files were there. Synchronization with the backup server started, and within a minute or so everything was synced up",
+      "location": "18:23",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reboot the PythonAnywhere web server to remount storage",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "A reboot normally fixes this, so we rebooted the specific web server where our own site runs as a test case. 18:53¶ Our own server came back with all files available from all file servers.",
+      "location": "18:45–18:53",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Roll through server reboots to restore access for other servers",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "we were commencing a rolling reboot of all servers so that those accounts that were stored on livefile1 would be able to run their websites, scheduled tasks and always-on tasks again. It was over this period that the other accounts that were stored on other file servers saw brief outages, as the servers they were running on were rebooted. 19:46¶ The rolling reboot had completed. By this stage, all sites that were on file servers that had not been affected by the outage were up and running normally again, and could be reloaded as normal. Likewise all scheduled and always-on tasks were back up and running after their brief outages during the reboots. However, we’d also found that the new file server was running slowly.",
+      "location": "18:53–19:46",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Try to warm volumes and bring busy sites up faster",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "We monitored and tried various tricks to get the volumes warmed up, in parallel with attempts to get the busier sites up and running faster.",
+      "location": "20:38",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Redundancy within the EBS volume",
+      "worked_when_needed": "no",
+      "quote": "This issue was caused by a failure at the first level of that redundancy hierarchy; an EBS volume had multiple component failures, essentially meaning that a complete redundant array of disks stopped working",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Real-time backup server mirror",
+      "worked_when_needed": "yes",
+      "quote": "Because all of the data that we store on behalf of our users is backed up and mirrored, no data was lost or at risk",
+      "location": "The details",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Daily S3 disaster recovery snapshots",
+      "worked_when_needed": "not-needed",
+      "quote": "The daily snapshots are kept on S3",
+      "location": "Background and 18:17",
+      "epistemic_status": "inferred"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "21:24 for all sites; 23:50 for normal file access",
+      "quote": "All sites were up and running again. File access was still somewhat slow for files that had not been accessed before, but in general everything was back to normal. We tweeted that the incident was over. 23:50¶ The new volumes were fully warmed up, and file access was completely back to normal."
+    },
+    "data_or_work_lost": {
+      "value": "No data was lost",
+      "quote": "Because all of the data that we store on behalf of our users is backed up and mirrored, no data was lost or at risk"
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "However, when we tried to start the machine again, it failed to start",
+  "notes": "Site availability and volume performance normalized at different times. Backup promotion was considered as a fallback and was not tested."
+}

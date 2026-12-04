@@ -1,0 +1,40 @@
+{
+  "idx": 174,
+  "is_report": true,
+  "incident": "Stack Overflow went offline on July 20, 2016 after processing a malformed post saturated web server CPUs.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Write and roll out a code fix for the costly regular expression",
+      "outcome": "worked",
+      "duration": "10 minutes of rollout",
+      "held": "unknown",
+      "quote": "It took 10 minutes to identify the cause, 14 minutes to write the code to fix it, and 10 minutes to roll out the fix to a point where Stack Overflow became available again.",
+      "location": "Overview",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Load balancer health check",
+      "worked_when_needed": "no",
+      "quote": "Since the home page is what our load balancer uses for the health check, the entire site became unavailable since the load balancer took the servers out of rotation.",
+      "location": "Overview",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "34 minutes",
+      "quote": "On July 20, 2016 we experienced a 34 minute outage starting at 14:44 UTC."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

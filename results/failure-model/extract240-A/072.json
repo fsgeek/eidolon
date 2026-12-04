@@ -1,0 +1,105 @@
+{
+  "idx": 72,
+  "is_report": true,
+  "incident": "Datadog US region (Sep 24-25, 2020): a DNS request storm after a routine cluster recycle made the service-discovery/dynamic-configuration cluster lose quorum, degrading most services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "quickly alter configuration",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "With service discovery and dynamic configuration down, a lot of the tools we have to mitigate failures became unavailable. We could no longer quickly alter the configuration, nor shed load to another part of the infrastructure.",
+      "location": "Incident response section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "shed load to another part of the infrastructure",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "We could no longer quickly alter the configuration, nor shed load to another part of the infrastructure.",
+      "location": "Incident response section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "bring more capacity online across the board",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Bringing more capacity online across the board had virtually no effect until service discovery was fixed.",
+      "location": "Incident response section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "add capacity to the service discovery cluster",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Adding more capacity to the service discovery cluster proved ineffective, as distributed consensus-based systems require a quorum of nodes to agree on the state of the world.",
+      "location": "Incident response section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "temporarily eliminate dependencies on service discovery and dynamic configuration (manual, iterative)",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "all other teams temporarily eliminated the dependency on service discovery and dynamic configuration. This turned out to be an iterative process for which we did not have ready-made, break-the-glass automation.",
+      "location": "Incident response section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "stabilize the service discovery cluster by cutting it off from clients and controlling re-admission",
+      "outcome": "worked",
+      "duration": null,
+      "held": null,
+      "quote": "it did not materially improve until service discovery was stabilized. At that point it went back to normal as quickly as it degraded",
+      "location": "web tier section",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "split service discovery and dynamic configuration into separate services",
+      "quote": "We have split service discovery and dynamic configuration into separate services.",
+      "location": "Further decouple the control plane and the data plane"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "highly available multi-AZ service-discovery cluster designed to withstand loss of one or two nodes",
+      "worked_when_needed": "no",
+      "quote": "This sudden onslaught caused the service discovery cluster to lose its quorum and fail to reliably register and deregister services",
+      "location": "failure description",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "web tier automatic retry of transient downstream errors",
+      "worked_when_needed": "no",
+      "quote": "But with the majority of the downstream requests failing it did not materially improve until service discovery was stabilized.",
+      "location": "web tier section",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "ingestion pipeline kept processing incoming data",
+      "worked_when_needed": "yes",
+      "quote": "Incoming data was still ingested and processed during the incident.",
+      "location": "summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "14:27 UTC Sep 24 to 00:40 UTC Sep 25 (per-product full recovery times range from 20:18 to 03:00 UTC)",
+      "quote": "Between September 24, 2020, 14:27 UTC and September 25 00:40 UTC, the US region of Datadog (reachable via https://app.datadoghq.com) experienced a degradation of service"
+    },
+    "data_or_work_lost": {
+      "value": "none stated (incoming data was still ingested and processed)",
+      "quote": "Incoming data was still ingested and processed during the incident."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "With service discovery and dynamic configuration down, a lot of the tools we have to mitigate failures became unavailable.",
+  "notes": "Rich ladder with two unavailable and two failed rungs. The 'worked' rung joins two sentences: 'the service discovery team was working to stabilize the cluster by cutting it off from all its clients and controlling re-admission' names the mechanism, and the web-tier sentence states that service returned once service discovery stabilized. Dependency elimination is coded unknown: its outcome is not stated, though it notes that 'break-the-glass automation' did not exist. Backend services 'were restored before that point', but the report does not say by which rung. Some per-product recovery times (Alerts 01:00, Infrastructure 01:25, APM 03:00 UTC) fall after the stated 00:40 end time. The split of service discovery and configuration is recorded as a remediation; the report says it had 'already started'."
+}

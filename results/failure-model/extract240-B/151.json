@@ -1,0 +1,80 @@
+{
+  "idx": 151,
+  "is_report": true,
+  "incident": "A Cloudflare WAF rule exhausted HTTP-serving CPU globally on July 2, 2019.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Use the normal internal control panel to access recovery controls",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "with our Access service down we couldn’t authenticate to our internal control panel",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use normal WAF rollback procedure",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "The rollback plan required running the complete WAF build twice taking too long.",
+      "location": "What went wrong",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use emergency access and globally terminate the WAF",
+      "outcome": "worked",
+      "duration": "14:07 to 14:09",
+      "held": "unknown",
+      "quote": "To get to them, we had to use a bypass mechanism that wasn’t frequently used (another thing to drill on after the event). Eventually, a team member executed the global WAF termination at 14:07 and by 14:09 traffic levels and CPU were back to expected levels worldwide.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Validate the rolled-back WAF in one location and re-enable globally",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Then we moved on to restoring the WAF functionality. Because of the sensitivity of the situation we performed both negative tests (asking ourselves “was it really that particular change that caused the problem?”) and positive tests (verifying the rollback worked) in a single city using a subset of traffic after removing our paying customers’ traffic from that location. At 14:52 we were 100% satisfied that we understood the cause and had a fix in place and the WAF was re-enabled globally.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Restore excessive CPU usage protection",
+      "quote": "Re-introduce the excessive CPU usage protection that got removed. (Done)",
+      "location": "What’s happened since last Tuesday"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Synthetic WAF monitoring",
+      "worked_when_needed": "yes",
+      "quote": "Three minutes later the first PagerDuty page went out indicating a fault with the WAF. This was a synthetic test that checks the functionality of the WAF (we have hundreds of such tests) from outside Cloudflare to ensure that it is working correctly.",
+      "location": "What happened",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "WAF rule CPU protection",
+      "worked_when_needed": "no",
+      "quote": "A protection that would have helped prevent excessive CPU use by a regular expression was removed by mistake during a refactoring of the WAF weeks prior",
+      "location": "What went wrong",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "27 minutes for Cloudflare service; WAF re-enabled at 14:52 UTC",
+      "quote": "the Cloudflare service went down for 27 minutes"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "with our Access service down we couldn’t authenticate to our internal control panel",
+  "notes": "Core traffic resumed before full WAF functionality. The usual rollback plan was judged too slow."
+}

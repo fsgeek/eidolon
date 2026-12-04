@@ -1,0 +1,47 @@
+{
+  "idx": 197,
+  "is_report": true,
+  "incident": "October 22, 2012 AWS EBS degradation in one Availability Zone caused intermittent problems for some Netflix customers.",
+  "recovery_attempts": [
+    {
+      "mechanism": "evacuating the affected Availability Zone (stop traffic to it via Asgard)",
+      "outcome": "worked",
+      "duration": "20 minutes",
+      "held": "unknown",
+      "quote": "we were able to evacuate the troubled zone in just 20 minutes and completely restore service to all customers.",
+      "location": "Event Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Cassandra replication factor three across three AZs",
+      "worked_when_needed": "yes",
+      "quote": "This allowed Cassandra to handle the outage remarkably well. When a single zone became unavailable, we didn’t need to do anything.",
+      "location": "Redundancy",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "client software resilient to intermittent server problems",
+      "worked_when_needed": "yes",
+      "quote": "Since much of our client software is designed for resilience against intermittent server problems, most customers did not notice.",
+      "location": "Event Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "20 minutes (zone evacuation)",
+      "quote": "we were able to evacuate the troubled zone in just 20 minutes and completely restore service to all customers."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Read from manual/197.pdf (browser capture). Netflix-side report of an AWS incident; only Netflix's mitigation is coded. Cassandra auto-routing treated as safeguard (automatic, no operator action). Duration of customer impact before evacuation not stated precisely (problems from ~11am)."
+}

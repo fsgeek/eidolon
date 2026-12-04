@@ -1,0 +1,49 @@
+{
+  "idx": 71,
+  "is_report": true,
+  "incident": "Four GitHub service disruptions in February 2020 involved MySQL load and ProxySQL resource limits.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Increase ProxySQL file descriptor limits",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "As a result of our previous investigation, we understood that file descriptor limits on ProxySQL nodes were capped at levels significantly lower than intended and insufficient to maintain throughput at high load levels. Specifically, because of a system-level limit of 1048576, our process manager silently reduced our LimitNOFILE setting from 1073741824 to 65536. During remediation, we also encountered a race condition between our process manager and service configurations which slowed our ability to change our file limit to 1048576.",
+      "location": "February 25",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Freeze production deployments for three days",
+      "outcome": "worked",
+      "duration": "three days",
+      "held": "unknown",
+      "quote": "We decided to freeze production deployments for three days to address short-term hotspotting as a result of the final incident on February 27. This helped us stabilize GitHub.com. Our increased confidence in service reliability gave us the breathing room to plan next steps thoughtfully and also helped identify long-term investments we can make to mitigate underlying scalability issues.",
+      "location": "Optimizing for stability",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "ProxySQL connection pooling",
+      "worked_when_needed": "no",
+      "quote": "At this time, an unexpectedly resource-intensive query began running against our mysql1 database cluster. The intent was to run this load against our read replica pool at a much lower frequency, but we inadvertently sent this traffic to the master of the cluster, increasing the pressure on that host beyond surplus capacity. This pressure overloaded ProxySQL, which is responsible for connection pooling, resulting in an inability to consistently perform queries.",
+      "location": "February 19",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "eight hours and 14 minutes over four distinct events",
+      "quote": "In late February, GitHub experienced multiple service interruptions that resulted in degraded service for a total of eight hours and 14 minutes over four distinct events. Unexpected variations in database load, coupled with an unintended configuration issue introduced as a part of ongoing scaling improvements, led to resource contention in our mysql1 database cluster."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The same unnamed mitigation was used in the first two incidents with service restored. The third incident degraded again after an unspecified remediation. Later data partitioning reduced load and is described as follow-up work."
+}

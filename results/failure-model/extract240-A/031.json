@@ -1,0 +1,46 @@
+{
+  "idx": 31,
+  "is_report": true,
+  "incident": "Stack Exchange network-wide outage (Aug 25, 2014) caused by a bad iptables change on HAProxy load balancers pushed via Puppet",
+  "recovery_attempts": [
+    {
+      "mechanism": "revert the iptables change in Git and re-apply via Puppet (secondary then primary load balancer)",
+      "outcome": "worked",
+      "duration": "approximately 6 minutes total outage; revert pushed within 2 minutes",
+      "held": "unknown",
+      "quote": "Within 2 minutes of the start of the outage, the change had been reverted and pushed to Git. The process of TeamCity pushing the change to the Puppet masters takes about 30 seconds, then Puppet was run to apply the change, first on the inactive load balancer, then on the active one. Once this change was applied by Puppet, the outage was resolved.",
+      "location": "Outage Post-Mortem: August 25th, 2014 (body)",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "cleaned up the misleading iptables comments",
+      "quote": "We’ve already taken corrective action to prevent this kind of outage in the future (cleaning up the misleading comments!)",
+      "location": "body, after recovery description"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "on-call paging",
+      "worked_when_needed": "yes",
+      "quote": "2014-08-25 19:27 On-call pager rings and staff notice problem",
+      "location": "Outage Schedule of Events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approximately 6 minutes (7:26 pm to 7:32 pm UTC)",
+      "quote": "from 7:26 pm to 7:32 pm UTC (approximately 6 minutes)"
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "One rung (revert via Git/Puppet) that worked. The planned mechanism to access sites on the inactive load balancer is a preventive future change, not a rung that failed. 'held' is unknown: the report says the outage was resolved but does not state service stayed restored. The 'cleaning up misleading comments' item could be read as preventive rather than remediation; recorded as remediation since the report calls it corrective action already taken. Data loss not discussed."
+}

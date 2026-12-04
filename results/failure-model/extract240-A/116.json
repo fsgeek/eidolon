@@ -1,0 +1,22 @@
+{
+  "idx": 116,
+  "is_report": true,
+  "incident": "npm registry outage 2014-01-28: a Fastly Varnish VCL change routed all requests to Manta, returning 403s and causing a thundering herd",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Very short postmortem. It says the thundering herd 'took a bit of time to get under control' but names no mitigation mechanism (no revert of the VCL change is described). Changes to future VCL practice and a staging Varnish instance are preventive, so they are neither rungs nor remediations. Duration not stated."
+}

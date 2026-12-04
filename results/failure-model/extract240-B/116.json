@@ -1,0 +1,22 @@
+{
+  "idx": 116,
+  "is_report": true,
+  "incident": "An npm Fastly configuration change misrouted requests and triggered a surge of uncached errors.",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "The report says the surge took time to control and names future configuration changes, with no action used to restore service specified."
+}

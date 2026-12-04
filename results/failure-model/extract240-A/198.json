@@ -1,0 +1,22 @@
+{
+  "idx": 198,
+  "is_report": true,
+  "incident": "March 7 (2013) Kickstarter MySQL replication broke on all replicas due to duplicate-key error from inconsistent data caused by a MySQL ORDER BY bug under mixed-mode replication.",
+  "recovery_attempts": [],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "no-ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Recovery is described only generically: 'we kept the site stable, minimized the effects of stale replicas, communicated the issue to users, recovered, sounded the all clear, and then watched as the whole cycle repeated itself.' No mechanism is named, so no rung recorded; note the recovery did not hold (cycle repeated) and the author says 'that’s a different story'. Possible unusable-rung reading: 'The problem wasn’t on one replica that we could easily replace; it was on all the replicas.' -- implies replica replacement was not applicable, but not stated as an attempted/expected mechanism, so coded undeterminable."
+}

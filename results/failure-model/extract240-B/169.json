@@ -1,0 +1,32 @@
+{
+  "idx": 169,
+  "is_report": true,
+  "incident": "Google Meet livestreams intermittently suffered increased rebuffering and latency in October 2021.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Reconfigure backend data and message delivery resources",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Google engineers mitigated the impact by reconfiguring the resources required for processing the affected delivery of data and system messages for higher quality of livestream playbacks.",
+      "location": "Remediation and Prevention",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "Intermittent impact ending October 26 at 1000 PT; total degraded quality for 4 hours",
+      "quote": "starting 25 October 2021 0400 PT and ending 26 October 2021 1000 PT. Quality was degraded for a total duration of 4 hours (3 hours on 25 October and 1 hour on 26 October)."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "The final and preliminary reports use different time windows. The value here uses the final account."
+}

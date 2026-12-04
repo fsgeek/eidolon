@@ -1,0 +1,63 @@
+{
+  "idx": 41,
+  "is_report": true,
+  "incident": "A single AWS availability-zone degradation caused intermittent Netflix customer problems.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Evacuate the affected availability zone through Asgard",
+      "outcome": "worked",
+      "duration": "20 minutes",
+      "held": "unknown",
+      "quote": "In the past we identified zone evacuations as a good way of solving problems isolated to a single zone and as such have made it easy in Asgard to do this with a few clicks per application. That preparation came in handy on Monday when we were able to evacuate the troubled zone in just 20 minutes and completely restore service to all customers.",
+      "location": "Event Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Cassandra automatically route around the unavailable zone",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We apply the same three Availability Zone redundancy model to our Cassandra clusters. We configure all our clusters to use a replication factor of three, with each replica located in a different Availability Zone. This allowed Cassandra to handle the outage remarkably well. When a single zone became unavailable, we didn’t need to do anything. Cassandra routed requests around the unavailable zone and when it recovered, the ring was repaired.",
+      "location": "Redundancy",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Client retries or resilience against intermittent server problems",
+      "worked_when_needed": "yes",
+      "quote": "At around 11am, some Netflix customers started to have intermittent problems. Since much of our client software is designed for resilience against intermittent server problems, most customers did not notice. At 11:15am, the problem became significant enough that we opened an internal alert and began investigating the cause of the problem. At the time, the issue was exhibiting itself as a network issue, not an EBS issue, which caused some initial confusion. We should have opened an alert earlier, which would have helped us narrow down the issue faster and let us remediate sooner.",
+      "location": "Event Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Three-zone application redundancy",
+      "worked_when_needed": "yes",
+      "quote": "One of the most important things that we do is we build all of our software to operate in three Availability Zones. Right along with that is making each app resilient to a single instance failing. These two things together are what made zone evacuation easier for us. We stopped sending traffic to the affected zone and everything kept running. In some cases we needed to actually remove the instances from the zone, but this too was done with a just a few clicks to reconfigure the auto scaling group.",
+      "location": "Redundancy",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Three-zone Cassandra replication",
+      "worked_when_needed": "yes",
+      "quote": "We apply the same three Availability Zone redundancy model to our Cassandra clusters. We configure all our clusters to use a replication factor of three, with each replica located in a different Availability Zone. This allowed Cassandra to handle the outage remarkably well. When a single zone became unavailable, we didn’t need to do anything. Cassandra routed requests around the unavailable zone and when it recovered, the ring was repaired.",
+      "location": "Redundancy",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Twenty minutes is the evacuation time, not a stated total incident duration."
+}

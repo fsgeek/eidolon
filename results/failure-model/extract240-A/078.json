@@ -1,0 +1,46 @@
+{
+  "idx": 78,
+  "is_report": true,
+  "incident": "AWS Lambda US-EAST-1, June 13 2023: Frontend fleet scaling crossed an untested cell-capacity threshold, triggering a latent defect that left execution environments unused; elevated errors/latency for Lambda and dependent services.",
+  "recovery_attempts": [
+    {
+      "mechanism": "scale down the Lambda Frontend fleet below the level triggering the latent defect",
+      "outcome": "worked",
+      "duration": "initiated after 12:26 PM PDT; sync invocations fully recovered 1:45 PM PDT",
+      "held": "unknown",
+      "quote": "As an immediate mitigation, engineers were able to confirm that traffic levels had subsided, and initiated a scale down of the Lambda Frontend fleet to a level that no longer triggered the latent software defect. By 1:30 PM PDT, new Lambda function invocations began to see recovery.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "disabled the Frontend scaling activities that triggered the event, then fixed and deployed the latent bug to all Regions",
+      "quote": "We immediately disabled the scaling activities for the Lambda Frontend fleet activities that triggered the event, while we worked to address the latent bug that caused the issue; this bug has since been resolved and deployed to all Regions.",
+      "location": "Issue Summary"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "cellular architecture isolating Lambda cells",
+      "worked_when_needed": "yes",
+      "quote": "Lambda function invocations within other Lambda cells were not affected by this event.",
+      "location": "Issue Summary",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "11:49 AM to 1:45 PM PDT for synchronous invocations; all services recovered by 3:37 PM PDT",
+      "quote": "Lambda function invocations began to return to normal levels at 1:45 PM PDT, and all affected services had fully recovered by 3:37 PM PDT."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Page text is duplicated in the snapshot. Async backlog processing (1:45-3:37 PM) is recovery work but appears automatic, consistent with retry policies; not coded as a separate rung. Support Center access 'restored' by 12:00 PM with no mechanism named; omitted. Disabling the scaling activities is placed under remediations because the report frames it among actions 'to prevent a recurrence'; it could be read as a mitigation. Cellular-isolation safeguard is arguably partial: the report also says the event 'uncovered a gap in our Lambda cellular architecture'. No data loss stated."
+}

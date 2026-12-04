@@ -1,0 +1,32 @@
+{
+  "idx": 31,
+  "is_report": true,
+  "incident": "An iptables change on a load balancer took all Stack Exchange sites offline.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Revert the firewall configuration and apply it using Puppet",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Within 2 minutes of the start of the outage, the change had been reverted and pushed to Git. The process of TeamCity pushing the change to the Puppet masters takes about 30 seconds, then Puppet was run to apply the change, first on the inactive load balancer, then on the active one. Once this change was applied by Puppet, the outage was resolved.",
+      "location": "Before Outage Schedule of Events",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "approximately 6 minutes",
+      "quote": "On August 25, 2014 there was an outage of all Stack Exchange sites (Q&A sites as well as Careers) from 7:26 pm to 7:32 pm UTC (approximately 6 minutes)."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "single-rung",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": ""
+}

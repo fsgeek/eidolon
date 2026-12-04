@@ -1,0 +1,83 @@
+{
+  "idx": 152,
+  "is_report": true,
+  "incident": "Deleting a trivago Azure Active Directory security group removed synced employees from its GitHub organization.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Restore deleted Azure AD group",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "A quick Google search revealed that Azure Active Directory security groups could not be restored.",
+      "location": "Restoring the Azure Active Directory security group",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Use surviving bot account to restore GitHub administrators",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "By logging in via this bot account, the previous GitHub organization administrators could be promoted to organization administrators again.",
+      "location": "Restoring GitHub organization administrative access",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Recreate group, rebuild membership from records, and restart SCIM invitations",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "The respective AAD group was restored, and all users were invited to the particular GitHub organization again. Actions from each employee were required to accept the newly created invite.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restore prior team and repository permissions automatically",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Assigning members that rejoined the organization to the teams that they were part of before leaving didn’t work in all cases. Some manual assignments had to be done.",
+      "location": "What did not go well",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually reassign teams and retrigger invitations",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Some manual assignments had to be done. → We don’t have details about the GitHub process here. All (human) GitHub organization owners got removed as well. Some GitHub invite emails were not sent, and some invitation links did not work (Invite not found), resulting in manual work on our side and removing, re-adding, and re-provisioning via SCIM to re-trigger the invitation for those (5-10 out of 430 cases).",
+      "location": "What did not go well",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "GitHub synchronization bot directly assigned to enterprise application",
+      "worked_when_needed": "yes",
+      "quote": "The GitHub user account we use for syncing users between Azure Active Directory and GitHub was still part of the organization, had the owner role, and we could log in and restore organization administrative access for previous GitHub admins.",
+      "location": "Where we got lucky",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Email tracing and provisioning logs",
+      "worked_when_needed": "yes",
+      "quote": "We were able to gather a list of affected Azure Active Directory accounts and their email addresses by searching for the “You’ve been removed from the “trivago N.V.” organization” email on our Microsoft Exchange server. We also gathered a list of de-provisioned people from the Azure GitHub Enterprise Application integration from the Azure Active Directory log.",
+      "location": "Where we got lucky",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "1h 19min",
+      "quote": "The incident lasted 1h 19min."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "A quick Google search revealed that Azure Active Directory security groups could not be restored.",
+  "notes": ""
+}

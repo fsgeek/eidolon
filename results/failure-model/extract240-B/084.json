@@ -1,0 +1,58 @@
+{
+  "idx": 84,
+  "is_report": true,
+  "incident": "PagerDuty notifications failed after a shared AWS peering point degraded connectivity to two datacenters.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Try to bring back the failed dispatch node",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "At 8:13am, an attempt is made to bring back the failed node but with no success",
+      "location": "The Outage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Manually restart failed coordinator processes",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "During the outage, most of the failed coordinator processes were restarted manually.",
+      "location": "Short term",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Re-establish notification dispatch quorum",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "At 8:53am, PagerDuty notification dispatch system was able to reach quorum and started to process all queued notifications",
+      "location": "The Outage",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Three-datacenter architecture with intended separation",
+      "worked_when_needed": "no",
+      "quote": "We picked our three datacenters to have no dependency amongst them, and made sure that they are physically separated. However, we have since learned that two of the datacenters shared a common peering point. This peering point experienced an outage that resulted in both of our datacenters going offline.",
+      "location": "Background",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "18 minutes",
+      "quote": "In all, PagerDuty wasn’t able to dispatch notifications for 18 minutes between 8:35am and 8:53am; however, during this time, our events API was still able to accept events."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "At 8:13am, an attempt is made to bring back the failed node but with no success",
+  "notes": "Quorum recovery was the dispatch restoration mechanism. The report does not credit manual restarts for quorum recovery and the upstream peering event ended later."
+}

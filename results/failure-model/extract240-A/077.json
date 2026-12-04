@@ -1,0 +1,99 @@
+{
+  "idx": 77,
+  "is_report": true,
+  "incident": "GitHub Oct 21-22 2018: 43-second network partition triggered Orchestrator cross-region MySQL failover to US West; divergent writes prevented failback, causing 24h11m degradation.",
+  "recovery_attempts": [
+    {
+      "mechanism": "fail primary back over to US East Coast data center",
+      "outcome": "unavailable",
+      "duration": null,
+      "held": null,
+      "quote": "Because the database clusters in both data centers now contained writes that were not present in the other data center, we were unable to fail the primary back over to the US East Coast data center safely.",
+      "location": "2018 October 21 22:52 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore MySQL clusters from remote backups onto newly provisioned servers in US East and re-replicate",
+      "outcome": "worked",
+      "duration": "backup restore initiated by 00:41 UTC; primaries re-established 11:12 UTC Oct 22",
+      "held": "unknown",
+      "quote": "All database primaries established in US East Coast again.",
+      "location": "2018 October 22 11:12 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "provision additional MySQL read replicas in US East Coast public cloud to spread read load",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Reducing the utilization in aggregate across the read replicas allowed replication to catch up.",
+      "location": "2018 October 22 13:15 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "failover to the original topology once replicas in sync",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Once the replicas were in sync, we conducted a failover to the original topology, addressing the immediate latency/availability concerns.",
+      "location": "2018 October 22 16:24 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "restore directly from the West Coast to bypass off-site storage throughput limits",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Our teams had identified ways to restore directly from the West Coast to overcome throughput restrictions caused by downloading from off-site storage",
+      "location": "2018 October 22 06:51 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "pause backlog processing and increase webhook TTL after payloads were dropped",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "Upon discovering this, we paused that processing and pushed a change to increase that TTL for the time being.",
+      "location": "2018 October 22 16:45 UTC",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "MySQL backups every four hours, stored in public cloud blob storage",
+      "worked_when_needed": "yes",
+      "quote": "While MySQL data backups occur every four hours and are retained for many years, the backups are stored remotely in a public cloud blob storage service. The time required to restore multiple terabytes of backup data caused the process to take hours.",
+      "location": "2018 October 22 00:05 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "delayed replicas (previously relied upon strategy)",
+      "worked_when_needed": "unknown",
+      "quote": "until this incident we have never needed to fully rebuild an entire cluster from backup and had instead been able to rely on other strategies such as delayed replicas.",
+      "location": "2018 October 22 00:05 UTC",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Orchestrator automated failover (Raft-based)",
+      "worked_when_needed": "no",
+      "quote": "Orchestrator’s actions behaved as configured, despite our application tier being unable to support this topology change.",
+      "location": "Technical initiatives",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "24 hours and 11 minutes of degraded service (status green at 23:03 UTC Oct 22)",
+      "quote": "Last week, GitHub experienced an incident that resulted in degraded service for 24 hours and 11 minutes."
+    },
+    "data_or_work_lost": {
+      "value": "no user data lost per report; a few seconds of unreplicated East Coast writes under manual reconciliation; ~200,000 webhook payloads dropped",
+      "quote": "Ultimately, no user data was lost; however manual reconciliation for a few seconds of database writes is still in progress."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "we were unable to fail the primary back over to the US East Coast data center safely.",
+  "notes": "Failback was unavailable because of divergent writes; operators chose fail-forward. Backup restore worked but slowly (hours; first full-cluster rebuild from backup); 'Several clusters had completed restoration' at 06:51 then all primaries East at 11:12, so restore coded worked (could be argued partial earlier). Replication-catch-up estimate (linear) was wrong. ~200,000 webhook payloads 'had outlived an internal TTL and were dropped' — data/work loss conflicting with 'no user data was lost' framing; recorded in lost value. Pausing webhooks/Pages and locking deploy tooling are containment, not rungs, omitted. Orchestrator config change is preventive (neither rung nor remediation). Binlog reconciliation of unreplicated writes was ongoing at publication; not coded as remediation since it repairs data rather than removing cause. Delayed-replicas safeguard: report says not applicable to this case; worked_when_needed unknown."
+}

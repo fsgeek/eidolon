@@ -1,0 +1,59 @@
+{
+  "idx": 60,
+  "is_report": true,
+  "incident": "A compromised maintainer account was used to publish malicious versions of two ESLint packages.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Remove malicious versions from npm",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The malicious package versions are eslint-scope@3.7.2 and eslint-config-eslint@5.0.2, both of which have been unpublished from npm. The pastebin.com paste linked in these packages has also been taken down.",
+      "location": "Summary",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Take down the hosted malicious code",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "2018-07-12 12:27 UTC: The pastebin.com link containing malicious code was taken down.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Publish a clean package version for caches",
+      "outcome": "unknown",
+      "duration": null,
+      "held": null,
+      "quote": "2018-07-12 17:41 UTC: The ESLint team published eslint-scope@3.7.3 with the code from eslint-scope@3.7.1 so that caches could pick up the new version.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Revoke npm access tokens issued before the cutoff",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "2018-07-12 18:42 UTC: npm revoked all access tokens generated before 2018-07-12 12:30 UTC.",
+      "location": "Timeline",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": null,
+      "quote": null
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "undeterminable",
+  "unusable_rung_quote": null,
+  "notes": "Package removal and revocation are reported. Cache pickup and the extent of token exfiltration were not established by this snapshot. Two-factor authentication had not been enabled on the account."
+}

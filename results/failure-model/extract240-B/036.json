@@ -1,0 +1,134 @@
+{
+  "idx": 36,
+  "is_report": true,
+  "incident": "Consul streaming contention and BoltDB performance problems caused a prolonged Roblox outage.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Replace the suspected slow Consul node",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The initial investigation suggested that the Consul cluster that Vault and many other services depend on was unhealthy. Specifically, the Consul cluster metrics showed elevated write latency for the underlying KV store in which Consul stores data. The 50th percentile latency on these operations was typically under 300ms but was now 2 seconds. Hardware issues are not unusual at Roblox’s scale, and Consul can survive hardware failure. However, if hardware is merely slow rather than failing, it can impact overall Consul performance. In this case, the team suspected degraded hardware performance as the root cause and began the process of replacing one of the Consul cluster nodes. This was our first attempt at diagnosing the incident. Around this time, staff from HashiCorp joined Roblox engineers to help with diagnosis and remediation. All references to “the team” and “the engineering team” from this point forward refer to both Roblox and HashiCorp staff. Even with new hardware, Consul cluster performance continued to suffer. At 16:35, the number of online players dropped to 50% of normal.",
+      "location": "Early Triage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Move Consul to higher-capacity hardware",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "Given the severity of the incident, the team decided to replace all the nodes in the Consul cluster with new, more powerful machines. These new machines had 128 cores (a 2x increase) and newer, faster NVME SSD disks. By 19:00, the team migrated most of the cluster to the new machines but the cluster was still not healthy. The cluster was reporting that a majority of nodes were not able to keep up with writes, and the 50th percentile latency on KV writes was still around 2 seconds rather than the typical 300ms or less.",
+      "location": "Early Triage",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reset Consul from an earlier snapshot and gate access",
+      "outcome": "worked",
+      "duration": null,
+      "held": "no",
+      "quote": "The team decided to shut down the entire Consul cluster and reset its state using a snapshot from a few hours before – the beginning of the outage. We understood that this would potentially incur a small amount of system config data loss (not user data loss). Given the severity of the outage and our confidence that we could restore this system config data by hand if needed, we felt this was acceptable. We expected that restoring from a snapshot taken when the system was healthy would bring the cluster into a healthy state, but we had one additional concern. Even though Roblox did not have any user-generated traffic flowing through the system at this point, internal Roblox services were still live and dutifully reaching out to Consul to learn the location of their dependencies and to update their health information. These reads and writes were generating a significant load on the cluster. We were worried that this load might immediately push the cluster back into an unhealthy state even if the cluster reset was successful. To address this concern, we configured iptables on the cluster to block access. This would allow us to bring the cluster back up in a controlled way and help us understand if the load we were putting on Consul independent of user traffic was part of the problem. The reset went smoothly, and initially, the metrics looked good. When we removed the iptables block, the service discovery and health check load from the internal services returned as expected. However, Consul performance began to degrade again, and eventually we were back to where we started: 50th percentile on KV write operations was back at 2 seconds. Services that depended on Consul were starting to mark themselves “unhealthy,” and eventually, the system fell back into the now-familiar problematic state. It was now 04:00. There was clearly something about our load on Consul that was causing problems, and over 14 hours into the incident, we still didn’t know what it was.",
+      "location": "Return to Service Attempt #1",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Reduce Consul load and restart with gradual reintroduction",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The engineering team decided to reduce Consul usage and then carefully and systematically reintroduce it. To ensure we had a clean starting point, we also blocked remaining external traffic. We assembled an exhaustive list of services that use Consul and rolled out config changes to disable all non-essential usage. This process took several hours due to the wide variety of systems and config change types targeted. Roblox services that typically had hundreds of instances running were scaled down to single digits. Health check frequency was decreased from 60 seconds to 10 minutes to give the cluster additional breathing room. At 16:00 on Oct 29th, over 24 hours after the start of the outage, the team began its second attempt to bring Roblox back online. Once again, the initial phase of this restart attempt looked good, but by 02:00 on Oct 30th, Consul was again in an unhealthy state, this time with significantly less load from the Roblox services that depend on it.",
+      "location": "Return to Service Attempt #2",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Move Consul back to 64-core servers",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "The team then transitioned the Consul cluster back to 64 CPU Core servers, but this change did not help.",
+      "location": "Research Into Contention",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Disable Consul streaming",
+      "outcome": "partial",
+      "duration": null,
+      "held": null,
+      "quote": "Why was streaming an issue? HashiCorp explained that, while streaming was overall more efficient, it used fewer concurrency control elements (Go channels) in its implementation than long polling. Under very high load – specifically, both a very high read load and a very high write load – the design of streaming exacerbates the amount of contention on a single Go channel, which causes blocking during writes, making it significantly less efficient. This behavior also explained the effect of higher core-count servers: those servers were dual socket architectures with a NUMA memory model. The additional contention on shared resources thus got worse under this architecture. By turning off streaming, we dramatically improved the health of the Consul cluster. Despite the breakthrough, we were not yet out of the woods. We saw Consul intermittently electing new cluster leaders, which was normal, but we also saw some leaders exhibiting the same latency problems we saw before we disabled streaming, which was not normal. Without any obvious clues pointing to the root cause of the slow leader problem, and with evidence that the cluster was healthy as long as certain servers were not elected as the leaders, the team made the pragmatic decision to work around the problem by preventing the problematic leaders from staying elected. This enabled the team to focus on returning the Roblox services that rely on Consul to a healthy state.",
+      "location": "Root Causes Found",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Prevent slow Consul leaders from remaining elected",
+      "outcome": "worked",
+      "duration": null,
+      "held": "yes",
+      "quote": "It had been 54 hours since the start of the outage. With streaming disabled and a process in place to prevent slow leaders from staying elected, Consul was now consistently stable. The team was ready to focus on a return to service.",
+      "location": "Restoring Caching Service",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Redeploy and repair caching systems",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "Roblox uses a typical microservices pattern for its backend. At the bottom of the microservices “stack” are databases and caches. These databases were unaffected by the outage, but the caching system, which regularly handles 1B requests-per-second across its multiple layers during regular system operation, was unhealthy. Since our caches store transient data that can easily repopulate from the underlying databases, the easiest way to bring the caching system back into a healthy state was to redeploy it. The cache redeployment process ran into a series of issues: Likely due to the Consul cluster snapshot reset that had been performed earlier on, internal scheduling data that the cache system stores in the Consul KV were incorrect. Deployments of small caches were taking longer than expected to deploy, and deployments of large caches were not finishing. It turned out that there was an unhealthy node that the job scheduler saw as completely open rather than unhealthy. This resulted in the job scheduler attempting to aggressively schedule cache jobs on this node, which failed because the node was unhealthy. The caching system’s automated deployment tool was built to support incremental adjustments to large scale deployments that were already handling traffic at scale, not iterative attempts to bootstrap a large cluster from scratch. The team worked through the night to identify and address these issues, ensure cache systems were properly deployed, and verify correctness. At 05:00 on October 31, 61 hours since the start of the outage, we had a healthy Consul cluster and a healthy caching system. We were ready to bring up the rest of Roblox.",
+      "location": "Restoring Caching Service",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Restart and verify application services",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "The final return to service phase began officially at 05:00 on the 31st. Similar to the caching system, a significant portion of running services had been shut down during the initial outage or the troubleshooting phases. The team needed to restart these services at correct capacity levels and verify that they were functioning correctly. This went smoothly, and by 10:00, we were ready to open up to players.",
+      "location": "The Return of Players",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Ramp player traffic with DNS steering",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "With cold caches and a system we were still uncertain about, we did not want a flood of traffic that could potentially put the system back into an unstable state. To avoid a flood, we used DNS steering to manage the number of players who could access Roblox. This allowed us to let in a certain percentage of randomly selected players while others continued to be redirected to our static maintenance page. Every time we increased the percentage, we checked database load, cache performance, and overall system stability. Work continued throughout the day, ratcheting up access in roughly 10% increments. We enjoyed seeing some of our most dedicated players figure out our DNS steering scheme and start exchanging this information on Twitter so that they could get “early” access as we brought the service back up. At 16:45 Sunday, 73 hours after the start of the outage, 100% of players were given access and Roblox was fully operational.",
+      "location": "The Return of Players",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [
+    {
+      "action": "Compact BoltDB to resolve its performance issue",
+      "quote": "HashiCorp and Roblox have developed and deployed a process using existing BoltDB tooling to “compact” the database, which resolved the performance issues.",
+      "location": "Further Analysis and Changes Resulting from the Outage"
+    }
+  ],
+  "safeguards": [
+    {
+      "protection": "Telemetry independent of the failed system",
+      "worked_when_needed": "no",
+      "quote": "There was a circular dependency between our telemetry systems and Consul, which meant that when Consul was unhealthy, we lacked the telemetry data that would have made it easier for us to figure out what was wrong. We have removed this circular dependency. Our telemetry systems no longer depend on the systems that they are configured to monitor.",
+      "location": "Telemetry Improvements",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Automated cache deployment",
+      "worked_when_needed": "no",
+      "quote": "Deployments of small caches were taking longer than expected to deploy, and deployments of large caches were not finishing. It turned out that there was an unhealthy node that the job scheduler saw as completely open rather than unhealthy. This resulted in the job scheduler attempting to aggressively schedule cache jobs on this node, which failed because the node was unhealthy. The caching system’s automated deployment tool was built to support incremental adjustments to large scale deployments that were already handling traffic at scale, not iterative attempts to bootstrap a large cluster from scratch.",
+      "location": "Restoring Caching Service",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "73 hours",
+      "quote": "The outage lasted 73 hours."
+    },
+    "data_or_work_lost": {
+      "value": "No user data loss",
+      "quote": "We would like to reiterate there was no user data loss or access by unauthorized parties of any information during the incident."
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "The reset went smoothly, and initially, the metrics looked good. When we removed the iptables block, the service discovery and health check load from the internal services returned as expected. However, Consul performance began to degrade again, and eventually we were back to where we started: 50th percentile on KV write operations was back at 2 seconds. Services that depended on Consul were starting to mark themselves “unhealthy,” and eventually, the system fell back into the now-familiar problematic state. It was now 04:00. There was clearly something about our load on Consul that was causing problems, and over 14 hours into the incident, we still didn’t know what it was.",
+  "notes": "The snapshot reset temporarily recovered metrics but performance failed again after load returned. The report notes possible configuration loss from the reset, separately from user data."
+}

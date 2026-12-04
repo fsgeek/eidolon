@@ -1,0 +1,65 @@
+{
+  "idx": 211,
+  "is_report": true,
+  "incident": "Travis CI (Feb 2017): worker v2.6.2 rollout marked container-based jobs incorrectly as failed; rollback to v2.5.0 silently failed due to a missing Docker Hub image tag.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Rollback of worker to v2.5.0",
+      "outcome": "failed",
+      "duration": null,
+      "held": null,
+      "quote": "we discovered that the new instances with worker v2.5.0 were not actually making it into service and so builds were still being executed by worker v2.6.2 .",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Create missing Docker Hub tag for v2.5.0 image to make rollback work",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "identified a missing tag for the worker's image on the Docker Hub, created the missing tag, and then got the rollback working properly.",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Emergency maintenance: aggressive/disruptive recycling to ensure all EC2 instances ran v2.5.0",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "we chose to declare emergency maintenance and take more disruptive and aggressive actions that would ensure all the EC2 instances were running v2.5.0 . At 00:31 UTC the rollback was fully completed and the incident was marked as Resolved .",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Alerting on image-pull errors",
+      "worked_when_needed": "no",
+      "quote": "We also learned we did not have alerting which included the errors logged when the image pulls were failing to find v2.5.0 .",
+      "location": "So what happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Staging environment tests",
+      "worked_when_needed": "no",
+      "quote": "This change was not detected by our staging environment tests",
+      "location": "Contributing Factors",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "rollback fully completed Feb 6 00:31 UTC (issue identified Feb 3)",
+      "quote": "At 00:31 UTC the rollback was fully completed and the incident was marked as Resolved ."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "yes",
+  "unusable_rung_quote": "we discovered that the new instances with worker v2.5.0 were not actually making it into service",
+  "notes": "Rollback was the expected rung and was unusable (missing image tag) for roughly a day. Additional alerting created 'as part of the incident resolution' is preventive, so not listed. Slow fleet recycling noted as contributing factor. No data loss stated."
+}

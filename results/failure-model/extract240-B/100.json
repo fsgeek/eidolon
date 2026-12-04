@@ -1,0 +1,56 @@
+{
+  "idx": 100,
+  "is_report": true,
+  "incident": "Firefox hung worldwide when an HTTP/3 change exercised a networking bug.",
+  "recovery_attempts": [
+    {
+      "mechanism": "Disable HTTP/3 on GCP load balancers",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "We disabled HTTP/3 explicitly on GCP at 09:12 UTC. This unblocked our users",
+      "location": "What Happened?",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "mechanism": "Users disable Firefox telemetry",
+      "outcome": "worked",
+      "duration": null,
+      "held": "unknown",
+      "quote": "This is why users who disabled Telemetry would see this problem resolved even though the problem is not related to Telemetry functionality itself and could have been triggered otherwise.",
+      "location": "A Special Mix of Ingredients",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "remediations": [],
+  "safeguards": [
+    {
+      "protection": "Conservative connections for certain critical services",
+      "worked_when_needed": "yes",
+      "quote": "Some highly critical services such as updates use a special beConservative flag that prevents the use of any experimental technology for their connections (e.g. HTTP/3).",
+      "location": "What Happened? footnote 1",
+      "epistemic_status": "reported_by_operator"
+    },
+    {
+      "protection": "Continuous integration coverage for the HTTP/3 and viaduct combination",
+      "worked_when_needed": "no",
+      "quote": "The particular combination of HTTP/3 and viaduct on Firefox Desktop was not covered in our continuous integration system.",
+      "location": "Lessons Learned",
+      "epistemic_status": "reported_by_operator"
+    }
+  ],
+  "recovery_outcome": {
+    "time_to_correct_service": {
+      "value": "close to two hours",
+      "quote": "On January 13th 2022, Firefox became unusable for close to two hours for users worldwide."
+    },
+    "data_or_work_lost": {
+      "value": null,
+      "quote": null
+    }
+  },
+  "ladder_class": "ladder",
+  "unusable_rung": "no",
+  "unusable_rung_quote": null,
+  "notes": "Telemetry disablement is a reported user-side workaround. No browser patch after recovery is reported in this snapshot."
+}
