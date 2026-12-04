@@ -1,0 +1,1 @@
+{"idx": 156, "source_type": "operator", "quote": "This migration caused the node to incorrectly drop offline, forcing the cluster to rebalance and trigger known issues with the way our API instances handle Redis failover.", "notes": "Discord status page incident postmortem."}

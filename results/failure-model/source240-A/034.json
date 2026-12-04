@@ -1,0 +1,1 @@
+{"idx": 34, "source_type": "operator", "quote": "Yeller underwent some severe exception processing delays - in a few cases up to the order of 7 hours. I am very sorry this issue happened", "notes": "Yeller founder's postmortem on the Yeller blog; root trigger was hosting-provider maintenance but Yeller ran the affected cluster and did the recovery."}

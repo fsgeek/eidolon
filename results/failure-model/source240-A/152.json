@@ -1,0 +1,1 @@
+{"idx": 152, "source_type": "operator", "quote": "Our automatic user synchronization mechanism between GitHub ↔ Azure Active Directory (AAD) removed all synced user accounts from our GitHub organization github.com/trivago.", "notes": "trivago tech blog postmortem of its own sync mechanism."}

@@ -1,0 +1,1 @@
+{"idx": 126, "source_type": "operator", "quote": "The root cause was that our database hit the ceiling of 2,147,483,647 on our very busy events table.", "notes": "Read from manual/126.pdf. Basecamp (Signal v. Noise, DHH) postmortem of its own outage."}

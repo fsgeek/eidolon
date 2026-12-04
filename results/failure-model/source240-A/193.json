@@ -1,0 +1,1 @@
+{"idx": 193, "source_type": "operator", "quote": "Gmail is down; everyone's Chrome is now crashing in the sync thread.", "notes": "Chromium issue tracker thread (manual PDF) by Chrome/Google engineers on the Dec 2012 sync crash; treated as an operator-side primary account even though it is a bug thread rather than a polished postmortem."}

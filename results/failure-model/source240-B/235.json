@@ -1,0 +1,1 @@
+{"idx": 235, "source_type": "operator", "quote": "I'm writing this to apologize: we didn't intend to send anyone more than one email, but a bug crept in to a refactoring of our mail system and ruined those plans.", "notes": "The reproduced postmortem was written on behalf of the Google Code Jam team about its own mail system."}

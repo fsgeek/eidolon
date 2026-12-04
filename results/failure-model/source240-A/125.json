@@ -1,0 +1,1 @@
+{"idx": 125, "source_type": "operator", "quote": "We already disabled the use of the broken code", "notes": "Parity Technologies postmortem of the multi-sig wallet exploit in its own Parity Wallet software. Judgement: Parity authored/ran the affected wallet code and took the remediation, so operator."}

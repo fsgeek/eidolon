@@ -1,0 +1,1 @@
+{"idx": 131, "source_type": "operator", "quote": "On Tuesday, 13 March 2018 at 12:04 UTC a database query was accidentally run against our production database which truncated all tables.", "notes": "Travis CI status page incident report."}

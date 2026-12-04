@@ -1,0 +1,1 @@
+{"idx": 41, "source_type": "operator", "quote": "At around 11am, some Netflix customers started to have intermittent problems. Since much of our client software is designed for resilience against intermittent server problems, most customers did not notice.", "notes": "Netflix describes how it mitigated the effects of the AWS incident on its own service."}

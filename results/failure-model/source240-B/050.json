@@ -1,0 +1,1 @@
+{"idx": 50, "source_type": "operator", "quote": "Our on-call engineer, Aaron, initiated an incident and began investigating. He opened our API dashboard in Grafana, which provides a high-level overview of the health of our API.", "notes": "The service operator reports on its own operational incident or incidents."}

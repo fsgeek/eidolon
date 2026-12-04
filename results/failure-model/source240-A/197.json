@@ -1,0 +1,1 @@
+{"idx": 197, "source_type": "operator", "quote": "share with you the timeline of the outage from our perspective", "notes": "Netflix postmortem of its own impact from the Oct 2012 AWS event (manual PDF). Netflix ran the affected service and describes its own recovery (zone evacuation); the trailing HA-practices section is tied to this outage."}

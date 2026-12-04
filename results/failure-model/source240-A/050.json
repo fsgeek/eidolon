@@ -1,0 +1,1 @@
+{"idx": 50, "source_type": "operator", "quote": "Earlier this year, we experienced intermittent timeouts in our application while interacting with our database over a period of two weeks.", "notes": "incident.io engineering post; the two-week timeout incident series is the backbone of the post (well over a quarter), so operator rather than not-incident."}

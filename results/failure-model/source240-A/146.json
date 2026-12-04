@@ -1,0 +1,1 @@
+{"idx": 146, "source_type": "operator", "quote": "During the deployment, the DNS record for static.crates.io failed to resolve for an estimated time of 10-15 minutes.", "notes": "Rust Infrastructure Team postmortem (crates.io)."}

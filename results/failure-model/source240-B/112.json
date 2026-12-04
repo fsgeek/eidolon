@@ -1,0 +1,1 @@
+{"idx": 112, "source_type": "operator", "quote": "This outage took out a serious portion of our ingest data for over eight hours and a half, not all consecutive, and involved about 10 engineers. We believe most customers sending data at the time may have been impacted at least partially.", "notes": "The service operator reports on its own operational incident or incidents."}

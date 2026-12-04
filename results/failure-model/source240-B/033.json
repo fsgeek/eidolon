@@ -1,0 +1,1 @@
+{"idx": 33, "source_type": "operator", "quote": "This was an avoidable problem. We were actively working on expanding the capacity of the events table in the days prior to this outage, but we failed to properly account for how quickly we were running out of headroom.", "notes": "The service operator reports on its own operational incident or incidents."}

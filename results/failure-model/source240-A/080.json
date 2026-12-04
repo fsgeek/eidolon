@@ -1,0 +1,1 @@
+{"idx": 80, "source_type": "operator", "quote": "A few months ago, we took around 15 seconds of unexpected API downtime during a planned database migration.", "notes": "GoCardless engineering post; the incident and its diagnosis form most of the text, with general advice after, so operator rather than not-incident."}

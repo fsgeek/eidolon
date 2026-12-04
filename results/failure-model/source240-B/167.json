@@ -1,0 +1,1 @@
+{"idx": 167, "source_type": "operator", "quote": "We became aware of higher than normal re-queue rates for builds on our OS X platform, which were leading to a large backlog of OS X builds. At 17:45 UTC, we opened a public status incident and began looking into the issue.", "notes": "The service operator reports on its own operational incident or incidents."}

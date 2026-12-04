@@ -1,0 +1,1 @@
+{"idx": 142, "source_type": "operator", "quote": "Unfortunately (and here's the human error), the URL of '/' was mistakenly checked in as a value to the file and '/' expands to all URLs.", "notes": "Official Google Blog explanation of the 'may harm your computer' incident. Body text was inside markup my first strip dropped; quote taken from raw HTML (span tags removed)."}
