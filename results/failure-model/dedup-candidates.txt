@@ -1,22 +1,17 @@
-006 146 url=diff titlesim=1.00 |  || 
-011 115 url=diff titlesim=1.00 |  || 
-011 127 url=diff titlesim=1.00 |  || 
-011 158 url=diff titlesim=1.00 |  || 
-011 234 url=diff titlesim=1.00 |  || 
-022 137 url=diff titlesim=1.00 |  || 
-029 164 url=diff titlesim=1.00 |  || 
-033 126 url=diff titlesim=1.00 |  || 
-033 155 url=diff titlesim=1.00 |  || 
-049 212 url=diff titlesim=0.88 | Cloudflare outage on June 21, 2022 || Cloudflare outage on July 17, 2020
-061 210 url=diff titlesim=1.00 |  || 
-062 231 url=diff titlesim=0.83 | Azure Storage service interruption || Azure Storage service interruption November 2014
-115 127 url=diff titlesim=1.00 |  || 
-115 158 url=diff titlesim=1.00 |  || 
-115 234 url=diff titlesim=1.00 |  || 
-126 155 url=diff titlesim=1.00 |  || 
-127 158 url=diff titlesim=1.00 |  || 
-127 234 url=diff titlesim=1.00 |  || 
-135 193 url=same titlesim=0.00 | Chrome SyncDataType parsing crash || 
-142 193 url=diff titlesim=1.00 |  || 
-151 212 url=diff titlesim=0.81 | Cloudflare global outage on July 2, 2019 || Cloudflare outage on July 17, 2020
-158 234 url=diff titlesim=1.00 |  || 
+# candidates (rule 1; empty index titles fall back to snapshot <title>, 2026-12-04)
+011 115 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/1042 || Heroku Status | https://status.heroku.com/incidents/642?postmortem
+011 127 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/1042 || Heroku Status | https://status.heroku.com/incidents/1091
+011 158 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/1042 || Heroku Status | https://status.heroku.com/incidents/2558
+011 234 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/1042 || Heroku Status | https://status.heroku.com/incidents/2451
+029 164 url=diff sim=1.00 | PagerDuty Status Page | https://status.pagerduty.com/incidents/vbp7ht2647l8 || PagerDuty Status Page | https://status.pagerduty.com/incidents/70m30bh7qfmx
+033 126 url=diff sim=0.96 | Postmortem on the read-only outage of Basecamp on  | https://m.signalvnoise.com/postmortem-on-the-read-only-outag || 126 Postmortem on the read-only outage of Basecamp | https://m.signalvnoise.com/postmortem-on-the-read-only-outag
+049 212 url=diff sim=0.88 | Cloudflare outage on June 21, 2022 | https://blog.cloudflare.com/cloudflare-outage-on-june-21-202 || Cloudflare outage on July 17, 2020 | https://blog.cloudflare.com/cloudflare-outage-on-july-17-202
+062 231 url=diff sim=0.83 | Azure Storage service interruption | http://azure.microsoft.com/blog/2014/11/19/update-on-azure-s || Azure Storage service interruption November 2014 | https://azure.microsoft.com/en-us/blog/update-on-azure-stora
+115 127 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/642?postmortem || Heroku Status | https://status.heroku.com/incidents/1091
+115 158 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/642?postmortem || Heroku Status | https://status.heroku.com/incidents/2558
+115 234 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/642?postmortem || Heroku Status | https://status.heroku.com/incidents/2451
+127 158 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/1091 || Heroku Status | https://status.heroku.com/incidents/2558
+127 234 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/1091 || Heroku Status | https://status.heroku.com/incidents/2451
+135 193 url=same sim=0.09 | Chrome SyncDataType parsing crash | http://code.google.com/p/chromium/issues/detail?id=165171 || (no title) | "https://code.google.com/p/chromium/issues/detail?id=165171#
+151 212 url=diff sim=0.81 | Cloudflare global outage on July 2, 2019 | https://blog.cloudflare.com/details-of-the-cloudflare-outage || Cloudflare outage on July 17, 2020 | https://blog.cloudflare.com/cloudflare-outage-on-july-17-202
+158 234 url=diff sim=1.00 | Heroku Status | https://status.heroku.com/incidents/2558 || Heroku Status | https://status.heroku.com/incidents/2451
