@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path("results/failure-model")
 IN = {"operator", "investigation"}
 HAS_RUNG = {"ladder", "single-rung"}
+DUPLICATES = {126, 193, 231}  # rulings: docs/superpowers/notes/2026-12-04-failure-model-dedup-rule.md (85118d6)
 
 
 def load(d: str) -> dict[int, dict]:
@@ -61,6 +62,9 @@ def main() -> None:
     classified = sorted(set(sa) & set(sb))
     status = {}
     for i in classified:
+        if i in DUPLICATES:
+            status[i] = "duplicate"
+            continue
         ta, tb = sa[i]["source_type"], sb[i]["source_type"]
         status[i] = "included" if ta in IN and tb in IN else "excluded" if ta not in IN and tb not in IN else "disputed"
     inc = [i for i in classified if status[i] == "included" and i in xa and i in xb]
