@@ -1,0 +1,1 @@
+{"idx": 28, "source_type": "operator", "quote": "The conservative fix we applied to the leak, lead to the possible loss of the most recent data in those databases.", "notes": "Turso documents a specific data leak and possible loss affecting databases it managed."}

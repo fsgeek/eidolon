@@ -1,0 +1,6 @@
+{
+ "idx": 24,
+ "source_type": "operator",
+ "quote": "On November 2, 2020, Cloudflare had an incident that impacted the availability of the API and dashboard for six hours and 33 minutes.",
+ "notes": "Cloudflare blog analysis of its own API availability incident."
+}

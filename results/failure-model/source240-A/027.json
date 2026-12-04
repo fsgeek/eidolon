@@ -1,0 +1,6 @@
+{
+ "idx": 27,
+ "source_type": "operator",
+ "quote": "This report serves to inform our customers of what happened during the incident and what we are doing to ensure an outage of this nature does not happen again.",
+ "notes": "CircleCI postmortem on CircleCI Discuss."
+}

@@ -1,0 +1,6 @@
+{
+ "idx": 16,
+ "source_type": "operator",
+ "quote": "The purpose of this note is to explain what the symptoms of the problem were, what the underlying causes were, and what lessons can be drawn.",
+ "notes": "RFC 789 by E.C. Rosen of BBN, which operated the ARPANET; describes Oct 27, 1980 ARPANET outage from the operator side ('we discovered')."
+}

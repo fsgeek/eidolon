@@ -1,0 +1,1 @@
+{"idx": 23, "source_type": "not-incident", "quote": "By integrating BitTorrent protocol into Solr we could replace HTTP replication.", "notes": "Etsy's engineering article focuses on redesigning Solr index replication. The failed multicast trial and brief outage occupy a small part of the article."}

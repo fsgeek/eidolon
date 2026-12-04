@@ -1,0 +1,6 @@
+{
+ "idx": 9,
+ "source_type": "operator",
+ "quote": "Between 10.00 and 10.40 AM today, we faced technical issues with our order management system (OMS).",
+ "notes": "Zerodha post-mortem of its own OMS issue; OMS vendor is Refinitiv but Zerodha runs the affected trading platform."
+}

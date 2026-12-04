@@ -1,0 +1,6 @@
+{
+ "idx": 3,
+ "source_type": "operator",
+ "quote": "On 31st July 2018 a security researcher identified that a GitHub personal access token with recently elevated scopes had leaked from Homebrew’s Jenkins",
+ "notes": "Homebrew project's own security incident disclosure on its blog."
+}

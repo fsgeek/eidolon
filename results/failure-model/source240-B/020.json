@@ -1,0 +1,1 @@
+{"idx": 20, "source_type": "operator", "quote": "Between March 26 and April 10, 2019, our platform experienced instability and downtime primarily due to issues with the datastore backing our builds queue.", "notes": "CircleCI's postmortem covers a series of disruptions to its workflow-processing platform."}

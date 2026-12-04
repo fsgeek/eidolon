@@ -1,0 +1,6 @@
+{
+ "idx": 6,
+ "source_type": "operator",
+ "quote": "On 2023-07-20 between 12:17 and 12:30 UTC all crate downloads from crates.io were broken due to a deployment that contained a bug in the download URL generation.",
+ "notes": "crates.io team postmortem on Inside Rust Blog. Raw file was gzip-compressed HTML."
+}

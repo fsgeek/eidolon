@@ -1,0 +1,1 @@
+{"idx": 3, "source_type": "operator", "quote": "They reported this to our HackerOne. Within a few hours the credentials had been revoked, replaced and sanitised within Jenkins so they would not be revealed in future.", "notes": "Homebrew discloses a credential leak from its Jenkins and describes its response."}

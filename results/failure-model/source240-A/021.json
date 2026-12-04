@@ -1,0 +1,6 @@
+{
+ "idx": 21,
+ "source_type": "operator",
+ "quote": "We are experiencing high filtering on SMS towards AT&T network in Unites states.",
+ "notes": "Twilio status page incident (Oct 27, 2021). Cause involves carrier partner, but the report is Twilio's own status-page account of its affected service."
+}

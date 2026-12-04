@@ -1,0 +1,6 @@
+{
+ "idx": 15,
+ "source_type": "operator",
+ "quote": "The SRE team quickly realized that one of our main applications (called “API”) was not able to connect to its RDS (MySQL) database.",
+ "notes": "Razorpay tech blog on its own incident (RDS failover/replication failure); Razorpay runs the affected application/database on AWS."
+}

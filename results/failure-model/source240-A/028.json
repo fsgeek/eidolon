@@ -1,0 +1,6 @@
+{
+ "idx": 28,
+ "source_type": "operator",
+ "quote": "0.07% of databases under management were incorrectly configured with an empty backup identifier, which caused a data leak.",
+ "notes": "Turso incident report on its own free-tier data leak/loss."
+}

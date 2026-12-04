@@ -1,0 +1,6 @@
+{
+ "idx": 7,
+ "source_type": "operator",
+ "quote": "Welcome dear people, sorry about the downtime, we're live editing this postmortem, enjoy the show",
+ "notes": "GitLab's own postmortem Google Doc for 2014-07-08 GitLab.com downtime. Visible HTML text is only the Docs shell; content extracted from the embedded document JSON (\\u0027 decoded to apostrophe)."
+}

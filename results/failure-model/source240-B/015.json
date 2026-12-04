@@ -1,0 +1,1 @@
+{"idx": 15, "source_type": "operator", "quote": "The SRE team quickly realized that one of our main applications (called “API”) was not able to connect to its RDS (MySQL) database.", "notes": "Razorpay recounts the failover and data loss in its own application and database deployment."}

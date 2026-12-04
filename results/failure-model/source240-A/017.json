@@ -1,0 +1,6 @@
+{
+ "idx": 17,
+ "source_type": "not-incident",
+ "quote": "This post will try to explain the problem this caused and what prevention and remediation options are available if you run into it.",
+ "notes": "CollabNet/Digital.ai blog on the Subversion SHA1 collision problem; the WebKit repository incident is a brief motivating example, the bulk is general problem statement and prevention/remediation advice. Third party; if counted as incident account would be secondary, tie goes to not-incident."
+}

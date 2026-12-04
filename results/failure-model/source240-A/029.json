@@ -1,0 +1,6 @@
+{
+ "idx": 29,
+ "source_type": "not-incident",
+ "quote": "PagerDuty Status Page",
+ "notes": "PagerDuty status page shell; JavaScript-rendered, only nav/component names, no specific incident account."
+}

@@ -1,0 +1,6 @@
+{
+ "idx": 11,
+ "source_type": "not-incident",
+ "quote": "Heroku Status",
+ "notes": "Heroku status page shell; content is JavaScript-rendered and the snapshot contains no incident text."
+}

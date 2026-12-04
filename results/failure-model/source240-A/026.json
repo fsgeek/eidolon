@@ -1,0 +1,6 @@
+{
+ "idx": 26,
+ "source_type": "operator",
+ "quote": "We wanted to provide you with some additional information about the service disruption that occurred in the Northern Virginia (US-EAST-1) Region on July 30th, 2024.",
+ "notes": "AWS post-event summary for Kinesis Data Streams event."
+}

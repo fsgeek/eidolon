@@ -1,0 +1,6 @@
+{
+ "idx": 22,
+ "source_type": "operator",
+ "quote": "We would like to share the details of what happened during the July 27 Manta service outage",
+ "notes": "Joyent postmortem for its Manta service. Raw file was gzip-compressed HTML."
+}

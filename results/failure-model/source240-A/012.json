@@ -1,0 +1,6 @@
+{
+ "idx": 12,
+ "source_type": "operator",
+ "quote": "On Monday, February 4, 2019, at roughly 02:50 UTC, Elastic Cloud customers with deployments in the AWS us-east-1 region experienced degraded access to their clusters.",
+ "notes": "Elastic Cloud team incident report on Elastic blog."
+}

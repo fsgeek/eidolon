@@ -1,0 +1,6 @@
+{
+ "idx": 25,
+ "source_type": "operator",
+ "quote": "We experienced a global outage due to an undiscovered software bug that surfaced on June 8 when it was triggered by a valid customer configuration change.",
+ "notes": "Fastly summary of its June 8 (2021) outage."
+}
