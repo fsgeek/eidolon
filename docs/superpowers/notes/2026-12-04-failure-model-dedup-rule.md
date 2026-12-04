@@ -55,3 +55,23 @@ metadata. Candidates: `results/failure-model/dedup-candidates.txt`.
 extractions, if they are made, stay on the record. The scorer applies these
 three exclusions. That change to the scorer is mechanical (excluding indexes
 126, 193 and 231) and is committed before final scoring.
+
+## Second pass (2026-12-04, before any stage-3 extraction beyond tranche 1 was read)
+
+**Gap found:** classifier A noted that 198 and 225 are the same Kickstarter
+article. The rule-1 matcher missed them because their index `company` fields
+differ. **Fix:** a title-only sweep (index title and snapshot title, similarity
+of at least 0.9, ignoring generic status-page and bot-check titles). It was
+run once; most hits were generic snapshot titles shared by distinct incidents
+(Google Cloud Status Dashboard, the GitHub blog), whose index titles differ.
+The detection source is disclosed: a classifier pointed at 198/225. The
+ruling rests on URLs and titles only, as rule 5 requires.
+
+| Pair | Ruling | Reason |
+|---|---|---|
+| 198 / 225 | **225 duplicate**; 198 counts | "The Day the Replication Died", Kickstarter Engineering, at kickstarter.engineering and at kickstarter.com/backing-and-hacking |
+| 016 / 186 | **186 duplicate**; 016 counts | RFC 789, at datatracker.ietf.org and faqs.org |
+| 081 / 122 | not duplicates | Two different news articles on the OWASA incident. Both are excluded as `secondary` anyway |
+| 089 / 232, 204 / 229, 143 / 233, the GitHub and Google Cloud pairs | not duplicates | Different incidents per their index titles |
+
+Duplicates are now **126, 186, 193, 225, 231**.

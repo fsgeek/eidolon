@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path("results/failure-model")
 IN = {"operator", "investigation"}
 HAS_RUNG = {"ladder", "single-rung"}
-DUPLICATES = {126, 193, 231}  # rulings: docs/superpowers/notes/2026-12-04-failure-model-dedup-rule.md (85118d6)
+DUPLICATES = {126, 186, 193, 225, 231}  # rulings: docs/superpowers/notes/2026-12-04-failure-model-dedup-rule.md (85118d6 + second pass)
 
 
 def load(d: str) -> dict[int, dict]:
