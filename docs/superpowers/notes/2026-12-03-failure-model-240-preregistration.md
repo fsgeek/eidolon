@@ -76,3 +76,25 @@ extractions stay on record and are not merged.
 The pilot used about 330k Claude subagent tokens plus a Codex run for 20
 reports, classification excluded. For 240 the estimate is 4-5 M tokens
 across both families, in batches of 10-20 reports, run over one to two days.
+
+## Run log (not amendments)
+
+- 2026-12-03, stage 1: 240 snapshots were fetched. 18 looked suspect (404s,
+  bot challenges, redirects). A wider archive retry recovered 3. Tony captured
+  12 more in a browser as PDFs: `snapshots-240/manual/NNN.pdf`, hashed, with
+  provenance in `fetch-log.json` (`use: manual`). **001** (Allegro; probably a
+  duplicate of pilot 4) and **149** (Etsy 2012) are **unrecoverable**: the
+  originals are removed and absent from the Wayback Machine. They are counted
+  as `source-unavailable`, never dropped. **174** (stackstatus, July 2016) is
+  pending. 013 is stored gzipped (over 10 MiB).
+- Classifier and extractor tasks for indexes with `use: manual` name
+  `manual/NNN.pdf` explicitly. The failed `NNN.raw` stays as the record of
+  the original fetch.
+- **Duplicates noticed** (a ruling is owed before final scoring): 001
+  duplicates pilot 4 (Allegro 2015, a different URL). 193 and 135 are the
+  same Chromium issue. A deduplication rule will be written and applied on
+  the record. It decides which copy counts, keeps both readings and stays
+  visible.
+- Tranche 1 (001-030), measured for cost. Claude: about 93k tokens
+  (classification) plus about 321k (extraction). Codex: about 89k plus about
+  123k. Kappa improved with brief v2: ladder class 0.76, unusable rung 0.93.
