@@ -1,0 +1,1183 @@
+<!DOCTYPE html><script>var __pbpa = true;</script><script>var translated_warning_string = 'Warning: Never enter your Tumblr password unless \u201chttps://www.tumblr.com/login\u201d\x0ais the address in your web browser.\x0a\x0aYou should also see a green \u201cTumblr, Inc.\u201d identification in the address bar.\x0a\x0aSpammers and other bad guys use fake forms to steal passwords.\x0a\x0aTumblr will never ask you to log in from a user\u2019s blog.\x0a\x0aAre you absolutely sure you want to continue?';</script><script type="text/javascript" language="javascript" src="https://assets.tumblr.com/assets/scripts/pre_tumblelog.js?_v=b9f848c06fcba7eaf305d4a7cb7a1b98"></script><html>
+    <head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# blog: http://ogp.me/ns/blog#">
+        <title>Stack Exchange Network Status — Outage Postmortem: March 31, 2015</title>
+
+        <meta charset="utf-8">
+        <meta name="description" content="Outage Postmortem: March 31, 2015" />
+
+        <meta name="color:Accent" content="#4EA3D0"/>
+        <meta name="font:Body" content="'Helvetica Neue', Helvetica, Arial, sans-serif"/>
+        <meta name="if:Two column posts" content="1"/>
+
+        <!-- Appearance option -->
+        <meta name="if:Show bar on top" content="1"/>
+        <meta name="if:Show blog title" content="1"/>
+        <meta name="if:Show blog description" content="1"/>
+        <meta name="if:Show profile photo" content="1"/>
+        <meta name="if:Use endless scrolling" content="1"/>
+
+
+        <meta name="if:Show right column" content="1"/>
+        <meta name="if:Place timestamp in left column" content="1"/>
+        <meta name="if:Use larger font for quotes" content="0"/>
+        <meta name="if:Show image shadows" content="1"/>
+        <meta name="if:Show tags" content="1"/>
+        <meta name="if:Show post notes" content="1"/>
+        <meta name="if:Show copyright in footer" content="1"/>
+        <meta name="text:Disqus Shortname" content="" />
+        <meta name="text:Google Analytics ID" content=""/>
+
+        <style>figure{margin:0}.tmblr-iframe{position:absolute}.tmblr-iframe.hide{display:none}.tmblr-iframe--amp-cta-button{visibility:hidden;position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:100}.tmblr-iframe--amp-cta-button.tmblr-iframe--loaded{visibility:visible;animation:iframe-app-cta-transition .2s ease-out}</style><link rel="stylesheet" media="screen" href="https://assets.tumblr.com/client/prod/standalone/blog-network-npf/index.build.css?_v=b84ed2eb31f8e1bbdb3e7a53afa67dd4"><link rel="shortcut icon" href="https://64.media.tumblr.com/avatar_9eeb21a613ee_128.pnj" />
+        <link rel="alternate" type="application/rss+xml" title="RSS" href="https://stackstatus.net/rss"/>
+
+        <!-- HTML5 Shiv -->
+        <!--[if lt IE 9]>
+                <script src="https://static.tumblr.com/hriofhd/Qj0m8pn7q/html5shiv.js"></script>
+        <![endif]-->
+
+        <!-- Reset CSS -->
+        <link rel="stylesheet" href="https://static.tumblr.com/thpaaos/DIcklyl4z/reset.css" type="text/css">
+
+        <!-- Theme CSS -->
+        <style type="text/css" media="screen">
+            body {
+                -webkit-font-smoothing: antialiased;
+                font-size: 15px;
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                line-height: 24px;
+                margin: 0;
+                padding: 0;
+            }
+
+            *:active, *:focus { outline-width: 0px; }
+            img { max-width: 100% }
+            .post .top.media img { width: 100%; }
+            a { text-decoration: none; color: #3a6da6; }
+            a img { border-width: 0px; }
+            strong { font-weight: bold; }
+            em { font-style: italic; }
+
+            .group:after {
+                visibility: hidden;
+                display: block;
+                content: "";
+                clear: both;
+                height: 0;
+                }
+            * html .group             { zoom: 1; } /* IE6 */
+            *:first-child+html .group { zoom: 1; } /* IE7 */
+
+            iframe#tumblr_controls {
+                top: 12px !important;
+            }
+
+            #color_bar {
+                height: 12px;
+                background: #3a6da6;
+            }
+
+            #container {
+                width: 950px;
+                margin: 0 auto;
+                padding: 60px 20px;
+            }
+
+            #header {
+                height: 48px;
+                margin: 0 0 60px 0;
+            }
+
+            #blog_info {
+                width: 700px;
+                margin: 0 60px 0 0;
+                float: left;
+            }
+
+            #blog_info h1 {
+                font-size: 36px;
+                font-weight: bold;
+                letter-spacing: -1px;
+                line-height: 36px;
+                margin: 8px 0 0 0;
+            }
+
+            #blog_info h1 a {
+                color: #333333;
+            }
+                            
+            #blog_info h1 a:hover {
+                color: #000;
+            }
+
+            #blog_info h1 a:active {
+                position: relative;
+                top: 1px;
+            }
+
+            #blog_info p, #blog_info .cont {
+                color: #646464;
+                margin-top: 7px;
+            }
+
+            .cont {
+                margin-bottom: 7px;
+            }
+
+            #blog_avatar {
+                width: 188px;
+                position: relative;
+                float: right;
+                
+            }
+
+            #blog_avatar a {
+                width: 48px;
+                height: 48px;
+                
+                    -webkit-box-shadow: 0px 1px 3px rgba(0, 0, 0, .21);
+                    box-shadow: 0px 1px 3px rgba(0, 0, 0, .21);
+                  
+                position: absolute;
+                top: 0;
+                left: 0;
+                display: block;
+            }
+
+            #blog_avatar img {
+                width: 48px;
+                -webkit-border-radius: 2px;
+                -moz-border-radius: 2px;
+                border-radius: 2px;
+            }
+
+            #blog_avatar a::before {
+                content: " ";
+                width: 46px;
+                height: 46px;
+                -webkit-border-radius: 2px;
+                -moz-border-radius: 2px;
+                border-radius: 2px;
+                border: 1px solid rgba(0,0,0,.1);
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                z-index: 999;
+                display: block;
+            }
+
+            #blog_avatar:hover a {
+                width: 64px;
+                height: 64px;
+                top: -8px;
+                left: -8px;
+            }
+
+            #blog_avatar:hover a img {
+                width: 64px;
+            }
+
+            #blog_avatar:hover a::before {
+                width: 62px;
+                height: 62px;
+            }
+
+            #blog_avatar:active a {
+                top: -7px;
+                -webkit-box-shadow: 0px 0px 1px rgba(0, 0, 0, .21);
+                box-shadow: 0px 0px 1px rgba(0, 0, 0, .21);
+            }
+
+            #posts {
+                width: 700px;
+                color: #4C4C4C;
+                margin: 0 60px 0 0;
+                float: left;
+            }
+
+            #posts .post {
+                list-style-type: none;
+                border-bottom: 1px solid #E6E6E6;
+                margin: 0 0 45px 0;
+                padding: 0 0 45px 0;
+            }
+
+
+
+            .top.audio * {
+                width: 700px;
+                height: 91px
+            }
+
+            .top.media {
+                line-height: 0;
+                
+                    -webkit-box-shadow: 0px 2px 7px 0px rgba(0, 0, 0, .27);
+                    box-shadow: 0px 2px 7px 0px rgba(0, 0, 0, .27);
+                
+                position: relative;
+                display: inline-block;
+            }
+
+            .top.media.photoset {
+                line-height: 0;
+                
+                    -webkit-box-shadow: none;
+                    box-shadow: none;
+                
+                position: relative;
+                display: inline-block;
+            }
+
+            .media img {
+                -webkit-border-radius: 2px;
+                -moz-border-radius: 2px;
+                border-radius: 2px;
+            }
+
+            .link_post .link {
+                color: #3a6da6;
+                font-size: 21px;
+                font-weight: bold;
+                border: 1px solid rgba(58,109,166, 0.13);
+                background: rgba(58,109,166, 0.13);
+                -webkit-border-radius: 2px;
+                -moz-border-radius: 2px;
+                border-radius: 2px;
+                padding: 15px 53px 15px 20px;
+                position: relative;
+                display: block;
+            }
+
+            .link .arrow {
+                width: 0; 
+                height: 0; 
+                border-top: 8px solid transparent;
+                border-bottom: 8px solid transparent;
+                border-left: 12px solid #3a6da6;
+                position: absolute;
+                top: 50%;
+                right: 20px;
+                margin-top: -8px;
+                display: block;
+            }
+
+            .link_post .link:hover {
+                border: 1px solid rgba(58,109,166, 0.2);
+                background: rgba(58,109,166, 0.2);
+            }
+
+            .link_post .link:active {
+                position: relative;
+                top: 1px;
+            }
+
+            #posts .post .caption_and_post_info.after_top_part {
+                border-top: 0;
+                margin: 30px auto auto auto;
+                padding-top: 0;
+            }
+
+            .post .caption {
+                width: auto;
+                float: none;
+            }
+
+            
+            .post .caption {
+                width: 513px;
+                float: right;
+            }
+            
+
+            .content_source {
+                margin-bottom: 20px;
+            }
+
+            .content_source img {
+                margin: 0 0 0 4px !important;
+                opacity: 0.7;
+                vertical-align: middle;
+            }
+
+            .caption a, .description a {
+                color: #3a6da6;
+                padding: 0 1px;
+            }
+
+            .caption a:hover, .description a:hover {
+                background: rgba(58,109,166, 0.13);
+            }
+
+            .caption a:active, .description a:active {
+                background: rgba(58,109,166, 0.2);
+            }
+
+            .caption h2 {
+                font-size: 32px;
+                line-height: 33px;
+                margin: 0 0 18px 0;
+            }
+
+            .caption h2 a {
+                color: #333;
+                font-weight: bold;
+                letter-spacing: -1px;
+            }
+
+            .caption h2 a:hover {
+                color: #3a6da6;
+                background: transparent;
+            }
+                                
+            .caption blockquote {
+                border-left: 2px solid #E6E6E6;
+                padding: 1px 0 1px 20px;
+            }
+
+            .caption pre {
+                background: #eee;
+                font-family: Consolas, Menlo, Monaco, "Lucida Console", "Liberation Mono", "DejaVu Sans Mono", "Bitstream Vera Sans Mono", "Anonymous Pro", "Courier New", monospace, serif;
+                overflow: scroll;
+                padding: 10px;
+                border-radius: 3px;
+                font-size: 13px;
+                line-height: 19px;
+            }
+
+            .caption p,
+            .caption ol,
+            .caption ul,
+            .caption pre,
+            .caption h1,
+            .caption h2,
+            .post h3,
+            .caption h4,
+            .caption h5,
+            .caption blockquote,
+            .caption img,
+            .caption embed,
+            .caption object {
+                margin: 0 0 20px 0;
+            }
+
+            .caption p:empty {
+                display: none;
+            }
+
+            .caption iframe {
+                display: block !important;
+            }
+
+            .post .caption ul,
+            .post .caption ol {
+                margin-left: 18px;
+            }
+
+            .caption .question {
+                display: block;
+                padding: 15px;
+                font-size: 15px;
+            }
+
+            .caption .answer {
+                margin-top: 20px;
+            }
+
+            .caption .asker {
+                line-height: 24px;
+                margin: 25px 20px 0 23px;
+            }
+
+            .caption .asker img {
+                float: left;
+                margin: 0 7px 0 0;
+            }
+
+            .caption .asker a {
+                margin-left: 0;
+            }
+
+            .caption .quote {
+                color: #333;
+                font-weight: bold;
+            }
+
+            .quote span {
+                display: inline-block;
+            }
+
+            .quote.short_text {
+                font-size: 50px;
+                letter-spacing: -2px;
+                line-height: 48px;
+                margin: 0 0 18px 0;
+            }
+
+            .quote.short_text span {
+                margin: 0 0 0 -22px;
+            }
+
+            .quote.medium_text {
+                font-size: 36px;
+                letter-spacing: -1px;
+                line-height: 36px;
+                margin: 0 0 20px 0;
+            }
+
+            .quote.medium_text span {
+                margin: 0 0 0 -13px;
+            }
+
+            .quote.long_text,
+            .quote.text {
+                font-size: 24px;
+                line-height: 27px;
+                margin: 0 0 20px 0;
+            }
+
+            .quote.long_text span {
+                margin: 0 0 0 -9px;
+            }
+
+            .quote.larger_text {
+                font-size: 50px !important;
+                letter-spacing: -2px !important;
+                line-height: 48px !important;
+                margin: 0 0 18px 0 !important;
+            }
+
+            .quote.larger_text span {
+                margin: 0 0 0 -22px !important;
+            }
+
+            .quote_source {
+                margin: 0 0 20px 0 !important;
+            }
+
+            .caption .conversation {
+                margin-left: 0 !important;
+                margin-bottom: 30px;
+                list-style-type: none;
+            }
+
+            .conversation .chat_line {
+                padding: 10px 16px;
+            }
+
+            .conversation .chat_line.user1 {
+                background: #f5f5f5;
+            }
+
+            .conversation .chat_line.user2 {
+                background: #fff;
+            }
+
+            .conversation .chat_line.user3 {
+                background: #ddd;
+            }
+
+            .conversation .chat_line.user4 {
+                background: #ccc;
+            }
+
+            .post .post_info {
+                width: auto;
+                font-size: 12px;
+                font-family: 'Times New Roman', Times, serif;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                list-style-type: none;
+                -webkit-font-smoothing: subpixel-antialiased;
+                margin: 1px 0 0 -3px;
+                overflow: hidden;
+            }
+
+            .post_info li {
+                line-height: 14px;
+                margin-bottom: 10px;
+                float: left;
+            }
+
+            .post_info li a {
+                margin: 0 10px 0 0;
+                padding: 0 2px 0 5px;
+            }
+
+            .post_info .timestamp {
+                color: #4c4c4c;
+                padding: 0 2px 0 5px;
+                display: inline-block;
+            }
+
+            .post_info .timestamp:hover {
+                background: rgba(0,0,0,.08);
+            }
+
+            .post_info .timestamp:active {
+                background: rgba(0,0,0,.1);
+            }
+
+            .post_info .notecount {
+                color: #4c4c4c;
+                padding: 0 2px 0 5px;
+                display: inline-block;
+            }
+
+            .post_info .notecount:hover {
+                background: rgba(0,0,0,.08);
+            }
+
+            .post_info .notecount:active {
+                background: rgba(0,0,0,.1);
+            }
+
+            /* Baselines */
+
+            
+            .timestamp.has_caption {
+                margin-top: 6px;
+            }
+
+            .timestamp.has_caption.with_title {
+                margin-top: 18px
+            }
+            
+
+            .tag {
+                color: #3a6da6;
+                display: table;
+            }
+
+            .tag span {
+                color: #4c4c4c;
+                display: table-cell;
+            }
+
+            .tag:hover {
+                background: rgba(58,109,166, 0.13);
+            }
+
+            .tag:hover span {
+                color: #3a6da6;
+            }
+
+            .tag:active {
+                background: rgba(58,109,166, 0.2);
+            }
+
+            .post .post_info.floating {
+                width: 157px;
+                float: left;
+            }
+
+            .post .post_info.floating li {
+                float: none;
+            }
+
+            .post_notes {
+                clear: both;
+            }
+
+            ol.notes {
+                color: #4C4C4C;
+                font-size: 13px;
+                text-shadow: 0px 1px 0px rgba(255,255,255,.7);
+                text-align: left;
+                list-style-type: none;
+                border-top: solid 1px #E6E6E6;
+                -webkit-font-smoothing: subpixel-antialiased !important;
+                margin: 40px auto auto auto;
+            }
+
+            ol.notes li.note {
+                border-bottom: solid 1px #E6E6E6;
+                padding: 9px 0 10px 0;
+            }
+
+            ol.notes li.note img.avatar {
+                width: 16px;
+                height: 16px;
+                border-radius: 3px;
+                vertical-align: -4px;
+                margin-right: 6px;
+            }
+
+            ol.notes a {
+                color: #4C4C4C;
+                text-decoration: underline;
+            }
+
+                ol.notes a:hover {
+                    color: #4C4C4C;
+                }
+
+            ol.notes li.note blockquote {
+                border-color: #eee;
+                padding: 4px 10px;
+                margin: 10px 0px 0px 25px;
+            }
+
+            ol.notes li.note blockquote a {
+                text-decoration: none;
+            }
+
+            ol.notes li.note:last-child {
+                border-width: 0px;
+            }
+
+            #sidebar {
+                width: 188px;
+                color: #4c4c4c;
+                font-size: 14px;
+                margin: -8px 0 0 0;
+                float: right;
+            }
+
+            #sidebar .description {
+                line-height: 21px;
+                border-bottom: 1px solid #E6E6E6;
+                margin: 3px 0 20px 0;
+                padding: 0 0 20px 0;
+            }
+
+            #sidebar .links {
+                font-size: 12px;
+                font-family: 'Times New Roman', Times, serif;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                list-style-type: none;
+                -webkit-font-smoothing: subpixel-antialiased;
+                margin: 0 0 20px 0;
+                line-height: 20px;
+            }
+
+            #sidebar .links a {
+                color: #4c4c4c;
+            }
+
+            #sidebar .links a:hover {
+                color: #3a6da6;
+            }
+
+            .links .icon {
+                width: 12px;
+                height: 12px;
+                background: #383838 url('https://static.tumblr.com/thpaaos/1xRm66voi/icons_sprite.png');
+                margin: 0 8px 0 0;
+                display: inline-block;
+            }
+
+            .links a:hover .icon {
+                background-color: #3a6da6;
+            }
+
+            .ask .icon { background-position: 0 0; margin-bottom: -2px; }
+            .submit .icon { background-position: 0 -12px; margin-bottom: -1px; }
+            .rss .icon { background-position: 0 -24px; }
+            .archive .icon { background-position: 0 -36px; }
+
+            .bubble {
+                color: #6f6f6f;
+                font-size: 13px;
+                line-height: 20px;
+                background: #f5f5f5;
+                border: 1px solid #d5d5d5;
+                -webkit-border-radius: 4px;
+                -moz-border-radius: 4px;
+                border-radius: 4px;
+                padding: 8px 12px;
+                position: relative;
+                display: none;
+            }
+
+            #twitter_container .bubble:first-child {
+                display: block;
+            }
+
+            .bubble .arrow {
+                width: 0; 
+                height: 0; 
+                position: absolute;
+                display: block;
+            }
+
+            .bubble .arrow.fill {
+                border-left: 8px solid transparent;
+                border-right: 8px solid transparent;
+                border-top: 8px solid #f5f5f5;
+                bottom: -8px;
+                left: 25px;
+            }
+
+            .bubble .arrow.border {
+                border-left: 10px solid transparent;
+                border-right: 10px solid transparent;
+                border-top: 10px solid #d5d5d5;
+                bottom: -10px;
+                left: 23px;
+            }
+
+            .bubble:hover {
+                background: #f2f2f2;
+                border-color: #CFCFCF;
+            }
+
+            .bubble:hover .arrow.fill {
+                border-top-color: #F1F1F1;
+            }
+
+            .bubble:hover .arrow.border {
+                border-top-color: #d5d5d5;
+            }
+
+            .twitter_username {
+                max-width: 166px;
+                color: #4c4c4c;
+                font-size: 12px;
+                font-family: 'Times New Roman', Times, serif;
+                letter-spacing: 0.4em;
+                text-transform: uppercase;
+                text-overflow: ellipsis;
+                -webkit-font-smoothing: subpixel-antialiased;
+                margin: 11px 0 0 22px;
+                overflow: hidden;
+                display: inline-block;
+                opacity: 1;
+            }
+
+            .twitter_username:hover {
+                color: #3a6da6;
+            }
+
+            #footer {
+                width: 700px;
+                color: #4C4C4C;
+                font-size: 12px;
+                font-family: 'Times New Roman', Times, serif;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                -webkit-font-smoothing: subpixel-antialiased;
+            }
+
+            #footer .copyright {
+                width: 50%;
+                float: left;
+            }
+
+            #footer .pagination {
+                width: 230px;
+                text-align: right;
+                float: right;
+                position: relative;
+            }
+
+            .pagination .count {
+                float: left;
+            }
+
+            .pagination .buttons {
+                width: 113px;
+                height: 30px;
+                margin: -2px 0 0 30px;
+                float: right;
+                position: absolute;
+                top: 0;
+                right: 0;
+                z-index: 10;
+            }
+
+            .pagination .buttons.disabled {
+                z-index: 9;
+            }
+
+            .buttons a,
+            .buttons li {
+                width: 56px;
+                height: 28px;
+                line-height: 999px;
+                text-align: center;
+                border: 1px solid #C8C8C8;
+                -webkit-box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 1);
+                box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 1);
+                background: #f1f1f1; /* Old browsers */
+                background: -moz-linear-gradient(top,  #f1f1f1 0%, #e8e8e8 100%); /* FF3.6+ */
+                background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f1f1f1), color-stop(100%,#e8e8e8)); /* Chrome,Safari4+ */
+                background: -webkit-linear-gradient(top,  #f1f1f1 0%,#e8e8e8 100%); /* Chrome10+,Safari5.1+ */
+                background: -o-linear-gradient(top,  #f1f1f1 0%,#e8e8e8 100%); /* Opera 11.10+ */
+                background: -ms-linear-gradient(top,  #f1f1f1 0%,#e8e8e8 100%); /* IE10+ */
+                background: linear-gradient(top,  #f1f1f1 0%,#e8e8e8 100%); /* W3C */
+                filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f1f1f1', endColorstr='#e8e8e8',GradientType=0 );/* IE6-9 */
+                list-style-type: none;
+                overflow: hidden;
+                position: relative;
+                display: block;
+            }
+
+            .buttons.disabled li {
+                background: #f5f5f5;
+            }
+
+            .buttons a:active {
+                -webkit-box-shadow: none;
+                box-shadow: none;
+                background: #E6E6E6;
+            }
+
+            .buttons .arrow {
+                width: 10px;
+                height: 14px;
+                position: absolute;
+                top: 50%;
+                display: block;
+                background-image: url(https://static.tumblr.com/ogedyaw/xu1m8jxnf/arrow_sprite.png);
+            }
+
+            .buttons .left {
+                -webkit-border-top-left-radius: 2px;
+                -webkit-border-bottom-left-radius: 2px;
+                -moz-border-radius-topleft: 2px;
+                -moz-border-radius-bottomleft: 2px;
+                border-top-left-radius: 2px;
+                border-bottom-left-radius: 2px;
+                position: absolute;
+                left: 0;
+            }
+
+            .left .arrow {
+                background-position: 0 15px;
+                margin: -7px auto auto 20px;
+            }
+                
+            .disabled .left .arrow {
+                background-position: 0 0;
+            }
+
+            .buttons .right {
+                border-left-width: 1px;
+                -webkit-border-top-right-radius: 2px;
+                -webkit-border-bottom-right-radius: 2px;
+                -moz-border-radius-topright: 2px;
+                -moz-border-radius-bottomright: 2px;
+                border-top-right-radius: 2px;
+                border-bottom-right-radius: 2px;
+                position: absolute;
+                right: 0;
+            }
+
+            .right .arrow {
+                background-position: 10px -71px;
+                margin: -7px auto auto 24px;
+            }
+
+            .disabled .right .arrow {
+                background-position: 10px -56px;
+            }
+
+            /* Protection for parents that have floating children */
+            #header:after,
+            #container:after,
+            .caption_and_post_info:after,
+            #footer:after
+            .buttons:after {
+                content: ".";
+                display: block;
+                height: 0;
+                clear: both;
+                visibility: hidden;
+            }
+        </style>
+
+        
+            <!-- Simplified permalink pages (Hides right column) -->
+            <style type="text/css" media="screen">
+                #container {
+                    width: 700px;
+                }
+
+                #header {
+                    width: 700px;
+                }
+
+                #blog_info {
+                    width: 513px;
+                    margin: 0;
+                }
+
+                #blog_avatar {
+                    width: 48px;
+                    height: 48px;
+                    backround-color: red;
+                }
+
+                #blog_avatar a {
+                    position: absolute;
+                    left: auto;
+                    right: 0;
+                }
+
+                #blog_avatar:hover a {
+                    left: auto;
+                    right: -8px;
+                }
+
+                #sidebar {
+                    display: none;
+                }
+
+                #blog_info {
+                    
+                }
+
+                #blog_info .description {
+                    margin-bottom: 60px;
+                }
+
+                .post .post_info,
+                .post .post_info.floating,
+                .post .caption {
+                    width: auto !important;
+                    float: none;
+                }
+
+                .post .post_info {
+                    margin-top: 45px;
+                }
+
+                .post .post_info li,
+                .post .post_info.floating li {
+                    line-height: 14px;
+                    margin-bottom: 10px;
+                    float: left;
+                }
+
+                .post .post_info li a,
+                .post .post_info.floating li a {
+                    margin: 0 10px 0 0;
+                    padding: 0 2px 0 5px;
+                }
+            </style>
+        
+
+        
+
+        <!-- Custom CSS -->
+        <style type="text/css" media="screen">
+            
+        </style>
+
+    <meta name="robots" content="noindex"/><link rel="alternate" href="android-app://com.tumblr/tumblr/x-callback-url/blog?blogName=stackstatus%26postID=115305251014" /><link rel="alternate" href="ios-app://305343404/tumblr/x-callback-url/blog?blogName=stackstatus&postID=115305251014" /><link rel="alternate" type="application/json+oembed" href="https://www.tumblr.com/oembed/1.0?url=https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015" title="Outage Postmortem: March 31, 2015
+On 2015-03-31 at 10:00:00 UTC, it was Midnight, April 1st in Samoa (GMT+14). At 10:23:14 UTC, we enabled StackEgg for all logged-in users across all sites the Stack Exchange network. This resulted in a heavily..."/><link rel="amphtml" href=https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015/amp /><script src="https://assets.tumblr.com/assets/scripts/tumblelog_post_message_queue.js?_v=a8fadfa499d8cb7c3f8eefdf0b1adfdd"></script><link rel="stylesheet" type="text/css" href="https://assets.tumblr.com/fonts/gibson/stylesheet.css?v=3"><meta name="keywords" content="postmortem" /><!-- BEGIN TUMBLR FACEBOOK OPENGRAPH TAGS --><!-- If you'd like to specify your own Open Graph tags, define the og:url and og:title tags in your theme's HTML. --><!-- Read more: http://ogp.me/ --><meta property="fb:app_id" content="48119224995" /><meta property="og:site_name" content="Stack Exchange Network Status" /><meta property="og:title" content="Outage Postmortem: March 31, 2015" /><meta property="og:description" content="On 2015-03-31 at 10:00:00 UTC, it was Midnight, April 1st in Samoa (GMT+14). At 10:23:14 UTC, we enabled StackEgg for all logged-in users across all sites the Stack Exchange network. This resulted in..." /><meta property="og:url" content="https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015" /><meta property="og:type" content="article" /><meta property="og:determiner" content="a" /><meta property="og:image" content="https://64.media.tumblr.com/71a20fbdedb43532e492e1eafff3feab/tumblr_inline_nm6t9eFjdf1rzhmfb_1280.png" /><meta property="og:image:secure_url" content="https://64.media.tumblr.com/71a20fbdedb43532e492e1eafff3feab/tumblr_inline_nm6t9eFjdf1rzhmfb_1280.png" /><meta property="og:image:type" content="image/png" /><meta property="og:image:width" content="1280" /><meta property="og:image:height" content="178" /><meta property="og:image" content="https://64.media.tumblr.com/f20c0afa3a0566ad2d9580da68fe9065/tumblr_inline_nm6u3m8c6J1rzhmfb_1280.png" /><meta property="og:image:secure_url" content="https://64.media.tumblr.com/f20c0afa3a0566ad2d9580da68fe9065/tumblr_inline_nm6u3m8c6J1rzhmfb_1280.png" /><meta property="og:image:type" content="image/png" /><meta property="og:image:width" content="1163" /><meta property="og:image:height" content="400" /><meta property="og:image" content="https://64.media.tumblr.com/fd301d1af7c5e34491705fd6234436c0/tumblr_inline_nm6u65qO3p1rzhmfb_1280.png" /><meta property="og:image:secure_url" content="https://64.media.tumblr.com/fd301d1af7c5e34491705fd6234436c0/tumblr_inline_nm6u65qO3p1rzhmfb_1280.png" /><meta property="og:image:type" content="image/png" /><meta property="og:image:width" content="1165" /><meta property="og:image:height" content="403" /><meta property="al:ios:url" content="tumblr://x-callback-url/blog?blogName=stackstatus&amp;postID=115305251014" /><meta property="al:ios:app_name" content="Tumblr" /><meta property="al:ios:app_store_id" content="305343404" /><meta property="al:android:url" content="tumblr://x-callback-url/blog?blogName=stackstatus&amp;postID=115305251014" /><meta property="al:android:app_name" content="Tumblr" /><meta property="al:android:package" content="com.tumblr" /><!-- END TUMBLR FACEBOOK OPENGRAPH TAGS --><!-- GOOGLE CAROUSEL --><script type="application/ld+json">
+	{"@type":"SocialMediaPosting","url":"https:\/\/stackstatus.net\/post\/115305251014\/outage-postmortem-march-31-2015","mainEntityOfPage":true,"datePublished":"2015-04-02T16:14:31-04:00","author":"stackstatus","image":{"@list":["https:\/\/64.media.tumblr.com\/71a20fbdedb43532e492e1eafff3feab\/tumblr_inline_nm6t9eFjdf1rzhmfb_540.png","https:\/\/64.media.tumblr.com\/f20c0afa3a0566ad2d9580da68fe9065\/tumblr_inline_nm6u3m8c6J1rzhmfb_540.png","https:\/\/64.media.tumblr.com\/fd301d1af7c5e34491705fd6234436c0\/tumblr_inline_nm6u65qO3p1rzhmfb_540.png"]},"headline":"Outage Postmortem: March 31, 2015","articleBody":"On 2015-03-31 at 10:00:00 UTC, it was Midnight, April 1st in Samoa (GMT+14). At 10:23:14 UTC, we enabled StackEgg for all logged-in users across all sites the Stack Exchange network. This resulted in a heavily increased load to our primary load balancers as a result of the additional AJAX hits to...","@context":"http:\/\/schema.org"}</script><link rel="canonical" href="https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015" /></head>
+    <body>
+        <section id="color_bar"></section>
+
+        <section id="container" class="group">            
+            <header id="header">
+                <section id="blog_info">
+                    <h1><a href="/">Stack Exchange Network Status</a></h1>
+                    <div class="description cont">Here we'll post updates on outages and maintenance windows for the Stack Exchange Network.  You can also get status updates by following <a href="https://twitter.com/StackStatus">@StackStatus</a></div>
+                    
+                </section>
+
+                
+                    <section id="blog_avatar">
+                        <a href="/" class="avatar"><img src="https://64.media.tumblr.com/avatar_9eeb21a613ee_64.pnj"></a>
+                    </section>
+                
+            </header>
+
+            <aside id="sidebar">
+                <div class="cont description group">Here we'll post updates on outages and maintenance windows for the Stack Exchange Network.  You can also get status updates by following <a href="https://twitter.com/StackStatus">@StackStatus</a></div>
+
+                
+
+                <ul class="links" style="display:none;">
+                    
+                    
+                </ul>
+
+                <ul class="links">
+                    <li><a href="https://stackstatus.net/rss" class="rss"><span class="icon"></span>rss</a></li>
+                    <li><a href="/archive" class="archive"><span class="icon"></span>archive</a></li>
+                </ul>
+
+                    <aside id="twitter_container" style="display:none"></aside>
+
+                    <script type="text/javascript">
+                        function recent_tweets(data) {
+                            document.getElementById("twitter_container").innerHTML =
+                            document.getElementById("twitter_container").innerHTML +
+                            '<a class="bubble" href="http://twitter.com/StackStatus/status/' +
+                            (data[0].id_str ? data[0].id_str : data[0].id) +
+                            '">' + data[0].text +
+                            '<span class="arrow border"></span><span class="arrow fill"></span></a>' +
+                            '<a href="http://twitter.com/StackStatus" class="twitter_username">@StackStatus</a>';
+
+                            document.getElementById("twitter_container").style.display = 'block';
+                        }
+                    </script>
+            </aside>
+
+
+            <ul id="posts">
+                <!-- START POSTS -->
+                
+
+                        <li class="post group" >  
+
+                        
+
+                        
+
+                        
+
+                        
+
+                        
+
+                        <section class="group caption_and_post_info
+                            
+                            
+                            
+                            
+                            
+                        ">
+                            
+                                <section class="caption group">
+                                    <h2><a href="https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015">Outage Postmortem: March 31, 2015</a></h2>
+                                    <div class="cont group"><p>On 2015-03-31 at 10:00:00 UTC, it was Midnight, April 1st in Samoa (GMT+14). At 10:23:14 UTC, we enabled StackEgg for all logged-in users across all sites the Stack Exchange network. This resulted in a heavily increased load to our primary load balancers as a result of the additional AJAX hits to get game state. In the initial deploy, there was an additional request per page load. Though this was asynchronous and didn&rsquo;t affect page load time for clients, it caused a significant concurrent session increase on our load balancers. This resulted in a 6 minute public outage on Stack Overflow.<br /></p><p>Three main factors went into this concurrent session build-up: </p><ol><li>The additional HTTP requests themselves were instantaneous and transient, meaning open/closed and done. The amount of requests was non-trivial, peaking out at 3,444 requests/sec at peak before reduction measures took effect. This was additional load, the combined traffic peaked at 6,608 requests/sec.</li><li>In order to increase performance in the rare (before today) cases we load more than 1 resource directly from our load balancers, we employ <a href="https://href.li/?http://en.wikipedia.org/wiki/HTTP_persistent_connection">HTTP Keep-Alive</a>. This instructs the browser to hold open the connection. In our case, we had this tuned to 15 seconds. With 3,444 requests/second and a 15s keep-alive, we were attempting to sustain an additional 51,660 concurrent sessions at the peak of the issue.</li><li>In order to maintain sanity and prevent CPU overload, we cap our concurrent sessions at 40,000 in HAProxy on the frontend affected by the issue.</li></ol><p>Once we reached the 40,000 session capacity on the frontend, subsequent sessions are queued and waiting to finish their TCP connect. In the short-term where a batch of requests finishing results in going under the threshold, sporadic load durations result - depending on where in the oscillation cycle you hit. If left unaddressed long-term, concurrent sessions would stay above the bar and result in TCP connection timeouts for users.</p><p>Upon identifying the bottleneck, we raised the concurrent sessions limit to relieve immediate pressure and began working to reduce the number of HTTP requests from StackEgg. Raising our limit on the frontend was a simple HAProxy change via Puppet. Reducing StackEgg requests had 2 pieces:</p><ul><li>Eliminating the initial AJAX request by embedding the needed data directly in the page<br /></li><li>Reducing the occurrences we called for fresh data and increase dependence on websockets to feed game data.<br /></li></ul><p>These simultaneous adjustments greatly reduced load on the load balancers but still kept us around 60,000 sessions at times of peak traffic. However, this was enough to address the issue on 2015-03-31 (UTC). The load from the StackEgg data route is now stable at 1,000 - 1,400 req/s.</p><p>On the morning of 2015-04-01 we again saw a traffic increase approaching approximately 60,000 simultaneous sessions again. The decision was made to temporarily lower HTTP Keep-Alive for the duration of StackEgg from 15s to 5s. This lowers the initial concurrent session load we began with as well as StackEgg - possibly with consequences of reduced performance (which we will be measuring and testing). This dropped our sessions from about 59,500 down to ~19,000 where we remain stable.</p><h2>Timeline of events (UTC)</h2><p>Timeline for March 31st:<br /></p><ul><li>10:23:14 StackEgg enabled on all sites for everyone&nbsp;<br /></li><li>11:32:00 General Site slowness&nbsp;is observed<br /></li><li>11:55:00 SREs identify load balancer traffic bouncing</li><li>12:15:00 Traffic to StackEgg: 7,752,882 requests&nbsp;<br /></li><li>12:53:23 Related Bosun frontend alerts identified<br /></li><li>12:56:28 HAProxy frontend session limits upped<br /></li><li>13:19:50 Built changes to further reduce load<br /></li><li><b>13:41:15 Pingdom reports Stack Overflow offline</b></li><li>13:42:19 StackEgg disabled on Stack Overflow externally due to load<br /></li><li>13:44:30 Flipping StackEgg into Employee overloads the web tier<br /></li><li>13:46:13 StackEgg is turned fully off manually in database<br /></li><li><b>13:47:00 Pingdom reports Stack Overflow online</b><br /></li><li>14:07:31 More code optimizations built-out<br /></li><li>14:30:25 Old JavaScript route is hard-killed in HAProxy<br /></li><li>14:38:54&nbsp;StackEgg data route shifted to differentiate traffic<br /></li><li>14:50:32&nbsp;StackEgg rollout to Stack Overflow begins<br /></li><li>14:56:29&nbsp;StackEgg re-enabled on all sites<br /></li><li>15:02:39&nbsp;All systems green - high but stable request load</li></ul><p>Timeline for April 1st:</p><ul><li>10:19:00&nbsp;Sessions at approximately 60,000 concurrent<br /></li><li>10:30:00&nbsp;Decision: lower HTTP Keep-Alive from 15 to 5seconds<br /></li><li>10:31:47&nbsp;Swapped load balancers to prep for changes<br /></li><li>10:37:22&nbsp;Keep-Alive duration change applied via HAProxy reload<br /></li><li>10:38:31&nbsp;Concurrent sessions drop to ~28,000</li><li>11:23:13 Concurrent sessions down to 23,047</li><li>15:37:38 Concurrent sessions down to 19,689&nbsp;</li></ul><p>For a graphical view of some of the traffic issues&hellip;</p><p>Here is what traffic bouncing against the 40,000 limit appeared as:</p><figure data-orig-width="2762" data-orig-height="384" class="tmblr-full" title="" style=""><img src="https://64.media.tumblr.com/71a20fbdedb43532e492e1eafff3feab/tumblr_inline_nm6t9eFjdf1rzhmfb_500.png" alt="image" data-orig-width="2762" data-orig-height="384" width="500" height="70" /></figure><p>A view of sessions for the previous 2 weeks:</p><figure data-orig-width="1163" data-orig-height="400" class="tmblr-full" title="" style=""><img src="https://64.media.tumblr.com/f20c0afa3a0566ad2d9580da68fe9065/tumblr_inline_nm6u3m8c6J1rzhmfb_500.png" alt="image" data-orig-width="1163" data-orig-height="400" width="500" height="172" /></figure><p>Web tier CPU over the same 2 weeks:</p><figure data-orig-width="1165" data-orig-height="403" class="tmblr-full"><img src="https://64.media.tumblr.com/fd301d1af7c5e34491705fd6234436c0/tumblr_inline_nm6u65qO3p1rzhmfb_500.png" alt="image" data-orig-width="1165" data-orig-height="403" width="500" height="173" /></figure><p>We will be keeping an eye on performance in our data center as well as measure the effect of Keep-Alive duration via <a href="https://href.li/?https://developer.mozilla.org/en-US/docs/Navigation_timing">client timings</a> now that StackEgg has passed. As a matter of practice, we have an open internal discussion about any user-facing outages and will be doing the same here.</p></div>
+                                    
+                                </section>
+                            
+
+                            
+                            
+                            
+
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+
+                            
+                            
+                            
+
+                            <ul class="
+                                post_info
+                                
+                                     floating
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                
+                            ">
+                                <li><a href="https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015" class="
+                                    timestamp
+                                    has_caption with_title
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                ">April 2, 2015 (5:14 pm)</a></li>
+
+                                
+
+                                
+                                </ul>
+                                
+
+                                
+                                
+
+                                </section>
+                    </li>
+
+                
+                <!-- END POSTS -->
+            </ul>
+            
+            
+
+            <footer id="footer">
+                
+                    <section class="copyright">&copy; 2012–2022 Stack Exchange Network Status</section>
+                
+                
+            </footer>
+        </section>
+
+        
+
+        
+            <script type="text/javascript" src="/tweets.js"></script>
+        
+
+        
+            <script type="text/javascript">
+                var _gaq=[['_setAccount','UA-5620270-50'],['_trackPageview']];
+                        (function(d,t){var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+                        g.src=('https:'==location.protocol?'//ssl':'//www')+'.google-analytics.com/ga.js';
+                        s.parentNode.insertBefore(g,s)}(document,'script'));
+            </script>
+        
+        
+    
+<iframe scrolling="no" width="1" height="1" frameborder="0" style="background-color:transparent; overflow:hidden; position:absolute; top:0; left:0; z-index:9999;" id="ga_target"></iframe><script type="text/javascript">
+    (function(){
+        var analytics_frame = document.getElementById('ga_target');
+        var analytics_iframe_loaded;
+        var user_logged_in;
+        var blog_is_nsfw = 'No';
+
+        var eventMethod = window.addEventListener ? "addEventListener" : "attachEvent";
+        var eventer = window[eventMethod];
+        var messageEvent = eventMethod == "attachEvent" ? "onmessage" : "message";
+        eventer(messageEvent,function(e) {
+            var message = (e.data && e.data.split) ? e.data.split(';') : '';
+            switch (message[0]) {
+                case 'analytics_iframe_loaded':
+                    analytics_iframe_loaded = true;
+                    postCSMessage();
+                    postGAMessage();
+                    break;
+                case 'user_logged_in':
+                    user_logged_in = message[1];
+                    postGAMessage();
+                    break;
+            }
+        }, false);
+
+        analytics_frame.src = "https://assets.tumblr.com/analytics.html?_v=9f5febfd57a8a649c598d888f2d9e062#" +
+                              "https://stackstatus.net";
+        function postGAMessage() {
+            if (analytics_iframe_loaded && user_logged_in) {
+                var is_ajax = false;
+                analytics_frame.contentWindow.postMessage(['tick_google_analytics', is_ajax, user_logged_in, blog_is_nsfw, '/post/115305251014/outage-postmortem-march-31-2015?route=%2Fpost%2F%3Aid%2F%3Asummary'].join(';'), analytics_frame.src.split('/analytics.html')[0]);
+            }
+        }
+        function postCSMessage() {
+            COMSCORE = true;
+            analytics_frame.contentWindow.postMessage('enable_comscore;' + window.location, analytics_frame.src.split('/analytics.html')[0]);
+        }
+    })();
+</script><script type="text/javascript" nonce="nzyBthqL4lHvYpiPS1xJHoH5g">!function(s){s.src='https://px.srvcs.tumblr.com/impixu?T=1648710163&J=eyJ0eXBlIjoidXJsIiwidXJsIjoiaHR0cDovL3N0YWNrc3RhdHVzLm5ldC9wb3N0LzExNTMwNTI1MTAxNC9vdXRhZ2UtcG9zdG1vcnRlbS1tYXJjaC0zMS0yMDE1IiwicmVxdHlwZSI6MCwicm91dGUiOiIvcG9zdC86aWQvOnN1bW1hcnkifQ==&U=BPLFILPEKD&K=99ae4ab83f60ea833e7f8c034b770faa6fc6c3dda9c2dcdc3cba5493bda00769&R=https%3A%2F%2Fhq.wb.archive.org%2F'.replace(/&R=[^&$]*/,'').concat('&R='+escape(document.referrer)).slice(0,2000).replace(/%.?.?$/,'');}(new Image());</script><noscript><img style="position:absolute;z-index:-3334;top:0px;left:0px;visibility:hidden;" src="https://px.srvcs.tumblr.com/impixu?T=1648710163&J=eyJ0eXBlIjoidXJsIiwidXJsIjoiaHR0cDovL3N0YWNrc3RhdHVzLm5ldC9wb3N0LzExNTMwNTI1MTAxNC9vdXRhZ2UtcG9zdG1vcnRlbS1tYXJjaC0zMS0yMDE1IiwicmVxdHlwZSI6MCwicm91dGUiOiIvcG9zdC86aWQvOnN1bW1hcnkiLCJub3NjcmlwdCI6MX0=&U=BPLFILPEKD&K=3de0e9e611fb990f836f4412dcd8203bb4910eb9452f02f4cc61b4b3bbced103&R=https%3A%2F%2Fhq.wb.archive.org%2F"></noscript><script type="text/javascript" nonce="nzyBthqL4lHvYpiPS1xJHoH5g">!function(s){s.src='https://px.srvcs.tumblr.com/impixu?T=1648710163&J=eyJ0eXBlIjoicG9zdCIsInVybCI6Imh0dHA6Ly9zdGFja3N0YXR1cy5uZXQvcG9zdC8xMTUzMDUyNTEwMTQvb3V0YWdlLXBvc3Rtb3J0ZW0tbWFyY2gtMzEtMjAxNSIsInJlcXR5cGUiOjAsInJvdXRlIjoiL3Bvc3QvOmlkLzpzdW1tYXJ5IiwicG9zdHMiOlt7InBvc3RpZCI6IjExNTMwNTI1MTAxNCIsImJsb2dpZCI6ODAwNDI5OTcsInNvdXJjZSI6MzN9XX0=&U=EDJGBBJMLM&K=a9c61a277d965871f12979c4103414be3a2943a75fccd590ada542a7cd56a578&R=https%3A%2F%2Fhq.wb.archive.org%2F'.replace(/&R=[^&$]*/,'').concat('&R='+escape(document.referrer)).slice(0,2000).replace(/%.?.?$/,'');}(new Image());</script><noscript><img style="position:absolute;z-index:-3334;top:0px;left:0px;visibility:hidden;" src="https://px.srvcs.tumblr.com/impixu?T=1648710163&J=eyJ0eXBlIjoicG9zdCIsInVybCI6Imh0dHA6Ly9zdGFja3N0YXR1cy5uZXQvcG9zdC8xMTUzMDUyNTEwMTQvb3V0YWdlLXBvc3Rtb3J0ZW0tbWFyY2gtMzEtMjAxNSIsInJlcXR5cGUiOjAsInJvdXRlIjoiL3Bvc3QvOmlkLzpzdW1tYXJ5IiwicG9zdHMiOlt7InBvc3RpZCI6IjExNTMwNTI1MTAxNCIsImJsb2dpZCI6ODAwNDI5OTcsInNvdXJjZSI6MzN9XSwibm9zY3JpcHQiOjF9&U=EDJGBBJMLM&K=2d819bca2e95358744c01a721bdebfd9e8d4a2cd9d1280c6e5f8a3f3eefd4b25&R=https%3A%2F%2Fhq.wb.archive.org%2F"></noscript><noscript id="bootloader" data-bootstrap="{&quot;Components&quot;:{&quot;PostActivity&quot;:[],&quot;NotificationPoller&quot;:{&quot;messaging_keys&quot;:[],&quot;token&quot;:&quot;c86f8a500596474a7ef5034081f694bd&quot;,&quot;inbox_unread&quot;:0},&quot;DesktopDashboardLogo&quot;:{&quot;animations&quot;:[[&quot;https:\/\/assets.tumblr.com\/images\/logo\/hover-animations\/1.png?_v=161861acded461bb6e995593a3bae835&quot;,&quot;https:\/\/assets.tumblr.com\/images\/logo\/hover-animations\/1@2x.png?_v=496a774637302a598c851381d00009b0&quot;]]},&quot;TumblelogIframe&quot;:{&quot;unified&quot;:true,&quot;variant&quot;:null,&quot;isCompact&quot;:true,&quot;tumblelogBundleSrc&quot;:&quot;https:\/\/assets.tumblr.com\/client\/prod\/standalone\/tumblelog\/index.build.js?_v=6626dc4e1b86942d62770d9d6c063525&quot;,&quot;tumblelogName&quot;:&quot;stackstatus&quot;,&quot;isLoggedIn&quot;:false,&quot;isFriend&quot;:false,&quot;formKey&quot;:&quot;&quot;,&quot;canSubscribe&quot;:false,&quot;isSubscribed&quot;:false,&quot;tumblelogTitle&quot;:&quot;Stack Exchange Network Status&quot;,&quot;tumblelogAvatar&quot;:&quot;https:\/\/64.media.tumblr.com\/avatar_9eeb21a613ee_64.pnj&quot;,&quot;tumblelogAvatar128&quot;:&quot;https:\/\/64.media.tumblr.com\/avatar_9eeb21a613ee_128.pnj&quot;,&quot;tumblelogHost&quot;:&quot;https:\/\/stackstatus.net&quot;,&quot;isOptica&quot;:false,&quot;isCustomTheme&quot;:true,&quot;themeHeaderImage&quot;:&quot;https:\/\/assets.tumblr.com\/images\/default_header\/optica_pattern_14.png?_v=8c2d3b00544b7efbc4ac06dc3f80e374&quot;,&quot;themeBackgroundColor&quot;:&quot;#FAFAFA&quot;,&quot;themeTitleColor&quot;:&quot;#444444&quot;,&quot;themeAccentColor&quot;:&quot;#529ECC&quot;,&quot;brag&quot;:false,&quot;adsEnabled&quot;:false,&quot;canShowAd&quot;:true,&quot;isPremium&quot;:false,&quot;showLrecAds&quot;:false,&quot;showStickyLrecBackfill&quot;:false,&quot;showGeminiAds&quot;:false,&quot;geminiSectionCodeDesktop&quot;:&quot;a10bca9c-0c5d-4a02-ab13-14ab8513d81d&quot;,&quot;geminiSectionCodeMobile&quot;:&quot;ced63809-b609-4aca-96a0-abc099acba6b&quot;,&quot;currentPageType&quot;:&quot;single_post&quot;,&quot;currentPage&quot;:1,&quot;searchQuery&quot;:&quot;&quot;,&quot;tag&quot;:&quot;&quot;,&quot;query&quot;:&quot;&quot;,&quot;chrono&quot;:false,&quot;postId&quot;:&quot;115305251014&quot;,&quot;src&quot;:&quot;https:\/\/stackstatus.net\/post\/115305251014\/outage-postmortem-march-31-2015&quot;,&quot;postUrl&quot;:&quot;&quot;,&quot;isBlocked&quot;:null,&quot;isAdmin&quot;:false,&quot;lookupButtonUrl&quot;:&quot;&quot;,&quot;showSpamButton&quot;:false,&quot;showRootPostButton&quot;:false,&quot;rootPostUrl&quot;:&quot;&quot;,&quot;showRadarPostButton&quot;:false,&quot;radarKeys&quot;:&quot;&quot;,&quot;isUniblocked&quot;:false,&quot;isNsfw&quot;:false,&quot;isAdult&quot;:false,&quot;isSpam&quot;:false,&quot;isPrimaryBlog&quot;:false,&quot;canEdit&quot;:false,&quot;canReblogSelf&quot;:false,&quot;showLikeButton&quot;:false,&quot;showReblogButton&quot;:false,&quot;reblogUrl&quot;:&quot;&quot;,&quot;showMessagingButton&quot;:false,&quot;loginCheckIframeSrc&quot;:&quot;https:\/\/assets.tumblr.com\/assets\/html\/iframe\/login_check.html?_v=3de94a184d600617102ddd5b48fb36e9&quot;,&quot;appInstallUrls&quot;:{&quot;android&quot;:&quot;https:\/\/play.google.com\/store\/apps\/details?id=com.tumblr\u0026referrer=utm_source%3Dtumblr%26utm_medium%3Diframe%26utm_campaign%3Dbn_continue_or_install_cta&quot;,&quot;ios&quot;:&quot;https:\/\/apps.apple.com\/app\/apple-store\/id305343404?pt=212308\u0026ct=bn_continue_or_install_cta\u0026mt=8&quot;},&quot;appOpenReferrer&quot;:&quot;bn_header_open_btn&quot;,&quot;isShowSearch&quot;:false,&quot;supplyLogging&quot;:[],&quot;secondsSinceLastActivity&quot;:-1,&quot;installUrlOpenFailed&quot;:{&quot;android&quot;:&quot;https:\/\/play.google.com\/store\/apps\/details?id=com.tumblr\u0026referrer=utm_source%3Dtumblr%26utm_medium%3Diframe%26utm_campaign%3Dbn_header_app_open_failed&quot;,&quot;ios&quot;:&quot;https:\/\/apps.apple.com\/app\/apple-store\/id305343404?pt=212308\u0026ct=bn_header_app_open_failed\u0026mt=8&quot;},&quot;loginWallVariant&quot;:&quot;small_center&quot;}},&quot;Flags&quot;:{&quot;features&quot;:&quot;eyJmaWx0ZXJfbnNmdyI6dHJ1ZSwibW9iaWxlX3dlYl9nYXRlIjp0cnVlLCJzYWZlX21vZGUiOnRydWUsInNhZmVfbW9kZV9lbmFibGVkIjp0cnVlLCJrZXljb21tYW5kX2F1dG9fcGFnaW5hdGUiOnRydWUsImxvZ2dlZF9vdXRfc2VhcmNoIjp0cnVlLCJrcmFrZW5fd2ViX2xvZ2dpbmdfbGlicmFyeSI6dHJ1ZSwibGl2ZXBob3Rvc193ZWIiOnRydWUsInVzZXJfdGFnX2ZpbHRlcmluZyI6dHJ1ZSwic2FmZV9tb2RlX293bl9wb3N0Ijp0cnVlLCJwcm9qZWN0X3hfYXBwZWFsIjp0cnVlLCJtb2JpbGVfd2ViX3Bob3Rvc2V0cyI6dHJ1ZSwiaGlkZV9kZWZhdWx0X2hlYWRlcnNfYmxvZ19jYXJkcyI6dHJ1ZSwibm90aWZpY2F0aW9uX3JlcGx5X2xpbmtfdG9fbm90ZXMiOnRydWUsInR5cGluZ19pbmRpY2F0b3Jfd3JpdGUiOnRydWUsInR1bWJscl92aWRlb19zcG9uc29yZWRfZGF5Ijp0cnVlLCJjYXB0Y2hhOnVzZV9yZWNhcHRjaGEyIjp0cnVlLCJsaXR0bGVfc2lzdGVyIjp0cnVlLCJlbmFibGVfanNfZXJyb3JzX2xvZyI6dHJ1ZSwibG9nX2xhZHkiOnRydWUsInJlZHBvcF9wb3N0X2Zvcm1fbW9iaWxlX2NyZWF0ZSI6dHJ1ZSwibGVnYWN5X3Bvc3RfZm9ybV9idXR0b25zX2xpbmtfdG9fcmVkcG9wIjp0cnVlLCJzaG93X3RzcF9jbGlja190aHJvdWdoX3RvZ2dsZSI6dHJ1ZSwiZGFybGFfYWRfZmVlZGJhY2siOnRydWUsInN0YXR1c19pbmRpY2F0b3IiOnRydWUsImNvbnZlcnNhdGlvbmFsX25vdGlmaWNhdGlvbnMiOnRydWUsImRpc2FibGVfeWFob29fYl9jb29raWUiOnRydWUsImxpdmVwaG90b3MiOnRydWV9&quot;},&quot;Context&quot;:{&quot;name&quot;:&quot;default&quot;,&quot;time&quot;:1648710163000,&quot;userinfo&quot;:{&quot;primary&quot;:&quot;&quot;,&quot;name&quot;:&quot;&quot;,&quot;channels&quot;:[]},&quot;hosts&quot;:{&quot;assets_host&quot;:&quot;https:\/\/assets.tumblr.com&quot;,&quot;secure_assets_host&quot;:&quot;https:\/\/assets.tumblr.com&quot;,&quot;www_host&quot;:&quot;https:\/\/www.tumblr.com&quot;,&quot;secure_www_host&quot;:&quot;https:\/\/www.tumblr.com&quot;,&quot;embed_host&quot;:&quot;https:\/\/embed.tumblr.com&quot;,&quot;safe_host&quot;:&quot;https:\/\/safe.txmblr.com&quot;,&quot;platform_host&quot;:&quot;https:\/\/platform.tumblr.com&quot;},&quot;language&quot;:&quot;en_US&quot;,&quot;language_simple&quot;:&quot;en&quot;,&quot;assets&quot;:&quot;https:\/\/assets.tumblr.com\/client\/prod\/&quot;},&quot;Translations&quot;:{&quot;%1$sReport %2$s&#039;s post?%3$sIf it violates our community guidelines, we&#039;ll remove it.%4$s&quot;:&quot;%1$sReport %2$s&#039;s reblog?%3$sIf it violates our community guidelines, we&#039;ll remove it.%4$s&quot;,&quot;%1$sReport %2$s&#039;s reply?%3$sIf it violates our community guidelines, we&#039;ll remove it.%4$s&quot;:&quot;%1$sReport %2$s&#039;s reblog?%3$sIf it violates our community guidelines, we&#039;ll remove it.%4$s&quot;,&quot;%1$sDelete your tip??%2$s&quot;:&quot;%1$sDelete your tip?%2$s&quot;,&quot;Deleting your tip&quot;:&quot;Deleting your tip will only remove it from the replies tab and notes. %1$sYou won&#039;t receive a refund of your tip.%2$s For further help contact %3$sTumblr Support%4$s.&quot;}}"></noscript><script src="https://assets.tumblr.com/client/prod/standalone/tumblelog/index.build.js?_v=6626dc4e1b86942d62770d9d6c063525"></script></body>
+</html>

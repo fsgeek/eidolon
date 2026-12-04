@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+<!-- Google Tag Manager for WordPress by gtm4wp.com -->
+<script data-cfasync="false" data-pagespeed-no-defer>
+	var gtm4wp_datalayer_name = "dataLayer";
+	var dataLayer = dataLayer || [];
+</script>
+<!-- End Google Tag Manager for WordPress by gtm4wp.com -->
+	<!-- This site is optimized with the Yoast SEO plugin v20.7 - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>How We Found Azure’s Unannounced Breaking Change - Metrist</title>
+	<link rel="canonical" href="https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="How We Found Azure’s Unannounced Breaking Change - Metrist" />
+	<meta property="og:description" content="Although APIs are the lifeblood of so many software applications today, the impact on their dependencies when they break can often be overlooked. And while full outages can have a more widespread and obvious impact across a user base, breaking changes to an API’s contract can be just as impactful – and much more difficult [&hellip;]" />
+	<meta property="og:url" content="https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/" />
+	<meta property="og:site_name" content="Metrist" />
+	<meta property="article:published_time" content="2022-10-13T14:14:34+00:00" />
+	<meta property="article:modified_time" content="2022-10-13T17:36:01+00:00" />
+	<meta property="og:image" content="https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner.png" />
+	<meta property="og:image:width" content="2240" />
+	<meta property="og:image:height" content="1260" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="author" content="Nikko Campbell" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Nikko Campbell" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="6 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/#article","isPartOf":{"@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/"},"author":{"name":"Nikko Campbell","@id":"https://metrist.io/#/schema/person/2865525bd3c2d10db53e68072e2e8f93"},"headline":"How We Found Azure’s Unannounced Breaking Change","datePublished":"2022-10-13T14:14:34+00:00","dateModified":"2022-10-13T17:36:01+00:00","mainEntityOfPage":{"@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/"},"wordCount":1161,"commentCount":0,"publisher":{"@id":"https://metrist.io/#organization"},"image":{"@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/#primaryimage"},"thumbnailUrl":"https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner.png","articleSection":["Industry"],"inLanguage":"en-US","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/#respond"]}]},{"@type":"WebPage","@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/","url":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/","name":"How We Found Azure’s Unannounced Breaking Change - Metrist","isPartOf":{"@id":"https://metrist.io/#website"},"primaryImageOfPage":{"@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/#primaryimage"},"image":{"@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/#primaryimage"},"thumbnailUrl":"https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner.png","datePublished":"2022-10-13T14:14:34+00:00","dateModified":"2022-10-13T17:36:01+00:00","breadcrumb":{"@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/#primaryimage","url":"https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner.png","contentUrl":"https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner.png","width":2240,"height":1260},{"@type":"BreadcrumbList","@id":"https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://metrist.io/"},{"@type":"ListItem","position":2,"name":"How We Found Azure’s Unannounced Breaking Change"}]},{"@type":"WebSite","@id":"https://metrist.io/#website","url":"https://metrist.io/","name":"Metrist","description":"Get Real Time Visibility on Cloud Products","publisher":{"@id":"https://metrist.io/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://metrist.io/?s={search_term_string}"},"query-input":"required name=search_term_string"}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https://metrist.io/#organization","name":"Metrist","url":"https://metrist.io/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://metrist.io/#/schema/logo/image/","url":"https://metrist.io/wp-content/uploads/2022/03/metrist-logo-dark.svg","contentUrl":"https://metrist.io/wp-content/uploads/2022/03/metrist-logo-dark.svg","width":116,"height":33,"caption":"Metrist"},"image":{"@id":"https://metrist.io/#/schema/logo/image/"}},{"@type":"Person","@id":"https://metrist.io/#/schema/person/2865525bd3c2d10db53e68072e2e8f93","name":"Nikko Campbell","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://metrist.io/#/schema/person/image/","url":"https://secure.gravatar.com/avatar/58c60cd3d994c36613d3c66763e7c3a1?s=96&d=mm&r=g","contentUrl":"https://secure.gravatar.com/avatar/58c60cd3d994c36613d3c66763e7c3a1?s=96&d=mm&r=g","caption":"Nikko Campbell"},"url":"https://metrist.io/blog/author/nikko/"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel="alternate" type="application/rss+xml" title="Metrist &raquo; Feed" href="https://metrist.io/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Metrist &raquo; Comments Feed" href="https://metrist.io/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Metrist &raquo; How We Found Azure’s Unannounced Breaking Change Comments Feed" href="https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/feed/" />
+<script>
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/metrist.io\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.1.1"}};
+/*! This file is auto-generated */
+!function(e,a,t){var n,r,o,i=a.createElement("canvas"),p=i.getContext&&i.getContext("2d");function s(e,t){var a=String.fromCharCode,e=(p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,e),0,0),i.toDataURL());return p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,t),0,0),e===i.toDataURL()}function c(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(o=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},r=0;r<o.length;r++)t.supports[o[r]]=function(e){if(p&&p.fillText)switch(p.textBaseline="top",p.font="600 32px Arial",e){case"flag":return s([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])?!1:!s([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!s([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]);case"emoji":return!s([129777,127995,8205,129778,127999],[129777,127995,8203,129778,127999])}return!1}(o[r]),t.supports.everything=t.supports.everything&&t.supports[o[r]],"flag"!==o[r]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[o[r]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(e=t.source||{}).concatemoji?c(e.concatemoji):e.wpemoji&&e.twemoji&&(c(e.twemoji),c(e.wpemoji)))}(window,document,window._wpemojiSettings);
+</script>
+<style>
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 0.07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link rel='stylesheet' id='wp-block-library-css' href='https://metrist.io/wp-includes/css/dist/block-library/style.min.css?ver=6.1.1' media='all' />
+<link rel='stylesheet' id='classic-theme-styles-css' href='https://metrist.io/wp-includes/css/classic-themes.min.css?ver=1' media='all' />
+<style id='global-styles-inline-css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--duotone--dark-grayscale: url('#wp-duotone-dark-grayscale');--wp--preset--duotone--grayscale: url('#wp-duotone-grayscale');--wp--preset--duotone--purple-yellow: url('#wp-duotone-purple-yellow');--wp--preset--duotone--blue-red: url('#wp-duotone-blue-red');--wp--preset--duotone--midnight: url('#wp-duotone-midnight');--wp--preset--duotone--magenta-yellow: url('#wp-duotone-magenta-yellow');--wp--preset--duotone--purple-green: url('#wp-duotone-purple-green');--wp--preset--duotone--blue-orange: url('#wp-duotone-blue-orange');--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;}:where(.is-layout-flex){gap: 0.5em;}body .is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}body .is-layout-flex{flex-wrap: wrap;align-items: center;}body .is-layout-flex > *{margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+.wp-block-navigation a:where(:not(.wp-element-button)){color: inherit;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}
+.wp-block-pullquote{font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='hello-elementor-css' href='https://metrist.io/wp-content/themes/hello-elementor/style.min.css?ver=2.6.1' media='all' />
+<link rel='stylesheet' id='hello-elementor-theme-style-css' href='https://metrist.io/wp-content/themes/hello-elementor/theme.min.css?ver=2.6.1' media='all' />
+<link rel='stylesheet' id='chld_thm_cfg_child-css' href='https://metrist.io/wp-content/themes/hello-elementor-child/style.css?ver=6.1.1' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://metrist.io/wp-content/plugins/elementor/assets/css/frontend-lite.min.css?ver=3.13.2' media='all' />
+<link rel='stylesheet' id='elementor-post-6-css' href='https://metrist.io/wp-content/uploads/elementor/css/post-6.css?ver=1684167301' media='all' />
+<link rel='stylesheet' id='jet-elements-css' href='https://metrist.io/wp-content/plugins/jet-elements/assets/css/jet-elements.css?ver=2.6.9' media='all' />
+<link rel='stylesheet' id='jet-elements-skin-css' href='https://metrist.io/wp-content/plugins/jet-elements/assets/css/jet-elements-skin.css?ver=2.6.9' media='all' />
+<link rel='stylesheet' id='elementor-icons-css' href='https://metrist.io/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.20.0' media='all' />
+<link rel='stylesheet' id='swiper-css' href='https://metrist.io/wp-content/plugins/elementor/assets/lib/swiper/css/swiper.min.css?ver=5.3.6' media='all' />
+<link rel='stylesheet' id='elementor-pro-css' href='https://metrist.io/wp-content/plugins/elementor-pro/assets/css/frontend-lite.min.css?ver=3.11.1' media='all' />
+<link rel='stylesheet' id='elementor-post-1618-css' href='https://metrist.io/wp-content/uploads/elementor/css/post-1618.css?ver=1688071098' media='all' />
+<link rel='stylesheet' id='elementor-post-1615-css' href='https://metrist.io/wp-content/uploads/elementor/css/post-1615.css?ver=1691597111' media='all' />
+<link rel='stylesheet' id='elementor-post-1611-css' href='https://metrist.io/wp-content/uploads/elementor/css/post-1611.css?ver=1691693594' media='all' />
+<link rel='stylesheet' id='google-fonts-1-css' href='https://fonts.googleapis.com/css?family=Roboto%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CNunito%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CRubik%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic&#038;display=auto&#038;ver=6.1.1' media='all' />
+<link rel='stylesheet' id='elementor-icons-shared-0-css' href='https://metrist.io/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-brands-css' href='https://metrist.io/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.min.css?ver=5.15.3' media='all' />
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin><script src='https://metrist.io/wp-includes/js/jquery/jquery.min.js?ver=3.6.1' id='jquery-core-js'></script>
+<script src='https://metrist.io/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.3.2' id='jquery-migrate-js'></script>
+<link rel="https://api.w.org/" href="https://metrist.io/wp-json/" /><link rel="alternate" type="application/json" href="https://metrist.io/wp-json/wp/v2/posts/4180" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://metrist.io/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://metrist.io/wp-includes/wlwmanifest.xml" />
+<meta name="generator" content="WordPress 6.1.1" />
+<link rel='shortlink' href='https://metrist.io/?p=4180' />
+<link rel="alternate" type="application/json+oembed" href="https://metrist.io/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmetrist.io%2Fblog%2Fhow-we-found-azures-unannounced-breaking-change%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://metrist.io/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmetrist.io%2Fblog%2Fhow-we-found-azures-unannounced-breaking-change%2F&#038;format=xml" />
+
+<!-- Google Tag Manager for WordPress by gtm4wp.com -->
+<!-- GTM Container placement set to automatic -->
+<script data-cfasync="false" data-pagespeed-no-defer type="text/javascript">
+	var dataLayer_content = {"pagePostType":"post","pagePostType2":"single-post","pageCategory":["industry"],"pagePostAuthor":"Nikko Campbell"};
+	dataLayer.push( dataLayer_content );
+</script>
+<script data-cfasync="false">
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'//www.googletagmanager.com/gtm.'+'js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KS3HHM8');
+</script>
+<!-- End Google Tag Manager -->
+<!-- End Google Tag Manager for WordPress by gtm4wp.com --><meta name="generator" content="Elementor 3.13.2; features: e_dom_optimization, e_optimized_assets_loading, e_optimized_css_loading, a11y_improvements, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto">
+<link rel="icon" href="https://metrist.io/wp-content/uploads/2022/07/cropped-Metrist-Green-Transparent-Logo-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://metrist.io/wp-content/uploads/2022/07/cropped-Metrist-Green-Transparent-Logo-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://metrist.io/wp-content/uploads/2022/07/cropped-Metrist-Green-Transparent-Logo-180x180.png" />
+<meta name="msapplication-TileImage" content="https://metrist.io/wp-content/uploads/2022/07/cropped-Metrist-Green-Transparent-Logo-270x270.png" />
+		<style id="wp-custom-css">
+			.m-cta {
+display:none;
+}
+.m-cta {
+	background:#6CDAA3;
+	color:#111729;
+	font-weight:bold;
+	font-size:16px;
+	border-radius:3px;
+	padding:10px;
+	border:none;
+}
+.m-cta:hover {
+	background:#6CDAA3;
+	color:#111729;
+	font-weight:bold;
+	font-size:16px;
+	border-radius:3px;
+	padding:10px;
+	border:none;	
+}
+
+@media only screen and (max-width: 600px) {
+	.m-cta {
+		display:block !important;
+	}
+
+/* mobile blockquote */	
+	blockquote {
+	font-size:15px;	
+	padding-right:40px !important;
+	padding-left:10px !important;
+		padding-top:5px !important;
+	padding-bottom:0px !important;		
+	background-image:url('/wp-content/uploads/2022/05/block-quote-icon.png');
+	background-repeat:no-repeat;
+	background-position:top 3px right 3px !important;
+	background-size:32px !important;
+		
+}
+}	
+/* desktop & tablet blockquote */
+blockquote {
+border-left:5px solid #6CDAA3;
+	border-top:1px solid;
+	border-right:1px solid;
+	border-bottom:1px solid;
+background:#f4fefe;	
+padding-right:80px;
+padding-left:20px;
+padding-top:15px;
+padding-bottom:15px;	
+font-style:italic;
+color:#000;
+background-image:url('/wp-content/uploads/2022/05/block-quote-icon.png');
+background-repeat:no-repeat;
+background-position:right 10px top 10px;
+	background-size:48px;
+}		</style>
+		</head>
+<body class="post-template-default single single-post postid-4180 single-format-standard wp-custom-logo elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-4180 elementor-page-1611">
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-dark-grayscale"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 0.49803921568627" /><feFuncG type="table" tableValues="0 0.49803921568627" /><feFuncB type="table" tableValues="0 0.49803921568627" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-grayscale"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 1" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0 1" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-purple-yellow"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.54901960784314 0.98823529411765" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0.71764705882353 0.25490196078431" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-blue-red"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 1" /><feFuncG type="table" tableValues="0 0.27843137254902" /><feFuncB type="table" tableValues="0.5921568627451 0.27843137254902" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-midnight"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 0" /><feFuncG type="table" tableValues="0 0.64705882352941" /><feFuncB type="table" tableValues="0 1" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-magenta-yellow"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.78039215686275 1" /><feFuncG type="table" tableValues="0 0.94901960784314" /><feFuncB type="table" tableValues="0.35294117647059 0.47058823529412" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-purple-green"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.65098039215686 0.40392156862745" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0.44705882352941 0.4" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-blue-orange"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.098039215686275 1" /><feFuncG type="table" tableValues="0 0.66274509803922" /><feFuncB type="table" tableValues="0.84705882352941 0.41960784313725" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg>
+<!-- GTM Container placement set to automatic -->
+<!-- Google Tag Manager (noscript) -->
+				<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KS3HHM8" height="0" width="0" style="display:none;visibility:hidden" aria-hidden="true"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->		<div data-elementor-type="header" data-elementor-id="1618" class="elementor elementor-1618 elementor-location-header">
+								<header class="elementor-section elementor-top-section elementor-element elementor-element-7af9154d elementor-section-full_width elementor-section-height-min-height elementor-section-content-middle elementor-section-height-default elementor-section-items-middle" data-id="7af9154d" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-596a91f4" data-id="596a91f4" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-a2cd8dc elementor-widget elementor-widget-image" data-id="a2cd8dc" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+			<style>/*! elementor - v3.13.2 - 11-05-2023 */
+.elementor-widget-image{text-align:center}.elementor-widget-image a{display:inline-block}.elementor-widget-image a img[src$=".svg"]{width:48px}.elementor-widget-image img{vertical-align:middle;display:inline-block}</style>													<a href="https://metrist.io">
+							<img width="116" height="32" src="https://metrist.io/wp-content/uploads/2022/03/metrist-logo.svg" class="attachment-full size-full wp-image-1693" alt="" loading="lazy" />								</a>
+															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-30660bfb" data-id="30660bfb" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-3f81b49a elementor-nav-menu--stretch elementor-widget__width-auto elementor-nav-menu__text-align-center elementor-nav-menu__align-right elementor-nav-menu--dropdown-tablet elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="3f81b49a" data-element_type="widget" data-settings="{&quot;full_width&quot;:&quot;stretch&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;&quot;},&quot;layout&quot;:&quot;horizontal&quot;,&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+			<link rel="stylesheet" href="https://metrist.io/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css">			<nav class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
+				<ul id="menu-1-3f81b49a" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3968"><a href="https://metrist.io/product/" class="elementor-item">Product</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5558"><a href="https://metrist.io/pricing/" class="elementor-item">Pricing</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4082"><a href="https://metrist.io/blog/" class="elementor-item">Blog</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4081"><a href="https://metrist.io/what-went-down/" class="elementor-item">What Went Down</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1809"><a href="https://metrist.io/about/" class="elementor-item">About</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1811"><a href="https://metrist.io/contact/" class="elementor-item">Contact</a></li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>			<span class="elementor-screen-only">Menu</span>
+		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-3f81b49a" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3968"><a href="https://metrist.io/product/" class="elementor-item" tabindex="-1">Product</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5558"><a href="https://metrist.io/pricing/" class="elementor-item" tabindex="-1">Pricing</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4082"><a href="https://metrist.io/blog/" class="elementor-item" tabindex="-1">Blog</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4081"><a href="https://metrist.io/what-went-down/" class="elementor-item" tabindex="-1">What Went Down</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1809"><a href="https://metrist.io/about/" class="elementor-item" tabindex="-1">About</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1811"><a href="https://metrist.io/contact/" class="elementor-item" tabindex="-1">Contact</a></li>
+</ul>			</nav>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-478c364e elementor-widget__width-auto elementor-widget elementor-widget-button" data-id="478c364e" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-button-wrapper">
+			<a href="https://metrist.io/schedule-demo/" class="elementor-button-link elementor-button elementor-size-sm" role="button">
+						<span class="elementor-button-content-wrapper">
+						<span class="elementor-button-text">Get a Demo</span>
+		</span>
+					</a>
+		</div>
+				</div>
+				</div>
+					</div>
+		</div>
+							</div>
+		</header>
+						</div>
+				<div data-elementor-type="single-post" data-elementor-id="1611" class="elementor elementor-1611 elementor-location-single post-4180 post type-post status-publish format-standard has-post-thumbnail hentry category-industry">
+								<section class="elementor-section elementor-top-section elementor-element elementor-element-137fc406 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="137fc406" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-224ca62f" data-id="224ca62f" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-5f7cf4fe elementor-widget elementor-widget-image" data-id="5f7cf4fe" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img width="2240" height="1260" src="https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner.png" class="attachment-full size-full wp-image-4193" alt="" loading="lazy" srcset="https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner.png 2240w, https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner-300x169.png 300w, https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner-1024x576.png 1024w, https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner-768x432.png 768w, https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner-1536x864.png 1536w, https://metrist.io/wp-content/uploads/2022/10/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner-2048x1152.png 2048w" sizes="(max-width: 2240px) 100vw, 2240px" />															</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-1237db47 elementor-hidden-mobile elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1237db47" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-34179725" data-id="34179725" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-23527fdd elementor-widget elementor-widget-heading" data-id="23527fdd" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<style>/*! elementor - v3.13.2 - 11-05-2023 */
+.elementor-heading-title{padding:0;margin:0;line-height:1}.elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a{color:inherit;font-size:inherit;line-height:inherit}.elementor-widget-heading .elementor-heading-title.elementor-size-small{font-size:15px}.elementor-widget-heading .elementor-heading-title.elementor-size-medium{font-size:19px}.elementor-widget-heading .elementor-heading-title.elementor-size-large{font-size:29px}.elementor-widget-heading .elementor-heading-title.elementor-size-xl{font-size:39px}.elementor-widget-heading .elementor-heading-title.elementor-size-xxl{font-size:59px}</style><span class="elementor-heading-title elementor-size-default"><span style="color:#787B86;font-family: Nunito;
+font-style: normal;
+font-weight: bold;
+font-size: 18px;
+line-height: 130%;"><a href="/blog">Blog </a> &gt; </span><a href="https://metrist.io/blog"><span style="font-family: Nunito;
+font-style: normal;
+font-weight: bold;
+font-size: 18px;
+line-height: 130%;
+color:#111729">Article</span></font></span>		</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-7a1b3e1" data-id="7a1b3e1" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-42dde81 elementor-widget elementor-widget-heading" data-id="42dde81" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<span class="elementor-heading-title elementor-size-default"><span style="font-family: Nunito;
+font-style: normal;
+font-weight: 900;
+font-size: 18px;
+line-height: 130%;
+color:black;"> ← </span>
+<a href="/blog">
+<span style="color:#787B86;font-family: Nunito;
+font-style: normal;
+font-weight: bold;
+font-size: 18px;
+line-height: 130%;">Back to Articles </span></a></span>		</div>
+				</div>
+					</div>
+		</div>
+							</div>
+		</section>
+				<div class="elementor-element elementor-element-14333028 elementor-widget elementor-widget-heading" data-id="14333028" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h1 class="elementor-heading-title elementor-size-default">How We Found Azure’s Unannounced Breaking Change</h1>		</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-4c6be214 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="4c6be214" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-54b34e48" data-id="54b34e48" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-f748432 elementor-author-box--avatar-yes elementor-author-box--name-yes elementor-author-box--biography-yes elementor-author-box--link-no elementor-widget elementor-widget-author-box" data-id="f748432" data-element_type="widget" data-widget_type="author-box.default">
+				<div class="elementor-widget-container">
+			<link rel="stylesheet" href="https://metrist.io/wp-content/plugins/elementor-pro/assets/css/widget-theme-elements.min.css">		<div class="elementor-author-box">
+							<div  class="elementor-author-box__avatar">
+					<img src="https://secure.gravatar.com/avatar/58c60cd3d994c36613d3c66763e7c3a1?s=300&amp;d=mm&amp;r=g" alt="Nikko Campbell">
+				</div>
+			
+			<div class="elementor-author-box__text">
+									<div >
+						<span class="elementor-author-box__name">
+							Nikko Campbell						</span>
+					</div>
+				
+									<div class="elementor-author-box__bio">
+											</div>
+				
+							</div>
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-235c11c elementor-widget__width-auto elementor-widget elementor-widget-post-info" data-id="235c11c" data-element_type="widget" data-widget_type="post-info.default">
+				<div class="elementor-widget-container">
+			<link rel="stylesheet" href="https://metrist.io/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css">		<ul class="elementor-inline-items elementor-icon-list-items elementor-post-info">
+								<li class="elementor-icon-list-item elementor-repeater-item-92a4ec0 elementor-inline-item" itemprop="datePublished">
+													<span class="elementor-icon-list-text elementor-post-info__item elementor-post-info__item--type-date">
+										October 13, 2022					</span>
+								</li>
+				</ul>
+				</div>
+				</div>
+					</div>
+		</div>
+							</div>
+		</section>
+				<div class="elementor-element elementor-element-1987e3aa elementor-widget elementor-widget-theme-post-content" data-id="1987e3aa" data-element_type="widget" data-widget_type="theme-post-content.default">
+				<div class="elementor-widget-container">
+			<p><span style="font-weight: 400;">Although APIs are the lifeblood of so many software applications today, the impact on their dependencies when they break can often be overlooked. And while full outages can have a more widespread and obvious impact across a user base, breaking changes to an API’s contract can be just as impactful – and much more difficult to resolve.</span></p>
+<p><span style="font-weight: 400;">This was the case when Azure published a breaking change that affected downstream systems like ours without warning its users. But, the source of the breaking change was not clear at first, and we at Metrist had to investigate using our own data for third-party application reliability in order to determine the source of the issue.</span></p>
+<p><span style="font-weight: 400;">In this article, we’ll walk through the data surfaced by our own product and the process of how we determined that Azure’s breaking change was the source of our partial outage.</span></p>
+<p>&nbsp;</p>
+<h2><span style="font-weight: 400;">Background</span></h2>
+<p><span style="font-weight: 400;">First, a bit of background on how we use Azure CosmosDB, and how we obtained the debugging data to determine that Azure published a breaking change without telling their customers. Metrist monitors cloud dependencies, such as Azure CosmosDB, by continuously running scripted test that exercise the product’s functionality to simulate what a user would do. And part of our functional testing involves using their API.</span></p>
+<p><span style="font-weight: 400;">Azure published a breaking change – making a previously optional field that we considered irrelevant mandatory, and creating errors in our monitoring. This was the start of how we identified the unannounced breaking change and investigated how to resolve the issue.</span></p>
+<p>&nbsp;</p>
+<h2><span style="font-weight: 400;">Discovery of the Outage</span></h2>
+<p><span style="font-weight: 400;">We first noticed the problem with the partial outage of our Azure CosmosDB service monitor September 14th at 18:42 UTC. We reported to our users that the product was not functioning correctly because our tests began returning errors, not on every attempt, but on enough to trigger Metrist’s heuristics that something was wrong in the East US region of Azure while attempting to create a database container, as seen below.</span></p>
+<p><span style="font-weight: 400;"><img decoding="async" class="aligncenter size-large wp-image-4184" src="https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.11.47-PM-1024x562.png" alt="" width="800" height="439" srcset="https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.11.47-PM-1024x562.png 1024w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.11.47-PM-300x165.png 300w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.11.47-PM-768x422.png 768w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.11.47-PM.png 1402w" sizes="(max-width: 800px) 100vw, 800px" /></span></p>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;">Here is how we saw the issue unfold: </span></p>
+<ul>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">The first error came in at 18:42 UTC on September 14th</span></li>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">At 19:12 UTC, we declared the service to be partially down because we could not continue to successfully create containers in the East US region</span></li>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Following the first error on the 14th, 75% of test runs failed through the remainder of the day, with 25% succeeding.</span></li>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">On September 15th through September 20th, Metrist continued to report the service as partially down as 90% of the 140 daily tests in the East US region failed day.</span></li>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">On September 19th @ 19:13 UTC, the first error when attempting to create a cluster in in the Central US was logged, with occasional successful tests for the next few hours until 100% of tests failed by the start of September 20th, UTC.</span></li>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">On September 21st 100% of test runs were failing in the East US region.</span></li>
+</ul>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;">Using a feature of our product that details errors from our functional tests, we were able to see a log of all the recent errors thrown by the monitor, with CreateContainer specifically showing several errors stating “One of the specified inputs is invalid”.</span></p>
+<p><span style="font-weight: 400;">While this data was not the most helpful, it confirmed that there was something wrong with our request, despite no changes to how we made the request in months. Until seeing the error details in Metrist, for all we knew that could have just been because of the specific region having issues (we’ve seen capacity issues before on single regions from cloud providers that prevented us from spinning up a new database or VM).</span></p>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;"><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-4183" src="https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.06-PM-1024x470.png" alt="" width="800" height="367" srcset="https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.06-PM-1024x470.png 1024w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.06-PM-300x138.png 300w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.06-PM-768x353.png 768w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.06-PM-1536x706.png 1536w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.06-PM-2048x941.png 2048w" sizes="(max-width: 800px) 100vw, 800px" /></span></p>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;">After a few days, this error was happening on every attempt and began affecting the Central US region. At that point, it seemed the mostly likely reason was that Microsoft was slowly rolling out a new change that broke compatibility with our existing code.</span></p>
+<p>&nbsp;</p>
+<h2><span style="font-weight: 400;">Determining the Change</span></h2>
+<p><span style="font-weight: 400;">The next step was to figure out what actually changed. Our service monitor code hadn’t been touched in several months and is fairly straightforward, using the account and database created from its previous successful steps to create a new SQL Container.</span></p>
+<pre class="c-mrkdwn__pre" data-stringify-type="pre">public void CreateContainer(Logger logger)
+{
+   _dbAccount.Update()
+       .UpdateSqlDatabase(GetDatabaseName())
+       .DefineNewSqlContainer(GetContainerName())
+       .WithThroughput(400)
+       .Attach()
+       .Parent()
+       .Apply();
+}</pre>
+<p><span style="font-weight: 400;">Nothing seemed obviously wrong. The next investigative steps were:</span></p>
+<ul>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Updating our outdated SDK – no change. </span></li>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Determining if allowed throughput values changed – no change.</span></li>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Determining if changing the default value of 400 resulted in a change – no change. </span></li>
+<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Determining if containers could even be created – no change. </span></li>
+</ul>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;">Although other regions still worked and there was nothing reported on the status page, it was worth having a try through the web console as a sanity check.</span></p>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;"><img decoding="async" loading="lazy" class="aligncenter size-large wp-image-4181" src="https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.35-PM-488x1024.png" alt="" width="488" height="1024" srcset="https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.35-PM-488x1024.png 488w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.35-PM-143x300.png 143w, https://metrist.io/wp-content/uploads/2022/10/Screen-Shot-2022-10-11-at-4.12.35-PM.png 634w" sizes="(max-width: 488px) 100vw, 488px" /></span></p>
+<h2><span style="font-weight: 400;">The Solution </span></h2>
+<p><span style="font-weight: 400;">Filling out the “New Container&#8221; form, everything seemed fine until the Partition Key. It was required and had a default of “/id”, surely the SDK would set a similar sane default that Just Worked™.</span></p>
+<p><span style="font-weight: 400;">However, manually setting the PartitionKey with a simple </span><span style="font-weight: 400;">.WithPartitionKey(“/id”) </span>was all it needed to start working. This was even more confusing with the inclusion of a <a href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.cosmos.partitionkey.none?view=azure-dotnet">PartitionKey.None</a> that implies not setting the value should be an option.</p>
+<p><span style="font-weight: 400;">Fortunately, this was all we needed to get the our service monitor formatted the way CosmosDB suddenly expected, in just 2 of the regions (plus similar changes to the InsertItem and DeleteItem checks). However, it still took a full morning to fully debug and fix this all because of a previously optional field becoming required and the only clue was found while using the Azure web portal, in a world of Infrastructure as Code.</span></p>
+<p>&nbsp;</p>
+<h2><span style="font-weight: 400;">Conclusions</span></h2>
+<p><span style="font-weight: 400;">All in all, this was a fairly simple fix, but because of the nature of the API, it could have been worse. The more deeply ingrained a given API is into one’s app, the bigger an effect it can have, and the longer it can take to fix.</span></p>
+<p><span style="font-weight: 400;">Could our problem have been avoided? A production deploy of CosmosDB would almost certainly have a partition key set regardless of it being required or not. But unfortunately, it’s not always possible to avoid these kinds of breaking changes.</span></p>
+<p><span style="font-weight: 400;">Following best practices and recommendations from providers and getting alerted to upcoming changes is your best bet to prevent a breaking API change from impacting your application. And at the end of the day, you still need to trust that your cloud dependency providers will take the precautions necessary to avoid service interruption.</span></p>
+<p><span style="font-weight: 400;">At Metrist, a service monitor breaking like this is almost welcome. It allows us to learn about changes being made by an API provider that could have a serious impact on customers, but doing so in a controlled, purpose-built environment. The same can’t be said for most other apps, where an outage can cause serious loss of time and business.</span></p>
+<p>&nbsp;</p>
+<p><span style="font-weight: 400;">If you’d like to save time and reduce outages for your business, sign up for Metrist! You can monitor any of 65+ popular cloud apps or install our agent to monitor any cloud dependency you use!</span></p>
+<p><span style="font-weight: 400;">Get started today – it’s free!</span></p>
+		</div>
+				</div>
+					</div>
+		</div>
+							</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-703337d7 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="703337d7" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-2c50c632" data-id="2c50c632" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-52988802 elementor-widget elementor-widget-heading" data-id="52988802" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">More articles</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-131b3040 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="131b3040" data-element_type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+			<style>/*! elementor - v3.13.2 - 11-05-2023 */
+.elementor-widget-divider{--divider-border-style:none;--divider-border-width:1px;--divider-color:#0c0d0e;--divider-icon-size:20px;--divider-element-spacing:10px;--divider-pattern-height:24px;--divider-pattern-size:20px;--divider-pattern-url:none;--divider-pattern-repeat:repeat-x}.elementor-widget-divider .elementor-divider{display:flex}.elementor-widget-divider .elementor-divider__text{font-size:15px;line-height:1;max-width:95%}.elementor-widget-divider .elementor-divider__element{margin:0 var(--divider-element-spacing);flex-shrink:0}.elementor-widget-divider .elementor-icon{font-size:var(--divider-icon-size)}.elementor-widget-divider .elementor-divider-separator{display:flex;margin:0;direction:ltr}.elementor-widget-divider--view-line_icon .elementor-divider-separator,.elementor-widget-divider--view-line_text .elementor-divider-separator{align-items:center}.elementor-widget-divider--view-line_icon .elementor-divider-separator:after,.elementor-widget-divider--view-line_icon .elementor-divider-separator:before,.elementor-widget-divider--view-line_text .elementor-divider-separator:after,.elementor-widget-divider--view-line_text .elementor-divider-separator:before{display:block;content:"";border-bottom:0;flex-grow:1;border-top:var(--divider-border-width) var(--divider-border-style) var(--divider-color)}.elementor-widget-divider--element-align-left .elementor-divider .elementor-divider-separator>.elementor-divider__svg:first-of-type{flex-grow:0;flex-shrink:100}.elementor-widget-divider--element-align-left .elementor-divider-separator:before{content:none}.elementor-widget-divider--element-align-left .elementor-divider__element{margin-left:0}.elementor-widget-divider--element-align-right .elementor-divider .elementor-divider-separator>.elementor-divider__svg:last-of-type{flex-grow:0;flex-shrink:100}.elementor-widget-divider--element-align-right .elementor-divider-separator:after{content:none}.elementor-widget-divider--element-align-right .elementor-divider__element{margin-right:0}.elementor-widget-divider:not(.elementor-widget-divider--view-line_text):not(.elementor-widget-divider--view-line_icon) .elementor-divider-separator{border-top:var(--divider-border-width) var(--divider-border-style) var(--divider-color)}.elementor-widget-divider--separator-type-pattern{--divider-border-style:none}.elementor-widget-divider--separator-type-pattern.elementor-widget-divider--view-line .elementor-divider-separator,.elementor-widget-divider--separator-type-pattern:not(.elementor-widget-divider--view-line) .elementor-divider-separator:after,.elementor-widget-divider--separator-type-pattern:not(.elementor-widget-divider--view-line) .elementor-divider-separator:before,.elementor-widget-divider--separator-type-pattern:not([class*=elementor-widget-divider--view]) .elementor-divider-separator{width:100%;min-height:var(--divider-pattern-height);-webkit-mask-size:var(--divider-pattern-size) 100%;mask-size:var(--divider-pattern-size) 100%;-webkit-mask-repeat:var(--divider-pattern-repeat);mask-repeat:var(--divider-pattern-repeat);background-color:var(--divider-color);-webkit-mask-image:var(--divider-pattern-url);mask-image:var(--divider-pattern-url)}.elementor-widget-divider--no-spacing{--divider-pattern-size:auto}.elementor-widget-divider--bg-round{--divider-pattern-repeat:round}.rtl .elementor-widget-divider .elementor-divider__text{direction:rtl}.e-con-inner>.elementor-widget-divider,.e-con>.elementor-widget-divider{width:var(--container-widget-width,100%);--flex-grow:var(--container-widget-flex-grow)}</style>		<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-ee91c7c elementor-grid-3 elementor-grid-tablet-2 elementor-grid-mobile-1 elementor-posts--thumbnail-top elementor-posts--show-avatar elementor-card-shadow-yes elementor-posts__hover-gradient elementor-widget elementor-widget-posts" data-id="ee91c7c" data-element_type="widget" data-settings="{&quot;cards_columns&quot;:&quot;3&quot;,&quot;cards_columns_tablet&quot;:&quot;2&quot;,&quot;cards_columns_mobile&quot;:&quot;1&quot;,&quot;cards_row_gap&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:35,&quot;sizes&quot;:[]},&quot;cards_row_gap_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;cards_row_gap_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="posts.cards">
+				<div class="elementor-widget-container">
+			<link rel="stylesheet" href="https://metrist.io/wp-content/plugins/elementor-pro/assets/css/widget-posts.min.css">		<div class="elementor-posts-container elementor-posts elementor-posts--skin-cards elementor-grid">
+				<article class="elementor-post elementor-grid-item post-5963 post type-post status-publish format-standard has-post-thumbnail hentry category-industry">
+			<div class="elementor-post__card">
+				<a class="elementor-post__thumbnail__link" href="https://metrist.io/blog/why-so-many-companies-run-in-aws-us-east-1/" ><div class="elementor-post__thumbnail"><img width="300" height="148" src="https://metrist.io/wp-content/uploads/2023/06/Why-Do-So-Many-Companies-Run-in-AWS-us-east-1-300x148.png" class="attachment-medium size-medium wp-image-5971" alt="" decoding="async" loading="lazy" srcset="https://metrist.io/wp-content/uploads/2023/06/Why-Do-So-Many-Companies-Run-in-AWS-us-east-1-300x148.png 300w, https://metrist.io/wp-content/uploads/2023/06/Why-Do-So-Many-Companies-Run-in-AWS-us-east-1-768x380.png 768w, https://metrist.io/wp-content/uploads/2023/06/Why-Do-So-Many-Companies-Run-in-AWS-us-east-1.png 916w" sizes="(max-width: 300px) 100vw, 300px" /></div></a>
+				<div class="elementor-post__badge">Industry</div>
+				<div class="elementor-post__avatar">
+			<img alt='Jeff Martens' src='https://secure.gravatar.com/avatar/4d096c64ded227f7f55c29397a0923c4?s=128&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/4d096c64ded227f7f55c29397a0923c4?s=256&#038;d=mm&#038;r=g 2x' class='avatar avatar-128 photo' height='128' width='128' loading='lazy' decoding='async'/>		</div>
+				<div class="elementor-post__text">
+				<h3 class="elementor-post__title">
+			<a href="https://metrist.io/blog/why-so-many-companies-run-in-aws-us-east-1/" >
+				Why So Many Companies Run in AWS us-east-1			</a>
+		</h3>
+				<div class="elementor-post__excerpt">
+			<p>Amazon Web Services (AWS) has become an essential part of the cloud computing landscape, providing a wide range of services across numerous geographic regions, including</p>
+		</div>
+		
+		<a class="elementor-post__read-more" href="https://metrist.io/blog/why-so-many-companies-run-in-aws-us-east-1/" aria-label="Read more about Why So Many Companies Run in AWS us-east-1" >
+			Read More »		</a>
+
+				</div>
+				<div class="elementor-post__meta-data">
+					<span class="elementor-post-date">
+			June 26, 2023		</span>
+				<span class="elementor-post-avatar">
+			No Comments		</span>
+				</div>
+					</div>
+		</article>
+				<article class="elementor-post elementor-grid-item post-5958 post type-post status-publish format-standard has-post-thumbnail hentry category-industry">
+			<div class="elementor-post__card">
+				<a class="elementor-post__thumbnail__link" href="https://metrist.io/blog/the-data-behind-delayed-status-page-updates/" ><div class="elementor-post__thumbnail"><img width="300" height="169" src="https://metrist.io/wp-content/uploads/2023/06/Copy-of-Copy-of-Jeff-Smith-300x169.png" class="attachment-medium size-medium wp-image-5960" alt="" decoding="async" loading="lazy" srcset="https://metrist.io/wp-content/uploads/2023/06/Copy-of-Copy-of-Jeff-Smith-300x169.png 300w, https://metrist.io/wp-content/uploads/2023/06/Copy-of-Copy-of-Jeff-Smith-1024x576.png 1024w, https://metrist.io/wp-content/uploads/2023/06/Copy-of-Copy-of-Jeff-Smith-768x432.png 768w, https://metrist.io/wp-content/uploads/2023/06/Copy-of-Copy-of-Jeff-Smith-1536x864.png 1536w, https://metrist.io/wp-content/uploads/2023/06/Copy-of-Copy-of-Jeff-Smith.png 1600w" sizes="(max-width: 300px) 100vw, 300px" /></div></a>
+				<div class="elementor-post__badge">Industry</div>
+				<div class="elementor-post__avatar">
+			<img alt='Jeff Martens' src='https://secure.gravatar.com/avatar/4d096c64ded227f7f55c29397a0923c4?s=128&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/4d096c64ded227f7f55c29397a0923c4?s=256&#038;d=mm&#038;r=g 2x' class='avatar avatar-128 photo' height='128' width='128' loading='lazy' decoding='async'/>		</div>
+				<div class="elementor-post__text">
+				<h3 class="elementor-post__title">
+			<a href="https://metrist.io/blog/the-data-behind-delayed-status-page-updates/" >
+				The Data Behind Delayed Status Page Updates			</a>
+		</h3>
+				<div class="elementor-post__excerpt">
+			<p>In today’s world, apps are commonly built on top of other apps. Utilizing third-party cloud, API, and SaaS products can help us deliver more and</p>
+		</div>
+		
+		<a class="elementor-post__read-more" href="https://metrist.io/blog/the-data-behind-delayed-status-page-updates/" aria-label="Read more about The Data Behind Delayed Status Page Updates" >
+			Read More »		</a>
+
+				</div>
+				<div class="elementor-post__meta-data">
+					<span class="elementor-post-date">
+			June 13, 2023		</span>
+				<span class="elementor-post-avatar">
+			No Comments		</span>
+				</div>
+					</div>
+		</article>
+				<article class="elementor-post elementor-grid-item post-5932 post type-post status-publish format-standard has-post-thumbnail hentry category-industry">
+			<div class="elementor-post__card">
+				<a class="elementor-post__thumbnail__link" href="https://metrist.io/blog/back-to-the-future-simplifying-the-stack/" ><div class="elementor-post__thumbnail"><img width="300" height="158" src="https://metrist.io/wp-content/uploads/2023/05/Blog-Cover-Photo-Design-12-300x158.png" class="attachment-medium size-medium wp-image-5941" alt="" decoding="async" loading="lazy" srcset="https://metrist.io/wp-content/uploads/2023/05/Blog-Cover-Photo-Design-12-300x158.png 300w, https://metrist.io/wp-content/uploads/2023/05/Blog-Cover-Photo-Design-12-1024x538.png 1024w, https://metrist.io/wp-content/uploads/2023/05/Blog-Cover-Photo-Design-12-768x403.png 768w, https://metrist.io/wp-content/uploads/2023/05/Blog-Cover-Photo-Design-12-1536x806.png 1536w, https://metrist.io/wp-content/uploads/2023/05/Blog-Cover-Photo-Design-12-2048x1075.png 2048w" sizes="(max-width: 300px) 100vw, 300px" /></div></a>
+				<div class="elementor-post__badge">Industry</div>
+				<div class="elementor-post__avatar">
+			<img alt='Cees de Groot' src='https://secure.gravatar.com/avatar/90c53e3fef70e5450fc6db45558c00eb?s=128&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/90c53e3fef70e5450fc6db45558c00eb?s=256&#038;d=mm&#038;r=g 2x' class='avatar avatar-128 photo' height='128' width='128' loading='lazy' decoding='async'/>		</div>
+				<div class="elementor-post__text">
+				<h3 class="elementor-post__title">
+			<a href="https://metrist.io/blog/back-to-the-future-simplifying-the-stack/" >
+				Back to the Future — Simplifying the Stack			</a>
+		</h3>
+				<div class="elementor-post__excerpt">
+			<p>When you start a company with the idea to use external funding to get it going, the first order of business is not to build</p>
+		</div>
+		
+		<a class="elementor-post__read-more" href="https://metrist.io/blog/back-to-the-future-simplifying-the-stack/" aria-label="Read more about Back to the Future — Simplifying the Stack" >
+			Read More »		</a>
+
+				</div>
+				<div class="elementor-post__meta-data">
+					<span class="elementor-post-date">
+			May 9, 2023		</span>
+				<span class="elementor-post-avatar">
+			No Comments		</span>
+				</div>
+					</div>
+		</article>
+				</div>
+		
+				</div>
+				</div>
+					</div>
+		</div>
+							</div>
+		</section>
+						</div>
+				<div data-elementor-type="footer" data-elementor-id="1615" class="elementor elementor-1615 elementor-location-footer">
+								<section class="elementor-section elementor-top-section elementor-element elementor-element-dbe1b30 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="dbe1b30" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-2936547" data-id="2936547" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-eb0a5fb elementor-widget elementor-widget-image" data-id="eb0a5fb" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img width="116" height="33" src="https://metrist.io/wp-content/uploads/2022/03/metrist-logo-dark.svg" class="attachment-large size-large wp-image-1694" alt="" loading="lazy" />															</div>
+				</div>
+				<div class="elementor-element elementor-element-64974cf3 elementor-widget elementor-widget-text-editor" data-id="64974cf3" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+			<style>/*! elementor - v3.13.2 - 11-05-2023 */
+.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:#69727d;color:#fff}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap{color:#69727d;border:3px solid;background-color:transparent}.elementor-widget-text-editor:not(.elementor-drop-cap-view-default) .elementor-drop-cap{margin-top:8px}.elementor-widget-text-editor:not(.elementor-drop-cap-view-default) .elementor-drop-cap-letter{width:1em;height:1em}.elementor-widget-text-editor .elementor-drop-cap{float:left;text-align:center;line-height:1;font-size:50px}.elementor-widget-text-editor .elementor-drop-cap-letter{display:inline-block}</style>				<p>Real-time performance and availability monitoring for the web&#8217;s most built upon products.</p>						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-0cb473f" data-id="0cb473f" data-element_type="column">
+			<div class="elementor-widget-wrap">
+									</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-9d7dd77" data-id="9d7dd77" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+								<div class="elementor-element elementor-element-1d0d900 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="1d0d900" data-element_type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+					<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="/terms-of-service/">
+
+											<span class="elementor-icon-list-text">Terms of Service</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="/privacy-policy/">
+
+											<span class="elementor-icon-list-text">Privacy Policy</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://metrist.io/contact/">
+
+											<span class="elementor-icon-list-text">Contact</span>
+											</a>
+									</li>
+						</ul>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-a571e85 e-grid-align-left elementor-shape-rounded elementor-grid-0 elementor-widget elementor-widget-social-icons" data-id="a571e85" data-element_type="widget" data-widget_type="social-icons.default">
+				<div class="elementor-widget-container">
+			<style>/*! elementor - v3.13.2 - 11-05-2023 */
+.elementor-widget-social-icons.elementor-grid-0 .elementor-widget-container,.elementor-widget-social-icons.elementor-grid-mobile-0 .elementor-widget-container,.elementor-widget-social-icons.elementor-grid-tablet-0 .elementor-widget-container{line-height:1;font-size:0}.elementor-widget-social-icons:not(.elementor-grid-0):not(.elementor-grid-tablet-0):not(.elementor-grid-mobile-0) .elementor-grid{display:inline-grid}.elementor-widget-social-icons .elementor-grid{grid-column-gap:var(--grid-column-gap,5px);grid-row-gap:var(--grid-row-gap,5px);grid-template-columns:var(--grid-template-columns);justify-content:var(--justify-content,center);justify-items:var(--justify-content,center)}.elementor-icon.elementor-social-icon{font-size:var(--icon-size,25px);line-height:var(--icon-size,25px);width:calc(var(--icon-size, 25px) + (2 * var(--icon-padding, .5em)));height:calc(var(--icon-size, 25px) + (2 * var(--icon-padding, .5em)))}.elementor-social-icon{--e-social-icon-icon-color:#fff;display:inline-flex;background-color:#69727d;align-items:center;justify-content:center;text-align:center;cursor:pointer}.elementor-social-icon i{color:var(--e-social-icon-icon-color)}.elementor-social-icon svg{fill:var(--e-social-icon-icon-color)}.elementor-social-icon:last-child{margin:0}.elementor-social-icon:hover{opacity:.9;color:#fff}.elementor-social-icon-android{background-color:#a4c639}.elementor-social-icon-apple{background-color:#999}.elementor-social-icon-behance{background-color:#1769ff}.elementor-social-icon-bitbucket{background-color:#205081}.elementor-social-icon-codepen{background-color:#000}.elementor-social-icon-delicious{background-color:#39f}.elementor-social-icon-deviantart{background-color:#05cc47}.elementor-social-icon-digg{background-color:#005be2}.elementor-social-icon-dribbble{background-color:#ea4c89}.elementor-social-icon-elementor{background-color:#d30c5c}.elementor-social-icon-envelope{background-color:#ea4335}.elementor-social-icon-facebook,.elementor-social-icon-facebook-f{background-color:#3b5998}.elementor-social-icon-flickr{background-color:#0063dc}.elementor-social-icon-foursquare{background-color:#2d5be3}.elementor-social-icon-free-code-camp,.elementor-social-icon-freecodecamp{background-color:#006400}.elementor-social-icon-github{background-color:#333}.elementor-social-icon-gitlab{background-color:#e24329}.elementor-social-icon-globe{background-color:#69727d}.elementor-social-icon-google-plus,.elementor-social-icon-google-plus-g{background-color:#dd4b39}.elementor-social-icon-houzz{background-color:#7ac142}.elementor-social-icon-instagram{background-color:#262626}.elementor-social-icon-jsfiddle{background-color:#487aa2}.elementor-social-icon-link{background-color:#818a91}.elementor-social-icon-linkedin,.elementor-social-icon-linkedin-in{background-color:#0077b5}.elementor-social-icon-medium{background-color:#00ab6b}.elementor-social-icon-meetup{background-color:#ec1c40}.elementor-social-icon-mixcloud{background-color:#273a4b}.elementor-social-icon-odnoklassniki{background-color:#f4731c}.elementor-social-icon-pinterest{background-color:#bd081c}.elementor-social-icon-product-hunt{background-color:#da552f}.elementor-social-icon-reddit{background-color:#ff4500}.elementor-social-icon-rss{background-color:#f26522}.elementor-social-icon-shopping-cart{background-color:#4caf50}.elementor-social-icon-skype{background-color:#00aff0}.elementor-social-icon-slideshare{background-color:#0077b5}.elementor-social-icon-snapchat{background-color:#fffc00}.elementor-social-icon-soundcloud{background-color:#f80}.elementor-social-icon-spotify{background-color:#2ebd59}.elementor-social-icon-stack-overflow{background-color:#fe7a15}.elementor-social-icon-steam{background-color:#00adee}.elementor-social-icon-stumbleupon{background-color:#eb4924}.elementor-social-icon-telegram{background-color:#2ca5e0}.elementor-social-icon-thumb-tack{background-color:#1aa1d8}.elementor-social-icon-tripadvisor{background-color:#589442}.elementor-social-icon-tumblr{background-color:#35465c}.elementor-social-icon-twitch{background-color:#6441a5}.elementor-social-icon-twitter{background-color:#1da1f2}.elementor-social-icon-viber{background-color:#665cac}.elementor-social-icon-vimeo{background-color:#1ab7ea}.elementor-social-icon-vk{background-color:#45668e}.elementor-social-icon-weibo{background-color:#dd2430}.elementor-social-icon-weixin{background-color:#31a918}.elementor-social-icon-whatsapp{background-color:#25d366}.elementor-social-icon-wordpress{background-color:#21759b}.elementor-social-icon-xing{background-color:#026466}.elementor-social-icon-yelp{background-color:#af0606}.elementor-social-icon-youtube{background-color:#cd201f}.elementor-social-icon-500px{background-color:#0099e5}.elementor-shape-rounded .elementor-icon.elementor-social-icon{border-radius:10%}.elementor-shape-circle .elementor-icon.elementor-social-icon{border-radius:50%}</style>		<div class="elementor-social-icons-wrapper elementor-grid">
+							<span class="elementor-grid-item">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-twitter elementor-repeater-item-9039685" href="https://twitter.com/Metrist_io" target="_blank">
+						<span class="elementor-screen-only">Twitter</span>
+						<i class="fab fa-twitter"></i>					</a>
+				</span>
+							<span class="elementor-grid-item">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-linkedin elementor-repeater-item-8e10f2f" href="https://www.linkedin.com/company/metrist/" target="_blank">
+						<span class="elementor-screen-only">Linkedin</span>
+						<i class="fab fa-linkedin"></i>					</a>
+				</span>
+							<span class="elementor-grid-item">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-github elementor-repeater-item-3094cc1" href="https://github.com/Metrist-Software" target="_blank">
+						<span class="elementor-screen-only">Github</span>
+						<i class="fab fa-github"></i>					</a>
+				</span>
+					</div>
+				</div>
+				</div>
+					</div>
+		</div>
+							</div>
+		</section>
+						</div>
+		
+	<!-- Start of HubSpot Embed Code -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/8574323.js"></script>
+<!-- End of HubSpot Embed Code --> 
+<link rel='stylesheet' id='elementor-icons-fa-regular-css' href='https://metrist.io/wp-content/plugins/elementor/assets/lib/font-awesome/css/regular.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-solid-css' href='https://metrist.io/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3' media='all' />
+<script src='https://metrist.io/wp-content/themes/hello-elementor/assets/js/hello-frontend.min.js?ver=1.0.0' id='hello-theme-frontend-js'></script>
+<script src='https://metrist.io/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js?ver=1.0.1' id='smartmenus-js'></script>
+<script src='https://metrist.io/wp-includes/js/imagesloaded.min.js?ver=4.1.4' id='imagesloaded-js'></script>
+<script src='https://metrist.io/wp-content/plugins/elementor-pro/assets/js/webpack-pro.runtime.min.js?ver=3.11.1' id='elementor-pro-webpack-runtime-js'></script>
+<script src='https://metrist.io/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=3.13.2' id='elementor-webpack-runtime-js'></script>
+<script src='https://metrist.io/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=3.13.2' id='elementor-frontend-modules-js'></script>
+<script src='https://metrist.io/wp-includes/js/dist/vendor/regenerator-runtime.min.js?ver=0.13.9' id='regenerator-runtime-js'></script>
+<script src='https://metrist.io/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0' id='wp-polyfill-js'></script>
+<script src='https://metrist.io/wp-includes/js/dist/hooks.min.js?ver=4169d3cf8e8d95a3d6d5' id='wp-hooks-js'></script>
+<script src='https://metrist.io/wp-includes/js/dist/i18n.min.js?ver=9e794f35a71bb98672ae' id='wp-i18n-js'></script>
+<script id='wp-i18n-js-after'>
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+</script>
+<script id='elementor-pro-frontend-js-before'>
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/metrist.io\/wp-admin\/admin-ajax.php","nonce":"b20430a9e3","urls":{"assets":"https:\/\/metrist.io\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/metrist.io\/wp-json\/"},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/metrist.io\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+</script>
+<script src='https://metrist.io/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=3.11.1' id='elementor-pro-frontend-js'></script>
+<script src='https://metrist.io/wp-content/plugins/elementor/assets/lib/waypoints/waypoints.min.js?ver=4.0.2' id='elementor-waypoints-js'></script>
+<script src='https://metrist.io/wp-includes/js/jquery/ui/core.min.js?ver=1.13.2' id='jquery-ui-core-js'></script>
+<script id='elementor-frontend-js-before'>
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnTwitter":"Share on Twitter","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}}},"version":"3.13.2","is_static":false,"experimentalFeatures":{"e_dom_optimization":true,"e_optimized_assets_loading":true,"e_optimized_css_loading":true,"a11y_improvements":true,"additional_custom_breakpoints":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"landing-pages":true,"page-transitions":true,"notes":true,"loop":true,"form-submissions":true,"e_scroll_snap":true},"urls":{"assets":"https:\/\/metrist.io\/wp-content\/plugins\/elementor\/assets\/"},"swiperClass":"swiper-container","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"logo","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":4180,"title":"How%20We%20Found%20Azure%E2%80%99s%20Unannounced%20Breaking%20Change%20-%20Metrist","excerpt":"","featuredImage":"https:\/\/metrist.io\/wp-content\/uploads\/2022\/10\/Green-and-Black-Live-Podcast-Guesting-Instagram-Post-Blog-Banner-1024x576.png"}};
+</script>
+<script src='https://metrist.io/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=3.13.2' id='elementor-frontend-js'></script>
+<script src='https://metrist.io/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=3.11.1' id='pro-elements-handlers-js'></script>
+<script id='jet-elements-js-extra'>
+var jetElements = {"ajaxUrl":"https:\/\/metrist.io\/wp-admin\/admin-ajax.php","isMobile":"false","templateApiUrl":"https:\/\/metrist.io\/wp-json\/jet-elements-api\/v1\/elementor-template","devMode":"false","messages":{"invalidMail":"Please specify a valid e-mail"}};
+</script>
+<script src='https://metrist.io/wp-content/plugins/jet-elements/assets/js/jet-elements.min.js?ver=2.6.9' id='jet-elements-js'></script>
+
+</body>
+</html>

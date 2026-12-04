@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state - Announcements - CircleCI Discuss</title>
+    <meta name="description" content="Incident Report: November 8, 2021 - Jobs stuck in a “not running” state
+Summary
+Customer jobs were blocked in a “not running” state from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021, due to a database…">
+    <meta name="generator" content="Discourse 2026.12.0-latest - https://github.com/discourse/discourse version fcd2c9f49c26d4c2e16327cf1b338bf8b45e28f9">
+<link rel="icon" type="image/png" href="https://global.discourse-cdn.com/circleci/optimized/3X/d/2/d264c63d1baaa558ea60635e4373b68c7d91c012_2_32x32.png">
+<link rel="apple-touch-icon" type="image/png" href="https://global.discourse-cdn.com/circleci/optimized/3X/d/2/d264c63d1baaa558ea60635e4373b68c7d91c012_2_180x180.png">
+<meta name="theme-color" media="all" content="#ffffff">
+
+<meta name="color-scheme" content="light">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890" />
+
+<meta name="discourse-track-view-session-id" content="lK1UD2OK43KQQvYM2HQNkx7gsafaxEtB">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://discuss.circleci.com/opensearch.xml" title="CircleCI Discuss Search">
+
+    
+    <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/color_definitions_light_4_4_97d5ea8646f431374cfda26367c564c3eb03a7f4.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" class="light-scheme" data-scheme-id="4"/>
+
+<link href="https://sea2.discourse-cdn.com/circleci/stylesheets/common_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="common"  />
+
+
+
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/boards_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="boards"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/checklist_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="checklist"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-adplugin_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-adplugin"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-ai_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-ai"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-akismet_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-akismet"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-cakeday_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-cakeday"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-chat-integration_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-chat-integration"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-data-explorer_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-data-explorer"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-details_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-details"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-events_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-events"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-gamification_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-gamification"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-github_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-github"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-lazy-videos_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-lazy-videos"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-local-dates_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-local-dates"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-narrative-bot_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-narrative-bot"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-policy_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-policy"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-presence_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-presence"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-reactions_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-reactions"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-solved_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-solved"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-templates_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-templates"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-topic-voting_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-topic-voting"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-translator_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-translator"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-user-notes_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="discourse-user-notes"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/footnote_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="footnote"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/hosted-site_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="hosted-site"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/poll_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="poll"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/spoiler-alert_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="spoiler-alert"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-ai_mobile_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width < 40rem)" rel="stylesheet" data-target="discourse-ai_mobile"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-events_mobile_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width < 40rem)" rel="stylesheet" data-target="discourse-events_mobile"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-gamification_mobile_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width < 40rem)" rel="stylesheet" data-target="discourse-gamification_mobile"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-reactions_mobile_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width < 40rem)" rel="stylesheet" data-target="discourse-reactions_mobile"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-ai_desktop_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-ai_desktop"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-events_desktop_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-events_desktop"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-gamification_desktop_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-gamification_desktop"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/discourse-reactions_desktop_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width >= 40rem)" rel="stylesheet" data-target="discourse-reactions_desktop"  />
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/poll_desktop_cf7961989dde04eb9559a43ad82fc4aceb937048.css?__ws=discuss.circleci.com" media="(width >= 40rem)" rel="stylesheet" data-target="poll_desktop"  />
+
+  <link href="https://sea2.discourse-cdn.com/circleci/stylesheets/common_theme_38_92561d519f7137d05a54e2b05e192ebd8b0961ed.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="38" data-theme-name="custom header links"/>
+<link href="https://sea2.discourse-cdn.com/circleci/stylesheets/common_theme_50_a90af80a9b678bb9b937082ff44e5aa6326d2286.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="50" data-theme-name="customized inline codeblocks"/>
+<link href="https://sea2.discourse-cdn.com/circleci/stylesheets/common_theme_52_2904aba4816adf411597a2c9ae5caaaa7381ce67.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="52" data-theme-name="discotoc"/>
+<link href="https://sea2.discourse-cdn.com/circleci/stylesheets/common_theme_51_65a573ce36f1fbe7ac5bf234303ce2282ec7f484.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="51" data-theme-name="discourse-reply-template-component"/>
+<link href="https://sea2.discourse-cdn.com/circleci/stylesheets/common_theme_53_482134a8eeea75b98bafc6676c6d2d9e928bc306.css?__ws=discuss.circleci.com" media="all" rel="stylesheet" data-target="common_theme" data-theme-id="53" data-theme-name="user card directory"/>
+  
+  
+
+
+
+
+    <script defer="" src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="101d46c3-d539-407f-8c2c-b44be59da9e9" data-project-name="CircleCI" data-project-color="#161616" data-mcp-enabled="true" data-mcp-server-url="https://circleci.mcp.kapa.ai" data-project-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI7jLeuu2k66svJDmHxYKlP7Ysf7FvNbkuvzAhHEPCsvLbhcpVRnoJCm538OSv6o5uzlQ&amp;usqp=CAU" nonce="OuY8tXrWAekar1h5oblC7Ur6G"></script>
+<meta name="google-site-verification" content="ID_5gWGtVm__Gp6js8iIvemHgzB6GjdjdxT_VVJDLig">
+    <meta id="data-ga-universal-analytics" data-tracking-code="UA-25580673-4" data-json="{&quot;cookieDomain&quot;:&quot;auto&quot;}" data-auto-link-domains="">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-25580673-4" nonce="OuY8tXrWAekar1h5oblC7Ur6G"></script>
+  <script defer src="https://global.discourse-cdn.com/circleci/assets/js/google-universal-analytics-v4-43cb071f.js" data-discourse-entrypoint="js/google-universal-analytics-v4" nonce="OuY8tXrWAekar1h5oblC7Ur6G"></script>
+
+
+        <link rel="alternate nofollow" type="application/rss+xml" title="RSS feed of &#39;Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state&#39;" href="https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890.rss" />
+    <meta property="og:site_name" content="CircleCI Discuss" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://global.discourse-cdn.com/circleci/optimized/3X/2/b/2ba0e8744dd19ce50a04e2117e66b352cd9778ec_2_1024x470.png" />
+<meta property="og:image" content="https://global.discourse-cdn.com/circleci/optimized/3X/2/b/2ba0e8744dd19ce50a04e2117e66b352cd9778ec_2_1024x470.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="735" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:url" content="https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890" />
+<meta name="twitter:url" content="https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890" />
+<meta property="og:title" content="Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state" />
+<meta name="twitter:title" content="Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state" />
+<meta property="og:description" content="Incident Report: November 8, 2021 - Jobs stuck in a “not running” state Summary Customer jobs were blocked in a “not running” state from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021, due to a database schema change that was not backwards compatible. This affected all executors, with Docker executors recovering first. The disruption continued as customers saw longer than usual queue times, particularly for machine executors, until 20:19 UTC.  We apologize for this disruption. ..." />
+<meta name="twitter:description" content="Incident Report: November 8, 2021 - Jobs stuck in a “not running” state Summary Customer jobs were blocked in a “not running” state from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021, due to a database schema change that was not backwards compatible. This affected all executors, with Docker executors recovering first. The disruption continued as customers saw longer than usual queue times, particularly for machine executors, until 20:19 UTC.  We apologize for this disruption. ..." />
+<meta property="og:article:section" content="Announcements" />
+<meta property="og:article:section:color" content="BF1E2E" />
+<meta property="og:article:tag" content="incident" />
+<meta property="og:article:tag" content="post-incident-review" />
+<meta property="article:published_time" content="2021-11-11T13:53:47+00:00" />
+<meta property="og:ignore_canonical" content="true" />
+
+
+    <link rel="alternate" type="text/markdown" href="https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890.md">
+    
+
+  </head>
+  <body class="crawler ">
+    
+    <header>
+  <a href="/">CircleCI Discuss</a>
+</header>
+
+    <div id="main-outlet" class="wrap" role="main">
+        <div id="topic-title">
+    <h1>
+      <a href="/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890">Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state</a>
+    </h1>
+
+      <div class="topic-category" itemscope itemtype="http://schema.org/BreadcrumbList">
+          <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+            <a href="/c/announcements/39" class="badge-wrapper bullet" itemprop="item">
+              <span class='badge-category-bg' style='background-color: #BF1E2E'></span>
+              <span class='badge-category clear-badge'>
+                <span class='category-name' itemprop='name'>Announcements</span>
+              </span>
+            </a>
+            <meta itemprop="position" content="1" />
+          </span>
+        <span itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+          <meta itemprop="name" content="Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state" />
+          <link itemprop="item" href="https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890" />
+          <meta itemprop="position" content="2" />
+        </span>
+      </div>
+
+      <div class="topic-category">
+        <div class='discourse-tags list-tags'>
+            <a href='https://discuss.circleci.com/tag/incident' class='discourse-tag' rel="tag">incident</a>, 
+            <a href='https://discuss.circleci.com/tag/post-incident-review' class='discourse-tag' rel="tag">post-incident-review</a>
+        </div>
+      </div>
+  </div>
+
+  
+
+    <div itemscope="itemscope" itemtype="http://schema.org/DiscussionForumPosting">
+      <meta itemprop='headline' content='Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state'>
+      <link itemprop='url' href='https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890'>
+      <meta itemprop='datePublished' content='2021-11-11T13:53:47Z'>
+      <meta itemprop='keywords' content='incident, post-incident-review'>
+          <meta itemprop='articleSection' content='Announcements'>
+        <div itemprop='publisher' itemscope itemtype="http://schema.org/Organization">
+          <meta itemprop='name' content='CircleCI'>
+            <div itemprop='logo' itemscope itemtype="http://schema.org/ImageObject">
+              <meta itemprop='url' content='https://global.discourse-cdn.com/circleci/original/3X/7/a/7a149772cc29598cc9725980ddbdc6d0f7c06839.png'>
+            </div>
+        </div>
+
+      
+
+
+
+          <div id='post_1'  class='topic-body crawler-post'>
+            <div class='crawler-post-meta'>
+              <span class="creator" itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person">
+                <a rel='nofollow' href='https://discuss.circleci.com/u/yannCI'><span itemprop="name">yannCI</span></a>
+                  <meta itemprop='url' content='https://discuss.circleci.com/u/yannCI'>
+                
+              </span>
+
+                <link itemprop="mainEntityOfPage" href="https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890">
+
+                <link itemprop="image" href="https://global.discourse-cdn.com/circleci/original/3X/2/b/2ba0e8744dd19ce50a04e2117e66b352cd9778ec.png">
+
+              <span class="crawler-post-infos">
+                  <time  datetime='2021-11-11T13:53:47Z' class='post-time'>
+                    November 11, 2021,  1:53pm
+                  </time>
+                  <meta itemprop='dateModified' content='2021-11-11T17:07:42Z'>
+              <span itemprop="position">1</span>
+              </span>
+            </div>
+            <div class='post' itemprop="text">
+              <h2><a name="p-85685-incident-report-november-8-2021-jobs-stuck-in-a-not-running-state-1" class="anchor" href="#p-85685-incident-report-november-8-2021-jobs-stuck-in-a-not-running-state-1" aria-label="Heading link"></a>Incident Report: November 8, 2021 - Jobs stuck in a “not running” state</h2>
+<h2><a name="p-85685-summary-2" class="anchor" href="#p-85685-summary-2" aria-label="Heading link"></a>Summary</h2>
+<p>Customer jobs were blocked in a “not running” state from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021, due to a database schema change that was not backwards compatible. This affected all executors, with Docker executors recovering first. The disruption continued as customers saw longer than usual queue times, particularly for machine executors, until 20:19 UTC.</p>
+<p>We apologize for this disruption. We know that your CI/CD pipeline is a mission-critical piece of infrastructure that you rely on to keep your work flowing. In light of recent outages, we want to provide insight into what happened on this occasion.</p>
+<p>The original <a href="https://status.circleci.com/incidents/47v961wr8clc" rel="noopener nofollow ugc">status page can be found here</a>.</p>
+<h2><a name="p-85685-background-3" class="anchor" href="#p-85685-background-3" aria-label="Heading link"></a>Background</h2>
+<p>All work coming into CircleCI’s execution platform flows through a distribution service that accepts requests to run a discrete task and moves that task to the appropriate queue. This service uses a PostgreSQL database to manage data with industry-standard schema validation. When the distributor service looks for work, it stops if it finds bad data and tries again from the start, assuming that something has gone wrong and a retry is sufficient to recover.</p>
+<p>Once work is distributed, each orchestrator has a mechanism to handle the “thundering herd” scenario in cases where a sudden influx of work hits the system. These mechanisms include automatic as well as manual responses. Each orchestrator also has its own set of health checks based on the executors it manages.</p>
+<h2><a name="p-85685-what-happened-4" class="anchor" href="#p-85685-what-happened-4" aria-label="Heading link"></a>What happened</h2>
+<p>All times are UTC.</p>
+<p>At 18:50, we rolled out a deploy to change a field type in our distribution database. Incoming work received data of the new type, and any work from before the deploy caused distribution to fail. We immediately saw errors and alerts related to the failure, and rolled back the change. With the revert, the data written between deploys became unreadable and caused distribution to fail.</p>
+<p>The error count chart shows this flipped state. First errors spike, then incoming work decreases as jobs that rely on other jobs fail to be queued. At the point of rollback the errors change but don’t go away, and incoming work continues to decrease slowly.</p>
+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://global.discourse-cdn.com/circleci/original/3X/2/b/2ba0e8744dd19ce50a04e2117e66b352cd9778ec.png" data-download-href="/uploads/short-url/6dXh3pMYncFbWFc8UUIdNLi9AzG.png?dl=1" title="erros_count" rel="noopener nofollow ugc"><img src="https://global.discourse-cdn.com/circleci/optimized/3X/2/b/2ba0e8744dd19ce50a04e2117e66b352cd9778ec_2_690x316.png" alt="erros_count" data-base62-sha1="6dXh3pMYncFbWFc8UUIdNLi9AzG" width="690" height="316" srcset="https://global.discourse-cdn.com/circleci/optimized/3X/2/b/2ba0e8744dd19ce50a04e2117e66b352cd9778ec_2_690x316.png, https://global.discourse-cdn.com/circleci/optimized/3X/2/b/2ba0e8744dd19ce50a04e2117e66b352cd9778ec_2_1035x474.png 1.5x, https://global.discourse-cdn.com/circleci/optimized/3X/2/b/2ba0e8744dd19ce50a04e2117e66b352cd9778ec_2_1380x632.png 2x" data-dominant-color="F9FDF8"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">erros_count</span><span class="informations">1600×735 94.7 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
+<p>We quickly wrote, built, and manually deployed a modification that allowed the distribution system to simply ignore that field. In the meantime, we manually scaled our primary compute cluster to handle the expected flood of work, or “thundering herd.” This manual scaling is a standard part of our incident handling process.</p>
+<p>As work started to flow through the system, queue times remained higher than expected for longer than usual. When we increased provisioning for our primary compute fleet, the new nodes took longer than expected to join the fleet, which led to many of them being marked unhealthy and terminating. As a result, recovery proceeded more slowly than it should have. In addition, our machine executors including Mac provisioned more slowly due to provider rate limiting.</p>
+<p>With time, job queues decreased until work flowed normally through the system. After a brief period of monitoring where we observed normal processing, we resolved the incident.</p>
+<h2><a name="p-85685-future-prevention-5" class="anchor" href="#p-85685-future-prevention-5" aria-label="Heading link"></a>Future prevention</h2>
+<p>We’re making efforts in three places: preventing an identical incident, limiting impact for similar failures, and ensuring faster recovery when unforeseen failures occur.</p>
+<p>To prevent an identical incident, we’ve identified gaps in our testing strategy and are implementing fixes.</p>
+<p>To limit impact in a similar situation, we’re changing how our distributor reacts when encountering unexpected data. This should prevent this kind of deploy from impacting all jobs in the system.</p>
+            </div>
+
+              <div itemprop="interactionStatistic" itemscope="itemscope" itemtype="http://schema.org/InteractionCounter">
+                  <meta itemprop="interactionType" content="http://schema.org/LikeAction"/>
+                  <meta itemprop="userInteractionCount" content="0" />
+                <span class='post-likes'></span>
+              </div>
+
+
+            
+
+
+          </div>
+
+    </div>
+
+
+    <div id="related-topics" class="more-topics__list " role="complementary" aria-labelledby="related-topics-title">
+  <h3 id="related-topics-title" class="more-topics__list-title">
+    Related topics
+  </h3>
+  <div class="topic-list-container" itemscope itemtype='http://schema.org/ItemList'>
+    <meta itemprop='itemListOrder' content='http://schema.org/ItemListOrderDescending'>
+    <table class='topic-list'>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th></th>
+          <th class="replies">Replies</th>
+          <th class="views">Views</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="topic-list-item" id="topic-list-item-53307">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='1'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.circleci.com/t/post-incident-report-may-1-2025-delays-in-starting-some-jobs/53307' class='title raw-link raw-topic-link'>Post Incident Report: May 1, 2025 - Delays in starting some jobs</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/announcements/39' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #BF1E2E'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Announcements</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.circleci.com/tag/incident/126' class='discourse-tag'>incident</a>
+                      ,&nbsp;
+                      <a href='https://discuss.circleci.com/tag/post-incident-review/324' class='discourse-tag'>post-incident-review</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>157</span>
+            </td>
+            <td>
+              May 22, 2025
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-54908">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='2'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.circleci.com/t/post-incident-report-oct-6-2026-delays-in-pipelines-workflows-ui-data-and-notifications/54908' class='title raw-link raw-topic-link'>Post Incident Report: Oct 6, 2026 - Delays in pipelines, workflows, UI data, and notifications</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/announcements/39' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #BF1E2E'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Announcements</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.circleci.com/tag/incident/126' class='discourse-tag'>incident</a>
+                      ,&nbsp;
+                      <a href='https://discuss.circleci.com/tag/post-incident-review/324' class='discourse-tag'>post-incident-review</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>289</span>
+            </td>
+            <td>
+              October 7, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-40274">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='3'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.circleci.com/t/postmortem-may-21-2021-delay-in-starting-docker-jobs-machine-remote-docker-environments-blocked/40274' class='title raw-link raw-topic-link'>Postmortem: May 21, 2021 - Delay in starting Docker Jobs. Machine &amp; remote Docker environments blocked</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/announcements/39' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #BF1E2E'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Announcements</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.circleci.com/tag/incident/126' class='discourse-tag'>incident</a>
+                      ,&nbsp;
+                      <a href='https://discuss.circleci.com/tag/machine-executor/299' class='discourse-tag'>machine-executor</a>
+                      ,&nbsp;
+                      <a href='https://discuss.circleci.com/tag/remote-docker/311' class='discourse-tag'>remote-docker</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>1757</span>
+            </td>
+            <td>
+              June 3, 2021
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-54919">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='4'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.circleci.com/t/post-incident-report-oct-9-2026-delay-in-data-appearing-in-ui-and-api/54919' class='title raw-link raw-topic-link'>Post Incident Report: Oct 9, 2026 - Delay in data appearing in UI and API</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/announcements/39' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #BF1E2E'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Announcements</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.circleci.com/tag/incident/126' class='discourse-tag'>incident</a>
+                      ,&nbsp;
+                      <a href='https://discuss.circleci.com/tag/post-incident-review/324' class='discourse-tag'>post-incident-review</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>197</span>
+            </td>
+            <td>
+              October 12, 2026
+            </td>
+          </tr>
+          <tr class="topic-list-item" id="topic-list-item-52696">
+            <td class="main-link" itemprop='itemListElement' itemscope itemtype='http://schema.org/ListItem'>
+              <meta itemprop='position' content='5'>
+              <span class="link-top-line">
+                <a itemprop='url' href='https://discuss.circleci.com/t/post-incident-report-january-22-2025-delays-starting-and-canceling-workflows-and-jobs-and-viewing-them-in-the-ui/52696' class='title raw-link raw-topic-link'>Post Incident Report: January 22, 2025 - Delays starting and canceling workflows and jobs, and viewing them in the UI</a>
+              </span>
+              <div class="link-bottom-line">
+                  <a href='/c/announcements/39' class='badge-wrapper bullet'>
+                    <span class='badge-category-bg' style='background-color: #BF1E2E'></span>
+                    <span class='badge-category clear-badge'>
+                      <span class='category-name'>Announcements</span>
+                    </span>
+                  </a>
+                  <div class="discourse-tags">
+                      <a href='https://discuss.circleci.com/tag/incident/126' class='discourse-tag'>incident</a>
+                      ,&nbsp;
+                      <a href='https://discuss.circleci.com/tag/post-incident-review/324' class='discourse-tag'>post-incident-review</a>
+                      
+                  </div>
+              </div>
+            </td>
+            <td class="replies">
+              <span class='posts' title='posts'>0</span>
+            </td>
+            <td class="views">
+              <span class='views' title='views'>141</span>
+            </td>
+            <td>
+              January 31, 2025
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+    <footer class="container wrap">
+  <nav class='crawler-nav'>
+    <ul>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/' itemprop="url">Home </a>
+        </span>
+      </li>
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/categories' itemprop="url">Categories </a>
+        </span>
+      </li>
+      
+      <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+        <span itemprop='name'>
+          <a href='/guidelines' itemprop="url">Guidelines </a>
+        </span>
+      </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/tos' itemprop="url">Terms of Service </a>
+          </span>
+        </li>
+        <li itemscope itemtype='http://schema.org/SiteNavigationElement'>
+          <span itemprop='name'>
+            <a href='/privacy' itemprop="url">Privacy Policy </a>
+          </span>
+        </li>
+    </ul>
+  </nav>
+  <p class='powered-by-link'>Powered by <a href="https://www.discourse.org">Discourse</a>, best viewed with JavaScript enabled</p>
+</footer>
+
+    
+    <!-- Start of circleci Zendesk Widget script -->
+&lt;------&gt;
+<!-- End of circleci Zendesk Widget script -->
+<script defer="" src="https://sea2.discourse-cdn.com/circleci/theme-javascripts/0cf5e2542da1f0c705f29e986b6803fc58c659ef.js?__ws=discuss.circleci.com" data-theme-id="47" nonce="OuY8tXrWAekar1h5oblC7Ur6G"></script>
+  </body>
+  
+</html>

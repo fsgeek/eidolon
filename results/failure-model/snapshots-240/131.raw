@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- force IE browsers in compatibility mode to use their most aggressive rendering engine -->
+
+    <meta charset="utf-8">
+    <title>Travis CI Status - Major outage on travis-ci.com</title>
+    <meta name="description" content="Travis CI&#39;s Status Page - Major outage on travis-ci.com.">
+
+    <!-- Mobile viewport optimization -->
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+
+    <!-- Time this page was rendered - http://purl.org/dc/terms/issued -->
+    <meta name="issued" content="1796359016">
+
+    <!-- Mobile IE allows us to activate ClearType technology for smoothing fonts for easy reading -->
+    <meta http-equiv="cleartype" content="on">
+
+      <!-- Atlassian Sans & Mono Fonts -->
+<link
+  rel="preconnect"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net" />
+<link
+  rel="preload"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net/assets/fonts/atlassian-sans/v3/AtlassianSans-latin.woff2"
+  as="font" type="font/woff2" crossorigin />
+<link
+  rel="preload"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net/assets/font-rules/v5/atlassian-fonts.css"
+  as="style" crossorigin />
+
+    <style>
+  /* Dynamic Font Stack based on Feature Flag */
+    /* Using Atlassian Sans & Mono */
+    :root {
+      --font-stack-a: "Atlassian Sans", "Helvetica Neue", Helvetica, Arial, Sans-Serif;
+      --font-stack-b: "Atlassian Mono", "SFMono-Medium", "SF Mono", "Segoe UI Mono", "Roboto Mono", "Ubuntu Mono", Menlo, Consolas, Courier, monospace;
+    }
+</style>
+
+
+      <link rel="icon" type="image/x-icon" href="//dka575ofm4ao0.cloudfront.net/pages-favicon_logos/original/27/favicon-3a4bd34c-f8d3-468e-ab94-50c3bef48ddc.png" />
+
+    <link rel="shortcut icon" href='//dka575ofm4ao0.cloudfront.net/pages-favicon_logos/original/27/favicon-3a4bd34c-f8d3-468e-ab94-50c3bef48ddc.png'>
+
+    <link rel="alternate" type="application/atom+xml" href="https://www.traviscistatus.com/history.atom" title="Travis CI Status History - Atom Feed">
+    <link rel="alternate" type="application/rss+xml" href="https://www.traviscistatus.com/history.rss" title="Travis CI Status History - RSS Feed">
+
+      <!-- Canonical Link to ensure that only the custom domain is indexed when present -->
+      <link rel="canonical" href="https://www.traviscistatus.com/incidents/z2b3lz2kwcfp">
+
+    <meta name="_globalsign-domain-verification" content="y_VzfckMy4iePo5oDJNivyYIjh8LffYa4jzUndm_bZ"/>
+
+
+    <link rel="alternate" type="application/atom+xml" title="ATOM" href="https://www.traviscistatus.com/history.atom" />
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="https://dka575ofm4ao0.cloudfront.net/packs/0.9fc680b38670cb427d03.css" media="screen" />
+    <link rel="stylesheet" href="https://dka575ofm4ao0.cloudfront.net/assets/status/status_manifest-bacce514623b1bcc6a34b048b079d9c748ed56fe60243e73a9493e7ffcbc7cdf.css" media="all" />
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/assets/jquery-3.5.1.min-729e416557a365062a8a20f0562f18aa171da57298005d392312670c706c68de.js"></script>
+
+    <script>
+      window.pageColorData = {"blue":"#0068FF","border":"#CCE1FF","body_background":"#fff","font":"#333333","graph":"#0068FF","green":"#05c47a","light_font":"#8794A0","link":"#0068FF","orange":"#FF8C3E","red":"#FF5050","yellow":"#efcc00","no_data":"#b3bac5"};
+    </script>
+    <style>
+  /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */
+  body,
+  .layout-content.status.status-api .section .example-container .example-opener .color-secondary,
+  .grouped-items-selector,
+  .layout-content.status.status-full-history .history-nav a.current,
+  div[id^="subscribe-modal"] .modal-footer,
+  div[id^="subscribe-modal"],
+  div[id^="updates-dropdown"] .updates-dropdown-section,
+  #uptime-tooltip .tooltip-box {
+    background-color:#fff;
+  }
+
+  #uptime-tooltip .pointer-container .pointer-smaller {
+    border-bottom-color:#fff;
+  }
+
+
+
+
+  /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */
+  body.status,
+  .color-primary,
+  .color-primary:hover,
+  .layout-content.status-index .status-day .update-title.impact-none a,
+  .layout-content.status-index .status-day .update-title.impact-none a:hover,
+  .layout-content.status-index .timeframes-container .timeframe.active,
+  .layout-content.status-full-history .month .incident-container .impact-none,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-none a,
+  .incident-history .impact-none,
+  .layout-content.status .grouped-items-selector.inline .grouped-item.active,
+  .layout-content.status.status-full-history .history-nav a.current,
+  .layout-content.status.status-full-history .history-nav a:not(.current):hover,
+  div[id^="subscribe-modal"] .modal-header .close,
+  .grouped-item-label,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events .related-event a.related-event-link {
+    color:#333333;
+  }
+
+  .layout-content.status.status-index .components-statuses .component-container .name {
+    color:#333333;
+    color:rgba(51,51,51,.8);
+  }
+
+
+
+
+  /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */
+  small,
+  .layout-content.status .table-row .date,
+  .color-secondary,
+  .layout-content.status .grouped-items-selector.inline .grouped-item,
+  .layout-content.status.status-full-history .history-footer .pagination a.disabled,
+  .layout-content.status.status-full-history .history-nav a,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events #related-event-header {
+    color:#8794A0;
+  }
+
+
+
+
+  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */
+  body.status .layout-content.status .border-color,
+  hr,
+  .tooltip-base,
+  .markdown-display table,
+  div[id^="subscribe-modal"],
+  #uptime-tooltip .tooltip-box {
+    border-color:#CCE1FF;
+  }
+
+  div[id^="subscribe-modal"] .modal-footer,
+  .markdown-display table td {
+    border-top-color:#CCE1FF;
+  }
+
+  .markdown-display table td + td, .markdown-display table th + th {
+    border-left-color:#CCE1FF;
+  }
+
+  div[id^="subscribe-modal"] .modal-header,
+  #uptime-tooltip .pointer-container .pointer-larger {
+    border-bottom-color:#CCE1FF;
+  }
+
+  #uptime-tooltip .tooltip-box .outage-field {
+    /*
+      Generate the background-color for the outage-field from the css_body_background_color and css_border_color.
+
+      For the default background (#ffffff) and default css_border_color (#e0e0e0), use the luminosity of the default background with a magic number to arrive at
+      the original outage-field background color (#f4f5f7). I used the formula Target Color = Color * alpha + Background * (1 - alpha) to find the magic number of ~0.08.
+
+      For darker css_body_background_color, luminosity values are lower so alpha trends toward becoming transparent (thus outage-field background becomes same as css_body_background_color).
+    */
+    background-color: rgba(204,225,255,0.31);
+
+    /*
+      outage-field border-color alpha is inverse to the luminosity of css_body_background_color.
+      That is to say, with a default white background this border is transparent, but on a black background, it's opaque css_border_color.
+    */
+    border-color: rgba(204,225,255,0.0);
+  }
+
+
+
+
+  /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */
+  .layout-content.status.status-index .status-day .update-title.impact-critical a,
+  .layout-content.status.status-index .status-day .update-title.impact-critical a:hover,
+  .layout-content.status.status-index .page-status.status-critical,
+  .layout-content.status.status-index .unresolved-incident.impact-critical .incident-title,
+  .flat-button.background-red {
+    background-color:#FF5050;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-red:after,
+  .layout-content.status-full-history .month .incident-container .impact-critical,
+  .layout-content.status-incident .incident-name.impact-critical,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-critical a,
+  .status-red .icon-indicator,
+  .incident-history .impact-critical,
+  .components-container .component-inner-container.status-red .component-status,
+  .components-container .component-inner-container.status-red .icon-indicator {
+    color:#FF5050;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-critical .updates {
+    border-color:#FF5050;
+  }
+
+
+
+
+  /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */
+  .layout-content.status.status-index .status-day .update-title.impact-major a,
+  .layout-content.status.status-index .status-day .update-title.impact-major a:hover,
+  .layout-content.status.status-index .page-status.status-major,
+  .layout-content.status.status-index .unresolved-incident.impact-major .incident-title {
+    background-color:#FF8C3E;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-orange:after,
+  .layout-content.status-full-history .month .incident-container .impact-major,
+  .layout-content.status-incident .incident-name.impact-major,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-major a,
+  .status-orange .icon-indicator,
+  .incident-history .impact-major,
+  .components-container .component-inner-container.status-orange .component-status,
+  .components-container .component-inner-container.status-orange .icon-indicator {
+    color:#FF8C3E;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-major .updates {
+    border-color:#FF8C3E;
+  }
+
+
+
+
+  /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */
+  .layout-content.status.status-index .status-day .update-title.impact-minor a,
+  .layout-content.status.status-index .status-day .update-title.impact-minor a:hover,
+  .layout-content.status.status-index .page-status.status-minor,
+  .layout-content.status.status-index .unresolved-incident.impact-minor .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#efcc00;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-yellow:after,
+  .layout-content.status-full-history .month .incident-container .impact-minor,
+  .layout-content.status-incident .incident-name.impact-minor,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-minor a,
+  .status-yellow .icon-indicator,
+  .incident-history .impact-minor,
+  .components-container .component-inner-container.status-yellow .component-status,
+  .components-container .component-inner-container.status-yellow .icon-indicator,
+  .layout-content.status.manage-subscriptions .confirmation-infobox .fa {
+    color:#efcc00;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-minor .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#efcc00;
+  }
+
+
+
+
+  /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a,
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a:hover,
+  .layout-content.status.status-index .page-status.status-maintenance,
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#0068FF;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-blue:after,
+  .layout-content.status-full-history .month .incident-container .impact-maintenance,
+  .layout-content.status-incident .incident-name.impact-maintenance,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-maintenance a,
+  .status-blue .icon-indicator,
+  .incident-history .impact-maintenance,
+  .components-container .component-inner-container.status-blue .component-status,
+  .components-container .component-inner-container.status-blue .icon-indicator {
+    color:#0068FF;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#0068FF;
+  }
+
+
+
+
+  /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */
+  .layout-content.status.status-index .page-status.status-none {
+    background-color:#05c47a;
+  }
+  .layout-content.status-index .components-statuses .component-container.status-green:after,
+  .status-green .icon-indicator,
+  .components-container .component-inner-container.status-green .component-status,
+  .components-container .component-inner-container.status-green .icon-indicator {
+    color:#05c47a;
+  }
+
+
+
+
+  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */
+  a,
+  a:hover,
+  .layout-content.status-index .page-footer span a:hover,
+  .layout-content.status-index .timeframes-container .timeframe:not(.active):hover,
+  .layout-content.status-incident .subheader a:hover {
+    color:#0068FF;
+  }
+
+  .flat-button,
+  .masthead .updates-dropdown-container .show-updates-dropdown,
+  .layout-content.status-full-history .show-filter.open  {
+    background-color:#0068FF;
+  }
+
+
+
+
+  /* CUSTOM COLOR OVERRIDES FOR UPTIME SHOWCASE */
+  .components-section .components-uptime-link {
+    color: #8794a0;
+  }
+
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item {
+    color: #8794a0;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item.light {
+    color: #8794a0;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .spacer {
+    background: #8794a0;
+    opacity: 1;
+  }
+</style>
+
+
+    <!-- custom css -->
+
+      <!-- polyfills -->
+        <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.js"></script>
+
+    <!-- injection for static -->
+
+
+      <meta name="twitter:card" content="summary">
+  <meta name="twitter:site">
+  <meta name="twitter:creator">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.traviscistatus.com/incidents/z2b3lz2kwcfp">
+  <meta property="og:image" content="https://dka575ofm4ao0.cloudfront.net/assets/logos/favicon-2b86ed00cfa6258307d4a3d0c482fd733c7973f82de213143b24fc062c540367.png">
+  <meta property="og:title" content="Major outage on travis-ci.com">
+  <meta property="og:description">
+
+  </head>
+
+
+  <body class="status incident status-none sp-a11y-status-focus-visibility a11y-focus-indicators">
+
+    
+
+<style>
+  /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */
+  body,
+  .layout-content.status.status-api .section .example-container .example-opener .color-secondary,
+  .grouped-items-selector,
+  .layout-content.status.status-full-history .history-nav a.current,
+  div[id^="subscribe-modal"] .modal-footer,
+  div[id^="subscribe-modal"],
+  div[id^="updates-dropdown"] .updates-dropdown-section,
+  #uptime-tooltip .tooltip-box {
+    background-color:#fff;
+  }
+
+  #uptime-tooltip .pointer-container .pointer-smaller {
+    border-bottom-color:#fff;
+  }
+
+
+
+
+  /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */
+  body.status,
+  .color-primary,
+  .color-primary:hover,
+  .layout-content.status-index .status-day .update-title.impact-none a,
+  .layout-content.status-index .status-day .update-title.impact-none a:hover,
+  .layout-content.status-index .timeframes-container .timeframe.active,
+  .layout-content.status-full-history .month .incident-container .impact-none,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-none a,
+  .incident-history .impact-none,
+  .layout-content.status .grouped-items-selector.inline .grouped-item.active,
+  .layout-content.status.status-full-history .history-nav a.current,
+  .layout-content.status.status-full-history .history-nav a:not(.current):hover,
+  div[id^="subscribe-modal"] .modal-header .close,
+  .grouped-item-label,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events .related-event a.related-event-link {
+    color:#333333;
+  }
+
+  .layout-content.status.status-index .components-statuses .component-container .name {
+    color:#333333;
+    color:rgba(51,51,51,.8);
+  }
+
+
+
+
+  /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */
+  small,
+  .layout-content.status .table-row .date,
+  .color-secondary,
+  .layout-content.status .grouped-items-selector.inline .grouped-item,
+  .layout-content.status.status-full-history .history-footer .pagination a.disabled,
+  .layout-content.status.status-full-history .history-nav a,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events #related-event-header {
+    color:#8794A0;
+  }
+
+
+
+
+  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */
+  body.status .layout-content.status .border-color,
+  hr,
+  .tooltip-base,
+  .markdown-display table,
+  div[id^="subscribe-modal"],
+  #uptime-tooltip .tooltip-box {
+    border-color:#CCE1FF;
+  }
+
+  div[id^="subscribe-modal"] .modal-footer,
+  .markdown-display table td {
+    border-top-color:#CCE1FF;
+  }
+
+  .markdown-display table td + td, .markdown-display table th + th {
+    border-left-color:#CCE1FF;
+  }
+
+  div[id^="subscribe-modal"] .modal-header,
+  #uptime-tooltip .pointer-container .pointer-larger {
+    border-bottom-color:#CCE1FF;
+  }
+
+  #uptime-tooltip .tooltip-box .outage-field {
+    /*
+      Generate the background-color for the outage-field from the css_body_background_color and css_border_color.
+
+      For the default background (#ffffff) and default css_border_color (#e0e0e0), use the luminosity of the default background with a magic number to arrive at
+      the original outage-field background color (#f4f5f7). I used the formula Target Color = Color * alpha + Background * (1 - alpha) to find the magic number of ~0.08.
+
+      For darker css_body_background_color, luminosity values are lower so alpha trends toward becoming transparent (thus outage-field background becomes same as css_body_background_color).
+    */
+    background-color: rgba(204,225,255,0.31);
+
+    /*
+      outage-field border-color alpha is inverse to the luminosity of css_body_background_color.
+      That is to say, with a default white background this border is transparent, but on a black background, it's opaque css_border_color.
+    */
+    border-color: rgba(204,225,255,0.0);
+  }
+
+
+
+
+  /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */
+  .layout-content.status.status-index .status-day .update-title.impact-critical a,
+  .layout-content.status.status-index .status-day .update-title.impact-critical a:hover,
+  .layout-content.status.status-index .page-status.status-critical,
+  .layout-content.status.status-index .unresolved-incident.impact-critical .incident-title,
+  .flat-button.background-red {
+    background-color:#FF5050;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-red:after,
+  .layout-content.status-full-history .month .incident-container .impact-critical,
+  .layout-content.status-incident .incident-name.impact-critical,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-critical a,
+  .status-red .icon-indicator,
+  .incident-history .impact-critical,
+  .components-container .component-inner-container.status-red .component-status,
+  .components-container .component-inner-container.status-red .icon-indicator {
+    color:#FF5050;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-critical .updates {
+    border-color:#FF5050;
+  }
+
+
+
+
+  /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */
+  .layout-content.status.status-index .status-day .update-title.impact-major a,
+  .layout-content.status.status-index .status-day .update-title.impact-major a:hover,
+  .layout-content.status.status-index .page-status.status-major,
+  .layout-content.status.status-index .unresolved-incident.impact-major .incident-title {
+    background-color:#FF8C3E;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-orange:after,
+  .layout-content.status-full-history .month .incident-container .impact-major,
+  .layout-content.status-incident .incident-name.impact-major,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-major a,
+  .status-orange .icon-indicator,
+  .incident-history .impact-major,
+  .components-container .component-inner-container.status-orange .component-status,
+  .components-container .component-inner-container.status-orange .icon-indicator {
+    color:#FF8C3E;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-major .updates {
+    border-color:#FF8C3E;
+  }
+
+
+
+
+  /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */
+  .layout-content.status.status-index .status-day .update-title.impact-minor a,
+  .layout-content.status.status-index .status-day .update-title.impact-minor a:hover,
+  .layout-content.status.status-index .page-status.status-minor,
+  .layout-content.status.status-index .unresolved-incident.impact-minor .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#efcc00;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-yellow:after,
+  .layout-content.status-full-history .month .incident-container .impact-minor,
+  .layout-content.status-incident .incident-name.impact-minor,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-minor a,
+  .status-yellow .icon-indicator,
+  .incident-history .impact-minor,
+  .components-container .component-inner-container.status-yellow .component-status,
+  .components-container .component-inner-container.status-yellow .icon-indicator,
+  .layout-content.status.manage-subscriptions .confirmation-infobox .fa {
+    color:#efcc00;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-minor .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#efcc00;
+  }
+
+
+
+
+  /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a,
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a:hover,
+  .layout-content.status.status-index .page-status.status-maintenance,
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#0068FF;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-blue:after,
+  .layout-content.status-full-history .month .incident-container .impact-maintenance,
+  .layout-content.status-incident .incident-name.impact-maintenance,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-maintenance a,
+  .status-blue .icon-indicator,
+  .incident-history .impact-maintenance,
+  .components-container .component-inner-container.status-blue .component-status,
+  .components-container .component-inner-container.status-blue .icon-indicator {
+    color:#0068FF;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#0068FF;
+  }
+
+
+
+
+  /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */
+  .layout-content.status.status-index .page-status.status-none {
+    background-color:#05c47a;
+  }
+  .layout-content.status-index .components-statuses .component-container.status-green:after,
+  .status-green .icon-indicator,
+  .components-container .component-inner-container.status-green .component-status,
+  .components-container .component-inner-container.status-green .icon-indicator {
+    color:#05c47a;
+  }
+
+
+
+
+  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */
+  a,
+  a:hover,
+  .layout-content.status-index .page-footer span a:hover,
+  .layout-content.status-index .timeframes-container .timeframe:not(.active):hover,
+  .layout-content.status-incident .subheader a:hover {
+    color:#0068FF;
+  }
+
+  .flat-button,
+  .masthead .updates-dropdown-container .show-updates-dropdown,
+  .layout-content.status-full-history .show-filter.open  {
+    background-color:#0068FF;
+  }
+
+
+
+
+  /* CUSTOM COLOR OVERRIDES FOR UPTIME SHOWCASE */
+  .components-section .components-uptime-link {
+    color: #8794a0;
+  }
+
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item {
+    color: #8794a0;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item.light {
+    color: #8794a0;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .spacer {
+    background: #8794a0;
+    opacity: 1;
+  }
+</style>
+
+
+<div class="layout-content status status-incident">
+  
+
+  <div class="container">
+    <div class="page-title">
+      <h1 class="color-primary incident-name whitespace-pre-wrap impact-major">Major outage on travis-ci.com</h1>
+      <div class="font-largest color-secondary subheader ">
+            Incident
+
+          Report for <a class="color-secondary" href="/">Travis CI</a>
+      </div>
+    </div>
+
+    <div class="incident-updates-container">
+      <!-- postmortem if it's published -->
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Postmortem
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <div class="markdown-display">
+                <p>On Tuesday, 13 March 2018, <a href="https://www.traviscistatus.com/incidents/z2b3lz2kwcfp">travis-ci.com was non-operational</a> for around 5.5 hours starting at 12:14 UTC. There was a backlog of builds for another 3.5 hours after the system returned to an operational state.</p>
+
+<p>This post outlines what happened, and explains what exactly it means for you as a travis-ci.com customer.</p>
+<h1>What happened</h1>
+<p>On Tuesday, 13 March 2018 at 12:04 UTC a database query was accidentally run against our production database which truncated all tables. The query was blocked for around 10 minutes and finally executed at 12:14 UTC.</p>
+
+<p>As we responded to alerts immediately following this, our API remained operational for roughly 30 minutes, connected to an almost empty database.</p>
+
+<p>Whenever anyone signed in to travis-ci.com during this time, they saw blank user profiles. Since their old user records had been wiped from the database, our system created new records for them, with primary keys generated from the existing sequence (PostgreSQL does not reset id sequences on truncate).</p>
+
+<p>We eventually took the step of taking all applications in our system offline, and the database was restored to its original state some hours later.  </p>
+
+<p>When our system was finally back online, those who had logged in during the 30 minutes between database truncation and our applications going offline found themselves logged in as the wrong users. Their login credentials – in the form of a signed token in localStorage – corresponded to user records created after system restore.</p>
+
+<p>As brand new customers are not the only accounts to require new user records, because we sync users from GitHub on a regular basis, this meant that both new and existing users at travis-ci.com were affected by this issue.</p>
+
+<p>To address this situation, all affected tokens were revoked by 14:22 UTC on Wednesday, 14 March.</p>
+
+<p>We also became aware that once the database was restored, we didn't restart our cron scheduler, causing errors with triggering scheduled cron jobs.</p>
+<h1>Regarding Security</h1>
+<p>Since the outage we have analysed our application logs for customer accounts that may have been impacted by the token mismatch. We have contacted all customers who were technically affected. A subset of these had no repositories which had run builds on travis-ci.com, and there was no evidence that any customer data was exposed. Another subset had build logs for repositories that were potentially exposed, but our access logs suggested no users accessed build logs during the period of exposure. Another subset were potentially exposed, with our access logs suggesting at least one user was logged in with access to data during the period of exposure.</p>
+
+<p>We have advised affected customers that if they already encrypt all secrets (passwords, API tokens, sensitive environment variables etc.) using our available encryption features, they are safe from exposure. We have also advised them it would be wise to rotate any credentials stored on travis-ci.com, even if encrypted, and check repositories on travis-ci.com to make sure build logs do not contain other forms of sensitive information, as a precautionary measure.</p>
+
+<p>Please check your emails for a Security Advisory from us - the subject line should start with "Travis CI Security Advisory:". We have contacted GitHub repository admin users. If you haven't received such an email, then your account has not been impacted. Please do contact <a href="mailto:support@travis-ci.com?subject=Security%20Advisory%20Question">support@travis-ci.com</a> with any questions or concerns– we’ll be happy to assist with whatever questions you might have about this.</p>
+<h1>What We Learned</h1>
+<p>We have held an internal incident retrospective to learn more about how the data failure occurred, what can be improved on our side to protect against such a failure, and how to better restore and protect data if a similar incident should ever occur.</p>
+
+<ul>
+<li><p>It took us a day to uncover the root cause of the original database truncation. Using our API logs, and with information from our upstream provider about the IP address the query originated from, we were able to identify a truncate query run during tests using the <a href="https://github.com/DatabaseCleaner/database_cleaner">Database Cleaner</a> gem. The shell the tests ran in unknowingly had a DATABASE<em>URL environment variable set as our production database. It was an old terminal window in a tmux session that had been used for inspecting production data many days before. The developer returned to this window and executed the test suite with the DATABASE</em>URL still set.</p></li>
+<li><p>This raised the question of <em>why</em>, when needing to debug or inspect production data, we connected our development environment to a production database with write access. The answer to this was that our tooling and processes made it difficult to connect to the read-only follower, which is why connecting to the primary database was a common shortcut.</p></li>
+<li><p>We realised that while seeking to understand the problem, then quickly applying steps to rectify the situation, we inadvertantly left user-facing applications running. This was an error that resulted in the creation of replicated user ids.</p></li>
+<li><p>We omitted turning certain alerts back on - which meant that we were unaware the cron scheduler was not operational.</p></li>
+<li><p>We were reminded that our most experienced developers can make inadvertent errors resulting in significant outages.</p></li>
+<li><p>On a positive note, we were able to recover our entire travis-ci.com production database with only ~15 minutes of data loss.</p></li>
+</ul>
+<h1>Remediation</h1>
+<p>Steps we have taken to avoid accidental database table truncation:</p>
+
+<ul>
+<li>Revoked the truncate permission on our databases, effectively making it impossible for tables to be truncated.</li>
+<li>Patched our internal spec<em>helpers to check for the DATABASE</em>URL environment variable.</li>
+<li>Added a <a href="https://github.com/travis-ci/prompt_warn_env">shell prompt warning</a> to our developer tooling to make the shell prompt warn when a DATABASE_URL is set.</li>
+<li>Submitted a <a href="https://github.com/DatabaseCleaner/database_cleaner/pull/521">Pull Request</a> to the Database Cleaner gem to safeguard against accidentally using a remote DATABASE_URL.</li>
+</ul>
+
+<p>Steps we have taken to avoid compounding issues:</p>
+
+<ul>
+<li>Created an alias for the follower database, to make it easier to find and connect to when testing is required against production data.</li>
+<li>Automated database failover and maintenance to reduce the time and number of manual steps needed to recover from this type of situation.</li>
+</ul>
+
+<p>In addition to the measures mentioned above, we are planning a number of short and long term improvements that are aimed at making our system more resilient and preventing similar outages from happening.</p>
+<h1>Conclusion</h1>
+<p>Here at Travis CI we take security very seriously. The data failure we experienced was unprecedented in both scope and size. Unfortunately, when responding we missed some steps which would have reduced the problems that occurred.</p>
+
+<p>We are incredibly sorry for any inconvenience caused to your business and your developers. We truly value the trust our customers place in us, and look forward to putting the lessons learned to good use in continuing to improve our service.</p>
+
+<p>Please don't hesitate to contact <a href="mailto:support@travis-ci.com">support@travis-ci.com</a> with any further questions.</p>
+
+              </div>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1522759078000"></span>Apr <var data-var='date'>03</var>, <var data-var='year'>2018</var> - <var data-var='time'>12:37</var> UTC
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+      <!-- incident updates in reverse order -->
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Resolved
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">The backlog has cleared. Systems have resumed normal operational status.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520974779000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>20:59</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">There is a still a backlog for sudo-enabled builds on travis-ci.com, but builds are processing at full capacity.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520971987000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>20:13</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are happy to report that our Mac infrastructure is now clear. A backlog remains on our sudo-enabled infrastructure. At the current pace, we expect the backlog to be cleared in approximately 1 hour.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520967966000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>19:06</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Monitoring
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are processing builds normally but we currently see backlogs on our Mac and `sudo: required` (i.e. GCE) infrastructures. On the other hand, our `sudo:false` (i.e. EC2) infrastructure is all clear. We'll continue to provide timely updates to the state of the backlogs. Thank you for your patience.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520966494000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>18:41</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">All platform services are running.  We are now processing builds for private repositories on travis-ci.com.  We'll continue to monitor as we begin to work through the backlog of builds.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520961226000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>17:13</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We’ve reattached the database to our platform.  <a target="_blank" href="http://www.travis-ci.com">www.travis-ci.com</a> and api are back up, currently waiting on all platform services to come back up.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520960767000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>17:06</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">Database provisioning has completed earlier than expected. We now estimate that travis-ci.com should be fully functional by 18.00 UTC (14.00 EDT, 19.00 CET). Thanks for bearing with us.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520958250000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>16:24</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Identified
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">Database provisioning is around 50% complete. We continue to prepare for our system coming back online, and plan remediation work.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520956462000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>15:54</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">Database provisioning is around 1/3 complete. As it stands our best estimate for travis-ci.com being fully functional is 20.00 UTC (16.00 EDT, 21.00 CET). We will continue to provide regular updates.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520953608000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>15:06</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">Database provisioning from the recovery point is still underway. We are doing preparatory work to deal with increased demand when travis-ci.com comes back online. We also continue to investigate the original issue.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520951345000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>14:29</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">Database provisioning continues, and we are working closely with our database service provider to diagnose the issue.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520948658000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>13:44</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">A replacement database is being provisioned from a snapshot taken this morning. We will update as this process continues.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520946813000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>13:13</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">Customers have reported missing account data. We can confirm that we have seen the same symptoms.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520945112000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>12:45</var> UTC
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Investigating
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We've identified a major outage on travis-ci.com. We're working to identify the problem and will update this issue shortly.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1520944494000"></span>Mar <var data-var='date'>13</var>, <var data-var='year'>2018</var> - <var data-var='time'>12:34</var> UTC
+            </div>
+          </div>
+        </div>
+
+      <!-- affected components -->
+    </div>
+
+    <div class="page-footer border-color font-small">
+      <a href="/"><span style="font-family:arial">&larr;</span> Current Status</a>
+      <span class="color-secondary powered-by"><a class="color-secondary" target="_blank" rel="noopener noreferrer nofollow" href="https://www.atlassian.com/software/statuspage?utm_campaign=www.traviscistatus.com&amp;utm_content=SP-notifications&amp;utm_medium=powered-by&amp;utm_source=inapp">Powered by Atlassian Statuspage</a></span>
+    </div>
+  </div>
+
+  
+</div>
+
+
+
+  <div class="modal hide fade modal-open-incident-subscribe" id="subscribe-modal-z2b3lz2kwcfp" style="display: none" data-sms-stop-disclosure-enabled="false"
+       data-js-hook="incident-subscription-modal" role="dialog" aria-labelledby="incident-subscription-dialog-header"
+       aria-describedby="incident-subscription-dialog-description" aria-modal="true">
+    <form class="modal-content" id="subscribe-form-z2b3lz2kwcfp" action="/subscriptions/incident.json" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="remGAX6El6UM8Ra0pgE1uWIMRUIRT6WBBZkACRLgF0bXILZQI8mKqLz20_c0CJTgz5Ec2uxnmgVlP8wz6YPMKA" autocomplete="off" />
+      <input type="hidden" name="incident_code" id="incident_code" value="z2b3lz2kwcfp" autocomplete="off" />
+      <div class="modal-header">
+        <a href="#" data-dismiss="modal" class="close" data-js-hook="incident-modal-close" aria-label="close" role="button">×</a>
+<h1 id="incident-subscription-dialog-header"> Subscribe to Incident </h1>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:25px" id="incident-subscription-dialog-description">
+          Subscribe to updates for <strong>Major outage on travis-ci.com</strong> via email. You'll receive email notifications when incidents are updated.
+        </p>
+          <div class="control-group">
+            <label for="email-z2b3lz2kwcfp">VIA EMAIL:</label>
+              <div class="controls">
+                  <input type="text" name="email" id="email-z2b3lz2kwcfp" data-js-hook="email" class="full-width" />
+              </div>
+          </div>
+
+      </div>
+
+      <div class="modal-footer incident-subscribe">
+        <!-- tests fail if static width isn't present  ¯\_(ツ)_/¯ -->
+          <button name="button" type="submit" class="flat-button cpt-button incident-subscribe-btn-captcha" id="subscribe-btn-z2b3lz2kwcfp" onclick="submitCaptchaIncidentSubscribe(event)">Subscribe to Incident</button>
+          <input type="hidden" name="captcha_error" id="captcha_error" value="false" autocomplete="off" />
+          <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response" value="false" autocomplete="off" />
+          <div class="terms_and_privacy_information left small"><div class="privacy_policy_information small">By subscribing you agree to our <a target="_blank" rel="noopener" class="accessible-link" href="https://www.ideracorp.com/Legal/PrivacyPolicy">Privacy Policy</a>.</div> This site is protected by reCAPTCHA and the Google <a target="_blank" rel="noopener" class="accessible-link" href="https://policies.google.com/privacy">Privacy Policy</a> and <a target="_blank" rel="noopener" class="accessible-link" data-js-hook="captcha-terms-of-service-link" href="https://policies.google.com/terms">Terms of Service</a> apply.</div>
+      </div>
+</form>  </div>
+
+<script>
+  $(function () {
+    const phoneNumberInputIncident = $('#phone-number-z2b3lz2kwcfp');
+    const phoneCountrySelect = $('#phone-country-z2b3lz2kwcfp');
+    const errorDiv = $('#sms-atl-error-z2b3lz2kwcfp');
+    const phoneCountryDiv = $('#phone-number-code-z2b3lz2kwcfp');
+    if(errorDiv.length){
+      function checkSelectedCountry() {
+        const selectedCountry = phoneCountrySelect.val();
+        const isOtpEnabled = phoneCountryDiv.attr('data-otp-enabled') === 'true';
+        if(false && selectedCountry === 'sg') { // Replace 'SG' with the actual value representing Singapore in your select tag
+          phoneNumberInputIncident.prop('disabled', true);
+          errorDiv.html(`Due to new Singapore government regulations, we're currently not supporting text subscriptions in Singapore.<a href="https://community.atlassian.com/t5/Statuspage-articles/Attention-SMS-notifications-will-be-disabled-on-August-1st-2023/ba-p/2424398" target="_blank"> Learn more.</a> <br> Select another method to subscribe.`);
+        } else {
+          phoneNumberInputIncident.prop('readOnly', false);
+          errorDiv.html('');
+          if(false){
+            $('#btn-change-number-incident-z2b3lz2kwcfp').css('display', 'none');
+            $('#resend-otp-z2b3lz2kwcfp').css('display', 'none');
+            $('#timer-incident-z2b3lz2kwcfp').css('display', 'none');
+            if(isOtpEnabled){
+              $('#otp-container-incident-z2b3lz2kwcfp').css('display', 'block');
+              $('#btn-subcriber-send-otp-z2b3lz2kwcfp').css('display', 'block');
+            }
+            else {
+              $('#otp-container-incident-z2b3lz2kwcfp').css('display', 'none');
+              $('#btn-subcriber-send-otp-z2b3lz2kwcfp').css('display', 'none');
+            }
+          }
+        }
+      }
+      phoneCountrySelect.on('change', checkSelectedCountry);
+      checkSelectedCountry();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const dropdowns = document.querySelectorAll('.phone-country-dropdown');
+    if (dropdowns.length > 0) {
+      dropdowns.forEach(function(dropdown) {
+        const dropdownId = dropdown.id;
+        const incidentCode = dropdownId.split('-').pop();
+        const wrapperDiv = $('#phone-number-code-' + incidentCode);
+        function updateOtpEnabledAttribute() {
+          const selectedOption = dropdown.options[dropdown.selectedIndex];
+          const otpEnabled = selectedOption.getAttribute('data-otp-enabled');
+          wrapperDiv.attr('data-otp-enabled', otpEnabled);
+        }
+        dropdown.addEventListener('change', updateOtpEnabledAttribute);
+        updateOtpEnabledAttribute();
+      });
+    }
+  });
+
+  var countdownTimers = {};
+  var phoneNumberInputIncident = $('#phone-number-z2b3lz2kwcfp');
+  var RESEND_TIMER = 30;
+  $(function() {
+    $('#subscribe-form-z2b3lz2kwcfp').on('ajax:success', function(e, data, status, xhr){
+      var $form = $(this);
+      var formId = $form.attr('id');
+      var incidentCode = formId.split('-').pop();
+      $('#btn-change-number-incident-' + incidentCode).css('display', 'block');
+      if ( $('#btn-change-number-incident-'+ incidentCode).css('display') !== 'none') {
+        $('#btn-change-number-incident-'+ incidentCode).css('display', 'none');
+        $('#btn-subcriber-send-otp-'+ incidentCode).css('display', 'block');
+        $('#otp-container-incident-'+ incidentCode).css('display', 'block');
+        $('#resend-otp-'+ incidentCode).css('display', 'none');
+        $('#timer-incident-'+ incidentCode).css('display', 'none');
+        $('#phone-number-' + incidentCode).prop('readOnly', false);
+        $('#otp-field-' + incidentCode).val('').prop('disabled', true);
+      }
+      if(countdownTimers){
+        clearInterval(countdownTimers[incidentCode]);
+      }
+    });
+
+    $('#btn-change-number-incident-z2b3lz2kwcfp').on('click', function (e) {
+      var incidentCode = $(this).data('incident-code');
+      showSendOTP(incidentCode);
+      return false;
+    });
+
+    $('#btn-subcriber-send-otp-z2b3lz2kwcfp').on('click', function (e) {
+      let incidentCode = $(this).data('incident-code');
+      let phoneNumber = $('#phone-number-' + incidentCode).val();
+      let countryCode = $('#phone-country-' + incidentCode).val();
+      let incidentCodeField = $('#incident-code-' + incidentCode).val();
+
+      sendOtpRequest(phoneNumber, countryCode, incidentCodeField, function (data, status) {
+        var messageOptions = (data.type !== undefined && data.type !== null) ? { cssClass: data.type } : {};
+        HRB.utils.notify(data.text, messageOptions);
+        e.preventDefault();
+        if (data.type === 'success') {
+          showChangeNumber(incidentCode);
+        }
+      });
+    });
+
+    $('#resend-otp-z2b3lz2kwcfp').on('click', function(e) {
+      let incidentCode = $(this).data('incident-code');
+      let phoneNumber = $('#phone-number-' + incidentCode).val();
+      let countryCode = $('#phone-country-' + incidentCode).val();
+      let incidentCodeField = $('#incident-code-' + incidentCode).val();
+      sendOtpRequest(phoneNumber, countryCode, incidentCodeField, function (data, status) {
+        var messageOptions = (data.type !== undefined && data.type !== null) ? { cssClass: data.type } : {};
+        HRB.utils.notify(data.text, messageOptions);
+        e.preventDefault();
+        disableResendIncident(incidentCode);
+        if (data.type === 'success') {
+          var display =  $('#countdown-incident-' + incidentCode);
+          startTimerIncident(RESEND_TIMER, display, incidentCode );
+        }
+      });
+    });
+  })
+
+  function sendOtpRequest(phoneNumber, countryCode, incidentCode, onSuccess) {
+    $.ajax({
+      type: 'POST',
+      url: "/subscriptions/new-sms",
+      data: {
+        phone_number: phoneNumber,
+        phone_country: countryCode,
+        incident_code: incidentCode,
+        type: 'resend'
+      },
+    }).done(onSuccess);
+  }
+
+  function showChangeNumber(incidentCode) {
+    $('#btn-change-number-incident-' + incidentCode).css('display', 'block');
+    $('#btn-subcriber-send-otp-' + incidentCode).css('display', 'none');
+    $('#otp-field-' + incidentCode).val('').prop('disabled', false);
+    $('#phone-number-' + incidentCode).prop('readOnly', true);
+    $('#resend-otp-'+ incidentCode).css('display', 'block');
+    var display =  $('#countdown-incident-' + incidentCode);
+    startTimerIncident(RESEND_TIMER, display, incidentCode)
+  }
+
+  function showSendOTP(incidentCode) {
+    $('#btn-change-number-incident-' + incidentCode).css('display', 'none');
+    $('#btn-subcriber-send-otp-' + incidentCode).css('display', 'block');
+    $('#otp-field-' + incidentCode).val('').prop('disabled', true);
+    $('#phone-number-' + incidentCode).prop('readOnly', false);
+    $('#resend-otp-'+ incidentCode).css('display', 'none');
+    $('#timer-incident-'+ incidentCode).css('display', 'none');
+    clearInterval(countdownTimers[incidentCode]);
+  }
+
+  function startTimerIncident(duration, display, incidentCode){
+    var timerIncident = duration, seconds;
+    clearInterval(countdownTimers[incidentCode]);
+    countdownTimers[incidentCode] = setInterval(function () {
+      seconds = parseInt(timerIncident % 60, 10);
+      display.text(seconds);
+      $('#timer-incident-'+ incidentCode).css('display', 'block');
+      if(--timerIncident < 0){
+        enableResendIncident(incidentCode);
+        clearInterval(countdownTimers[incidentCode]);
+      }
+    }, 1000);
+    disableResendIncident(incidentCode);
+  }
+
+  function enableResendIncident(incidentCode){
+    $('#resend-otp-' + incidentCode).css('color', '');
+    $('#resend-otp-' + incidentCode).css('pointer-events', '');
+    $('#timer-incident-'+ incidentCode).css('display', 'none');
+  }
+
+  function disableResendIncident(incidentCode){
+    $('#resend-otp-' + incidentCode).css('color', 'grey');
+    $('#resend-otp-' + incidentCode).css('pointer-events', 'none');
+  }
+</script>
+
+
+
+
+
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/assets/status_manifest-ab467a80be343aa9e3b6649e9ebc5ca7061dc1445f70ea19f652adaeb9294c5f.js"></script>
+    <div id="cpt-notification-container" role="status" aria-live="polite" aria-atomic="true"></div>
+    
+
+
+
+
+    <!-- all of the content_for stuff -->
+      <script src="https://dka575ofm4ao0.cloudfront.net/assets/register_subscription_form-589b657fec607087fc5c740c568270907310bc4f6aaa20256e70f01b103025ca.js"></script>
+
+  <script type="text/javascript">
+      $(function() {
+          SP.currentPage.registerSubscriptionForm('email');
+
+
+          SP.currentPage.registerSubscriptionForm('webhook');
+
+      });
+
+
+
+        $(function() {
+          SP.currentPage.registerSubscriptionForm('z2b3lz2kwcfp');
+        });
+
+
+  </script>
+  <script src="https://dka575ofm4ao0.cloudfront.net/assets/status_common-36e1f93264b3b3c01ece0f57482daed320c8c89a71ce969a9b85f0a483eb2cfc.js"></script>
+
+
+  <script>
+    $(function() { // docks custom footer
+      var content = $('.layout-content > .container')
+        , header = $('.custom-header-container')
+        , footer = $('.custom-footer-container')
+
+      if (!footer.length) {
+        content.addClass('default-spacing');
+      }
+      else {
+        var screenHeight = $(window).outerHeight()
+          , containerHeight = $('.layout-content > .container').outerHeight(true) || null
+          , headerHeight = $('.custom-header-container').outerHeight(true) || null
+          , footerHeight = $('.custom-footer-container').outerHeight(true) || null;
+
+        if (screenHeight > containerHeight + footerHeight + headerHeight) {
+          $('.layout-content > .container').css('padding-bottom', screenHeight - containerHeight - footerHeight - headerHeight);
+        }
+      }
+    });
+
+    $(function() {
+      $(document).on('ajax:complete', '.modal.in', function(e) {
+        // Close the active modal.
+        $('.modal.in').modal('hide');
+      });
+    });
+
+    $(function() {
+        var timeDifference = function(previous) {
+            var msPerMinute = 60 * 1000;
+            var msPerHour = msPerMinute * 60;
+            var msPerDay = msPerHour * 24;
+            var msPerMonth = msPerDay * 30;
+            var msPerYear = msPerDay * 365;
+            var now = Date.now();
+            var elapsedMs = now - previous;
+
+            var elapsed = Math.round(elapsedMs/msPerMinute);
+            if (elapsed === 0) {
+                return elapsedString(1) + ' minute ago. ';
+            }
+            else if (elapsed < 60) {
+                return elapsedString(elapsed) + ' minute' + plural(elapsed) + ' ago. ';
+            }
+
+            elapsed = Math.round(elapsedMs/msPerHour);
+            if (elapsed < 24) {
+                return elapsedString(elapsed) + ' hour' + plural(elapsed) + ' ago. ';
+            }
+
+            elapsed = Math.round(elapsedMs/msPerDay);
+            if (elapsed < 31) {
+                return elapsedString(elapsed) + ' day' + plural(elapsed) + ' ago. ';
+            }
+
+            elapsed = Math.round(elapsedMs/msPerMonth);
+            if (elapsed < 12) {
+                return elapsedString(elapsed) + ' month' + plural(elapsed) + ' ago. ';
+            }
+
+            elapsed = Math.round(elapsedMs/msPerYear);
+            return elapsedString(elapsed) + ' year' + plural(elapsed) + ' ago. ';
+        };
+
+        var elapsedString = function(elapsed) {
+            return '<var data-var="num">' + elapsed + '</var>'
+        };
+
+        var plural = function(x) {
+            return (x <= 1) ? '' : 's';
+        };
+
+        var relative_dates = $('span.ago');
+        relative_dates.each(function() {
+            var $el = $(this);
+            var time = $el.data("datetime-unix");
+            $el.html(timeDifference(time));
+        })
+    });
+
+  </script>
+
+
+      <script>
+  /** INITIALIZATION **/
+  var recaptchaIds = {}
+
+  // Unfortunately there's no unique selectors on the parent divs that recaptcha adds. The first unique selector
+  // is the iframe rendered 2 levels deep. So this waits until the iframes are added to the page, then finds
+  // the parent div and sets the z index so that it'll render above our modals & dropdowns from the start.
+  function setZIndex(captchaCount, startTime) {
+    // bail after 10s just in case so we don't do this forever if something whaky happens
+    if (new Date() - startTime > 10000) {
+      return;
+    }
+
+    var iframes = document.querySelectorAll('iframe[title="recaptcha challenge"]');
+    if (iframes.length != captchaCount) {
+      setTimeout(function() {
+        setZIndex(captchaCount, startTime);
+      }, 500);
+    }
+
+    for (var i = 0; i < iframes.length; i++) {
+      // incident subscribe modal is 1050, so this has to be above that
+      iframes[i].parentElement.parentElement.style.zIndex = "1100";
+    }
+  }
+
+  function updateCaptchaIframeTitle(captchaCount, startTime, updates=0) {
+
+    if (new Date() - startTime > 10000 || captchaCount === updates) {
+      return;
+    }
+    var iframesWithTitle = document.querySelectorAll('iframe[title="recaptcha challenge expires in two minutes"]');
+
+    if (iframesWithTitle.length != captchaCount) {
+      setTimeout(function() {
+        updateCaptchaIframeTitle(captchaCount, startTime, iframesWithTitle.length + updates);
+      }, 500);
+    }
+
+    for (var i = 0; i < iframesWithTitle.length; i++) {
+      iframesWithTitle[i].title = "recaptcha";
+    }
+  }
+
+  function addIncidentCaptcha() {
+    var incidentCaptcha = document.createElement('div');
+    incidentCaptcha.setAttribute('id', 'subscribe-incident-recaptcha');
+    incidentCaptcha.setAttribute('class', 'g-recaptcha');
+    incidentCaptcha.setAttribute('data-sitekey', '6LcZ-b0UAAAAAENi956aWzynTT2ZJ80dGU3F80Op');
+    incidentCaptcha.setAttribute('data-callback', 'submitIncidentSubscriberSuccess');
+    incidentCaptcha.setAttribute('data-error-callback', 'submitIncidentSubscriberError');
+    incidentCaptcha.setAttribute('data-size', 'invisible');
+    document.body.appendChild(incidentCaptcha);
+    var incidentCode = document.createElement('input');
+    incidentCode.setAttribute('type', 'hidden');
+    incidentCode.setAttribute('id', 'submit_incident_code');
+    document.body.appendChild(incidentCode);
+  }
+
+  var onloadCallback = function() {
+    // if there is an incident, then add incident captcha element
+    if (document.getElementsByClassName('modal-open-incident-subscribe').length > 0) {
+      addIncidentCaptcha();
+    }
+
+    var captchas = document.getElementsByClassName("g-recaptcha");
+
+    for(var i = 0; i < captchas.length; i++) {
+      var elId = captchas[i].id;
+      recaptchaIds[elId] = grecaptcha.enterprise.render(elId);
+    }
+
+    setZIndex(captchas.length, new Date());
+    updateCaptchaIframeTitle(captchas.length, new Date());
+  }
+
+
+  /** SUBSCRIBE DROPDOWN */
+
+  // callbacks for captcha success
+  function submitNewSubscriber(type, error) {
+    if (error) document.querySelector('#subscribe-form-' + type + ' #captcha_error').value = 'true';
+
+    document.getElementById('subscribe-form-' + type).dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}));
+    grecaptcha.enterprise.reset(recaptchaIds['subscribe-btn-' + type]);
+  }
+  function submitNewEmailSubscriber(token) {
+    submitNewSubscriber('email');
+  }
+  function submitNewSmsSubscriber(token) {
+    submitNewSubscriber('sms');
+  }
+  function submitNewWebhookSubscriber(token) {
+    submitNewSubscriber('webhook');
+  }
+  function submitIncidentSubscriber(token, error, incidentCodeOverride) {
+    var incidentCode = incidentCodeOverride;
+    if (!incidentCode) {
+      var incidentCodeEl = document.getElementById('submit_incident_code');
+      incidentCode = incidentCodeEl && incidentCodeEl.value;
+    }
+    var incidentForm = incidentCode && document.getElementById('subscribe-form-' + incidentCode);
+    if (!incidentForm) {
+      return;
+    }
+
+    var captchaError = incidentForm.querySelector('input[name="captcha_error"]');
+    var recaptchaResponse = incidentForm.querySelector('input[name="g-recaptcha-response"]');
+    if (captchaError) {
+      captchaError.value = error;
+    }
+    if (recaptchaResponse) {
+      recaptchaResponse.value = token;
+    }
+    incidentForm.dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}));
+    if (window.grecaptcha && grecaptcha.enterprise && recaptchaIds['subscribe-incident-recaptcha'] != null) {
+      grecaptcha.enterprise.reset(recaptchaIds['subscribe-incident-recaptcha']);
+    }
+  }
+  function submitIncidentSubscriberSuccess(token) {
+    submitIncidentSubscriber(token, 'false');
+  }
+
+  // callbacks if we get captcha network errors
+  function emailSubscriberCaptchaError(token) {
+    submitNewSubscriber('email', true);
+  }
+  function smsSubscriberCaptchaError(token) {
+    submitNewSubscriber('sms', true);
+  }
+  function webhookSubscriberCaptchaError(token) {
+    submitNewSubscriber('webhook', true);
+  }
+  function submitIncidentSubscriberError(token) {
+    submitIncidentSubscriber(token, 'true');
+  }
+
+  // tracking clicks
+  ['email', 'sms', 'webhook'].forEach(function(type) {
+    var el = document.getElementById('subscribe-btn-' + type);
+    el && el.addEventListener("click", function() {
+      $.ajax({
+        type: "POST",
+        url: "/subscriptions/track_attempt",
+        data: {
+          type: type
+        }
+      })
+    })
+  })
+
+  // form submission success callbacks
+  $('#subscribe-form-email').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success') {
+      SP.currentPage.updatesDropdown.hide();
+      var emailField = document.getElementById('email');
+      if (emailField) {
+        emailField.value = '';
+      }
+    }
+  });
+  $('#subscribe-form-sms').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success' && data.otp_flow !== true) {
+      SP.currentPage.updatesDropdown.hide();
+      var phoneField = document.getElementById('phone-number');
+      if (phoneField) {
+        phoneField.value = '';
+      }
+    }
+  });
+  $('#subscribe-form-webhook').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success') {
+      SP.currentPage.updatesDropdown.hide();
+      document.getElementById('endpoint-webhooks').value = '';
+      document.getElementById('email-webhooks').value = '';
+    }
+  });
+
+  $('a.subscribe').on('click', function() {
+    document.body.style.overflow = "hidden";
+    document.body.style.height = "100vh";
+  });
+
+  $('div.modal-open-incident-subscribe').on('hidden', function(){
+    document.body.style.overflow = "";
+    document.body.style.height = "";
+  });
+
+  function submitCaptchaIncidentSubscribe(event) {
+    var incidentCode = event.target.id.split('-')[2];
+    event.preventDefault();
+
+    $.ajax({
+      type: "POST",
+      url: "/subscriptions/track_attempt",
+      data: {
+        type: 'incident'
+      }
+    })
+
+    var incidentCodeField = document.getElementById('submit_incident_code');
+    if (incidentCodeField) {
+      incidentCodeField.value = incidentCode;
+    }
+
+    // Recaptcha's onloadCallback is what creates #submit_incident_code and the
+    // widget id. If the enterprise.js script is blocked (ad blockers, CI url
+    // blacklist), execute() and .value on a null node throw and the subscribe
+    // click never reaches the server.
+    var recaptchaId = recaptchaIds['subscribe-incident-recaptcha'];
+    if (window.grecaptcha && grecaptcha.enterprise && typeof grecaptcha.enterprise.execute === 'function' && recaptchaId != null) {
+      grecaptcha.enterprise.execute(recaptchaId);
+    } else {
+      submitIncidentSubscriber('', 'true', incidentCode);
+    }
+  }
+</script>
+
+<script src='https://www.recaptcha.net/recaptcha/enterprise.js?onload=onloadCallback&render=explicit' async defer></script>
+
+
+    
+  <script src="https://dka575ofm4ao0.cloudfront.net/packs/common-5b977bc2160d69fcd4c2.chunk.js"></script>
+  <script src="https://dka575ofm4ao0.cloudfront.net/packs/globals-3ca12d1cd1adab63860c.chunk.js"></script>
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/packs/runtime-373ec16e1852985ccfde.js"></script>
+    
+    
+
+
+    <script>
+  window.addEventListener('load', function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const messageToken = urlParams.get('slack_message_token');
+    const channelName = escape(urlParams.get('channel_name'));
+
+    if(!!messageToken) {
+      switch(messageToken) {
+        case 'slack_auth_error':
+          HRB.utils.notify('The Slack authorization attempt was unsuccessful. Try again.', {cssClass:'error'});
+          break;
+        case 'subscribers_disabled_error':
+          HRB.utils.notify('Slack subscriptions are not enabled on this page.', {cssClass:'error'});
+          break;
+        case 'direct_message_channel_error':
+          HRB.utils.notify('Subscriptions aren’t supported in direct messages. Try subscribing again and choose a channel instead.', {cssClass:'error'});
+          break
+        case 'duplicate_error':
+          HRB.utils.notify("You're already subscribed to get Slack notifications in that channel.", {cssClass:'error'});
+          break;
+        case 'duplicate_private_channel_error':
+          HRB.utils.notify(`You're already subscribed to get Slack notifications in #${channelName}. Invite the @Statuspage app to that channel to start getting status updates.`, {cssClass: 'error'});
+          break;
+        case 'default_success':
+          HRB.utils.notify("You're now subscribed to get Statuspage updates in Slack!", {cssClass:'success'});
+          break;
+        case 'private_channel_success':
+          HRB.utils.notify(`IMPORTANT: Invite the @Statuspage app to your Slack channel #${channelName} to start getting status updates.`, {cssClass:'success'});
+          break;
+      }
+    }
+  });
+</script>
+
+    
+<!-- FOR FLASH NOTICES -->
+
+<!-- FOR ERROR -->
+
+
+    <script>
+  $(function() {
+    var $link = $('<span class="color-secondary powered-by"><a class="color-secondary" target="_blank" rel="noopener noreferrer nofollow" href="https://www.atlassian.com/software/statuspage?utm_campaign=www.traviscistatus.com&amp;utm_content=SP-notifications&amp;utm_medium=powered-by&amp;utm_source=inapp">Powered by Atlassian Statuspage</a></span>');
+
+  	var setPoweredByStyles = function() {
+  		if (!$('.powered-by').length) {
+  			$link.appendTo($('.page-footer'))
+  		}
+  		$('.powered-by').attr('style', 'display: inline !important; visibility:visible !important; opacity: 1 !important; position:static !important; text-indent:0px !important; transform:scale(1) !important');
+  	}
+
+  	setInterval(setPoweredByStyles, 1000);
+  });
+</script>
+
+
+
+
+
+  </body>
+</html>

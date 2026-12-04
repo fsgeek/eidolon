@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en-US" prefix="og: https://ogp.me/ns#">
+<head>
+	<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<link rel="pingback" href="https://www.travis-ci.com/xmlrpc.php" />
+
+	<script type="text/javascript">
+		document.documentElement.className = 'js';
+	</script>
+	
+	
+<!-- Search Engine Optimization by Rank Math - https://rankmath.com/ -->
+<title>Blog &ndash; Travis-CI</title>
+<link rel="preload" as="font" href="https://www.travis-ci.com/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-Bold.woff2" crossorigin>
+<link rel="preload" as="font" href="https://www.travis-ci.com/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-SemiBold.woff2" crossorigin>
+<link rel="preload" as="font" href="https://www.travis-ci.com/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-Regular.woff2" crossorigin>
+<meta name="description" content="Get the latest news on CI/CD and find what is happening with Travis CI."/>
+<meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://www.travis-ci.com/blog/" />
+<link rel="next" href="https://www.travis-ci.com/blog/page/2/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Blog &ndash; Travis-CI" />
+<meta property="og:description" content="Get the latest news on CI/CD and find what is happening with Travis CI." />
+<meta property="og:url" content="https://www.travis-ci.com/blog/" />
+<meta property="og:site_name" content="Travis-CI" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Blog &ndash; Travis-CI" />
+<meta name="twitter:description" content="Get the latest news on CI/CD and find what is happening with Travis CI." />
+<script type="application/ld+json" class="rank-math-schema">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.travis-ci.com/#organization","name":"Travis-CI"},{"@type":"WebSite","@id":"https://www.travis-ci.com/#website","url":"https://www.travis-ci.com","name":"Travis-CI","publisher":{"@id":"https://www.travis-ci.com/#organization"},"inLanguage":"en-US"},{"@type":"CollectionPage","@id":"https://www.travis-ci.com/blog/#webpage","url":"https://www.travis-ci.com/blog/","name":"Blog &ndash; Travis-CI","isPartOf":{"@id":"https://www.travis-ci.com/#website"},"inLanguage":"en-US"}]}</script>
+<!-- /Rank Math WordPress SEO plugin -->
+
+<link rel='dns-prefetch' href='//ajax.aspnetcdn.com' />
+<link rel='dns-prefetch' href='//maxcdn.bootstrapcdn.com' />
+
+<link rel="alternate" type="application/rss+xml" title="Travis-CI &raquo; Feed" href="https://www.travis-ci.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Travis-CI &raquo; Comments Feed" href="https://www.travis-ci.com/comments/feed/" />
+<meta content="Idera Divi Child Theme v.1.0 LTS" name="generator"/><style id='wp-emoji-styles-inline-css' type='text/css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.travis-ci.com/wp-includes/css/dist/block-library/style.min.css?ver=16c8d13d598b6c3a70382ab2b0703e00' type='text/css' media='all' />
+<style id='wp-block-library-theme-inline-css' type='text/css'>
+.wp-block-audio figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-audio figcaption{color:hsla(0,0%,100%,.65)}.wp-block-audio{margin:0 0 1em}.wp-block-code{border:1px solid #ccc;border-radius:4px;font-family:Menlo,Consolas,monaco,monospace;padding:.8em 1em}.wp-block-embed figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-embed figcaption{color:hsla(0,0%,100%,.65)}.wp-block-embed{margin:0 0 1em}.blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:hsla(0,0%,100%,.65)}.wp-block-image figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-image figcaption{color:hsla(0,0%,100%,.65)}.wp-block-image{margin:0 0 1em}.wp-block-pullquote{border-bottom:4px solid;border-top:4px solid;color:currentColor;margin-bottom:1.75em}.wp-block-pullquote cite,.wp-block-pullquote footer,.wp-block-pullquote__citation{color:currentColor;font-size:.8125em;font-style:normal;text-transform:uppercase}.wp-block-quote{border-left:.25em solid;margin:0 0 1.75em;padding-left:1em}.wp-block-quote cite,.wp-block-quote footer{color:currentColor;font-size:.8125em;font-style:normal;position:relative}.wp-block-quote.has-text-align-right{border-left:none;border-right:.25em solid;padding-left:0;padding-right:1em}.wp-block-quote.has-text-align-center{border:none;padding-left:0}.wp-block-quote.is-large,.wp-block-quote.is-style-large,.wp-block-quote.is-style-plain{border:none}.wp-block-search .wp-block-search__label{font-weight:700}.wp-block-search__button{border:1px solid #ccc;padding:.375em .625em}:where(.wp-block-group.has-background){padding:1.25em 2.375em}.wp-block-separator.has-css-opacity{opacity:.4}.wp-block-separator{border:none;border-bottom:2px solid;margin-left:auto;margin-right:auto}.wp-block-separator.has-alpha-channel-opacity{opacity:1}.wp-block-separator:not(.is-style-wide):not(.is-style-dots){width:100px}.wp-block-separator.has-background:not(.is-style-dots){border-bottom:none;height:1px}.wp-block-separator.has-background:not(.is-style-wide):not(.is-style-dots){height:2px}.wp-block-table{margin:0 0 1em}.wp-block-table td,.wp-block-table th{word-break:normal}.wp-block-table figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-table figcaption{color:hsla(0,0%,100%,.65)}.wp-block-video figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-video figcaption{color:hsla(0,0%,100%,.65)}.wp-block-video{margin:0 0 1em}.wp-block-template-part.has-background{margin-bottom:0;margin-top:0;padding:1.25em 2.375em}
+</style>
+<style id='global-styles-inline-css' type='text/css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}body { margin: 0;--wp--style--global--content-size: 823px;--wp--style--global--wide-size: 1080px; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}body .is-layout-flex{flex-wrap: wrap;align-items: center;}body .is-layout-flex > *{margin: 0;}body .is-layout-grid{display: grid;}body .is-layout-grid > *{margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}a:where(:not(.wp-element-button)){text-decoration: underline;}.wp-element-button, .wp-block-button__link{background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;line-height: inherit;padding: calc(0.667em + 2px) calc(1.333em + 2px);text-decoration: none;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+.wp-block-navigation a:where(:not(.wp-element-button)){color: inherit;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+.wp-block-pullquote{font-size: 1.5em;line-height: 1.6;}
+</style>
+<link data-minify="1" rel='stylesheet' id='load-fa-css' href='https://www.travis-ci.com/wp-content/cache/min/1/font-awesome/4.7.0/css/font-awesome.min.css?ver=1705386760' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='siga-eloqua-css-css' href='https://www.travis-ci.com/wp-content/cache/min/1/wp-content/plugins/idera-forms/assets/wp/css/siga.css?ver=1705386760' type='text/css' media='all' />
+<link rel='stylesheet' id='lwp-image-carousel-styles-css' href='https://www.travis-ci.com/wp-content/plugins/image-carousel-divi/styles/style.min.css?ver=1.0' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='divi-style-parent-css' href='https://www.travis-ci.com/wp-content/cache/min/1/wp-content/themes/Divi/style-static.min.css?ver=1705386760' type='text/css' media='all' />
+<link rel='stylesheet' id='divi-style-pum-css' href='https://www.travis-ci.com/wp-content/themes/idera-divi-child-theme/style.css?ver=4.20.4' type='text/css' media='all' />
+<script type="text/javascript" src="https://www.travis-ci.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script type="text/javascript" src="https://www.travis-ci.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<link rel="https://api.w.org/" href="https://www.travis-ci.com/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.travis-ci.com/xmlrpc.php?rsd" />
+
+<script type="text/javascript">!function(e,t){(e=t.createElement("script")).src="https://cdn.convertbox.com/convertbox/js/embed.js",e.id="app-convertbox-script",e.async=true,e.dataset.uuid="ba393006-a7fe-44bb-be2c-cc64d7ad9668",document.getElementsByTagName("head")[0].appendChild(e)}(window,document);</script>
+<script>var cb_wp=cb_wp || {};cb_wp.is_user_logged_in=false;</script><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" /><style type="text/css" id="custom-background-css">
+body.custom-background { background-color: #ffffff; }
+</style>
+	<!-- Google Optimize -->
+<script src="https://www.googleoptimize.com/optimize.js?id=OPT-NJJJMHB"></script>
+<!-- End Google Optimize -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N3RT7TD');</script>
+<!-- End Google Tag Manager --><link rel="icon" href="https://www.travis-ci.com/wp-content/uploads/2022/05/travis-ci-mascot-1-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://www.travis-ci.com/wp-content/uploads/2022/05/travis-ci-mascot-1-300x300.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.travis-ci.com/wp-content/uploads/2022/05/travis-ci-mascot-1-300x300.png" />
+<meta name="msapplication-TileImage" content="https://www.travis-ci.com/wp-content/uploads/2022/05/travis-ci-mascot-1-300x300.png" />
+<style id="et-divi-customizer-global-cached-inline-styles">body,.et_pb_column_1_2 .et_quote_content blockquote cite,.et_pb_column_1_2 .et_link_content a.et_link_main_url,.et_pb_column_1_3 .et_quote_content blockquote cite,.et_pb_column_3_8 .et_quote_content blockquote cite,.et_pb_column_1_4 .et_quote_content blockquote cite,.et_pb_blog_grid .et_quote_content blockquote cite,.et_pb_column_1_3 .et_link_content a.et_link_main_url,.et_pb_column_3_8 .et_link_content a.et_link_main_url,.et_pb_column_1_4 .et_link_content a.et_link_main_url,.et_pb_blog_grid .et_link_content a.et_link_main_url,body .et_pb_bg_layout_light .et_pb_post p,body .et_pb_bg_layout_dark .et_pb_post p{font-size:18px}.et_pb_slide_content,.et_pb_best_value{font-size:20px}body{color:#424242}h1,h2,h3,h4,h5,h6{color:#40454f}body{line-height:1.5em}#et_search_icon:hover,.mobile_menu_bar:before,.mobile_menu_bar:after,.et_toggle_slide_menu:after,.et-social-icon a:hover,.et_pb_sum,.et_pb_pricing li a,.et_pb_pricing_table_button,.et_overlay:before,.entry-summary p.price ins,.et_pb_member_social_links a:hover,.et_pb_widget li a:hover,.et_pb_filterable_portfolio .et_pb_portfolio_filters li a.active,.et_pb_filterable_portfolio .et_pb_portofolio_pagination ul li a.active,.et_pb_gallery .et_pb_gallery_pagination ul li a.active,.wp-pagenavi span.current,.wp-pagenavi a:hover,.nav-single a,.tagged_as a,.posted_in a{color:#a53230}.et_pb_contact_submit,.et_password_protected_form .et_submit_button,.et_pb_bg_layout_light .et_pb_newsletter_button,.comment-reply-link,.form-submit .et_pb_button,.et_pb_bg_layout_light .et_pb_promo_button,.et_pb_bg_layout_light .et_pb_more_button,.et_pb_contact p input[type="checkbox"]:checked+label i:before,.et_pb_bg_layout_light.et_pb_module.et_pb_button{color:#a53230}.footer-widget h4{color:#a53230}.et-search-form,.nav li ul,.et_mobile_menu,.footer-widget li:before,.et_pb_pricing li:before,blockquote{border-color:#a53230}.et_pb_counter_amount,.et_pb_featured_table .et_pb_pricing_heading,.et_quote_content,.et_link_content,.et_audio_content,.et_pb_post_slider.et_pb_bg_layout_dark,.et_slide_in_menu_container,.et_pb_contact p input[type="radio"]:checked+label i:before{background-color:#a53230}.container,.et_pb_row,.et_pb_slider .et_pb_container,.et_pb_fullwidth_section .et_pb_title_container,.et_pb_fullwidth_section .et_pb_title_featured_container,.et_pb_fullwidth_header:not(.et_pb_fullscreen) .et_pb_fullwidth_header_container{max-width:1200px}.et_boxed_layout #page-container,.et_boxed_layout.et_non_fixed_nav.et_transparent_nav #page-container #top-header,.et_boxed_layout.et_non_fixed_nav.et_transparent_nav #page-container #main-header,.et_fixed_nav.et_boxed_layout #page-container #top-header,.et_fixed_nav.et_boxed_layout #page-container #main-header,.et_boxed_layout #page-container .container,.et_boxed_layout #page-container .et_pb_row{max-width:1360px}a{color:#a53230}.et_secondary_nav_enabled #page-container #top-header{background-color:#a53230!important}#et-secondary-nav li ul{background-color:#a53230}#main-footer .footer-widget h4,#main-footer .widget_block h1,#main-footer .widget_block h2,#main-footer .widget_block h3,#main-footer .widget_block h4,#main-footer .widget_block h5,#main-footer .widget_block h6{color:#a53230}.footer-widget li:before{border-color:#a53230}#footer-widgets .footer-widget li:before{top:12.3px}body .et_pb_button{font-size:16px;background-color:#64c381;border-color:#64c381;font-weight:bold;font-style:normal;text-transform:none;text-decoration:none;}body.et_pb_button_helper_class .et_pb_button,body.et_pb_button_helper_class .et_pb_module.et_pb_button{color:#333333}body .et_pb_button:after{font-size:25.6px}body .et_pb_bg_layout_light.et_pb_button:hover,body .et_pb_bg_layout_light .et_pb_button:hover,body .et_pb_button:hover{background-color:#b2db99;border-color:#b2db99!important}h1,h2,h3,h4,h5,h6,.et_quote_content blockquote p,.et_pb_slide_description .et_pb_slide_title{font-weight:bold;font-style:normal;text-transform:none;text-decoration:none;line-height:1.2em}@media only screen and (min-width:981px){.et_fixed_nav #page-container .et-fixed-header#top-header{background-color:#a53230!important}.et_fixed_nav #page-container .et-fixed-header#top-header #et-secondary-nav li ul{background-color:#a53230}}@media only screen and (min-width:1500px){.et_pb_row{padding:30px 0}.et_pb_section{padding:60px 0}.single.et_pb_pagebuilder_layout.et_full_width_page .et_post_meta_wrapper{padding-top:90px}.et_pb_fullwidth_section{padding:0}}h1,h1.et_pb_contact_main_title,.et_pb_title_container h1{font-size:55px}h2,.product .related h2,.et_pb_column_1_2 .et_quote_content blockquote p{font-size:47px}h3{font-size:40px}h4,.et_pb_circle_counter h3,.et_pb_number_counter h3,.et_pb_column_1_3 .et_pb_post h2,.et_pb_column_1_4 .et_pb_post h2,.et_pb_blog_grid h2,.et_pb_column_1_3 .et_quote_content blockquote p,.et_pb_column_3_8 .et_quote_content blockquote p,.et_pb_column_1_4 .et_quote_content blockquote p,.et_pb_blog_grid .et_quote_content blockquote p,.et_pb_column_1_3 .et_link_content h2,.et_pb_column_3_8 .et_link_content h2,.et_pb_column_1_4 .et_link_content h2,.et_pb_blog_grid .et_link_content h2,.et_pb_column_1_3 .et_audio_content h2,.et_pb_column_3_8 .et_audio_content h2,.et_pb_column_1_4 .et_audio_content h2,.et_pb_blog_grid .et_audio_content h2,.et_pb_column_3_8 .et_pb_audio_module_content h2,.et_pb_column_1_3 .et_pb_audio_module_content h2,.et_pb_gallery_grid .et_pb_gallery_item h3,.et_pb_portfolio_grid .et_pb_portfolio_item h2,.et_pb_filterable_portfolio_grid .et_pb_portfolio_item h2{font-size:33px}h5{font-size:29px}h6{font-size:25px}.et_pb_slide_description .et_pb_slide_title{font-size:84px}.et_pb_gallery_grid .et_pb_gallery_item h3,.et_pb_portfolio_grid .et_pb_portfolio_item h2,.et_pb_filterable_portfolio_grid .et_pb_portfolio_item h2,.et_pb_column_1_4 .et_pb_audio_module_content h2{font-size:29px}@font-face{font-family:'Source Sans Pro';src:local('Source Sans Pro Bold'),local('SourceSansPro-Bold'),url('/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-Bold.woff2') format('woff2'),url('/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-Bold.woff') format('woff');font-weight:bold;font-style:normal;font-display:swap}@font-face{font-family:'Source Sans Pro';src:local('Source Sans Pro SemiBold'),local('SourceSansPro-SemiBold'),url('/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-SemiBold.woff2') format('woff2'),url('/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-SemiBold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:'Source Sans Pro';src:local('Source Sans Pro'),local('SourceSansPro-Regular'),url('/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-Regular.woff2') format('woff2'),url('/wp-content/themes/idera-divi-child-theme/assets/SourceSansPro-Regular.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}body{font-family:"Source Sans Pro",sans-serif;font-weight:normal;font-size:100%}h1,h2,h3,h4,h5,h6{font-family:"Source Sans Pro",sans-serif;font-weight:700}b,strong{font-weight:600}.tci-btn-alt{background:#ffffff!important}.tci-btn-alt:hover{}.align-items-center,.two-button-row{align-items:center;display:flex}.align-items-bottom{align-items:end;display:flex}@media only screen and (max-width:767px){.align-items-center,.align-items-bottom{align-items:unset;display:block}}.flex-row-4-2{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}.menu-col{display:flex;flex-direction:row;align-items:center;justify-content:end}.menu-col .et_pb_menu{flex-grow:1;margin-bottom:0!important}.menu-col .et_pb_menu__wrap{justify-content:flex-end}.menu-col .et_pb_button_module_wrapper{margin-left:20px}@media only screen and (max-width:980px){header .et_pb_row{padding:10px 0;width:95%}}.et_mobile_menu li{background:#ffffff}.tci-cust-slider .slick-track{transition-timing-function:linear!important;display:flex;align-items:center}.tci-cust-slider .slick-slide img{height:50px;width:200px;object-fit:contain}.ul-list-item-margin li{margin-bottom:10px}.et_button_no_icon.et_button_icon_visible.et_button_left .et_pb_button,.et_button_no_icon.et_button_left .et_pb_button:hover,.et_button_no_icon .et_pb_button,.et_button_no_icon .et_pb_button:hover{padding:8px 22px!important}.prod-flow-col{align-items:start;display:flex}.prod-flow-item{width:200px}.prod-flow-item img{width:100px;height:100px;object-fit:contain}.prod-flow-arrow{width:90px;height:100px;display:flex;align-items:center;margin-bottom:0!important}.prod-flow-col .et_pb_main_blurb_image{margin-bottom:0!important}@media only screen and (max-width:767px){.prod-flow-col{flex-wrap:wrap}.prod-flow-item{width:130px}.prod-flow-arrow{width:40px;height:80px}.prod-flow-item img{width:80px;height:80px;object-fit:contain}}.tci-pricing-row .et_pb_blurb .et_pb_module_header{font-weight:500}.tci-pricing-row .et_pb_column{width:22.6%;margin-right:1%}@media only screen and (max-width:980px){.tci-pricing-row .et_pb_column.et-last-child{width:100%}}.gform_wrapper .gform_button{padding:8px 22px!important;font-size:16px;font-weight:bold;color:#ffffff;line-height:1.7em!important;background-color:#a53230;border:2px solid #a53230;border-radius:3px;transition:all 300ms ease 0ms;cursor:pointer}.gform_wrapper .gform_button:hover{background-color:#822020;border-color:#822020}.blog .entry-featured-image-url img{width:100%}.col.newone{width:50%}.new-field{display:flex;gap:20px}.post-238906 .et_post_meta_wrapper img{display:none!important}</style><noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript></head>
+<body class="blog custom-background et-tb-has-template et-tb-has-header et-tb-has-body et-tb-has-footer et_button_no_icon et_pb_button_helper_class et_cover_background et_pb_gutter windows et_pb_gutters2 et_divi_theme et-db">
+	<div id="page-container">
+<div id="et-boc" class="et-boc">
+			
+		<header class="et-l et-l--header">
+			<div class="et_builder_inner_content et_pb_gutters3"><div class="et_pb_section et_pb_section_0_tb_header et_pb_with_background et_section_regular et_pb_section--absolute et_pb_section--with-menu" >
+				
+				
+				
+				
+				
+				
+				<div class="et_pb_row et_pb_row_0_tb_header et_pb_row--with-menu">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_column_0_tb_header menu-col  et_pb_css_mix_blend_mode_passthrough et-last-child et_pb_column--with-menu">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_menu et_pb_menu_0_tb_header et_pb_bg_layout_light  et_pb_text_align_right et_dropdown_animation_fade et_pb_menu--with-logo et_pb_menu--style-left_aligned">
+					
+					
+					
+					
+					<div class="et_pb_menu_inner_container clearfix">
+						<div class="et_pb_menu__logo-wrap">
+			  <div class="et_pb_menu__logo">
+				<a href="/" ><img decoding="async" width="185" height="59" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20185%2059'%3E%3C/svg%3E" alt="" class="wp-image-945" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2022/09/Logo.png" /><noscript><img decoding="async" width="185" height="59" src="https://www.travis-ci.com/wp-content/uploads/2022/09/Logo.png" alt="" class="wp-image-945" /></noscript></a>
+			  </div>
+			</div>
+						<div class="et_pb_menu__wrap">
+							<div class="et_pb_menu__menu">
+								<nav class="et-menu-nav"><ul id="menu-main-menu" class="et-menu nav"><li class="et_pb_menu_page_id-238508 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-238508"><a href="#">Product</a>
+<ul class="sub-menu">
+	<li class="et_pb_menu_page_id-598 menu-item menu-item-type-post_type menu-item-object-page menu-item-658"><a href="https://www.travis-ci.com/product-cloud/">Cloud</a></li>
+	<li class="et_pb_menu_page_id-238632 menu-item menu-item-type-post_type menu-item-object-page menu-item-238689"><a href="https://www.travis-ci.com/product-enterprise/">Enterprise</a></li>
+</ul>
+</li>
+<li class="et_pb_menu_page_id-238505 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-238505"><a href="#">Pricing</a>
+<ul class="sub-menu">
+	<li class="et_pb_menu_page_id-238391 menu-item menu-item-type-post_type menu-item-object-page menu-item-238503"><a href="https://www.travis-ci.com/pricing-cloud/">Cloud</a></li>
+	<li class="et_pb_menu_page_id-238431 menu-item menu-item-type-post_type menu-item-object-page menu-item-238504"><a href="https://www.travis-ci.com/pricing-enterprise/">Enterprise</a></li>
+</ul>
+</li>
+<li class="et_pb_menu_page_id-238106 menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-238106 current_page_item current_page_parent menu-item-238980"><a href="https://www.travis-ci.com/blog/" aria-current="page">Blog</a></li>
+<li class="et_pb_menu_page_id-537 menu-item menu-item-type-post_type menu-item-object-page menu-item-660"><a href="https://www.travis-ci.com/getting-started/">Resources</a></li>
+<li class="et_pb_menu_page_id-238564 menu-item menu-item-type-post_type menu-item-object-page menu-item-238650"><a href="https://www.travis-ci.com/software-supply-chain-security/">Security</a></li>
+<li class="et_pb_menu_page_id-51 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-51"><a href="#">Company</a>
+<ul class="sub-menu">
+	<li class="et_pb_menu_page_id-778 menu-item menu-item-type-post_type menu-item-object-page menu-item-795"><a href="https://www.travis-ci.com/about-us/">About Us</a></li>
+	<li class="et_pb_menu_page_id-238819 menu-item menu-item-type-post_type menu-item-object-page menu-item-238879"><a href="https://www.travis-ci.com/enterprise/">Talk to Sales</a></li>
+	<li class="et_pb_menu_page_id-238814 menu-item menu-item-type-post_type menu-item-object-page menu-item-238880"><a href="https://www.travis-ci.com/contact-us/">Talk to Us</a></li>
+</ul>
+</li>
+</ul></nav>
+							</div>
+							
+							
+							<div class="et_mobile_nav_menu">
+				<div class="mobile_nav closed">
+					<span class="mobile_menu_bar"></span>
+				</div>
+			</div>
+						</div>
+						
+					</div>
+				</div><div class="et_pb_button_module_wrapper et_pb_button_0_tb_header_wrapper et_pb_button_alignment_center et_pb_module ">
+				<a class="et_pb_button et_pb_button_0_tb_header et_pb_bg_layout_light" href="https://app.travis-ci.com/signin" target="_blank">Sign In</a>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div>
+				
+				
+			</div>		</div>
+	</header>
+	<div id="et-main-area">
+	
+    <div id="main-content">
+    <div class="et-l et-l--body">
+			<div class="et_builder_inner_content et_pb_gutters2">
+		<div class="et_pb_section et_pb_section_0_tb_body et_pb_with_background et_section_regular" >
+				
+				
+				
+				
+				
+				
+				<div class="et_pb_row et_pb_row_0_tb_body align-items-center et_pb_equal_columns">
+				<div class="et_pb_column et_pb_column_2_3 et_pb_column_0_tb_body  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_0_tb_body  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h1>Official Blog</h1>
+<p>&nbsp;</p></div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_3 et_pb_column_1_tb_body align-items-center  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_image et_pb_image_0_tb_body">
+				
+				
+				
+				
+				<span class="et_pb_image_wrap "><img fetchpriority="high" decoding="async" width="720" height="720" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20720%20720'%3E%3C/svg%3E" alt="Tessa" title="Tessa-4" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/01/Tessa-4.png 720w, https://www.travis-ci.com/wp-content/uploads/2023/01/Tessa-4-480x480.png 480w" data-lazy-sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 720px, 100vw" class="wp-image-237986" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/01/Tessa-4.png" /><noscript><img fetchpriority="high" decoding="async" width="720" height="720" src="https://www.travis-ci.com/wp-content/uploads/2023/01/Tessa-4.png" alt="Tessa" title="Tessa-4" srcset="https://www.travis-ci.com/wp-content/uploads/2023/01/Tessa-4.png 720w, https://www.travis-ci.com/wp-content/uploads/2023/01/Tessa-4-480x480.png 480w" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 720px, 100vw" class="wp-image-237986" /></noscript></span>
+			</div><div class="et_pb_module et_pb_image et_pb_image_1_tb_body">
+				
+				
+				
+				
+				<span class="et_pb_image_wrap "><img decoding="async" width="200" height="200" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3C/svg%3E" alt="TravisCI Mascot" title="TravisCI-Mascot-1" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/01/TravisCI-Mascot-1.png 200w, https://www.travis-ci.com/wp-content/uploads/2023/01/TravisCI-Mascot-1-150x150.png 150w" data-lazy-sizes="(max-width: 200px) 100vw, 200px" class="wp-image-237985" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/01/TravisCI-Mascot-1.png" /><noscript><img decoding="async" width="200" height="200" src="https://www.travis-ci.com/wp-content/uploads/2023/01/TravisCI-Mascot-1.png" alt="TravisCI Mascot" title="TravisCI-Mascot-1" srcset="https://www.travis-ci.com/wp-content/uploads/2023/01/TravisCI-Mascot-1.png 200w, https://www.travis-ci.com/wp-content/uploads/2023/01/TravisCI-Mascot-1-150x150.png 150w" sizes="(max-width: 200px) 100vw, 200px" class="wp-image-237985" /></noscript></span>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div>
+				
+				
+			</div><div class="et_pb_section et_pb_section_1_tb_body et_section_regular" >
+				
+				
+				
+				
+				
+				
+				<div class="et_pb_row et_pb_row_1_tb_body">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_column_2_tb_body  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_1_tb_body  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				
+			</div><div class="et_pb_with_border et_pb_module et_pb_blog_0_tb_body et_pb_posts et_pb_bg_layout_light ">
+				
+				
+				
+				
+				<div class="et_pb_ajax_pagination_container">
+					
+			<article id="post-239004" class="et_pb_post clearfix et_pb_no_thumb et_pb_blog_item_0_0 post-239004 post type-post status-publish format-standard hentry category-news tag-ibm tag-webinar">
+
+				
+														<h2 class="entry-title"><a href="https://www.travis-ci.com/blog/travis-ci-joins-ibm-webinar/">Travis CI Joins IBM Webinar</a></h2>
+				
+					<p class="post-meta"><span class="published">Jan 4, 2024</span> | <a href="https://www.travis-ci.com/blog/category/news/" rel="tag">News</a></p><div class="post-content"><div class="post-content-inner"><p>Travis CI's Michael Mendy joins IBM to discuss Enterprise CI/CD. Specifically, he will be showing how Travis CI can use Red Hat's Quay, via pushing a multiarch image using IBM architecture (IBM Z, IBM PowerPC, etc.) The webinar will occur on Jan 10th from 11 AM to 12 AM EST. Save your spot here.</p>
+</div><a href="https://www.travis-ci.com/blog/travis-ci-joins-ibm-webinar/" class="more-link">read more</a></div>			
+			</article>
+				
+				</div>
+				</div> 
+			</div>
+				
+				
+				
+				
+			</div><div class="et_pb_with_border et_pb_row et_pb_row_2_tb_body">
+				<div class="et_pb_column et_pb_column_1_2 et_pb_column_3_tb_body  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_2_tb_body  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h4></h4>
+<h4>Discover stories and topics</h4></div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_4_tb_body  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_search et_pb_search_0_tb_body  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<form role="search" method="get" class="et_pb_searchform" action="https://www.travis-ci.com/">
+					<div>
+						<label class="screen-reader-text" for="s">Search for:</label>
+						<input type="text" name="s" placeholder="Search the blog" class="et_pb_s" />
+						<input type="hidden" name="et_pb_searchform_submit" value="et_search_proccess" />
+						
+						<input type="hidden" name="et_pb_include_posts" value="yes" />
+						
+						<input type="submit" value="Search" class="et_pb_searchsubmit">
+					</div>
+				</form>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div><div class="et_pb_row et_pb_row_3_tb_body">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_column_5_tb_body  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_with_border et_pb_module et_pb_blog_1_tb_body et_pb_blog_grid_wrapper et_pb_bg_layout_light">
+					<div class="et_pb_blog_grid clearfix ">
+					
+					
+					
+					
+					<div class="et_pb_ajax_pagination_container">
+						<div class="et_pb_salvattore_content" data-columns>
+			<article id="post-238985" class="et_pb_post clearfix et_pb_blog_item_1_0 post-238985 post type-post status-publish format-standard has-post-thumbnail hentry category-education tag-office-hours tag-webinar">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/using-docker-in-travis-ci-builds/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="Office Hours Replay: Using Docker in Travis CI Builds" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/12/tci-docker-office-hours.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/12/tci-docker-office-hours-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/12/tci-docker-office-hours-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2023/12/tci-docker-office-hours-400x250.png" alt="Office Hours Replay: Using Docker in Travis CI Builds" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2023/12/tci-docker-office-hours.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/12/tci-docker-office-hours-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/using-docker-in-travis-ci-builds/">Office Hours Replay: Using Docker in Travis CI Builds</a></h3>
+				
+					<p class="post-meta"><span class="published">Dec 6, 2023</span> | <a href="https://www.travis-ci.com/blog/category/education/" rel="tag">Education</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Watch the replay below of a recent Office Hours where Travis CI's Michael Mendy discussed Using Docker in Travis CI Builds. Mendy showed how to incorporate Docker into Travis CI...</p>
+</div><a href="https://www.travis-ci.com/blog/using-docker-in-travis-ci-builds/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238906" class="et_pb_post clearfix et_pb_no_thumb et_pb_blog_item_1_1 post-238906 post type-post status-publish format-standard hentry category-education tag-webinar">
+
+				
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/nov-office-hours-michael-mendy/">Replay Office Hours: Adding GPU to Your Travis CI Builds</a></h3>
+				
+					<p class="post-meta"><span class="published">Nov 16, 2023</span> | <a href="https://www.travis-ci.com/blog/category/education/" rel="tag">Education</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Watch the replay for a Travis CI Office Hours with Michael Mendy. In this office hours, Michael guided through integrating GPUs into the build process, selecting the right GPU...</p>
+</div><a href="https://www.travis-ci.com/blog/nov-office-hours-michael-mendy/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238888" class="et_pb_post clearfix et_pb_blog_item_1_2 post-238888 post type-post status-publish format-standard has-post-thumbnail hentry category-news">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/travis-ci-assembla-handshake/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="Travis CI / Assembla Handshake" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/09/tci-asm-handshake-1.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/09/tci-asm-handshake-1-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/09/tci-asm-handshake-1-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2023/09/tci-asm-handshake-1-400x250.png" alt="Travis CI / Assembla Handshake" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2023/09/tci-asm-handshake-1.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/09/tci-asm-handshake-1-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/travis-ci-assembla-handshake/">Travis CI / Assembla Handshake</a></h3>
+				
+					<p class="post-meta"><span class="published">Sep 27, 2023</span> | <a href="https://www.travis-ci.com/blog/category/news/" rel="tag">News</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Build and Test Code from Assembla Perforce Helix Core and Apache Subversion with Travis CI Travis CI is happy to announce a further extension of our integration with Assembla. On...</p>
+</div><a href="https://www.travis-ci.com/blog/travis-ci-assembla-handshake/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238797" class="et_pb_post clearfix et_pb_blog_item_1_3 post-238797 post type-post status-publish format-standard has-post-thumbnail hentry category-support category-news tag-gpu-support">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/boost-your-computing-power-with-the-travis-ci-new-gpu-support/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="Boost Your Computing Power with  the Travis CI New GPU Support" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/06/tci-gpu-blog-post-image.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/06/tci-gpu-blog-post-image-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/06/tci-gpu-blog-post-image-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2023/06/tci-gpu-blog-post-image-400x250.png" alt="Boost Your Computing Power with  the Travis CI New GPU Support" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2023/06/tci-gpu-blog-post-image.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/06/tci-gpu-blog-post-image-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/boost-your-computing-power-with-the-travis-ci-new-gpu-support/">Boost Your Computing Power with  the Travis CI New GPU Support</a></h3>
+				
+					<p class="post-meta"><span class="published">Jun 27, 2023</span> | <a href="https://www.travis-ci.com/blog/category/support/" rel="tag">Support</a>, <a href="https://www.travis-ci.com/blog/category/news/" rel="tag">News</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Travis CI is excited to announce that we&#8217;ve added GPU support for Linux based builds. As a result, we can now provide you with even more computing power to tackle your most demanding needs.</p>
+</div><a href="https://www.travis-ci.com/blog/boost-your-computing-power-with-the-travis-ci-new-gpu-support/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238742" class="et_pb_post clearfix et_pb_blog_item_1_4 post-238742 post type-post status-publish format-standard has-post-thumbnail hentry category-security">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/ci-cd-security-practices/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="CI/CD Security: Best Practices" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/05/ci-cd-security-best-practices.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/05/ci-cd-security-best-practices-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/05/ci-cd-security-best-practices-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2023/05/ci-cd-security-best-practices-400x250.png" alt="CI/CD Security: Best Practices" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2023/05/ci-cd-security-best-practices.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/05/ci-cd-security-best-practices-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/ci-cd-security-practices/">CI/CD Security: Best Practices</a></h3>
+				
+					<p class="post-meta"><span class="published">May 22, 2023</span> | <a href="https://www.travis-ci.com/blog/category/security/" rel="tag">Security</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Software development often consists of confidential information and code sequences that could put companies in a vulnerable position if leaked into the hands of competitors....</p>
+</div><a href="https://www.travis-ci.com/blog/ci-cd-security-practices/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238609" class="et_pb_post clearfix et_pb_blog_item_1_5 post-238609 post type-post status-publish format-standard has-post-thumbnail hentry category-security category-support tag-sbom tag-travis-ci-sbom">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/generate-sbom-from-your-repository-with-travis-ci/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="Generate SBOM from Your Repo Using Travis CI" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/03/TCI-SBOM-post-image.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/03/TCI-SBOM-post-image-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/03/TCI-SBOM-post-image-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2023/03/TCI-SBOM-post-image-400x250.png" alt="Generate SBOM from Your Repo Using Travis CI" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2023/03/TCI-SBOM-post-image.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/03/TCI-SBOM-post-image-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/generate-sbom-from-your-repository-with-travis-ci/">Generate SBOM from Your Repo Using Travis CI</a></h3>
+				
+					<p class="post-meta"><span class="published">May 8, 2023</span> | <a href="https://www.travis-ci.com/blog/category/security/" rel="tag">Security</a>, <a href="https://www.travis-ci.com/blog/category/support/" rel="tag">Support</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Increasingly, software imposes security requirements on developers. As software is built using multiple libraries or utilities, developers introduce a lot of dependencies into...</p>
+</div><a href="https://www.travis-ci.com/blog/generate-sbom-from-your-repository-with-travis-ci/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238707" class="et_pb_post clearfix et_pb_blog_item_1_6 post-238707 post type-post status-publish format-standard has-post-thumbnail hentry category-security tag-product">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/svn-perforce-ci-cd/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="SVN and Perforce CI/CD Options" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/05/tci-blog-svn-p4-ci-cd.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/05/tci-blog-svn-p4-ci-cd-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/05/tci-blog-svn-p4-ci-cd-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2023/05/tci-blog-svn-p4-ci-cd-400x250.png" alt="SVN and Perforce CI/CD Options" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2023/05/tci-blog-svn-p4-ci-cd.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/05/tci-blog-svn-p4-ci-cd-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/svn-perforce-ci-cd/">SVN and Perforce CI/CD Options</a></h3>
+				
+					<p class="post-meta"><span class="published">May 5, 2023</span> | <a href="https://www.travis-ci.com/blog/category/security/" rel="tag">Security</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Travis CI’s SVN and Perforce CI/CD options enable developers to benefit from the security, storage, and automation features that our software has to offer.</p>
+</div><a href="https://www.travis-ci.com/blog/svn-perforce-ci-cd/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238576" class="et_pb_post clearfix et_pb_blog_item_1_7 post-238576 post type-post status-publish format-standard has-post-thumbnail hentry category-education tag-ci-cd-pipeline">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/ci-cd-pipeline-a-complete-guide/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="CI/CD Pipeline: A Complete Guide" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/03/ci-cd-pipeline.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/03/ci-cd-pipeline-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/03/ci-cd-pipeline-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2023/03/ci-cd-pipeline-400x250.png" alt="CI/CD Pipeline: A Complete Guide" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2023/03/ci-cd-pipeline.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/03/ci-cd-pipeline-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/ci-cd-pipeline-a-complete-guide/">CI/CD Pipeline: A Complete Guide</a></h3>
+				
+					<p class="post-meta"><span class="published">Mar 16, 2023</span> | <a href="https://www.travis-ci.com/blog/category/education/" rel="tag">Education</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>What is continuous integration (CI) and continuous deployment (CD)? Why has this method for delivering updates to software become the hallmark of advanced, modern software...</p>
+</div><a href="https://www.travis-ci.com/blog/ci-cd-pipeline-a-complete-guide/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238110" class="et_pb_post clearfix et_pb_blog_item_1_8 post-238110 post type-post status-publish format-standard has-post-thumbnail hentry category-security tag-community tag-feature tag-infrastructure tag-news">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/2023-01-10-security-secure-software-supply-chain/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="Improved CI/CD Build Job Log Security" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2023/01/211610822-f3a96551-08f6-4615-9390-f65f5224d34f.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/01/211610822-f3a96551-08f6-4615-9390-f65f5224d34f-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2023/01/211610822-f3a96551-08f6-4615-9390-f65f5224d34f-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2023/01/211610822-f3a96551-08f6-4615-9390-f65f5224d34f-400x250.png" alt="Improved CI/CD Build Job Log Security" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2023/01/211610822-f3a96551-08f6-4615-9390-f65f5224d34f.png 479w, https://www.travis-ci.com/wp-content/uploads/2023/01/211610822-f3a96551-08f6-4615-9390-f65f5224d34f-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/2023-01-10-security-secure-software-supply-chain/">Improved CI/CD Build Job Log Security</a></h3>
+				
+					<p class="post-meta"><span class="published">Jan 10, 2023</span> | <a href="https://www.travis-ci.com/blog/category/security/" rel="tag">Security</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>The CI/CD (Continuous Integration &amp; Deployment) tools are a widely adopted part of automated delivery processes in the software development industry. Tools like Travis CI are...</p>
+</div><a href="https://www.travis-ci.com/blog/2023-01-10-security-secure-software-supply-chain/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238121" class="et_pb_post clearfix et_pb_blog_item_1_9 post-238121 post type-post status-publish format-standard has-post-thumbnail hentry category-news tag-community tag-feature tag-infrastructure tag-news">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/22-12-29-security-singing/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="Sign your software with Travis CI" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2022/12/210028336-ce3f0ca0-b2c9-49b9-85fe-30e58c9dea81.png 479w, https://www.travis-ci.com/wp-content/uploads/2022/12/210028336-ce3f0ca0-b2c9-49b9-85fe-30e58c9dea81-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2022/12/210028336-ce3f0ca0-b2c9-49b9-85fe-30e58c9dea81-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2022/12/210028336-ce3f0ca0-b2c9-49b9-85fe-30e58c9dea81-400x250.png" alt="Sign your software with Travis CI" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2022/12/210028336-ce3f0ca0-b2c9-49b9-85fe-30e58c9dea81.png 479w, https://www.travis-ci.com/wp-content/uploads/2022/12/210028336-ce3f0ca0-b2c9-49b9-85fe-30e58c9dea81-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/22-12-29-security-singing/">Sign your software with Travis CI</a></h3>
+				
+					<p class="post-meta"><span class="published">Dec 29, 2022</span> | <a href="https://www.travis-ci.com/blog/category/news/" rel="tag">News</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Software Supply Chain security is the act of securing the components, activities, and practices involved in creating and deploying software. One of these practices is digitally...</p>
+</div><a href="https://www.travis-ci.com/blog/22-12-29-security-singing/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238128" class="et_pb_post clearfix et_pb_blog_item_1_10 post-238128 post type-post status-publish format-standard has-post-thumbnail hentry category-news tag-community tag-feature tag-infrastructure tag-news">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/22-28-10-surge-deploy/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="Deploying with Surge.sh" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2022/10/198679086-43ebe251-83a2-454e-81da-acd91674d083.png 479w, https://www.travis-ci.com/wp-content/uploads/2022/10/198679086-43ebe251-83a2-454e-81da-acd91674d083-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2022/10/198679086-43ebe251-83a2-454e-81da-acd91674d083-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2022/10/198679086-43ebe251-83a2-454e-81da-acd91674d083-400x250.png" alt="Deploying with Surge.sh" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2022/10/198679086-43ebe251-83a2-454e-81da-acd91674d083.png 479w, https://www.travis-ci.com/wp-content/uploads/2022/10/198679086-43ebe251-83a2-454e-81da-acd91674d083-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/22-28-10-surge-deploy/">Deploying with Surge.sh</a></h3>
+				
+					<p class="post-meta"><span class="published">Oct 28, 2022</span> | <a href="https://www.travis-ci.com/blog/category/news/" rel="tag">News</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Got some static files? Travis CI can deploy your static files to Surge.sh after a successful build. Builds triggered from Pull Requests will never trigger a deploy, let’s see how...</p>
+</div><a href="https://www.travis-ci.com/blog/22-28-10-surge-deploy/" class="more-link">read more</a></div>			
+			</article>
+				
+			<article id="post-238224" class="et_pb_post clearfix et_pb_blog_item_1_11 post-238224 post type-post status-publish format-standard has-post-thumbnail hentry category-news tag-community tag-feature tag-infrastructure tag-news">
+
+				<div class="et_pb_image_container"><a href="https://www.travis-ci.com/blog/22-9-30-joblogs/" class="entry-featured-image-url"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20250'%3E%3C/svg%3E" alt="Travis CI Now Introduces Changes in Job Logs Availability" class="" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2022/09/193322193-46f9e20e-2634-406f-a87e-09a33b293891.png 479w, https://www.travis-ci.com/wp-content/uploads/2022/09/193322193-46f9e20e-2634-406f-a87e-09a33b293891-400x250.png 480w " data-lazy-sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2022/09/193322193-46f9e20e-2634-406f-a87e-09a33b293891-400x250.png" /><noscript><img decoding="async" src="https://www.travis-ci.com/wp-content/uploads/2022/09/193322193-46f9e20e-2634-406f-a87e-09a33b293891-400x250.png" alt="Travis CI Now Introduces Changes in Job Logs Availability" class="" srcset="https://www.travis-ci.com/wp-content/uploads/2022/09/193322193-46f9e20e-2634-406f-a87e-09a33b293891.png 479w, https://www.travis-ci.com/wp-content/uploads/2022/09/193322193-46f9e20e-2634-406f-a87e-09a33b293891-400x250.png 480w " sizes="(max-width:479px) 479px, 100vw "  width="400" height="250" /></noscript></a></div>
+														<h3 class="entry-title"><a href="https://www.travis-ci.com/blog/22-9-30-joblogs/">Travis CI Now Introduces Changes in Job Logs Availability</a></h3>
+				
+					<p class="post-meta"><span class="published">Sep 30, 2022</span> | <a href="https://www.travis-ci.com/blog/category/news/" rel="tag">News</a> | 0 Comments</p><div class="post-content"><div class="post-content-inner"><p>Travis CI job logs provide important information on executing specific jobs in a build. In addition, build job logs contain supplementary information, such as environment...</p>
+</div><a href="https://www.travis-ci.com/blog/22-9-30-joblogs/" class="more-link">read more</a></div>			
+			</article>
+				</div><div><div class="pagination clearfix">
+	<div class="alignleft"><a href="https://www.travis-ci.com/blog/page/2/?et_blog" >&laquo; Older Entries</a></div>
+	<div class="alignright"></div>
+</div></div></div>
+					</div>
+					 
+				</div>
+			</div>
+				
+				
+				
+				
+			</div>
+				
+				
+			</div>		</div>
+	</div>
+	    </div>
+    
+	<footer class="et-l et-l--footer">
+			<div class="et_builder_inner_content et_pb_gutters2"><div class="et_pb_with_border et_pb_section et_pb_section_0_tb_footer et_section_regular" >
+				
+				
+				
+				
+				
+				
+				<div class="et_pb_row et_pb_row_0_tb_footer et_pb_gutters2">
+				<div class="et_pb_column et_pb_column_1_5 et_pb_column_0_tb_footer  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_image et_pb_image_0_tb_footer">
+				
+				
+				
+				
+				<a href="/"><span class="et_pb_image_wrap "><img decoding="async" width="642" height="201" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20642%20201'%3E%3C/svg%3E" alt="" title="TravisCI-Full-Color" data-lazy-srcset="https://www.travis-ci.com/wp-content/uploads/2022/05/TravisCI-Full-Color.png 642w, https://www.travis-ci.com/wp-content/uploads/2022/05/TravisCI-Full-Color-480x150.png 480w" data-lazy-sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 642px, 100vw" class="wp-image-182" data-lazy-src="https://www.travis-ci.com/wp-content/uploads/2022/05/TravisCI-Full-Color.png" /><noscript><img decoding="async" width="642" height="201" src="https://www.travis-ci.com/wp-content/uploads/2022/05/TravisCI-Full-Color.png" alt="" title="TravisCI-Full-Color" srcset="https://www.travis-ci.com/wp-content/uploads/2022/05/TravisCI-Full-Color.png 642w, https://www.travis-ci.com/wp-content/uploads/2022/05/TravisCI-Full-Color-480x150.png 480w" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 642px, 100vw" class="wp-image-182" /></noscript></span></a>
+			</div><div class="et_pb_module et_pb_text et_pb_text_0_tb_footer  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><p><a href="https://www.ideracorp.com/Legal/PrivacyShield" target="_blank" rel="noopener">Terms &amp; Conditions</a> | <a href="https://www.ideracorp.com/Legal/PrivacyShield" target="_blank" rel="noopener">Privacy Policy</a></p></div>
+			</div><div class="et_pb_module et_pb_text et_pb_text_1_tb_footer  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner">© Copyright 2024, All Rights Reserved</div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_5 et_pb_column_1_tb_footer  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_2_tb_footer  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h4>Contact</h4>
+<p style="text-align: left;"><a href="/cdn-cgi/l/email-protection#45363035352a373105313724332c3668262c6b262a28" title="Travis CI Support">Support</a></p></div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_5 et_pb_column_2_tb_footer  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_3_tb_footer  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h4>Links</h4>
+<p><a href="https://docs.travis-ci.com/" title="Travis CI Docs">Documentation</a><br /><a href="https://travis-ci.com/blog" title="Travis CI Blogs">Blog</a><br /><a href="https://changelog.travis-ci.com/">Changelog</a><br /><a href="/cdn-cgi/l/email-protection#89fafcf9f9e6fbfdc9fdfbe8ffe0faa4eae0a7eae6e4" title="Email Travis CI support">Email</a><br /><a href="https://twitter.com/travisci" title="Travis CI on Twitter">Twitter</a></p></div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_5 et_pb_column_3_tb_footer  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_4_tb_footer  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h4>Version Control Systems</h4>
+<div class="ql-block" data-block-id="block-7ef23523-828a-4c4f-93e2-f2d3d7f799af"><a class="ql-link" href="https://www.travis-ci.com/perforce-ci-cd/" rel="noopener noreferrer" target="_blank">Perforce CI/CD Automation</a></div>
+<div class="ql-block" data-block-id="block-1ff4d428-9cd4-464b-8827-349d9a8cd458"><a class="ql-link" href="https://www.travis-ci.com/git-ci-cd/" rel="noopener noreferrer" target="_blank">Git CI/CD Software</a></div>
+<div class="ql-block" data-block-id="block-39809f50-3b52-41b0-b8ed-5c303eb91b90"><a class="ql-link" href="https://www.travis-ci.com/svn-ci-cd/" rel="noopener noreferrer" target="_blank">SVN CI/CD Software</a></div></div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_5 et_pb_column_4_tb_footer  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_5_tb_footer  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h4>Tips, Promotions and Exclusive Offers: Get the Travis CI Newsletter</h4></div>
+			</div><div class="et_pb_module et_pb_code et_pb_code_0_tb_footer footer-newsletter">
+				
+				
+				
+				
+				<div class="et_pb_code_inner"><form action="/newsletter">
+  <input type="text" name="email" placeholder="Enter email address…" class="email-address">
+  <button type="submit" class="email-subscribe">SUBSCRIBE</button>
+</form></div>
+			</div><div class="et_pb_module et_pb_code et_pb_code_1_tb_footer">
+				
+				
+				
+				
+				<div class="et_pb_code_inner"><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function ($) {
+  $(document).ready(() => {
+    if ($('form.newsletter-form').length) {
+        params = new URLSearchParams(location.search)
+        if (params.has('email')) {
+            $('form.newsletter-form #email').val(params.get('email'))
+        }
+    }
+  })
+})(jQuery);
+</script>
+<script>
+(function ($) {
+    $(document).ready(() => {
+        if ($('.footer-newsletter form').length) {
+            $.validator?.addMethod('emailRegex', (val, elem) => {
+                return /^[^@]+@[^@]+\.[^@]+$/.test(val)
+            }
+                , "Please Enter Valid Email")
+            $('.footer-newsletter form')?.validate({
+                rules: {
+                    email: {
+                        required: !0,
+                        emailRegex: !0,
+                    }
+                }
+            })
+        }
+    })
+}
+)(jQuery);
+</script></div>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div>
+				
+				
+			</div>		</div>
+	</footer>
+		</div>
+
+			
+		</div>
+		</div>
+
+			<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N3RT7TD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) --><link rel='stylesheet' id='mediaelement-css' href='https://www.travis-ci.com/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-mediaelement-css' href='https://www.travis-ci.com/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=16c8d13d598b6c3a70382ab2b0703e00' type='text/css' media='all' />
+<script data-minify="1" type="text/javascript" src="https://www.travis-ci.com/wp-content/cache/min/1/ajax/jquery.validate/1.15.0/jquery.validate.min.js?ver=1705386761" id="jquery-validation-js"></script>
+<script type="text/javascript" id="siga-eloqua-js-js-extra">
+/* <![CDATA[ */
+var eloqua_obj = {"ajax_url":"https:\/\/www.travis-ci.com\/wp-admin\/admin-ajax.php","list":["gmail.com","yahoo.com","hotmail.com","outlook.com","msn.com","live.com","googlemail.com","rediffmail.com","aol.com"]};
+/* ]]> */
+</script>
+<script data-minify="1" type="text/javascript" src="https://www.travis-ci.com/wp-content/cache/min/1/wp-content/plugins/idera-forms/assets/wp/js/siga.js?ver=1705386761" id="siga-eloqua-js-js"></script>
+<script type="text/javascript" id="divi-custom-script-js-extra">
+/* <![CDATA[ */
+var DIVI = {"item_count":"%d Item","items_count":"%d Items"};
+var et_builder_utils_params = {"condition":{"diviTheme":true,"extraTheme":false},"scrollLocations":["app","top"],"builderScrollLocations":{"desktop":"app","tablet":"app","phone":"app"},"onloadScrollLocation":"app","builderType":"fe"};
+var et_frontend_scripts = {"builderCssContainerPrefix":"#et-boc","builderCssLayoutPrefix":"#et-boc .et-l"};
+var et_pb_custom = {"ajaxurl":"https:\/\/www.travis-ci.com\/wp-admin\/admin-ajax.php","images_uri":"https:\/\/www.travis-ci.com\/wp-content\/themes\/Divi\/images","builder_images_uri":"https:\/\/www.travis-ci.com\/wp-content\/themes\/Divi\/includes\/builder\/images","et_frontend_nonce":"dfb5ca2744","subscription_failed":"Please, check the fields below to make sure you entered the correct information.","et_ab_log_nonce":"69ed6e02c8","fill_message":"Please, fill in the following fields:","contact_error_message":"Please, fix the following errors:","invalid":"Invalid email","captcha":"Captcha","prev":"Prev","previous":"Previous","next":"Next","wrong_captcha":"You entered the wrong number in captcha.","wrong_checkbox":"Checkbox","ignore_waypoints":"no","is_divi_theme_used":"1","widget_search_selector":".widget_search","ab_tests":[],"is_ab_testing_active":"","page_id":"239004","unique_test_id":"","ab_bounce_rate":"5","is_cache_plugin_active":"yes","is_shortcode_tracking":"","tinymce_uri":"https:\/\/www.travis-ci.com\/wp-content\/themes\/Divi\/includes\/builder\/frontend-builder\/assets\/vendors","accent_color":"#a53230","waypoints_options":{"context":[".pum-overlay"]}};
+var et_pb_box_shadow_elements = [];
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.travis-ci.com/wp-content/themes/Divi/js/scripts.min.js?ver=4.20.4" id="divi-custom-script-js"></script>
+<script data-minify="1" type="text/javascript" src="https://www.travis-ci.com/wp-content/cache/min/1/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/jquery.fitvids.js?ver=1705386761" id="fitvids-js"></script>
+<script type="text/javascript" src="https://www.travis-ci.com/wp-content/plugins/image-carousel-divi/scripts/frontend-bundle.min.js?ver=1.0" id="lwp-image-carousel-frontend-bundle-js"></script>
+<script data-minify="1" type="text/javascript" src="https://www.travis-ci.com/wp-content/cache/min/1/wp-content/themes/Divi/core/admin/js/common.js?ver=1705386761" id="et-core-common-js"></script>
+<script type="text/javascript" src="https://www.travis-ci.com/wp-content/plugins/wp-rocket/assets/js/heartbeat.js?ver=3.14.2.1" id="heartbeat-js"></script>
+<script type="text/javascript" id="mediaelement-core-js-before">
+/* <![CDATA[ */
+var mejsL10n = {"language":"en","strings":{"mejs.download-file":"Download File","mejs.install-flash":"You are using a browser that does not have Flash player enabled or installed. Please turn on your Flash player plugin or download the latest version from https:\/\/get.adobe.com\/flashplayer\/","mejs.fullscreen":"Fullscreen","mejs.play":"Play","mejs.pause":"Pause","mejs.time-slider":"Time Slider","mejs.time-help-text":"Use Left\/Right Arrow keys to advance one second, Up\/Down arrows to advance ten seconds.","mejs.live-broadcast":"Live Broadcast","mejs.volume-help-text":"Use Up\/Down Arrow keys to increase or decrease volume.","mejs.unmute":"Unmute","mejs.mute":"Mute","mejs.volume-slider":"Volume Slider","mejs.video-player":"Video Player","mejs.audio-player":"Audio Player","mejs.captions-subtitles":"Captions\/Subtitles","mejs.captions-chapters":"Chapters","mejs.none":"None","mejs.afrikaans":"Afrikaans","mejs.albanian":"Albanian","mejs.arabic":"Arabic","mejs.belarusian":"Belarusian","mejs.bulgarian":"Bulgarian","mejs.catalan":"Catalan","mejs.chinese":"Chinese","mejs.chinese-simplified":"Chinese (Simplified)","mejs.chinese-traditional":"Chinese (Traditional)","mejs.croatian":"Croatian","mejs.czech":"Czech","mejs.danish":"Danish","mejs.dutch":"Dutch","mejs.english":"English","mejs.estonian":"Estonian","mejs.filipino":"Filipino","mejs.finnish":"Finnish","mejs.french":"French","mejs.galician":"Galician","mejs.german":"German","mejs.greek":"Greek","mejs.haitian-creole":"Haitian Creole","mejs.hebrew":"Hebrew","mejs.hindi":"Hindi","mejs.hungarian":"Hungarian","mejs.icelandic":"Icelandic","mejs.indonesian":"Indonesian","mejs.irish":"Irish","mejs.italian":"Italian","mejs.japanese":"Japanese","mejs.korean":"Korean","mejs.latvian":"Latvian","mejs.lithuanian":"Lithuanian","mejs.macedonian":"Macedonian","mejs.malay":"Malay","mejs.maltese":"Maltese","mejs.norwegian":"Norwegian","mejs.persian":"Persian","mejs.polish":"Polish","mejs.portuguese":"Portuguese","mejs.romanian":"Romanian","mejs.russian":"Russian","mejs.serbian":"Serbian","mejs.slovak":"Slovak","mejs.slovenian":"Slovenian","mejs.spanish":"Spanish","mejs.swahili":"Swahili","mejs.swedish":"Swedish","mejs.tagalog":"Tagalog","mejs.thai":"Thai","mejs.turkish":"Turkish","mejs.ukrainian":"Ukrainian","mejs.vietnamese":"Vietnamese","mejs.welsh":"Welsh","mejs.yiddish":"Yiddish"}};
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.travis-ci.com/wp-includes/js/mediaelement/mediaelement-and-player.min.js?ver=4.2.17" id="mediaelement-core-js"></script>
+<script type="text/javascript" src="https://www.travis-ci.com/wp-includes/js/mediaelement/mediaelement-migrate.min.js?ver=16c8d13d598b6c3a70382ab2b0703e00" id="mediaelement-migrate-js"></script>
+<script type="text/javascript" id="mediaelement-js-extra">
+/* <![CDATA[ */
+var _wpmejsSettings = {"pluginPath":"\/wp-includes\/js\/mediaelement\/","classPrefix":"mejs-","stretching":"responsive","audioShortcodeLibrary":"mediaelement","videoShortcodeLibrary":"mediaelement"};
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.travis-ci.com/wp-includes/js/mediaelement/wp-mediaelement.min.js?ver=16c8d13d598b6c3a70382ab2b0703e00" id="wp-mediaelement-js"></script>
+<script data-minify="1" type="text/javascript" src="https://www.travis-ci.com/wp-content/cache/min/1/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/salvattore.js?ver=1705386761" id="salvattore-js"></script>
+<script data-minify="1" type="text/javascript" src="https://www.travis-ci.com/wp-content/cache/min/1/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/js/easypiechart.js?ver=1705386761" id="easypiechart-js"></script>
+<style id="et-builder-module-design-58-cached-inline-styles">#page-container{overflow:hidden}.et_pb_section_0_tb_header.et_pb_section{padding-top:6px;padding-bottom:6px;background-color:RGBA(255,255,255,0)!important}.et_pb_section_0_tb_header{position:absolute!important;top:0px;bottom:auto;left:0px;right:auto}.et_pb_row_0_tb_header,body #page-container .et-db #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,.et_pb_row_0_tb_header,body .pum-container .et-db #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,.et_pb_row_0_tb_header,body #page-container .et-db .pum .et-l .et_pb_row_0_tb_header.et_pb_row,body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,.et_pb_row_0_tb_header,body .pum-container .et-db .pum .et-l .et_pb_row_0_tb_header.et_pb_row,body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row,body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_0_tb_header.et_pb_row{width:100%;max-width:1620px}.et_pb_menu_0_tb_header.et_pb_menu ul li a{font-weight:600;font-size:18px;color:#40454f!important}.et_pb_menu_0_tb_header.et_pb_menu{background-color:RGBA(255,255,255,0)}.et_pb_menu_0_tb_header.et_pb_menu ul li.current-menu-item a{color:#bf4545!important}.et_pb_menu_0_tb_header.et_pb_menu .nav li ul{background-color:#FFFFFF!important}.et_pb_menu_0_tb_header.et_pb_menu .et_mobile_menu,.et_pb_menu_0_tb_header.et_pb_menu .et_mobile_menu ul{background-color:RGBA(255,255,255,0)!important}.et_pb_menu_0_tb_header .et_pb_menu_inner_container>.et_pb_menu__logo-wrap,.et_pb_menu_0_tb_header .et_pb_menu__logo-slot{width:auto;max-width:200px}.et_pb_menu_0_tb_header .et_pb_menu_inner_container>.et_pb_menu__logo-wrap .et_pb_menu__logo img,.et_pb_menu_0_tb_header .et_pb_menu__logo-slot .et_pb_menu__logo-wrap img{height:auto;max-height:none}.et_pb_menu_0_tb_header .mobile_nav .mobile_menu_bar:before{color:#40454f}.et_pb_menu_0_tb_header .et_pb_menu__icon.et_pb_menu__search-button,.et_pb_menu_0_tb_header .et_pb_menu__icon.et_pb_menu__close-search-button,.et_pb_menu_0_tb_header .et_pb_menu__icon.et_pb_menu__cart-button{color:#a53230}.et_pb_button_0_tb_header_wrapper .et_pb_button_0_tb_header,.et_pb_button_0_tb_header_wrapper .et_pb_button_0_tb_header:hover{padding-top:8px!important;padding-right:24px!important;padding-bottom:8px!important;padding-left:24px!important}.et_pb_button_0_tb_header,.et_pb_button_0_tb_header:after{transition:all 300ms ease 0ms}.et_pb_row_0_tb_header.et_pb_row{padding-top:0px!important;padding-bottom:0px!important;margin-top:2px!important;margin-right:auto!important;margin-left:auto!important;margin-left:auto!important;margin-right:auto!important;padding-top:0px;padding-bottom:0px}</style><style id="et-builder-module-design-238130-cached-inline-styles">.et_pb_section_0_tb_body.et_pb_section{padding-top:80px;padding-bottom:4px;background-color:#add3e3!important}.et_pb_row_0_tb_body{min-height:0px}.et_pb_row_0_tb_body.et_pb_row{padding-top:0px!important;padding-bottom:0px!important;padding-top:0px;padding-bottom:0px}.et_pb_image_0_tb_body,.et_pb_image_1_tb_body{max-width:140px;text-align:left;margin-left:0}.et_pb_section_1_tb_body.et_pb_section{padding-top:30px;margin-top:1px}.et_pb_row_1_tb_body.et_pb_row{padding-bottom:1px!important;padding-bottom:1px}.et_pb_blog_0_tb_body .et_pb_post .entry-title a,.et_pb_blog_0_tb_body .not-found-title,.et_pb_blog_1_tb_body .et_pb_post .entry-title a,.et_pb_blog_1_tb_body .not-found-title{font-weight:700!important}.et_pb_blog_0_tb_body .et_pb_post .entry-title,.et_pb_blog_0_tb_body .not-found-title{font-size:32px!important;line-height:1.3em!important}.et_pb_blog_0_tb_body .et_pb_post p,.et_pb_blog_0_tb_body .et_pb_post .post-content,.et_pb_blog_0_tb_body.et_pb_bg_layout_light .et_pb_post .post-content p,.et_pb_blog_0_tb_body.et_pb_bg_layout_dark .et_pb_post .post-content p,.et_pb_blog_1_tb_body .et_pb_post p{line-height:1.8em}.et_pb_blog_0_tb_body .et_pb_post .post-meta,.et_pb_blog_0_tb_body .et_pb_post .post-meta a,#left-area .et_pb_blog_0_tb_body .et_pb_post .post-meta,#left-area .et_pb_blog_0_tb_body .et_pb_post .post-meta a,.et_pb_blog_1_tb_body .et_pb_post .post-meta,.et_pb_blog_1_tb_body .et_pb_post .post-meta a,#left-area .et_pb_blog_1_tb_body .et_pb_post .post-meta,#left-area .et_pb_blog_1_tb_body .et_pb_post .post-meta a{font-weight:600;font-size:12px;color:#7F7F7F!important;letter-spacing:0em;line-height:1.6em}.et_pb_blog_0_tb_body .et_pb_post div.post-content a.more-link{font-weight:700;font-size:18px;color:#000000!important}.et_pb_blog_0_tb_body .pagination a,.et_pb_blog_1_tb_body .et_pb_post div.post-content a.more-link,.et_pb_blog_1_tb_body .pagination a{font-weight:700;text-transform:uppercase;color:#000000!important}.et_pb_blog_0_tb_body{margin-bottom:-3px!important;width:100%;max-width:100%}.et_pb_blog_0_tb_body .et_pb_blog_grid .et_pb_post{background-color:RGBA(255,255,255,0)}.et_pb_row_2_tb_body{background-color:rgba(242,242,242,0.42);border-color:#9ca4a5}.et_pb_row_2_tb_body.et_pb_row{padding-top:2rem!important;padding-right:2rem!important;padding-bottom:2rem!important;padding-left:2rem!important;margin-top:-14px!important;margin-right:auto!important;margin-left:auto!important;padding-top:2rem;padding-right:2rem;padding-bottom:2rem;padding-left:2rem}.et_pb_search_0_tb_body input.et_pb_searchsubmit{font-size:20px}.et_pb_search_0_tb_body form input.et_pb_s,.et_pb_search_0_tb_body form input.et_pb_s::placeholder{font-size:25px;font-size:25px;font-size:25px;font-size:25px}.et_pb_search_0_tb_body form input.et_pb_s::-webkit-input-placeholder{font-size:25px;font-size:25px;font-size:25px;font-size:25px}.et_pb_search_0_tb_body form input.et_pb_s::-ms-input-placeholder{font-size:25px;font-size:25px;font-size:25px;font-size:25px}.et_pb_search_0_tb_body form input.et_pb_s::-moz-placeholder{font-size:25px}.et_pb_search_0_tb_body form input.et_pb_s::-moz-placeholder::-webkit-input-placeholder{font-size:25px}.et_pb_search_0_tb_body form input.et_pb_s::-moz-placeholder::-moz-placeholder{font-size:25px}.et_pb_search_0_tb_body form input.et_pb_s::-moz-placeholder::-ms-input-placeholder{font-size:25px}.et_pb_search_0_tb_body .et_pb_searchform{background-color:#FFFFFF}.et_pb_search_0_tb_body{overflow-x:hidden;overflow-y:hidden}.et_pb_search_0_tb_body input.et_pb_s{padding-top:0.7em!important;padding-right:0.7em!important;padding-bottom:0.7em!important;padding-left:0.7em!important;height:auto;min-height:0}.et_pb_row_3_tb_body{min-height:3184.7px}.et_pb_row_3_tb_body.et_pb_row{margin-top:-30px!important;margin-right:auto!important;margin-left:auto!important}.et_pb_blog_1_tb_body .et_pb_post .entry-title,.et_pb_blog_1_tb_body .not-found-title{font-size:26px!important;line-height:1.3em!important}.et_pb_blog_1_tb_body .et_pb_post .post-content,.et_pb_blog_1_tb_body.et_pb_bg_layout_light .et_pb_post .post-content p,.et_pb_blog_1_tb_body.et_pb_bg_layout_dark .et_pb_post .post-content p{font-size:14px;line-height:1.8em}.et_pb_blog_1_tb_body .et_pb_blog_grid .et_pb_post{border-width:0px;background-color:RGBA(255,255,255,0)}.et_pb_blog_1_tb_body{margin-top:54px!important}.et_pb_column_0_tb_body,.et_pb_column_1_tb_body{padding-top:4vw;padding-bottom:4vw}@media only screen and (max-width:980px){.et_pb_section_0_tb_body.et_pb_section{padding-top:60px}.et_pb_image_0_tb_body .et_pb_image_wrap img,.et_pb_image_1_tb_body .et_pb_image_wrap img{width:auto}}@media only screen and (max-width:767px){.et_pb_section_0_tb_body.et_pb_section{padding-top:60px}.et_pb_image_0_tb_body .et_pb_image_wrap img,.et_pb_image_1_tb_body .et_pb_image_wrap img{width:auto}}</style><style id="et-builder-module-design-237285-cached-inline-styles">.footer-newsletter input.email-address{padding:10px 16px;border:1px solid #22242626;border-radius:7px;transition:box-shadow .15s ease-in-out;height:auto;width:100%}.footer-newsletter button.email-subscribe{background:#64c381;font-weight:bold;border-radius:4px;cursor:pointer;margin:10px 0;padding:10px 43px;transition:box-shadow .15s ease-in-out;width:100%;border:#64c381;color:#000}.footer-newsletter button.email-subscribe:hover{background-color:#b2db99;border-color:#b2db99!important}.et_pb_section_0_tb_footer{border-top-width:1px;border-top-color:#e2e2e2}.et_pb_section_0_tb_footer.et_pb_section{padding-top:100px;padding-bottom:13px}.et_pb_row_0_tb_footer,body #page-container .et-db #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,.et_pb_row_0_tb_footer,body .pum-container .et-db #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,.et_pb_row_0_tb_footer,body #page-container .et-db .pum .et-l .et_pb_row_0_tb_footer.et_pb_row,body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,.et_pb_row_0_tb_footer,body .pum-container .et-db .pum .et-l .et_pb_row_0_tb_footer.et_pb_row,body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row,body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_0_tb_footer.et_pb_row{width:100%;max-width:1320px}.et_pb_image_0_tb_footer{max-width:200px;text-align:left;margin-left:0}.et_pb_text_0_tb_footer{margin-right:-55px!important;width:58.2%}.et_pb_text_1_tb_footer{width:58.2%}.et_pb_text_2_tb_footer.et_pb_text,.et_pb_text_3_tb_footer.et_pb_text,.et_pb_text_4_tb_footer.et_pb_text{color:#40454F!important}.et_pb_text_2_tb_footer{line-height:40px;line-height:40px;width:100%}.et_pb_text_2_tb_footer.et_pb_text a,.et_pb_text_3_tb_footer.et_pb_text a,.et_pb_text_4_tb_footer.et_pb_text a{color:#40454f!important}.et_pb_text_2_tb_footer a,.et_pb_text_3_tb_footer a,.et_pb_text_4_tb_footer a{text-align:left}.et_pb_text_2_tb_footer h1,.et_pb_text_3_tb_footer h1,.et_pb_text_4_tb_footer h1{color:#094058!important}.et_pb_text_2_tb_footer h4,.et_pb_text_3_tb_footer h4,.et_pb_text_4_tb_footer h4{font-family:'Source Sans Pro',sans-serif;font-weight:700;color:#094058!important;text-align:left}.et_pb_text_3_tb_footer,.et_pb_text_4_tb_footer{line-height:40px;line-height:40px}.et_pb_row_0_tb_footer.et_pb_row{padding-top:3px!important;margin-left:auto!important;margin-right:auto!important;padding-top:3px}@media only screen and (max-width:980px){.et_pb_section_0_tb_footer{border-top-width:1px;border-top-color:#e2e2e2}.et_pb_image_0_tb_footer .et_pb_image_wrap img{width:auto}}@media only screen and (max-width:767px){.et_pb_section_0_tb_footer{border-top-width:1px;border-top-color:#e2e2e2}.et_pb_image_0_tb_footer .et_pb_image_wrap img{width:auto}}</style><script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload,iframe[data-lazy-src]",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://www.travis-ci.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script>	
+	</body>
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1705386761 -->

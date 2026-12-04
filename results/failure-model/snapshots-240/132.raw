@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<meta name='viewport' content='width=device-width, initial-scale=1.0' />
+<meta http-equiv='X-UA-Compatible' content='IE=edge' />
+<link rel="profile" href="https://gmpg.org/xfn/11" />
+<title>Catalyst Blog | Digital.ai</title>
+<link rel="alternate" hreflang="en" href="https://digital.ai/learn/blog/" />
+<link rel="alternate" hreflang="fr" href="https://digital.ai/fr/learn/blog/" />
+<link rel="alternate" hreflang="pt" href="https://digital.ai/pt/learn/blog/" />
+<link rel="alternate" hreflang="es" href="https://digital.ai/es/learn/blog/" />
+<link rel="alternate" hreflang="de" href="https://digital.ai/de/learn/blog/" />
+<meta name="dc.title" content="Catalyst Blog | Digital.ai">
+<meta name="dc.description" content="Read our blogs to discover how to unify, secure, and generate predictive insights across the software lifecycle to enhance business value.">
+<meta name="dc.relation" content="https://digital.ai/learn/blog/">
+<meta name="dc.source" content="https://digital.ai/">
+<meta name="dc.language" content="en_US">
+<meta name="description" content="Read our blogs to discover how to unify, secure, and generate predictive insights across the software lifecycle to enhance business value.">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://digital.ai/learn/blog/">
+<meta property="og:url" content="https://digital.ai/learn/blog/">
+<meta property="og:site_name" content="Digital.ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Catalyst Blog | Digital.ai">
+<meta property="og:description" content="Read our blogs to discover how to unify, secure, and generate predictive insights across the software lifecycle to enhance business value.">
+<meta property="og:image" content="https://digital.ai/wp-content/uploads/2022/09/man-using-tablet.png">
+<meta property="og:image:secure_url" content="https://digital.ai/wp-content/uploads/2022/09/man-using-tablet.png">
+<meta property="og:image:width" content="635">
+<meta property="og:image:height" content="821">
+<meta property="og:image:alt" content="man using tablet">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Catalyst Blog | Digital.ai">
+<meta name="twitter:description" content="Read our blogs to discover how to unify, secure, and generate predictive insights across the software lifecycle to enhance business value.">
+<meta name="twitter:image" content="https://digital.ai/wp-content/uploads/2022/09/man-using-tablet.png">
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="Digital.ai &raquo; Feed" href="https://digital.ai/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Digital.ai &raquo; Comments Feed" href="https://digital.ai/comments/feed/" />
+<link rel="alternate" type="text/calendar" title="Digital.ai &raquo; iCal Feed" href="https://digital.ai/events/?ical=1" />
+<link rel="preload" href="https://digital.ai/wp-content/plugins/bb-plugin/fonts/fontawesome/5.15.4/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://digital.ai/wp-content/plugins/bb-plugin/fonts/fontawesome/5.15.4/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<script>
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/digital.ai\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.4.2"}};
+/*! This file is auto-generated */
+!function(i,n){var o,s,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),r=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===r[t]})}function u(e,t,n){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\uddfa\ud83c\uddf3","\ud83c\uddfa\u200b\ud83c\uddf3")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!n(e,"\ud83e\udef1\ud83c\udffb\u200d\ud83e\udef2\ud83c\udfff","\ud83e\udef1\ud83c\udffb\u200b\ud83e\udef2\ud83c\udfff")}return!1}function f(e,t,n){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):i.createElement("canvas"),a=r.getContext("2d",{willReadFrequently:!0}),o=(a.textBaseline="top",a.font="600 32px Arial",{});return e.forEach(function(e){o[e]=t(a,e,n)}),o}function t(e){var t=i.createElement("script");t.src=e,t.defer=!0,i.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",s=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){i.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"}),a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=function(e){c(n=e.data),a.terminate(),t(n)})}catch(e){}c(n=f(s,u,p))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+</script>
+<link rel='stylesheet' id='formidable-css' href='https://digital.ai/wp-content/plugins/formidable/css/formidableforms.css?ver=181227' media='all' />
+<link rel='stylesheet' id='tribe-events-pro-mini-calendar-block-styles-css' href='https://digital.ai/wp-content/plugins/events-calendar-pro/src/resources/css/tribe-events-pro-mini-calendar-block.min.css?ver=6.3.1' media='all' />
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://digital.ai/wp-includes/css/dist/block-library/style.min.css?ver=6.4.2' media='all' />
+<style id='wp-block-library-theme-inline-css'>
+.wp-block-audio figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-audio figcaption{color:hsla(0,0%,100%,.65)}.wp-block-audio{margin:0 0 1em}.wp-block-code{border:1px solid #ccc;border-radius:4px;font-family:Menlo,Consolas,monaco,monospace;padding:.8em 1em}.wp-block-embed figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-embed figcaption{color:hsla(0,0%,100%,.65)}.wp-block-embed{margin:0 0 1em}.blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:hsla(0,0%,100%,.65)}.wp-block-image figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-image figcaption{color:hsla(0,0%,100%,.65)}.wp-block-image{margin:0 0 1em}.wp-block-pullquote{border-bottom:4px solid;border-top:4px solid;color:currentColor;margin-bottom:1.75em}.wp-block-pullquote cite,.wp-block-pullquote footer,.wp-block-pullquote__citation{color:currentColor;font-size:.8125em;font-style:normal;text-transform:uppercase}.wp-block-quote{border-left:.25em solid;margin:0 0 1.75em;padding-left:1em}.wp-block-quote cite,.wp-block-quote footer{color:currentColor;font-size:.8125em;font-style:normal;position:relative}.wp-block-quote.has-text-align-right{border-left:none;border-right:.25em solid;padding-left:0;padding-right:1em}.wp-block-quote.has-text-align-center{border:none;padding-left:0}.wp-block-quote.is-large,.wp-block-quote.is-style-large,.wp-block-quote.is-style-plain{border:none}.wp-block-search .wp-block-search__label{font-weight:700}.wp-block-search__button{border:1px solid #ccc;padding:.375em .625em}:where(.wp-block-group.has-background){padding:1.25em 2.375em}.wp-block-separator.has-css-opacity{opacity:.4}.wp-block-separator{border:none;border-bottom:2px solid;margin-left:auto;margin-right:auto}.wp-block-separator.has-alpha-channel-opacity{opacity:1}.wp-block-separator:not(.is-style-wide):not(.is-style-dots){width:100px}.wp-block-separator.has-background:not(.is-style-dots){border-bottom:none;height:1px}.wp-block-separator.has-background:not(.is-style-wide):not(.is-style-dots){height:2px}.wp-block-table{margin:0 0 1em}.wp-block-table td,.wp-block-table th{word-break:normal}.wp-block-table figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-table figcaption{color:hsla(0,0%,100%,.65)}.wp-block-video figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-video figcaption{color:hsla(0,0%,100%,.65)}.wp-block-video{margin:0 0 1em}.wp-block-template-part.has-background{margin-bottom:0;margin-top:0;padding:1.25em 2.375em}
+</style>
+<style id='wpseopress-local-business-style-inline-css'>
+span.wp-block-wpseopress-local-business-field{margin-right:8px}
+
+</style>
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<style id='global-styles-inline-css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}body .is-layout-flex{flex-wrap: wrap;align-items: center;}body .is-layout-flex > *{margin: 0;}body .is-layout-grid{display: grid;}body .is-layout-grid > *{margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+.wp-block-navigation a:where(:not(.wp-element-button)){color: inherit;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+.wp-block-pullquote{font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='fl-builder-layout-930-css' href='https://digital.ai/wp-content/uploads/bb-plugin/cache/930-layout.css?ver=875047f5ed1ad3850f70cac401fee6d7' media='all' />
+<link rel='stylesheet' id='font-awesome-5-css' href='https://digital.ai/wp-content/plugins/bb-plugin/fonts/fontawesome/5.15.4/css/all.min.css?ver=2.7.4.2' media='all' />
+<link rel='stylesheet' id='ultimate-icons-css' href='https://digital.ai/wp-content/uploads/bb-plugin/icons/ultimate-icons/style.css?ver=2.7.4.2' media='all' />
+<link rel='stylesheet' id='fl-builder-layout-bundle-db2269847afec9b052f410190f0c5654-css' href='https://digital.ai/wp-content/uploads/bb-plugin/cache/db2269847afec9b052f410190f0c5654-layout-bundle.css?ver=2.7.4.2-1.4.9.2' media='all' />
+<link rel='stylesheet' id='linearicons-css' href='https://digital.ai/wp-content/themes/yoko-digitalai-child/assets/fonts/linearicons/style.css?ver=1.0.0' media='all' />
+<link rel='stylesheet' id='jquery-magnificpopup-css' href='https://digital.ai/wp-content/plugins/bb-plugin/css/jquery.magnificpopup.min.css?ver=2.7.4.2' media='all' />
+<link rel='stylesheet' id='base-css' href='https://digital.ai/wp-content/themes/bb-theme/css/base.min.css?ver=1.7.14' media='all' />
+<link rel='stylesheet' id='fl-automator-skin-css' href='https://digital.ai/wp-content/uploads/bb-theme/skin-6583ffea2503e.css?ver=1.7.14' media='all' />
+<link rel='stylesheet' id='fl-child-theme-looks-css' href='https://digital.ai/wp-content/themes/yoko-digitalai-child/assets/css/elements.css?ver=6.4.2' media='all' />
+<link rel='stylesheet' id='fl-child-theme-utility-css' href='https://digital.ai/wp-content/themes/yoko-digitalai-child/assets/css/utility.css?ver=6.4.2' media='all' />
+<link rel='stylesheet' id='fl-child-theme-css' href='https://digital.ai/wp-content/themes/yoko-digitalai-child/style.css?ver=6.4.2' media='all' />
+<link rel='stylesheet' id='fl-builder-google-fonts-4f570a10a54510156ca51493a80e1ddc-css' href='//fonts.googleapis.com/css?family=Inter%3A300%2C400%2C700%2C700%2C500&#038;ver=6.4.2' media='all' />
+<script src="https://digital.ai/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="https://digital.ai/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<link rel="https://api.w.org/" href="https://digital.ai/wp-json/" /><link rel="alternate" type="application/json" href="https://digital.ai/wp-json/wp/v2/pages/930" /><link rel="alternate" type="application/json+oembed" href="https://digital.ai/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fdigital.ai%2Flearn%2Fblog%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://digital.ai/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fdigital.ai%2Flearn%2Fblog%2F&#038;format=xml" />
+<meta name="tec-api-version" content="v1"><meta name="tec-api-origin" content="https://digital.ai"><link rel="alternate" href="https://digital.ai/wp-json/tribe/events/v1/" /><style>.breadcrumb {list-style:none;margin:0;padding-inline-start:0;}.breadcrumb li {margin:0;display:inline-block;position:relative;}.breadcrumb li::after{content:' / ';margin-left:5px;margin-right:5px;}.breadcrumb li:last-child::after{display:none}</style><link rel="icon" href="https://digital.ai/wp-content/uploads/2022/09/cropped-digitalai-favicon-32x32.jpg" sizes="32x32" />
+<link rel="icon" href="https://digital.ai/wp-content/uploads/2022/09/cropped-digitalai-favicon-192x192.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://digital.ai/wp-content/uploads/2022/09/cropped-digitalai-favicon-180x180.jpg" />
+<meta name="msapplication-TileImage" content="https://digital.ai/wp-content/uploads/2022/09/cropped-digitalai-favicon-270x270.jpg" />
+		<style id="wp-custom-css">
+			/* PASTEL 3 - BUTTON FIX 
+.fl-page-nav ul.sub-menu li a.cta-button {
+	padding: 15px 24px;
+	font-size: 16px;
+	font-weight: 500;
+	cursor: pointer !important;
+}
+
+/* PASTEL 6 - CIRCLE FIX
+.left-outline-circle .fl-row-content-wrap::after {
+	bottom: 100px;
+}
+
+/* PASTEL 7 & 8 - INCREASE PADDING AND FIX BUTTON
+.uabb-module-content .benefit-text h3,
+.uabb-module-content .benefit-text p {
+	margin-bottom: 40px;
+}
+.uabb-module-content .benefit-text .cta-button {
+	line-height: initial !important;
+	font-size: initial !important;
+	font-weight: 500 !important;
+}
+@media only screen and (max-width: 768px) {
+	.uabb-module-content .benefit-text h3,
+	.uabb-module-content .benefit-text p {
+		margin-bottom: 20px;
+	}
+}
+
+/* PASTEL 9 - BACKGROUND COLOR
+.uabb-tabs .uabb-content-wrap .section.uabb-content-current > .uabb-content {
+	background-color: #1A1A1A;
+}
+
+.case-study-logo {
+	cursor: pointer;
+}
+*/
+
+.facetwp-type-fselect .fs-option .fs-option-label {
+    white-space: normal !important;
+	word-break: keep-all;
+}
+
+@media screen and (max-width: 768px) {
+	.footer-cta-container .fl-row-content-wrap::before {
+		display: none;
+	}
+	
+	.benefit-content {
+		display: block;
+	}
+	
+	.benefit-img {
+		display: none;
+	}
+}
+
+/* Temp for 7-8-23 */
+.page-id-16998 .fl-node-qf6ik2l31est {
+display: none !important
+}		</style>
+		<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5NQB9KC');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body class="page-template-default page page-id-930 page-child parent-pageid-900 fl-builder tribe-no-js fl-theme-builder-part fl-theme-builder-part-announcement-bar fl-theme-builder-singular fl-theme-builder-singular-single-page-sidebar fl-theme-builder-footer fl-theme-builder-footer-footer-alt has-featured-image fl-framework-base fl-preset-default fl-full-width fl-scroll-to-top fl-search-active" itemscope="itemscope" itemtype="https://schema.org/WebPage">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5NQB9KC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) --><a aria-label="Skip to content" class="fl-screen-reader-text" href="#fl-main-content">Skip to content</a><div class="fl-page">
+	<div class="fl-builder-content fl-builder-content-683 fl-builder-global-templates-locked" data-post-id="683" data-type="part"><div class="fl-row fl-row-full-width fl-row-bg-none fl-node-6170c7d2a8c2a fl-row-default-height fl-row-align-center announcement-bar bg-dark invert" data-node="6170c7d2a8c2a">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-6170c7d2a9a86" data-node="6170c7d2a9a86">
+			<div class="fl-col fl-node-6170c7d2a9b23" data-node="6170c7d2a9b23">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-rich-text fl-node-6170c7dc153df fl-animation fl-slide-in-down announcement-bar-text" data-node="6170c7dc153df" data-animation-delay="0" data-animation-duration="1">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p style="text-align: center;"><a href="https://digital.ai/resource-center/analyst-reports/state-of-agile-report/">The 17th State of Agile is Report is out now! &gt; &gt;</a></p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</div><div class="uabb-js-breakpoint" style="display: none;"></div><header class="fl-page-header fl-page-header-fixed fl-page-nav-right fl-page-nav-toggle-icon fl-page-nav-toggle-visible-medium-mobile"  role="banner">
+	<div class="fl-page-header-wrap">
+		<div class="fl-page-header-container container">
+			<div class="fl-page-header-row row">
+				<div class="col-sm-12 col-md-3 fl-page-logo-wrap">
+					<div class="fl-page-header-logo">
+						<a href="https://digital.ai/"><img class="fl-logo-img" loading="false" data-no-lazy="1"   itemscope itemtype="https://schema.org/ImageObject" src="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png" data-retina="https://digital.ai/wp-content/uploads/2022/09/digitalai-logo@2x.png" title="" width="161" height="40" alt="Digital.ai" /><meta itemprop="name" content="Digital.ai" /></a>
+					</div>
+				</div>
+				<div class="col-sm-12 col-md-9 fl-page-fixed-nav-wrap">
+					<div class="fl-page-nav-wrap">
+						<nav class="fl-page-nav fl-nav navbar navbar-default navbar-expand-md" aria-label="Header Menu" role="navigation">
+							<button type="button" class="navbar-toggle navbar-toggler" data-toggle="collapse" data-target=".fl-page-nav-collapse">
+								<span><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></span>
+							</button>
+							<div class="fl-page-nav-collapse collapse navbar-collapse">
+								<ul id="menu-main-navigation" class="nav navbar-nav navbar-right menu fl-theme-menu"><li id="menu-item-1006" class="mega-menu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1006 nav-item"><a href="#" class="nav-link">Products</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li id="menu-item-1356" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1356 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-22664" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22664 nav-item"><a href="https://digital.ai/products/agility/" class="nav-link"><span class="notranslate">Agility</span><p class="menu-item-description">Enterprise Agile planning that provides best practices and faster delivery times</p></a></li>
+		<li id="menu-item-22665" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22665 nav-item"><a href="https://digital.ai/products/application-security/" class="nav-link"><span class="notranslate">Application Security</span><p class="menu-item-description">Protect and monitor applications and automatically react to threats and attacks</p></a></li>
+		<li id="menu-item-22666" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22666 nav-item"><a href="https://digital.ai/products/continuous-testing/" class="nav-link"><span class="notranslate">Continuous Testing</span><p class="menu-item-description">Deliver flawless customer experiences with web and mobile testing that scales</p></a></li>
+		<li id="menu-item-22667" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22667 nav-item"><a href="https://digital.ai/products/deploy/" class="nav-link"><span class="notranslate">Deploy</span><p class="menu-item-description">Automate and scale application deployment across every technology environment</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1357" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1357 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-22721" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22721 nav-item"><a href="https://digital.ai/products/intelligence" class="nav-link"><span class="notranslate">Intelligence</span><p class="menu-item-description">AI-powered insights across the entire software development and delivery lifecycle</p></a></li>
+		<li id="menu-item-22722" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22722 nav-item"><a href="https://digital.ai/products/release" class="nav-link"><span class="notranslate">Release</span><p class="menu-item-description">Automate and orchestrate software releases across complex technology environments</p></a></li>
+		<li id="menu-item-22723" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22723 nav-item"><a href="https://digital.ai/products/teamforge" class="nav-link"><span class="notranslate">TeamForge</span><p class="menu-item-description">Ensure governance, compliance and security standards are maintained in development</p></a></li>
+		<li id="menu-item-12039" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12039 nav-item"><a href="https://digital.ai/products/platform/" class="nav-link"><span class="notranslate">Platform</span><p class="menu-item-description">Unify, secure, and generate predictive insights across the software delivery lifecycle</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1358" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1358 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-1359" class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1359 nav-item"><div class="menu-cta" style="text-align:center;"><h4>The 17th State of Agile Report</h4>
+<a href="https://digital.ai/resource-center/analyst-reports/state-of-agile-report/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2024/01/RC-TN-SA-2024-1-17th-state-of-agile-report.png"/></a>
+<div class="menu-cta-text">Read on to see what 788 survey respondents told us about Agile in 2023.</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="https://digital.ai/resource-center/analyst-reports/state-of-agile-report/" class="button fl-button cta-button" role="button"><span class="fl-button-text">Read Report</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-1007" class="mega-menu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1007 nav-item"><a href="#" class="nav-link">Solutions</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li id="menu-item-1360" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1360 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-17663" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17663 nav-item"><a href="https://digital.ai/solutions/ai/" class="nav-link">AI Solutions<p class="menu-item-description">Unleash the power of enterprise-ready AI and boost your entire software delivery lifecycle</p></a></li>
+		<li id="menu-item-22770" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22770 nav-item"><a href="https://digital.ai/solutions/cloud-transformation/" class="nav-link">Accelerate Cloud Transformation<p class="menu-item-description">Embrace the power of release orchestration and deployment management in your cloud transformation journey</p></a></li>
+		<li id="menu-item-22771" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22771 nav-item"><a href="https://digital.ai/solutions/build-secure-software/" class="nav-link">Build Secure Software<p class="menu-item-description">Prevent reverse-engineering and tampering while keeping release pipelines nimble</p></a></li>
+		<li id="menu-item-22772" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22772 nav-item"><a href="https://digital.ai/solutions/devsecops/" class="nav-link">DevSecOps<p class="menu-item-description">Integrate security into every phase of the software development lifecycle — from agile planning to deployment</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1361" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1361 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-22773" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22773 nav-item"><a href="https://digital.ai/solutions/government/" class="nav-link">Government Solutions<p class="menu-item-description">Accelerate Agile and DevOps transformations while maintaining governance, risk and compliance</p></a></li>
+		<li id="menu-item-22774" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22774 nav-item"><a href="https://digital.ai/solutions/scale-agile-quality-and-devops/" class="nav-link">Scalable Agile DevOps<p class="menu-item-description">Enable Agile &#038; DevOps teams and practices to scale in order to deliver greater quality software</p></a></li>
+		<li id="menu-item-22775" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22775 nav-item"><a href="https://digital.ai/solutions/safe-scaled-agile-framework/" class="nav-link"><span class="notranslate">SAFe® Scaled Agile Framework</span><p class="menu-item-description">Automate SAFe® and get the insights you need to transform value delivery</p></a></li>
+		<li id="menu-item-22776" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22776 nav-item"><a href="https://digital.ai/solutions/financial-services/" class="nav-link">Financial Services<p class="menu-item-description">Enable rapid and secure software delivery in the financial services industry</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1362" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1362 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-1363" class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1363 nav-item"><div class="menu-cta" style="text-align:center;"><h4>2023 Accelerate State of DevOps Report</h4>
+<a href="https://digital.ai/resource-center/analyst-reports/2023-accelerate-state-of-devops-report/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2023/11/RC-TN-DO-2023-11-accelerate-state-of-devops-report.png"/></a>
+<div class="menu-cta-text">Drive successful software delivery and operational performance, with a deep focus on user-centric design</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="https://digital.ai/resource-center/analyst-reports/2023-accelerate-state-of-devops-report/" class="button fl-button cta-button" role="button"><span class="fl-button-text">Read Report</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-1008" class="mega-menu menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor menu-item-has-children menu-item-1008 nav-item"><a href="#" class="nav-link">Learn</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li id="menu-item-1364" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1364 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-1015" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1015 nav-item"><a href="https://digital.ai/learn/resources/" class="nav-link">Resources<p class="menu-item-description">Learn more about Digital.ai products and solutions</p></a></li>
+		<li id="menu-item-1013" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1013 nav-item"><a href="https://digital.ai/learn/events-webinars/" class="nav-link">Events &#038; Webinars<p class="menu-item-description">Talk with the Digital.ai team at upcoming events</p></a></li>
+		<li id="menu-item-1014" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1014 nav-item"><a target="_blank" rel="noopener" href="https://integrations.digital.ai/" class="nav-link">Integrations<p class="menu-item-description">Gain access to hundreds of 3rd party integrations</p></a></li>
+		<li id="menu-item-17089" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17089 nav-item"><a href="https://digital.ai/learn/devsecops-periodic-table/" class="nav-link">Periodic Table of DevSecOps Tools<p class="menu-item-description">Identify tools across the DevOps lifecycle</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1365" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-1365 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-1011" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-930 current_page_item menu-item-1011 nav-item"><a href="https://digital.ai/learn/blog/" aria-current="page" class="nav-link">Blog<p class="menu-item-description">Catch up on the latest content from thought leaders</p></a></li>
+		<li id="menu-item-7117" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7117 nav-item"><a href="https://digital.ai/learn/customers/" class="nav-link">Customers<p class="menu-item-description">The world’s largest enterprises trust Digital.ai</p></a></li>
+		<li id="menu-item-10567" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10567 nav-item"><a target="_blank" rel="noopener" href="https://aws.amazon.com/marketplace/pp/prodview-3kgdvq5hwt7gq" class="nav-link">AWS Marketplace<p class="menu-item-description">Visit our AWS Marketplace page to see our services</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1366" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1366 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-1367" class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1367 nav-item"><div class="menu-cta" style="text-align:center;"><h4>Meet the Game-Changing AI Use Case That Reshapes Work</h4>
+<a href="https://digital.ai/catalyst-blog/meet-the-game-changing-ai-use-case-that-reshapes-work-and-sparks-agreement-across-industries/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2023/07/BP-TN-CT-2023-7-100-test-automation-1.png" /></a>
+<div class="menu-cta-text">Simply put, AI-powered DevSecOps for the enterprise is not just another innovation but the catalyst for scaling up innovation across the enterprise.</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="https://digital.ai/catalyst-blog/meet-the-game-changing-ai-use-case-that-reshapes-work-and-sparks-agreement-across-industries/" class="button fl-button cta-button" role="button"><span class="fl-button-text">Read Blog</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-1009" class="mega-menu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1009 nav-item"><a href="#" class="nav-link">Support</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li id="menu-item-1370" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1370 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-5022" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5022 nav-item"><a href="https://digital.ai/support/consulting-services/" class="nav-link">Agile Coaching and Consulting Services<p class="menu-item-description">Leverage world-class transformation services from consultants and partners</p></a></li>
+		<li id="menu-item-1018" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1018 nav-item"><a target="_blank" rel="noopener" href="https://community.digital.ai/" class="nav-link">Digital.ai Community<p class="menu-item-description">Connect, share product wisdom and get inspiration from other customers</p></a></li>
+		<li id="menu-item-11336" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11336 nav-item"><a href="https://digital.ai/support/" class="nav-link">Customer Service &#038; Support<p class="menu-item-description">Submit a ticket, search the knowledge base and get support answers</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1371" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1371 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-7410" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7410 nav-item"><a href="https://digital.ai/support/training/" class="nav-link">Implementation, Training, and Education<p class="menu-item-description">Equip teams with product knowledge to grow product adoption, maturity, and usage</p></a></li>
+		<li id="menu-item-1022" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1022 nav-item"><a target="_blank" rel="noopener" href="https://docs.digital.ai/" class="nav-link">Product Documentation<p class="menu-item-description">View technical documentation and release notes for all Digital.ai products</p></a></li>
+		<li id="menu-item-14923" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14923 nav-item"><a href="https://digital.ai/ux/customer-insights-research-panel/" class="nav-link">Customer Insights Research Panel<p class="menu-item-description">Share your thoughts, ideas, and experiences by participating in product research</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1372" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1372 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-1369" class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1369 nav-item"><div class="menu-cta" style="text-align:center;"><h4>Global Partner Program</h4>
+<a href="/why-digital-ai/partner-program/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2022/12/BP-TN-AS-2022-12-security-reaction.jpg" /></a>
+<div class="menu-cta-text">Become part of Digital.ai global partner network to fundamentally change the way customers create and deliver software.</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="/why-digital-ai/partner-program/" class="button fl-button cta-button" role="button"><span class="fl-button-text">Introduce Yourself</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-1010" class="mega-menu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1010 nav-item"><a href="#" class="nav-link">Why Digital.ai</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li id="menu-item-1373" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1373 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-1023" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1023 nav-item"><a href="https://digital.ai/why-digital-ai/about-us/" class="nav-link">About Us<p class="menu-item-description">See how we help enterprises digitally transform</p></a></li>
+		<li id="menu-item-6876" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6876 nav-item"><a href="https://digital.ai/why-digital-ai/partner-program/" class="nav-link">Partners<p class="menu-item-description">Become a part of Digital.ai global partner network</p></a></li>
+		<li id="menu-item-1024" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1024 nav-item"><a href="https://digital.ai/why-digital-ai/leadership/" class="nav-link">Leadership<p class="menu-item-description">Meet the Digital.ai global leadership team</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1374" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1374 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-14916" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14916 nav-item"><a href="https://digital.ai/why-digital-ai/contact/" class="nav-link">Contact Us<p class="menu-item-description">Contact our team of product, solutions and services experts</p></a></li>
+		<li id="menu-item-5021" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5021 nav-item"><a href="https://digital.ai/why-digital-ai/careers/" class="nav-link">Careers<p class="menu-item-description">Learn about our opportunities around the world</p></a></li>
+		<li id="menu-item-23032" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-23032 nav-item"><a href="https://digital.ai/why-digital-ai/about-us/in-the-news/" class="nav-link">Digital.ai in the News<p class="menu-item-description">Find out what’s developing… and know before your generative AI does</p></a></li>
+	</ul>
+</li>
+	<li id="menu-item-1375" class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1375 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li id="menu-item-1368" class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1368 nav-item"><div class="menu-cta" style="text-align:center;"><h4>Our History</h4>
+<a href="/why-digital-ai/about-us/our-history/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2023/02/GE-TN-GEN-2023-2-logo-history-border.png" style=”border:3px solid #e2e2e2;" /></a>
+<div class="menu-cta-text">Digital.ai is an industry-leading technology company dedicated to helping Global 5000 enterprises achieve digital transformation goals.</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="/why-digital-ai/about-us/our-history/" class="button fl-button cta-button" role="button"><span class="fl-button-text">READ THE DIGITAL.AI STORY</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li id="menu-item-14921" class="menu-button menu-item menu-item-type-post_type menu-item-object-page menu-item-14921 nav-item"><a href="https://digital.ai/why-digital-ai/contact/" class="nav-link">Contact Us</a></li>
+<li id="menu-item-862" class="mobile-only mobile-nav-search menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-862 nav-item"><form role="search" method="get" id="searchform" action="/">
+    <div class="search-form"><label class="screen-reader-text" for="s">Search for:</label>
+        <input type="text" value="" name="s" id="s" />
+        <input type="submit" id="searchsubmit" value="Search" />
+    </div>
+</form></li>
+</ul>							</div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</header><!-- .fl-page-header-fixed -->
+<header class="fl-page-header fl-page-header-primary fl-page-nav-right fl-page-nav-toggle-icon fl-page-nav-toggle-visible-medium-mobile" itemscope="itemscope" itemtype="https://schema.org/WPHeader"  role="banner">
+	<div class="fl-page-header-wrap">
+		<div class="fl-page-header-container container">
+			<div class="fl-page-header-row row">
+				<div class="col-sm-12 col-md-4 fl-page-header-logo-col">
+					<div class="fl-page-header-logo" itemscope="itemscope" itemtype="https://schema.org/Organization">
+						<a href="https://digital.ai/" itemprop="url"><img class="fl-logo-img" loading="false" data-no-lazy="1"   itemscope itemtype="https://schema.org/ImageObject" src="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png" data-retina="https://digital.ai/wp-content/uploads/2022/09/digitalai-logo@2x.png" title="" width="161" height="40" alt="Digital.ai" /><meta itemprop="name" content="Digital.ai" /></a>
+											</div>
+				</div>
+				<div class="col-sm-12 col-md-8 fl-page-nav-col">
+					<div class="fl-page-nav-wrap">
+						<nav class="fl-page-nav fl-nav navbar navbar-default navbar-expand-md" aria-label="Header Menu" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement" role="navigation">
+							<button type="button" class="navbar-toggle navbar-toggler" data-toggle="collapse" data-target=".fl-page-nav-collapse">
+								<span><i class="fas fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span></span>
+							</button>
+							<div class="fl-page-nav-collapse collapse navbar-collapse">
+								<ul id="menu-main-navigation-1" class="nav navbar-nav navbar-right menu fl-theme-menu"><li class="mega-menu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1006 nav-item"><a href="#" class="nav-link">Products</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1356 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22664 nav-item"><a href="https://digital.ai/products/agility/" class="nav-link"><span class="notranslate">Agility</span><p class="menu-item-description">Enterprise Agile planning that provides best practices and faster delivery times</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22665 nav-item"><a href="https://digital.ai/products/application-security/" class="nav-link"><span class="notranslate">Application Security</span><p class="menu-item-description">Protect and monitor applications and automatically react to threats and attacks</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22666 nav-item"><a href="https://digital.ai/products/continuous-testing/" class="nav-link"><span class="notranslate">Continuous Testing</span><p class="menu-item-description">Deliver flawless customer experiences with web and mobile testing that scales</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22667 nav-item"><a href="https://digital.ai/products/deploy/" class="nav-link"><span class="notranslate">Deploy</span><p class="menu-item-description">Automate and scale application deployment across every technology environment</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1357 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22721 nav-item"><a href="https://digital.ai/products/intelligence" class="nav-link"><span class="notranslate">Intelligence</span><p class="menu-item-description">AI-powered insights across the entire software development and delivery lifecycle</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22722 nav-item"><a href="https://digital.ai/products/release" class="nav-link"><span class="notranslate">Release</span><p class="menu-item-description">Automate and orchestrate software releases across complex technology environments</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22723 nav-item"><a href="https://digital.ai/products/teamforge" class="nav-link"><span class="notranslate">TeamForge</span><p class="menu-item-description">Ensure governance, compliance and security standards are maintained in development</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12039 nav-item"><a href="https://digital.ai/products/platform/" class="nav-link"><span class="notranslate">Platform</span><p class="menu-item-description">Unify, secure, and generate predictive insights across the software delivery lifecycle</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1358 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1359 nav-item"><div class="menu-cta" style="text-align:center;"><h4>The 17th State of Agile Report</h4>
+<a href="https://digital.ai/resource-center/analyst-reports/state-of-agile-report/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2024/01/RC-TN-SA-2024-1-17th-state-of-agile-report.png"/></a>
+<div class="menu-cta-text">Read on to see what 788 survey respondents told us about Agile in 2023.</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="https://digital.ai/resource-center/analyst-reports/state-of-agile-report/" class="button fl-button cta-button" role="button"><span class="fl-button-text">Read Report</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li class="mega-menu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1007 nav-item"><a href="#" class="nav-link">Solutions</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1360 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17663 nav-item"><a href="https://digital.ai/solutions/ai/" class="nav-link">AI Solutions<p class="menu-item-description">Unleash the power of enterprise-ready AI and boost your entire software delivery lifecycle</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22770 nav-item"><a href="https://digital.ai/solutions/cloud-transformation/" class="nav-link">Accelerate Cloud Transformation<p class="menu-item-description">Embrace the power of release orchestration and deployment management in your cloud transformation journey</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22771 nav-item"><a href="https://digital.ai/solutions/build-secure-software/" class="nav-link">Build Secure Software<p class="menu-item-description">Prevent reverse-engineering and tampering while keeping release pipelines nimble</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22772 nav-item"><a href="https://digital.ai/solutions/devsecops/" class="nav-link">DevSecOps<p class="menu-item-description">Integrate security into every phase of the software development lifecycle — from agile planning to deployment</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1361 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22773 nav-item"><a href="https://digital.ai/solutions/government/" class="nav-link">Government Solutions<p class="menu-item-description">Accelerate Agile and DevOps transformations while maintaining governance, risk and compliance</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22774 nav-item"><a href="https://digital.ai/solutions/scale-agile-quality-and-devops/" class="nav-link">Scalable Agile DevOps<p class="menu-item-description">Enable Agile &#038; DevOps teams and practices to scale in order to deliver greater quality software</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22775 nav-item"><a href="https://digital.ai/solutions/safe-scaled-agile-framework/" class="nav-link"><span class="notranslate">SAFe® Scaled Agile Framework</span><p class="menu-item-description">Automate SAFe® and get the insights you need to transform value delivery</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-22776 nav-item"><a href="https://digital.ai/solutions/financial-services/" class="nav-link">Financial Services<p class="menu-item-description">Enable rapid and secure software delivery in the financial services industry</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1362 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1363 nav-item"><div class="menu-cta" style="text-align:center;"><h4>2023 Accelerate State of DevOps Report</h4>
+<a href="https://digital.ai/resource-center/analyst-reports/2023-accelerate-state-of-devops-report/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2023/11/RC-TN-DO-2023-11-accelerate-state-of-devops-report.png"/></a>
+<div class="menu-cta-text">Drive successful software delivery and operational performance, with a deep focus on user-centric design</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="https://digital.ai/resource-center/analyst-reports/2023-accelerate-state-of-devops-report/" class="button fl-button cta-button" role="button"><span class="fl-button-text">Read Report</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li class="mega-menu menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor menu-item-has-children menu-item-1008 nav-item"><a href="#" class="nav-link">Learn</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1364 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1015 nav-item"><a href="https://digital.ai/learn/resources/" class="nav-link">Resources<p class="menu-item-description">Learn more about Digital.ai products and solutions</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1013 nav-item"><a href="https://digital.ai/learn/events-webinars/" class="nav-link">Events &#038; Webinars<p class="menu-item-description">Talk with the Digital.ai team at upcoming events</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1014 nav-item"><a target="_blank" rel="noopener" href="https://integrations.digital.ai/" class="nav-link">Integrations<p class="menu-item-description">Gain access to hundreds of 3rd party integrations</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17089 nav-item"><a href="https://digital.ai/learn/devsecops-periodic-table/" class="nav-link">Periodic Table of DevSecOps Tools<p class="menu-item-description">Identify tools across the DevOps lifecycle</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-1365 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-930 current_page_item menu-item-1011 nav-item"><a href="https://digital.ai/learn/blog/" aria-current="page" class="nav-link">Blog<p class="menu-item-description">Catch up on the latest content from thought leaders</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7117 nav-item"><a href="https://digital.ai/learn/customers/" class="nav-link">Customers<p class="menu-item-description">The world’s largest enterprises trust Digital.ai</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10567 nav-item"><a target="_blank" rel="noopener" href="https://aws.amazon.com/marketplace/pp/prodview-3kgdvq5hwt7gq" class="nav-link">AWS Marketplace<p class="menu-item-description">Visit our AWS Marketplace page to see our services</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1366 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1367 nav-item"><div class="menu-cta" style="text-align:center;"><h4>Meet the Game-Changing AI Use Case That Reshapes Work</h4>
+<a href="https://digital.ai/catalyst-blog/meet-the-game-changing-ai-use-case-that-reshapes-work-and-sparks-agreement-across-industries/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2023/07/BP-TN-CT-2023-7-100-test-automation-1.png" /></a>
+<div class="menu-cta-text">Simply put, AI-powered DevSecOps for the enterprise is not just another innovation but the catalyst for scaling up innovation across the enterprise.</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="https://digital.ai/catalyst-blog/meet-the-game-changing-ai-use-case-that-reshapes-work-and-sparks-agreement-across-industries/" class="button fl-button cta-button" role="button"><span class="fl-button-text">Read Blog</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li class="mega-menu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1009 nav-item"><a href="#" class="nav-link">Support</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1370 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5022 nav-item"><a href="https://digital.ai/support/consulting-services/" class="nav-link">Agile Coaching and Consulting Services<p class="menu-item-description">Leverage world-class transformation services from consultants and partners</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1018 nav-item"><a target="_blank" rel="noopener" href="https://community.digital.ai/" class="nav-link">Digital.ai Community<p class="menu-item-description">Connect, share product wisdom and get inspiration from other customers</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11336 nav-item"><a href="https://digital.ai/support/" class="nav-link">Customer Service &#038; Support<p class="menu-item-description">Submit a ticket, search the knowledge base and get support answers</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1371 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7410 nav-item"><a href="https://digital.ai/support/training/" class="nav-link">Implementation, Training, and Education<p class="menu-item-description">Equip teams with product knowledge to grow product adoption, maturity, and usage</p></a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1022 nav-item"><a target="_blank" rel="noopener" href="https://docs.digital.ai/" class="nav-link">Product Documentation<p class="menu-item-description">View technical documentation and release notes for all Digital.ai products</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14923 nav-item"><a href="https://digital.ai/ux/customer-insights-research-panel/" class="nav-link">Customer Insights Research Panel<p class="menu-item-description">Share your thoughts, ideas, and experiences by participating in product research</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1372 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1369 nav-item"><div class="menu-cta" style="text-align:center;"><h4>Global Partner Program</h4>
+<a href="/why-digital-ai/partner-program/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2022/12/BP-TN-AS-2022-12-security-reaction.jpg" /></a>
+<div class="menu-cta-text">Become part of Digital.ai global partner network to fundamentally change the way customers create and deliver software.</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="/why-digital-ai/partner-program/" class="button fl-button cta-button" role="button"><span class="fl-button-text">Introduce Yourself</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li class="mega-menu menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1010 nav-item"><a href="#" class="nav-link">Why Digital.ai</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+<ul class="sub-menu">
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1373 nav-item"><a href="#" class="nav-link">Column 1</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1023 nav-item"><a href="https://digital.ai/why-digital-ai/about-us/" class="nav-link">About Us<p class="menu-item-description">See how we help enterprises digitally transform</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6876 nav-item"><a href="https://digital.ai/why-digital-ai/partner-program/" class="nav-link">Partners<p class="menu-item-description">Become a part of Digital.ai global partner network</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1024 nav-item"><a href="https://digital.ai/why-digital-ai/leadership/" class="nav-link">Leadership<p class="menu-item-description">Meet the Digital.ai global leadership team</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1374 nav-item"><a href="#" class="nav-link">Column 2</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14916 nav-item"><a href="https://digital.ai/why-digital-ai/contact/" class="nav-link">Contact Us<p class="menu-item-description">Contact our team of product, solutions and services experts</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5021 nav-item"><a href="https://digital.ai/why-digital-ai/careers/" class="nav-link">Careers<p class="menu-item-description">Learn about our opportunities around the world</p></a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-23032 nav-item"><a href="https://digital.ai/why-digital-ai/about-us/in-the-news/" class="nav-link">Digital.ai in the News<p class="menu-item-description">Find out what’s developing… and know before your generative AI does</p></a></li>
+	</ul>
+</li>
+	<li class="hide-heading menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-1375 nav-item"><a href="#" class="nav-link">Column 3</a><div class="fl-submenu-icon-wrap"><span class="fl-submenu-toggle-icon"></span></div>
+	<ul class="sub-menu">
+		<li class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-1368 nav-item"><div class="menu-cta" style="text-align:center;"><h4>Our History</h4>
+<a href="/why-digital-ai/about-us/our-history/"><img class="alignleft" src="https://digital.ai/wp-content/uploads/2023/02/GE-TN-GEN-2023-2-logo-history-border.png" style=”border:3px solid #e2e2e2;" /></a>
+<div class="menu-cta-text">Digital.ai is an industry-leading technology company dedicated to helping Global 5000 enterprises achieve digital transformation goals.</div>
+<div class="fl-button-wrap fl-button-width-auto fl-button-left"><a href="/why-digital-ai/about-us/our-history/" class="button fl-button cta-button" role="button"><span class="fl-button-text">READ THE DIGITAL.AI STORY</span></a></div></div></li>
+	</ul>
+</li>
+</ul>
+</li>
+<li class="menu-button menu-item menu-item-type-post_type menu-item-object-page menu-item-14921 nav-item"><a href="https://digital.ai/why-digital-ai/contact/" class="nav-link">Contact Us</a></li>
+<li class="mobile-only mobile-nav-search menu-item menu-item-type-gs_sim menu-item-object-gs_sim menu-item-862 nav-item"><form role="search" method="get" id="searchform" action="/">
+    <div class="search-form"><label class="screen-reader-text" for="s">Search for:</label>
+        <input type="text" value="" name="s" id="s" />
+        <input type="submit" id="searchsubmit" value="Search" />
+    </div>
+</form></li>
+</ul><div class="fl-page-nav-search">
+	<a href="#" class="fas fa-search" aria-label="Search" aria-expanded="false" aria-haspopup="true" id='flsearchform'></a>
+	<form method="get" role="search" aria-label="Search" action="https://digital.ai/" title="Type and press Enter to search.">
+		<input type="search" class="fl-search-input form-control" name="s" placeholder="Search" value="" aria-labelledby="flsearchform" />
+	</form>
+</div>
+							</div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</header><!-- .fl-page-header -->
+	<div id="fl-main-content" class="fl-page-content" itemprop="mainContentOfPage" role="main">
+
+		
+<div class="fl-content-full container">
+	<div class="row">
+		<div class="fl-content col-md-12">
+			<article class="fl-post post-930 page type-page status-publish has-post-thumbnail hentry" id="fl-post-930" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+
+			<div class="fl-post-content clearfix" itemprop="text">
+		<div class="fl-builder-content fl-builder-content-930 fl-builder-content-primary fl-builder-global-templates-locked" data-post-id="930"><div class="fl-row fl-row-full-width fl-row-bg-gradient fl-node-jxszk6g9i3eq fl-row-default-height fl-row-align-center" data-node="jxszk6g9i3eq">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-120pef5hn8tg" data-node="120pef5hn8tg">
+			<div class="fl-col fl-node-vq9k6cwtnbdm" data-node="vq9k6cwtnbdm">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-fgieb07novk5" data-node="fgieb07novk5">
+	<div class="fl-module-content fl-node-content">
+		<h1 class="fl-heading">
+		<span class="fl-heading-text">Catalyst Blog</span>
+	</h1>
+	</div>
+</div>
+<div class="fl-module fl-module-heading fl-node-e2sqc5tik9x8" data-node="e2sqc5tik9x8">
+	<div class="fl-module-content fl-node-content">
+		<h4 class="fl-heading">
+		<span class="fl-heading-text">Featured Post</span>
+	</h4>
+	</div>
+</div>
+<div class="fl-module fl-module-post-grid fl-node-51g38m9teabd complex-feed" data-node="51g38m9teabd">
+	<div class="fl-module-content fl-node-content">
+			<div class="fl-post-feed" itemscope="itemscope" itemtype="https://schema.org/Collection">
+	
+<div class="fl-post-feed-post fl-post-align-default post-23541 catalyst-blog type-catalyst-blog status-publish hentry category-devops" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/how-devops-and-ai-together-maximize-software-delivery-efficiency/" content="How DevOps and AI Together Maximize Software Delivery Efficiency" /><meta itemprop="datePublished" content="2023-12-22" /><meta itemprop="dateModified" content="2023-12-22" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-content-meta feed-list-complex-item complex-list-image">
+	<div class="fri-flex-row fri-flex-row-center">
+		<div class="feed-item-left fri-flex-2">
+			<div class="feed-item-image img-square">
+				<a href="https://digital.ai/catalyst-blog/how-devops-and-ai-together-maximize-software-delivery-efficiency/" title="How DevOps and AI Together Maximize Software Delivery Efficiency">
+												<img decoding="async" src="/wp-content/uploads/2022/10/DevOps.jpg" />
+										</a>
+			</div>
+		</div>
+		<div class="feed-item-right fri-flex-2">
+							<div class="feed-meta-block">
+					<div class="feed-meta-value meta-content"> DevOps &bull; December 22, 2023</div>
+				</div>
+												<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/how-devops-and-ai-together-maximize-software-delivery-efficiency/" title="How DevOps and AI Together Maximize Software Delivery Efficiency">How DevOps and AI Together Maximize Software Delivery Efficiency</a></h2>
+							<div class="fl-post-excerpt">
+					<p>Explore the transformative power of AI and ML in DevOps. Predict delays, avoid software change failure, and leverage solution patterns for a more efficient SDLC.</p>
+				</div>
+						<div class="fl-post-more-link">
+									<a class="button" href="https://digital.ai/catalyst-blog/how-devops-and-ai-together-maximize-software-delivery-efficiency/" title="How DevOps and AI Together Maximize Software Delivery Efficiency">View This Post</a>
+															</div>
+		</div>
+	</div>
+</div>
+</div>
+
+	</div>
+<div class="fl-clear"></div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-none fl-node-jy4ka7dwpm56 fl-row-default-height fl-row-align-center" data-node="jy4ka7dwpm56">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-yikhgnsrt0xj" data-node="yikhgnsrt0xj">
+			<div class="fl-col fl-node-wydcjlh61q9o fl-col-has-cols" data-node="wydcjlh61q9o">
+	<div class="fl-col-content fl-node-content"><div id="search" class="fl-module fl-module-heading fl-node-ler360sbu9an" data-node="ler360sbu9an">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text">SEARCH & FILTER</span>
+	</h2>
+	</div>
+</div>
+<div class="fl-module fl-module-heading fl-node-n3swa6iy10qc" data-node="n3swa6iy10qc">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text">More From The Blog</span>
+	</h2>
+	</div>
+</div>
+
+<div class="fl-col-group fl-node-26dmx9qzhbaw fl-col-group-nested" data-node="26dmx9qzhbaw">
+			<div class="fl-col fl-node-dzyfriqpkg05 fl-col-small fl-col-small-full-width" data-node="dzyfriqpkg05">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-fda0p614urbh leadin-large uppercase" data-node="fda0p614urbh">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text">Search for</span>
+	</h2>
+	</div>
+</div>
+<div class="fl-module fl-module-class-facet fl-node-rxlkf2p5eo0v" data-node="rxlkf2p5eo0v">
+	<div class="fl-module-content fl-node-content">
+		<div class="facetwp-bb-module"><div class="facetwp-facet facetwp-facet-search facetwp-type-search" data-name="search" data-type="search"></div></div>	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-c5a264mqsioz fl-col-small fl-col-small-full-width" data-node="c5a264mqsioz">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-a2hmocbl6dy0 leadin-large uppercase" data-node="a2hmocbl6dy0">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text">Category</span>
+	</h2>
+	</div>
+</div>
+<div class="fl-module fl-module-class-facet fl-node-1gq5d3ubv0p8" data-node="1gq5d3ubv0p8">
+	<div class="fl-module-content fl-node-content">
+		<div class="facetwp-bb-module"><div class="facetwp-facet facetwp-facet-categories facetwp-type-fselect" data-name="categories" data-type="fselect"></div></div>	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-frchme9wijas fl-col-small fl-col-small-full-width" data-node="frchme9wijas">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+			<div class="fl-col fl-node-ofxh94qiv0rl fl-col-small fl-col-small-full-width" data-node="ofxh94qiv0rl">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+
+<div class="fl-col-group fl-node-3e5qkl8zn420 fl-col-group-nested" data-node="3e5qkl8zn420">
+			<div class="fl-col fl-node-x0ct734bvj6p fl-col-small fl-col-small-full-width" data-node="x0ct734bvj6p">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-class-counts fl-node-mu53l8adpqs1 facet-results-left" data-node="mu53l8adpqs1">
+	<div class="fl-module-content fl-node-content">
+		<div class="facetwp-counts"></div>	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-6qhwxvdu0tp1 fl-col-small fl-col-small-full-width" data-node="6qhwxvdu0tp1">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-class-sort fl-node-b8g1pe9cfwri facet-sort-right" data-node="b8g1pe9cfwri">
+	<div class="fl-module-content fl-node-content">
+		<div class="facetwp-sort"></div>	</div>
+</div>
+</div>
+</div>
+	</div>
+<div class="fl-module fl-module-separator fl-node-fzp23ucqnsak" data-node="fzp23ucqnsak">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-separator"></div>
+	</div>
+</div>
+<div id="blog-filtered" class="fl-module fl-module-post-grid fl-node-yjmrw6f19qvd facetwp-template facetwp-bb-module" data-node="yjmrw6f19qvd">
+	<div class="fl-module-content fl-node-content">
+			<div class="fl-post-grid" itemscope="itemscope" itemtype="https://schema.org/Blog">
+	<!--fwp-loop-->
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-24079 catalyst-blog type-catalyst-blog status-publish has-post-thumbnail hentry category-enterprise-agile-planning" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/the-challenges-and-solutions-of-scaling-agile-across-the-enterprise-insights-from-the-17th-state-of-agile-report/" content="The Challenges and Solutions of Scaling Agile Across the Enterprise: Insights from the 17th State of Agile Report" /><meta itemprop="datePublished" content="2024-01-29" /><meta itemprop="dateModified" content="2024-01-29" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2024/01/BP-HS-SA-2024-1-state-of-agile-blog.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/the-challenges-and-solutions-of-scaling-agile-across-the-enterprise-insights-from-the-17th-state-of-agile-report/" title="The Challenges and Solutions of Scaling Agile Across the Enterprise: Insights from the 17th State of Agile Report">
+			<img fetchpriority="high" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2024/01/BP-HS-SA-2024-1-state-of-agile-blog.png" class="attachment-large size-large wp-post-image" alt="SoA blog 1 header" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">January 29, 2024</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/the-challenges-and-solutions-of-scaling-agile-across-the-enterprise-insights-from-the-17th-state-of-agile-report/" title="The Challenges and Solutions of Scaling Agile Across the Enterprise: Insights from the 17th State of Agile Report">The Challenges and Solutions of Scaling Agile Across the Enterprise: Insights from the 17th State of Agile Report</a></h2>
+					<div class="fl-post-excerpt">
+				<p>Discover Agile insights with Digital.ai&#8217;s 17th State of Agile Report. Uncover challenges and how Digital.ai Agility fosters success in enterprise scaling.</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/the-challenges-and-solutions-of-scaling-agile-across-the-enterprise-insights-from-the-17th-state-of-agile-report/" title="The Challenges and Solutions of Scaling Agile Across the Enterprise: Insights from the 17th State of Agile Report"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-24031 catalyst-blog type-catalyst-blog status-publish has-post-thumbnail hentry category-uncategorized" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/2023-round-up-accelerating-excellence/" content="2023 Round Up: Accelerating Excellence" /><meta itemprop="datePublished" content="2024-01-22" /><meta itemprop="dateModified" content="2024-01-22" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2024/01/BP-TN-GEN-2024-1-2023-round-up.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/2023-round-up-accelerating-excellence/" title="2023 Round Up: Accelerating Excellence">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2024/01/BP-TN-GEN-2024-1-2023-round-up.png" class="attachment-large size-large wp-post-image" alt="Man starting at computer screen" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">January 22, 2024</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/2023-round-up-accelerating-excellence/" title="2023 Round Up: Accelerating Excellence">2023 Round Up: Accelerating Excellence</a></h2>
+					<div class="fl-post-excerpt">
+				<p>Dive into Digital.ai&#8217;s 2023 achievements and innovations, accelerating excellence in AI-powered software delivery. Anticipate more in 2024!</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/2023-round-up-accelerating-excellence/" title="2023 Round Up: Accelerating Excellence"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-align-default post-23541 catalyst-blog type-catalyst-blog status-publish hentry category-devops" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/how-devops-and-ai-together-maximize-software-delivery-efficiency/" content="How DevOps and AI Together Maximize Software Delivery Efficiency" /><meta itemprop="datePublished" content="2023-12-22" /><meta itemprop="dateModified" content="2023-12-22" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/how-devops-and-ai-together-maximize-software-delivery-efficiency/" title="How DevOps and AI Together Maximize Software Delivery Efficiency">
+							<img decoding="async" src="/wp-content/uploads/2022/10/DevOps.jpg" />
+					</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">December 22, 2023</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/how-devops-and-ai-together-maximize-software-delivery-efficiency/" title="How DevOps and AI Together Maximize Software Delivery Efficiency">How DevOps and AI Together Maximize Software Delivery Efficiency</a></h2>
+					<div class="fl-post-excerpt">
+				<p>Explore the transformative power of AI and ML in DevOps. Predict delays, avoid software change failure, and leverage solution patterns for a more efficient SDLC.</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/how-devops-and-ai-together-maximize-software-delivery-efficiency/" title="How DevOps and AI Together Maximize Software Delivery Efficiency"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-23517 catalyst-blog type-catalyst-blog status-publish has-post-thumbnail hentry category-application-security" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/the-rise-of-new-financial-services-malware/" content="The Rise of New Financial Services Malware" /><meta itemprop="datePublished" content="2023-12-14" /><meta itemprop="dateModified" content="2023-12-19" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2023/12/BP-TN-AS-2023-12-finserv-malware-blog.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/the-rise-of-new-financial-services-malware/" title="The Rise of New Financial Services Malware">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2023/12/BP-TN-AS-2023-12-finserv-malware-blog.png" class="attachment-large size-large wp-post-image" alt="Finserv Malware Blog" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">December 14, 2023</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/the-rise-of-new-financial-services-malware/" title="The Rise of New Financial Services Malware">The Rise of New Financial Services Malware</a></h2>
+					<div class="fl-post-excerpt">
+				<p>Explore the rise of a new financial services malware, as Digital.ai unveils insights and safeguards in the evolving cybersecurity landscape.</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/the-rise-of-new-financial-services-malware/" title="The Rise of New Financial Services Malware"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-23501 catalyst-blog type-catalyst-blog status-publish has-post-thumbnail hentry category-devops" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/key-findings-from-the-accelerate-state-of-devops-report-2023/" content="Key Findings from the Accelerate State of DevOps Report 2023" /><meta itemprop="datePublished" content="2023-12-11" /><meta itemprop="dateModified" content="2023-12-11" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2023/12/BP-TN-DO-2023-12-state-of-devops-report-blog.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/key-findings-from-the-accelerate-state-of-devops-report-2023/" title="Key Findings from the Accelerate State of DevOps Report 2023">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2023/12/BP-TN-DO-2023-12-state-of-devops-report-blog.png" class="attachment-large size-large wp-post-image" alt="State of DevOps Report" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">December 11, 2023</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/key-findings-from-the-accelerate-state-of-devops-report-2023/" title="Key Findings from the Accelerate State of DevOps Report 2023">Key Findings from the Accelerate State of DevOps Report 2023</a></h2>
+					<div class="fl-post-excerpt">
+				<p>Unlock insights from the 2023 Accelerate State of DevOps Report and start enhancing software delivery, operations, and team well-being for sustained success.</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/key-findings-from-the-accelerate-state-of-devops-report-2023/" title="Key Findings from the Accelerate State of DevOps Report 2023"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-23372 catalyst-blog type-catalyst-blog status-publish has-post-thumbnail hentry category-continuous-testing" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/the-drive-for-quality-continuous-automated-software-testing-for-the-automotive-industry/" content="The Drive for Quality: Continuous Automated Software Testing for the Automotive Industry" /><meta itemprop="datePublished" content="2023-12-04" /><meta itemprop="dateModified" content="2023-12-04" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2023/11/CT-for-auto-industry-blog.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/the-drive-for-quality-continuous-automated-software-testing-for-the-automotive-industry/" title="The Drive for Quality: Continuous Automated Software Testing for the Automotive Industry">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2023/11/CT-for-auto-industry-blog.png" class="attachment-large size-large wp-post-image" alt="Auto Industry Continuous Testing" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">December 4, 2023</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/the-drive-for-quality-continuous-automated-software-testing-for-the-automotive-industry/" title="The Drive for Quality: Continuous Automated Software Testing for the Automotive Industry">The Drive for Quality: Continuous Automated Software Testing for the Automotive Industry</a></h2>
+					<div class="fl-post-excerpt">
+				<p>From AI-powered test creation to self-healing systems, discover how continuous testing and innovative developments are shaping the future of connected, safe, and reliable vehicles.</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/the-drive-for-quality-continuous-automated-software-testing-for-the-automotive-industry/" title="The Drive for Quality: Continuous Automated Software Testing for the Automotive Industry"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-23141 catalyst-blog type-catalyst-blog status-publish has-post-thumbnail hentry category-continuous-testing" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/dont-sweat-the-ai-techniques-how-ai-and-ml-are-revolutionizing-web-and-mobile-automated-testing/" content="“Don’t Sweat the AI Techniques”: How AI and ML are Revolutionizing Web and Mobile Automated Testing" /><meta itemprop="datePublished" content="2023-11-13" /><meta itemprop="dateModified" content="2023-11-13" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2023/11/BP-TN-CT-2023-11-dont-sweat-the-ai-technique.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/dont-sweat-the-ai-techniques-how-ai-and-ml-are-revolutionizing-web-and-mobile-automated-testing/" title="“Don’t Sweat the AI Techniques”: How AI and ML are Revolutionizing Web and Mobile Automated Testing">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2023/11/BP-TN-CT-2023-11-dont-sweat-the-ai-technique.png" class="attachment-large size-large wp-post-image" alt="Don&#039;t Sweat the AI Techniques" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">November 13, 2023</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/dont-sweat-the-ai-techniques-how-ai-and-ml-are-revolutionizing-web-and-mobile-automated-testing/" title="“Don’t Sweat the AI Techniques”: How AI and ML are Revolutionizing Web and Mobile Automated Testing">“Don’t Sweat the AI Techniques”: How AI and ML are Revolutionizing Web and Mobile Automated Testing</a></h2>
+					<div class="fl-post-excerpt">
+				<p>Discover AI&#8217;s role in automated testing—AI-powered creation, self-healing, analytics, and change risk predictions for efficient, high-quality results.</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/dont-sweat-the-ai-techniques-how-ai-and-ml-are-revolutionizing-web-and-mobile-automated-testing/" title="“Don’t Sweat the AI Techniques”: How AI and ML are Revolutionizing Web and Mobile Automated Testing"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-23108 catalyst-blog type-catalyst-blog status-publish has-post-thumbnail hentry category-application-security" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/how-to-protect-user-privacy-through-application-hardening/" content="How to Protect User Privacy Through Application Hardening" /><meta itemprop="datePublished" content="2023-11-07" /><meta itemprop="dateModified" content="2023-11-08" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2023/11/BP-TN-AS-2023-11-cybersecurity-triad.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/how-to-protect-user-privacy-through-application-hardening/" title="How to Protect User Privacy Through Application Hardening">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2023/11/BP-TN-AS-2023-11-cybersecurity-triad.png" class="attachment-large size-large wp-post-image" alt="CIA Triangle: Confidentiality, Integrity, Availability" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">November 7, 2023</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/how-to-protect-user-privacy-through-application-hardening/" title="How to Protect User Privacy Through Application Hardening">How to Protect User Privacy Through Application Hardening</a></h2>
+					<div class="fl-post-excerpt">
+				<p>Discover the intricacies of safeguarding apps against physical and remote attacks, malware threats, and privacy breaches.</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/how-to-protect-user-privacy-through-application-hardening/" title="How to Protect User Privacy Through Application Hardening"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-19229 catalyst-blog type-catalyst-blog status-publish has-post-thumbnail hentry category-continuous-testing" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/catalyst-blog/avoid-these-injury-inducing-software-testing-issues/" content="Avoid These Injury-Inducing Software Testing Issues" /><meta itemprop="datePublished" content="2023-11-01" /><meta itemprop="dateModified" content="2023-11-01" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/riley-simmonsdigital-ai/" /><meta itemprop="name" content="Riley Simmons" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2023/11/BP-TN-CT-2023-11-injury-inducing-software-testing-issues.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/catalyst-blog/avoid-these-injury-inducing-software-testing-issues/" title="Avoid These Injury-Inducing Software Testing Issues">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2023/11/BP-TN-CT-2023-11-injury-inducing-software-testing-issues.png" class="attachment-large size-large wp-post-image" alt="Avoid software testing issues" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+					<div class="feed-meta-block">
+				<div class="feed-meta-value meta-content">November 1, 2023</div>
+			</div>
+									<h2 class="fl-post-title"><a href="https://digital.ai/catalyst-blog/avoid-these-injury-inducing-software-testing-issues/" title="Avoid These Injury-Inducing Software Testing Issues">Avoid These Injury-Inducing Software Testing Issues</a></h2>
+					<div class="fl-post-excerpt">
+				<p>Uncover the unforeseen risks in QA and Testing careers that go beyond the screen. Explore alternative hazards and challenges faced by tech professionals.</p>
+			</div>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/catalyst-blog/avoid-these-injury-inducing-software-testing-issues/" title="Avoid These Injury-Inducing Software Testing Issues"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+	</div>
+<div class="fl-clear"></div>
+	</div>
+</div>
+<div class="fl-module fl-module-class-pager fl-node-592vknu7wed4" data-node="592vknu7wed4">
+	<div class="fl-module-content fl-node-content">
+		<div class="facetwp-pager"></div>	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-none fl-node-2pm16r4gvbxi fl-row-default-height fl-row-align-center overlap-top" data-node="2pm16r4gvbxi">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-full-width fl-node-content">
+		
+<div class="fl-col-group fl-node-tefzghm54cq3" data-node="tefzghm54cq3">
+			<div class="fl-col fl-node-17kdfiz6h0pt fl-col-has-cols bg-dark invert" data-node="17kdfiz6h0pt">
+	<div class="fl-col-content fl-node-content">
+<div class="fl-col-group fl-node-beaot596zicp fl-col-group-nested fl-col-group-equal-height fl-col-group-align-center" data-node="beaot596zicp">
+			<div class="fl-col fl-node-m4bcjw7098ua" data-node="m4bcjw7098ua">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-820l9qndjzkv" data-node="820l9qndjzkv">
+	<div class="fl-module-content fl-node-content">
+		<h3 class="fl-heading">
+		<span class="fl-heading-text">Are you ready to scale your enterprise?</span>
+	</h3>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-06wmtxaj7hfn fl-col-small fl-col-small-full-width" data-node="06wmtxaj7hfn">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-button fl-node-0ch4zqj7umso ghost-button" data-node="0ch4zqj7umso">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-button-wrap fl-button-width-auto fl-button-center">
+			<a href="https://Digital.ai/contact" target="_self" class="fl-button">
+							<span class="fl-button-text">Schedule Demo</span>
+					</a>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-gradient fl-node-hdel8sf7jtb0 fl-row-default-height fl-row-align-center" data-node="hdel8sf7jtb0">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-0vnuy6awfjlb" data-node="0vnuy6awfjlb">
+			<div class="fl-col fl-node-eklo15spnbrt" data-node="eklo15spnbrt">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-bkyi6qt87hc1" data-node="bkyi6qt87hc1">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text">EXPLORE</span>
+	</h2>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-upn5rw948206 max-700 centered" data-node="upn5rw948206">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<h2>What’s New in the World<br />
+of Digital.ai</h2>
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-post-grid fl-node-94thfrd8pcj2 simple-grid" data-node="94thfrd8pcj2">
+	<div class="fl-module-content fl-node-content">
+			<div class="fl-post-grid" itemscope="itemscope" itemtype="https://schema.org/Collection">
+	<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-24102 resource type-resource status-publish has-post-thumbnail hentry product-type-application-security resource-topic-app-security resource-type-case-studies" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/resource-center/case-studies/fromsoftware/" content="Best-Selling Elden Ring Developer FromSoftware Protects Game Integrity with App Security from Digital.ai" /><meta itemprop="datePublished" content="2024-01-24" /><meta itemprop="dateModified" content="2024-01-24" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/noah-lantzdigital-ai/" /><meta itemprop="name" content="Noah Lantz" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2024/01/RC-TN-AS-2024-1-fromsoftware.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/resource-center/case-studies/fromsoftware/" title="Best-Selling Elden Ring Developer FromSoftware Protects Game Integrity with App Security from Digital.ai">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2024/01/RC-TN-AS-2024-1-fromsoftware.png" class="attachment-large size-large wp-post-image" alt="FromSoftware Case Study" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+								<div class="feed-meta-block">
+					<div class="feed-meta-value meta-content"> Case Studies</div>
+				</div>
+								<h2 class="fl-post-title"><a href="https://digital.ai/resource-center/case-studies/fromsoftware/" title="Best-Selling Elden Ring Developer FromSoftware Protects Game Integrity with App Security from Digital.ai">Best-Selling Elden Ring Developer FromSoftware Protects Game Integrity with App Security from Digital.ai</a></h2>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/resource-center/case-studies/fromsoftware/" title="Best-Selling Elden Ring Developer FromSoftware Protects Game Integrity with App Security from Digital.ai"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-24036 resource type-resource status-publish has-post-thumbnail hentry product-type-continuous-testing resource-topic-continuous-testing resource-type-case-studies" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/resource-center/case-studies/groupe-bpce/" content="Groupe BPCE Accelerates Software Quality and Delivery Process with Digital.ai Continuous Testing" /><meta itemprop="datePublished" content="2024-01-22" /><meta itemprop="dateModified" content="2024-01-24" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/noah-lantzdigital-ai/" /><meta itemprop="name" content="Noah Lantz" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2024/01/RC-TN-CT-2024-1-BPCE.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/resource-center/case-studies/groupe-bpce/" title="Groupe BPCE Accelerates Software Quality and Delivery Process with Digital.ai Continuous Testing">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2024/01/RC-TN-CT-2024-1-BPCE.png" class="attachment-large size-large wp-post-image" alt="Groupe BPCE Case Study" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+								<div class="feed-meta-block">
+					<div class="feed-meta-value meta-content"> Case Studies</div>
+				</div>
+								<h2 class="fl-post-title"><a href="https://digital.ai/resource-center/case-studies/groupe-bpce/" title="Groupe BPCE Accelerates Software Quality and Delivery Process with Digital.ai Continuous Testing">Groupe BPCE Accelerates Software Quality and Delivery Process with Digital.ai Continuous Testing</a></h2>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/resource-center/case-studies/groupe-bpce/" title="Groupe BPCE Accelerates Software Quality and Delivery Process with Digital.ai Continuous Testing"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+<div class="fl-post-column">
+
+<div class="fl-post-grid-post fl-post-grid-image-above-title fl-post-columns-post fl-post-align-default post-23693 resource type-resource status-publish has-post-thumbnail hentry product-type-application-security resource-topic-app-security resource-type-product-briefs" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">
+	<meta itemscope itemprop="mainEntityOfPage" itemtype="https://schema.org/WebPage" itemid="https://digital.ai/resource-center/product-briefs/application-security-for-web-and-hybrid/" content="Application Security for Web and Hybrid" /><meta itemprop="datePublished" content="2024-01-16" /><meta itemprop="dateModified" content="2024-01-16" /><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Digital.ai"><div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2021/04/digitalai-logo@1x.png"></div></div><div itemscope itemprop="author" itemtype="https://schema.org/Person"><meta itemprop="url" content="https://digital.ai/author/noah-lantzdigital-ai/" /><meta itemprop="name" content="Noah Lantz" /></div><div itemscope itemprop="image" itemtype="https://schema.org/ImageObject"><meta itemprop="url" content="https://digital.ai/wp-content/uploads/2024/01/RC-TN-AS-2024-1-application-security-for-web-and-hybrid.png" /><meta itemprop="width" content="600" /><meta itemprop="height" content="400" /></div><div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"><meta itemprop="interactionType" content="https://schema.org/CommentAction" /><meta itemprop="userInteractionCount" content="0" /></div>
+<div class="feed-item-complex feed-item-complex-grid">
+
+	<div class="feed-item-image">
+		<a href="https://digital.ai/resource-center/product-briefs/application-security-for-web-and-hybrid/" title="Application Security for Web and Hybrid">
+			<img loading="lazy" decoding="async" width="600" height="400" src="https://digital.ai/wp-content/uploads/2024/01/RC-TN-AS-2024-1-application-security-for-web-and-hybrid.png" class="attachment-large size-large wp-post-image" alt="Application Security for Web and Hybrid" alm-thumbnail="" />		</a>
+	</div>
+
+	<div class="fl-post-text">
+								<div class="feed-meta-block">
+					<div class="feed-meta-value meta-content"> Product Briefs</div>
+				</div>
+								<h2 class="fl-post-title"><a href="https://digital.ai/resource-center/product-briefs/application-security-for-web-and-hybrid/" title="Application Security for Web and Hybrid">Application Security for Web and Hybrid</a></h2>
+						<div class="fl-post-more-link">
+			<a class="button simple-button" href="https://digital.ai/resource-center/product-briefs/application-security-for-web-and-hybrid/" title="Application Security for Web and Hybrid"><span class="fl-button-text">Learn More</span></a>
+		</div>
+			</div>
+</div>
+</div>
+
+</div>
+	</div>
+<div class="fl-clear"></div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</div><div class="uabb-js-breakpoint" style="display: none;"></div>	</div><!-- .fl-post-content -->
+	
+</article>
+
+<!-- .fl-post -->
+		</div>
+	</div>
+</div>
+
+
+	</div><!-- .fl-page-content -->
+	<div class="fl-builder-content fl-builder-content-116 fl-builder-global-templates-locked" data-post-id="116" data-type="part"><div class="fl-row fl-row-full-width fl-row-bg-color fl-node-yr0k648v5i1b fl-row-default-height fl-row-align-center" data-node="yr0k648v5i1b">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-oqu1lnm0wzpg" data-node="oqu1lnm0wzpg">
+			<div class="fl-col fl-node-0vkh18teu2l4 fl-col-has-cols" data-node="0vkh18teu2l4">
+	<div class="fl-col-content fl-node-content">
+<div class="fl-col-group fl-node-buvsxht5ml7i fl-col-group-nested" data-node="buvsxht5ml7i">
+			<div class="fl-col fl-node-kj8sx7v12thz fl-col-small fl-col-small-full-width" data-node="kj8sx7v12thz">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-photo fl-node-x9t3a16rf8vc" data-node="x9t3a16rf8vc">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-photo fl-photo-align-center" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+				<img loading="lazy" decoding="async" class="fl-photo-img wp-image-21037 size-full" src="https://digital.ai/wp-content/uploads/2023/09/Images.png" alt="lady at desktop" itemprop="image" height="481" width="480" title="lady-at-desktop" srcset="https://digital.ai/wp-content/uploads/2023/09/Images.png 480w, https://digital.ai/wp-content/uploads/2023/09/Images-300x300.png 300w" sizes="(max-width: 480px) 100vw, 480px" />
+					</div>
+	</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-0z185ytd4a7f fl-col-small fl-col-small-full-width" data-node="0z185ytd4a7f">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-6168a57e8563d" data-node="6168a57e8563d">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text">See our solutions in action</span>
+	</h2>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-6168a59b41a36" data-node="6168a59b41a36">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p>Our team of experts are available to help accelerate your digital transformation</p>
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-button fl-node-6168a5be67254" data-node="6168a5be67254">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-button-wrap fl-button-width-auto fl-button-left">
+			<a href="/contact/" target="_self" class="fl-button">
+							<span class="fl-button-text">Contact an Expert</span>
+					</a>
+</div>
+	</div>
+</div>
+<div class="fl-module fl-module-heading fl-node-lxz3eyadisrq max-700 centered" data-node="lxz3eyadisrq">
+	<div class="fl-module-content fl-node-content">
+		<h2 class="fl-heading">
+		<span class="fl-heading-text"></span>
+	</h2>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-wdo2p0sqnb8l max-500 centered" data-node="wdo2p0sqnb8l">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</div><div class="uabb-js-breakpoint" style="display: none;"></div><footer class="fl-builder-content fl-builder-content-21041 fl-builder-global-templates-locked" data-post-id="21041" data-type="footer" itemscope="itemscope" itemtype="http://schema.org/WPFooter"><div class="fl-row fl-row-full-width fl-row-bg-color fl-node-6168ab9d33be3 fl-row-default-height fl-row-align-center footer-main" data-node="6168ab9d33be3">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-6168ab9d33d7b" data-node="6168ab9d33d7b">
+			<div class="fl-col fl-node-6168ab9d33d7c fl-col-small fl-col-small-full-width" data-node="6168ab9d33d7c">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-photo fl-node-hp4to9dxqwvz" data-node="hp4to9dxqwvz">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-photo fl-photo-align-left" itemscope itemtype="https://schema.org/ImageObject">
+	<div class="fl-photo-content fl-photo-img-png">
+				<img loading="lazy" decoding="async" class="fl-photo-img wp-image-21045 size-full" src="https://digital.ai/wp-content/uploads/2023/09/digital-ai-reversecolor-logo.png" alt="digital-ai-reversecolor-logo" itemprop="image" height="142" width="441" title="digital-ai-reversecolor-logo"  />
+					</div>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-6168ab9d33d7d footer-address" data-node="6168ab9d33d7d">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p><strong>555 Fayetteville St.</strong><br />
+<strong>Raleigh, NC 27601</strong></p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-6168ab9d33d7f fl-col-small fl-col-small-full-width" data-node="6168ab9d33d7f">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-jfehot7sib85 uppercase leadin-large" data-node="jfehot7sib85">
+	<div class="fl-module-content fl-node-content">
+		<h5 class="fl-heading">
+		<span class="fl-heading-text">Products</span>
+	</h5>
+	</div>
+</div>
+<div class="fl-module fl-module-menu fl-node-6168ab9d33d81" data-node="6168ab9d33d81">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-menu">
+		<div class="fl-clear"></div>
+	<nav aria-label="Menu" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement"><ul id="menu-footer-menu-1" class="menu fl-menu-vertical fl-toggle-none"><li id="menu-item-22669" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://digital.ai/products/agility/">Agility</a></li><li id="menu-item-22670" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://digital.ai/products/application-security">Application Security</a></li><li id="menu-item-22671" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://digital.ai/products/continuous-testing/">Continuous Testing</a></li><li id="menu-item-22668" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://digital.ai/products/deploy/">Deploy</a></li><li id="menu-item-22724" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://digital.ai/products/intelligence">Intelligence</a></li><li id="menu-item-22725" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://digital.ai/products/release">Release</a></li><li id="menu-item-22726" class="menu-item menu-item-type-custom menu-item-object-custom"><a href="https://digital.ai/products/teamforge">TeamForge</a></li></ul></nav></div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-6168ab9d33d80 fl-col-small fl-col-small-full-width" data-node="6168ab9d33d80">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-2qs4ph8laybc uppercase leadin-large" data-node="2qs4ph8laybc">
+	<div class="fl-module-content fl-node-content">
+		<h5 class="fl-heading">
+		<span class="fl-heading-text">Explore</span>
+	</h5>
+	</div>
+</div>
+<div class="fl-module fl-module-menu fl-node-6168aba60fb50" data-node="6168aba60fb50">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-menu">
+		<div class="fl-clear"></div>
+	<nav aria-label="Menu" itemscope="itemscope" itemtype="https://schema.org/SiteNavigationElement"><ul id="menu-footer-menu-2" class="menu fl-menu-vertical fl-toggle-none"><li id="menu-item-6696" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="https://digital.ai/why-digital-ai/careers/">Careers</a></li><li id="menu-item-7475" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="https://digital.ai/support/consulting-services/">Consulting Services</a></li><li id="menu-item-1030" class="menu-item menu-item-type-custom menu-item-object-custom"><a target="_blank" href="https://support.digital.ai/hc/en-us">Customer Support</a></li><li id="menu-item-23033" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="https://digital.ai/why-digital-ai/about-us/in-the-news/">Digital.ai in the News</a></li><li id="menu-item-982" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="https://digital.ai/learn/events-webinars/">Events &#038; Webinars</a></li><li id="menu-item-7474" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="https://digital.ai/support/training/">Implementation, Training, and Education</a></li><li id="menu-item-15645" class="menu-item menu-item-type-gs_sim menu-item-object-gs_sim"><a href="https://integrations.digital.ai/" target="_blank" rel="noopener">Integrations</a></li><li id="menu-item-1031" class="menu-item menu-item-type-custom menu-item-object-custom"><a target="_blank" href="https://docs.digital.ai/">Product Documentation</a></li></ul></nav></div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-6168ab9d33d82 fl-col-small fl-col-small-full-width" data-node="6168ab9d33d82">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-heading fl-node-z4uwjavsl5py uppercase leadin-large" data-node="z4uwjavsl5py">
+	<div class="fl-module-content fl-node-content">
+		<h5 class="fl-heading">
+		<span class="fl-heading-text">Connect With Us</span>
+	</h5>
+	</div>
+</div>
+<div class="fl-module fl-module-icon-group fl-node-27ftidcygqsw" data-node="27ftidcygqsw">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-icon-group">
+	<span class="fl-icon">
+								<a href="https://www.facebook.com/digitaldotai/" target="_blank" rel="noopener" >
+							<i class="fab fa-facebook" aria-hidden="true"></i>
+						</a>
+			</span>
+		<span class="fl-icon">
+								<a href="https://twitter.com/digitaldotai" target="_blank" rel="noopener" >
+							<i class="fab fa-twitter" aria-hidden="true"></i>
+						</a>
+			</span>
+		<span class="fl-icon">
+								<a href="https://www.linkedin.com/company/digitaldotai/" target="_blank" rel="noopener" >
+							<i class="fab fa-linkedin-in" aria-hidden="true"></i>
+						</a>
+			</span>
+		<span class="fl-icon">
+								<a href="https://www.youtube.com/channel/UC6k61LnvJGuBpHqC0uuUQ-g" target="_blank" rel="noopener" >
+							<i class="ua-icon ua-icon-youtube" aria-hidden="true"></i>
+				<span class="sr-only">Youtube</span>
+						</a>
+			</span>
+	</div>
+	</div>
+</div>
+<div class="fl-module fl-module-rich-text fl-node-f8nmtj7iz93q" data-node="f8nmtj7iz93q">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-rich-text">
+	<p><a href="https://community.digital.ai/" target="_blank" rel="noopener">Community</a></p>
+</div>
+	</div>
+</div>
+</div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+<div class="fl-row fl-row-full-width fl-row-bg-none fl-node-606e3e8b08247 fl-row-default-height fl-row-align-center footer-sub bg-light" data-node="606e3e8b08247">
+	<div class="fl-row-content-wrap">
+						<div class="fl-row-content fl-row-fixed-width fl-node-content">
+		
+<div class="fl-col-group fl-node-606e3e8b0b077" data-node="606e3e8b0b077">
+			<div class="fl-col fl-node-606e3e8b0b11f fl-col-small fl-col-small-full-width" data-node="606e3e8b0b11f">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-html fl-node-5xl7ahewpzd8 footer-sub-left uppercase smaller" data-node="5xl7ahewpzd8">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-html">
+	&copy; 2024 - Digital.AI, All Rights Reserved</div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-rj2zunkce537" data-node="rj2zunkce537">
+	<div class="fl-col-content fl-node-content"><div class="fl-module fl-module-html fl-node-606e3ec65fb63 footer-sub-left uppercase smaller" data-node="606e3ec65fb63">
+	<div class="fl-module-content fl-node-content">
+		<div class="fl-html">
+	<a href="https://digital.ai/privacy-policy/">Privacy Statement</a> | <a href="https://digital.ai/digital-ai-terms-and-policies/">Terms & Conditions</a> | <a class="ot-sdk-show-settings" href="#top">Cookie Settings</a> | <a href="https://info.digital.ai/Subscription-Center.html">Subscription Center</a></div>
+	</div>
+</div>
+</div>
+</div>
+			<div class="fl-col fl-node-97lfcp5iabnv fl-col-small fl-col-small-full-width" data-node="97lfcp5iabnv">
+	<div class="fl-col-content fl-node-content"></div>
+</div>
+	</div>
+		</div>
+	</div>
+</div>
+</footer><div class="uabb-js-breakpoint" style="display: none;"></div>	</div><!-- .fl-page -->
+<div class="gtranslate_wrapper" id="gt-wrapper-51295099"></div>		<script>
+		( function ( body ) {
+			'use strict';
+			body.className = body.className.replace( /\btribe-no-js\b/, 'tribe-js' );
+		} )( document.body );
+		</script>
+		<a href="#" id="fl-to-top"><span class="sr-only">Scroll To Top</span><i class="fas fa-chevron-up" aria-hidden="true"></i></a><script> /* <![CDATA[ */var tribe_l10n_datatables = {"aria":{"sort_ascending":": activate to sort column ascending","sort_descending":": activate to sort column descending"},"length_menu":"Show _MENU_ entries","empty_table":"No data available in table","info":"Showing _START_ to _END_ of _TOTAL_ entries","info_empty":"Showing 0 to 0 of 0 entries","info_filtered":"(filtered from _MAX_ total entries)","zero_records":"No matching records found","search":"Search:","all_selected_text":"All items on this page were selected. ","select_all_link":"Select all pages","clear_selection":"Clear Selection.","pagination":{"all":"All","next":"Next","previous":"Previous"},"select":{"rows":{"0":"","_":": Selected %d rows","1":": Selected 1 row"}},"datepicker":{"dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesMin":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Prev","currentText":"Today","closeText":"Done","today":"Today","clear":"Clear"}};/* ]]> */ </script><script src="https://digital.ai/wp-content/plugins/bb-plugin/js/jquery.imagesloaded.min.js?ver=2.7.4.2" id="imagesloaded-js"></script>
+<script src="https://digital.ai/wp-content/uploads/bb-plugin/cache/930-layout.js?ver=4001c34641842f90e6ab2dc87c9709bf" id="fl-builder-layout-930-js"></script>
+<script src="https://digital.ai/wp-content/plugins/bb-plugin/js/jquery.waypoints.min.js?ver=2.7.4.2" id="jquery-waypoints-js"></script>
+<script src="https://digital.ai/wp-content/plugins/bb-plugin/js/jquery.fitvids.min.js?ver=1.2" id="jquery-fitvids-js"></script>
+<script src="https://digital.ai/wp-content/uploads/bb-plugin/cache/4878948dc65585902461d4df43c9573d-layout-bundle.js?ver=2.7.4.2-1.4.9.2" id="fl-builder-layout-bundle-4878948dc65585902461d4df43c9573d-js"></script>
+<script src="https://digital.ai/wp-content/themes/yoko-digitalai-child/assets/js/mobile-search.js?ver=1.0.0" id="mobile_search-js"></script>
+<script src="https://digital.ai/wp-content/plugins/bb-plugin/js/jquery.ba-throttle-debounce.min.js?ver=2.7.4.2" id="jquery-throttle-js"></script>
+<script src="https://digital.ai/wp-content/plugins/bb-plugin/js/jquery.magnificpopup.min.js?ver=2.7.4.2" id="jquery-magnificpopup-js"></script>
+<script id="fl-automator-js-extra">
+var themeopts = {"medium_breakpoint":"992","mobile_breakpoint":"768","scrollTopPosition":"800"};
+</script>
+<script src="https://digital.ai/wp-content/themes/bb-theme/js/theme.min.js?ver=1.7.14" id="fl-automator-js"></script>
+<script id="facetwp-bb-js-extra">
+var FWPBB = {"post_id":"930","modules":{"yjmrw6f19qvd":{"id":"yjmrw6f19qvd","layout":"columns","pagination":"none","postSpacing":30,"postWidth":300,"matchHeight":{"default":"1","medium":"","responsive":""},"type":"post-grid"}}};
+</script>
+<script src="https://digital.ai/wp-content/plugins/facetwp-beaver-builder/js/front.js?ver=1.4.1" id="facetwp-bb-js"></script>
+<script id="gt_widget_script_51295099-js-before">
+window.gtranslateSettings = /* document.write */ window.gtranslateSettings || {};window.gtranslateSettings['51295099'] = {"default_language":"en","languages":["en","fr","pt","es","de"],"url_structure":"sub_directory","flag_style":"2d","wrapper_selector":"#gt-wrapper-51295099","alt_flags":{"en":"usa","pt":"brazil"},"float_switcher_open_direction":"bottom","switcher_horizontal_position":"left","switcher_vertical_position":"bottom","flags_location":"\/wp-content\/plugins\/gtranslate\/flags\/"};
+</script><script src="https://digital.ai/wp-content/plugins/gtranslate/js/float.js?ver=6.4.2" data-no-optimize="1" data-no-minify="1" data-gt-orig-url="/learn/blog/" data-gt-orig-domain="digital.ai" data-gt-widget-id="51295099" defer></script><link href="https://digital.ai/wp-content/plugins/facetwp/assets/css/front.css?ver=4.2.11" rel="stylesheet">
+<script src="https://digital.ai/wp-content/plugins/facetwp/assets/js/dist/front.min.js?ver=4.2.11"></script>
+<link href="https://digital.ai/wp-content/plugins/facetwp/assets/vendor/fSelect/fSelect.css?ver=4.2.11" rel="stylesheet">
+<script src="https://digital.ai/wp-content/plugins/facetwp/assets/vendor/fSelect/fSelect.js?ver=4.2.11"></script>
+<script>
+window.FWP_JSON = {"prefix":"_","no_results_text":"No results found","ajaxurl":"https:\/\/digital.ai\/wp-json\/facetwp\/v1\/refresh","nonce":"f715923e7c","preload_data":{"facets":{"search":"<span class=\"facetwp-input-wrap\"><i class=\"facetwp-icon\"><\/i><input type=\"text\" class=\"facetwp-search\" value=\"\" placeholder=\"Enter keywords\" autocomplete=\"off\" \/><\/span>","categories":"<select class=\"facetwp-dropdown\"><option value=\"\">Any<\/option><option value=\"continuous-testing\" data-counter=\"\" class=\"d0\">Continuous Testing<\/option><option value=\"devops\" data-counter=\"\" class=\"d0\">DevOps<\/option><option value=\"application-security\" data-counter=\"\" class=\"d0\">Application Security<\/option><option value=\"enterprise-agile-planning\" data-counter=\"\" class=\"d0\">Enterprise Agile Planning<\/option><option value=\"value-stream-management\" data-counter=\"\" class=\"d0\">Value Stream Management<\/option><option value=\"ai-powered-analytics\" data-counter=\"\" class=\"d0\">AI-Powered Analytics<\/option><option value=\"app-management\" data-counter=\"\" class=\"d0\">App Management<\/option><option value=\"uncategorized\" data-counter=\"\" class=\"d0\">Uncategorized<\/option><\/select>"},"template":"","settings":{"pager":{"page":1,"per_page":9,"total_rows":233,"total_pages":26},"num_choices":{"categories":8},"labels":{"search":"Search","categories":"Categories"},"search":{"auto_refresh":"no"},"categories":{"placeholder":"Any","overflowText":"{n} selected","searchText":"Search","noResultsText":"No results found","operator":"and"}},"pager":"<div class=\"facetwp-pager\"><a class=\"facetwp-page first active\" data-page=\"1\">1<\/a><a class=\"facetwp-page\" data-page=\"2\">2<\/a><a class=\"facetwp-page\" data-page=\"3\">3<\/a><a class=\"facetwp-page dots\">\u2026<\/a><a class=\"facetwp-page last\" data-page=\"26\">26<\/a><a class=\"facetwp-page next\" data-page=\"2\">&gt;&gt;<\/a><\/div>","counts":"1-9 of 233 results","sort":"<select class=\"facetwp-sort-select\"><option value=\"default\">Sort by<\/option><option value=\"title_asc\">Title (A-Z)<\/option><option value=\"title_desc\">Title (Z-A)<\/option><option value=\"date_desc\">Date (Newest)<\/option><option value=\"date_asc\">Date (Oldest)<\/option><\/select>"}};
+window.FWP_HTTP = {"get":[],"uri":"learn\/blog","url_vars":[]};
+</script>
+</body>
+</html>

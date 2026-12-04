@@ -1,0 +1,3341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- force IE browsers in compatibility mode to use their most aggressive rendering engine -->
+
+    <meta charset="utf-8">
+    <title>Twilio Status - High Filtering On SMS Towards AT&amp;T Network In United States</title>
+    <meta name="description" content="Twilio&#39;s Status Page - High Filtering On SMS Towards AT&amp;T Network In United States.">
+
+    <!-- Mobile viewport optimization -->
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+
+    <!-- Time this page was rendered - http://purl.org/dc/terms/issued -->
+    <meta name="issued" content="1796358917">
+
+    <!-- Mobile IE allows us to activate ClearType technology for smoothing fonts for easy reading -->
+    <meta http-equiv="cleartype" content="on">
+
+      <!-- Atlassian Sans & Mono Fonts -->
+<link
+  rel="preconnect"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net" />
+<link
+  rel="preload"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net/assets/fonts/atlassian-sans/v3/AtlassianSans-latin.woff2"
+  as="font" type="font/woff2" crossorigin />
+<link
+  rel="preload"
+  href="https://ds-cdn.prod-east.frontend.public.atl-paas.net/assets/font-rules/v5/atlassian-fonts.css"
+  as="style" crossorigin />
+
+    <style>
+  /* Dynamic Font Stack based on Feature Flag */
+    /* Using Atlassian Sans & Mono */
+    :root {
+      --font-stack-a: "Atlassian Sans", "Helvetica Neue", Helvetica, Arial, Sans-Serif;
+      --font-stack-b: "Atlassian Mono", "SFMono-Medium", "SF Mono", "Segoe UI Mono", "Roboto Mono", "Ubuntu Mono", Menlo, Consolas, Courier, monospace;
+    }
+</style>
+
+
+      <link rel="icon" type="image/x-icon" href="//dka575ofm4ao0.cloudfront.net/pages-favicon_logos/original/9076/Lvl41W6wTWmcFxbqzmDa" />
+
+    <link rel="shortcut icon" href='//dka575ofm4ao0.cloudfront.net/pages-favicon_logos/original/9076/Lvl41W6wTWmcFxbqzmDa'>
+
+    <link rel="alternate" type="application/atom+xml" href="https://status.twilio.com/history.atom" title="Twilio Status History - Atom Feed">
+    <link rel="alternate" type="application/rss+xml" href="https://status.twilio.com/history.rss" title="Twilio Status History - RSS Feed">
+
+      <!-- Canonical Link to ensure that only the custom domain is indexed when present -->
+      <link rel="canonical" href="https://status.twilio.com/incidents/wdrlk4qps0z1">
+
+    <meta name="_globalsign-domain-verification" content="y_VzfckMy4iePo5oDJNivyYIjh8LffYa4jzUndm_bZ"/>
+
+
+    <link rel="alternate" type="application/atom+xml" title="ATOM" href="https://status.twilio.com/history.atom" />
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="https://dka575ofm4ao0.cloudfront.net/packs/0.9fc680b38670cb427d03.css" media="screen" />
+    <link rel="stylesheet" href="https://dka575ofm4ao0.cloudfront.net/assets/status/status_manifest-bacce514623b1bcc6a34b048b079d9c748ed56fe60243e73a9493e7ffcbc7cdf.css" media="all" />
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/assets/jquery-3.5.1.min-729e416557a365062a8a20f0562f18aa171da57298005d392312670c706c68de.js"></script>
+
+    <script>
+      window.pageColorData = {"blue":"#3498DB","border":"#E0E0E0","body_background":"#FFFFFF","font":"#231F20","graph":"#3498DB","green":"#2FCC66","light_font":"#AAAAAA","link":"#3498DB","orange":"#E46216","red":"#E74C3C","yellow":"#A18700","no_data":"#b3bac5"};
+    </script>
+    <style>
+  /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */
+  body,
+  .layout-content.status.status-api .section .example-container .example-opener .color-secondary,
+  .grouped-items-selector,
+  .layout-content.status.status-full-history .history-nav a.current,
+  div[id^="subscribe-modal"] .modal-footer,
+  div[id^="subscribe-modal"],
+  div[id^="updates-dropdown"] .updates-dropdown-section,
+  #uptime-tooltip .tooltip-box {
+    background-color:#FFFFFF;
+  }
+
+  #uptime-tooltip .pointer-container .pointer-smaller {
+    border-bottom-color:#FFFFFF;
+  }
+
+
+
+
+  /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */
+  body.status,
+  .color-primary,
+  .color-primary:hover,
+  .layout-content.status-index .status-day .update-title.impact-none a,
+  .layout-content.status-index .status-day .update-title.impact-none a:hover,
+  .layout-content.status-index .timeframes-container .timeframe.active,
+  .layout-content.status-full-history .month .incident-container .impact-none,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-none a,
+  .incident-history .impact-none,
+  .layout-content.status .grouped-items-selector.inline .grouped-item.active,
+  .layout-content.status.status-full-history .history-nav a.current,
+  .layout-content.status.status-full-history .history-nav a:not(.current):hover,
+  div[id^="subscribe-modal"] .modal-header .close,
+  .grouped-item-label,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events .related-event a.related-event-link {
+    color:#231F20;
+  }
+
+  .layout-content.status.status-index .components-statuses .component-container .name {
+    color:#231F20;
+    color:rgba(35,31,32,.8);
+  }
+
+
+
+
+  /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */
+  small,
+  .layout-content.status .table-row .date,
+  .color-secondary,
+  .layout-content.status .grouped-items-selector.inline .grouped-item,
+  .layout-content.status.status-full-history .history-footer .pagination a.disabled,
+  .layout-content.status.status-full-history .history-nav a,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events #related-event-header {
+    color:#AAAAAA;
+  }
+
+
+
+
+  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */
+  body.status .layout-content.status .border-color,
+  hr,
+  .tooltip-base,
+  .markdown-display table,
+  div[id^="subscribe-modal"],
+  #uptime-tooltip .tooltip-box {
+    border-color:#E0E0E0;
+  }
+
+  div[id^="subscribe-modal"] .modal-footer,
+  .markdown-display table td {
+    border-top-color:#E0E0E0;
+  }
+
+  .markdown-display table td + td, .markdown-display table th + th {
+    border-left-color:#E0E0E0;
+  }
+
+  div[id^="subscribe-modal"] .modal-header,
+  #uptime-tooltip .pointer-container .pointer-larger {
+    border-bottom-color:#E0E0E0;
+  }
+
+  #uptime-tooltip .tooltip-box .outage-field {
+    /*
+      Generate the background-color for the outage-field from the css_body_background_color and css_border_color.
+
+      For the default background (#ffffff) and default css_border_color (#e0e0e0), use the luminosity of the default background with a magic number to arrive at
+      the original outage-field background color (#f4f5f7). I used the formula Target Color = Color * alpha + Background * (1 - alpha) to find the magic number of ~0.08.
+
+      For darker css_body_background_color, luminosity values are lower so alpha trends toward becoming transparent (thus outage-field background becomes same as css_body_background_color).
+    */
+    background-color: rgba(224,224,224,0.31);
+
+    /*
+      outage-field border-color alpha is inverse to the luminosity of css_body_background_color.
+      That is to say, with a default white background this border is transparent, but on a black background, it's opaque css_border_color.
+    */
+    border-color: rgba(224,224,224,0.0);
+  }
+
+
+
+
+  /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */
+  .layout-content.status.status-index .status-day .update-title.impact-critical a,
+  .layout-content.status.status-index .status-day .update-title.impact-critical a:hover,
+  .layout-content.status.status-index .page-status.status-critical,
+  .layout-content.status.status-index .unresolved-incident.impact-critical .incident-title,
+  .flat-button.background-red {
+    background-color:#E74C3C;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-red:after,
+  .layout-content.status-full-history .month .incident-container .impact-critical,
+  .layout-content.status-incident .incident-name.impact-critical,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-critical a,
+  .status-red .icon-indicator,
+  .incident-history .impact-critical,
+  .components-container .component-inner-container.status-red .component-status,
+  .components-container .component-inner-container.status-red .icon-indicator {
+    color:#E74C3C;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-critical .updates {
+    border-color:#E74C3C;
+  }
+
+
+
+
+  /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */
+  .layout-content.status.status-index .status-day .update-title.impact-major a,
+  .layout-content.status.status-index .status-day .update-title.impact-major a:hover,
+  .layout-content.status.status-index .page-status.status-major,
+  .layout-content.status.status-index .unresolved-incident.impact-major .incident-title {
+    background-color:#E46216;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-orange:after,
+  .layout-content.status-full-history .month .incident-container .impact-major,
+  .layout-content.status-incident .incident-name.impact-major,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-major a,
+  .status-orange .icon-indicator,
+  .incident-history .impact-major,
+  .components-container .component-inner-container.status-orange .component-status,
+  .components-container .component-inner-container.status-orange .icon-indicator {
+    color:#E46216;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-major .updates {
+    border-color:#E46216;
+  }
+
+
+
+
+  /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */
+  .layout-content.status.status-index .status-day .update-title.impact-minor a,
+  .layout-content.status.status-index .status-day .update-title.impact-minor a:hover,
+  .layout-content.status.status-index .page-status.status-minor,
+  .layout-content.status.status-index .unresolved-incident.impact-minor .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#A18700;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-yellow:after,
+  .layout-content.status-full-history .month .incident-container .impact-minor,
+  .layout-content.status-incident .incident-name.impact-minor,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-minor a,
+  .status-yellow .icon-indicator,
+  .incident-history .impact-minor,
+  .components-container .component-inner-container.status-yellow .component-status,
+  .components-container .component-inner-container.status-yellow .icon-indicator,
+  .layout-content.status.manage-subscriptions .confirmation-infobox .fa {
+    color:#A18700;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-minor .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#A18700;
+  }
+
+
+
+
+  /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a,
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a:hover,
+  .layout-content.status.status-index .page-status.status-maintenance,
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#3498DB;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-blue:after,
+  .layout-content.status-full-history .month .incident-container .impact-maintenance,
+  .layout-content.status-incident .incident-name.impact-maintenance,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-maintenance a,
+  .status-blue .icon-indicator,
+  .incident-history .impact-maintenance,
+  .components-container .component-inner-container.status-blue .component-status,
+  .components-container .component-inner-container.status-blue .icon-indicator {
+    color:#3498DB;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#3498DB;
+  }
+
+
+
+
+  /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */
+  .layout-content.status.status-index .page-status.status-none {
+    background-color:#2FCC66;
+  }
+  .layout-content.status-index .components-statuses .component-container.status-green:after,
+  .status-green .icon-indicator,
+  .components-container .component-inner-container.status-green .component-status,
+  .components-container .component-inner-container.status-green .icon-indicator {
+    color:#2FCC66;
+  }
+
+
+
+
+  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */
+  a,
+  a:hover,
+  .layout-content.status-index .page-footer span a:hover,
+  .layout-content.status-index .timeframes-container .timeframe:not(.active):hover,
+  .layout-content.status-incident .subheader a:hover {
+    color:#3498DB;
+  }
+
+  .flat-button,
+  .masthead .updates-dropdown-container .show-updates-dropdown,
+  .layout-content.status-full-history .show-filter.open  {
+    background-color:#3498DB;
+  }
+
+
+
+
+  /* CUSTOM COLOR OVERRIDES FOR UPTIME SHOWCASE */
+  .components-section .components-uptime-link {
+    color: #aaaaaa;
+  }
+
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item {
+    color: #aaaaaa;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item.light {
+    color: #aaaaaa;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .spacer {
+    background: #aaaaaa;
+    opacity: 1;
+  }
+</style>
+
+
+    <!-- custom css -->
+        <link rel="stylesheet" type="text/css" href="//dka575ofm4ao0.cloudfront.net/page_display_customizations-custom_css_externals/9026/external20261203-94-44fvp3.css">
+
+      <!-- polyfills -->
+        <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.js"></script>
+
+    <!-- injection for static -->
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJMFV01ZN1"></script>
+
+<script>
+
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag(){dataLayer.push(arguments);}
+
+  gtag('js', new Date());
+
+  gtag('config', 'G-RJMFV01ZN1', { 'anonymize_ip' : true});
+
+</script>
+
+
+      <meta name="twitter:card" content="summary">
+  <meta name="twitter:site">
+  <meta name="twitter:creator">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://status.twilio.com/incidents/wdrlk4qps0z1">
+  <meta property="og:image" content="https://dka575ofm4ao0.cloudfront.net/assets/logos/favicon-2b86ed00cfa6258307d4a3d0c482fd733c7973f82de213143b24fc062c540367.png">
+  <meta property="og:title" content="High Filtering On SMS Towards AT&amp;T Network In United States">
+  <meta property="og:description">
+
+  </head>
+
+
+  <body class="status incident status-minor sp-a11y-status-focus-visibility a11y-focus-indicators">
+
+    
+
+<style>
+  /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */ /* BODY BACKGROUND */
+  body,
+  .layout-content.status.status-api .section .example-container .example-opener .color-secondary,
+  .grouped-items-selector,
+  .layout-content.status.status-full-history .history-nav a.current,
+  div[id^="subscribe-modal"] .modal-footer,
+  div[id^="subscribe-modal"],
+  div[id^="updates-dropdown"] .updates-dropdown-section,
+  #uptime-tooltip .tooltip-box {
+    background-color:#FFFFFF;
+  }
+
+  #uptime-tooltip .pointer-container .pointer-smaller {
+    border-bottom-color:#FFFFFF;
+  }
+
+
+
+
+  /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */ /* PRIMARY FONT COLOR */
+  body.status,
+  .color-primary,
+  .color-primary:hover,
+  .layout-content.status-index .status-day .update-title.impact-none a,
+  .layout-content.status-index .status-day .update-title.impact-none a:hover,
+  .layout-content.status-index .timeframes-container .timeframe.active,
+  .layout-content.status-full-history .month .incident-container .impact-none,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-none a,
+  .incident-history .impact-none,
+  .layout-content.status .grouped-items-selector.inline .grouped-item.active,
+  .layout-content.status.status-full-history .history-nav a.current,
+  .layout-content.status.status-full-history .history-nav a:not(.current):hover,
+  div[id^="subscribe-modal"] .modal-header .close,
+  .grouped-item-label,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events .related-event a.related-event-link {
+    color:#231F20;
+  }
+
+  .layout-content.status.status-index .components-statuses .component-container .name {
+    color:#231F20;
+    color:rgba(35,31,32,.8);
+  }
+
+
+
+
+  /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */ /* SECONDARY FONT COLOR */
+  small,
+  .layout-content.status .table-row .date,
+  .color-secondary,
+  .layout-content.status .grouped-items-selector.inline .grouped-item,
+  .layout-content.status.status-full-history .history-footer .pagination a.disabled,
+  .layout-content.status.status-full-history .history-nav a,
+  #uptime-tooltip .tooltip-box .tooltip-content .related-events #related-event-header {
+    color:#AAAAAA;
+  }
+
+
+
+
+  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */  /* BORDER COLOR */
+  body.status .layout-content.status .border-color,
+  hr,
+  .tooltip-base,
+  .markdown-display table,
+  div[id^="subscribe-modal"],
+  #uptime-tooltip .tooltip-box {
+    border-color:#E0E0E0;
+  }
+
+  div[id^="subscribe-modal"] .modal-footer,
+  .markdown-display table td {
+    border-top-color:#E0E0E0;
+  }
+
+  .markdown-display table td + td, .markdown-display table th + th {
+    border-left-color:#E0E0E0;
+  }
+
+  div[id^="subscribe-modal"] .modal-header,
+  #uptime-tooltip .pointer-container .pointer-larger {
+    border-bottom-color:#E0E0E0;
+  }
+
+  #uptime-tooltip .tooltip-box .outage-field {
+    /*
+      Generate the background-color for the outage-field from the css_body_background_color and css_border_color.
+
+      For the default background (#ffffff) and default css_border_color (#e0e0e0), use the luminosity of the default background with a magic number to arrive at
+      the original outage-field background color (#f4f5f7). I used the formula Target Color = Color * alpha + Background * (1 - alpha) to find the magic number of ~0.08.
+
+      For darker css_body_background_color, luminosity values are lower so alpha trends toward becoming transparent (thus outage-field background becomes same as css_body_background_color).
+    */
+    background-color: rgba(224,224,224,0.31);
+
+    /*
+      outage-field border-color alpha is inverse to the luminosity of css_body_background_color.
+      That is to say, with a default white background this border is transparent, but on a black background, it's opaque css_border_color.
+    */
+    border-color: rgba(224,224,224,0.0);
+  }
+
+
+
+
+  /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */ /* CSS REDS */
+  .layout-content.status.status-index .status-day .update-title.impact-critical a,
+  .layout-content.status.status-index .status-day .update-title.impact-critical a:hover,
+  .layout-content.status.status-index .page-status.status-critical,
+  .layout-content.status.status-index .unresolved-incident.impact-critical .incident-title,
+  .flat-button.background-red {
+    background-color:#E74C3C;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-red:after,
+  .layout-content.status-full-history .month .incident-container .impact-critical,
+  .layout-content.status-incident .incident-name.impact-critical,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-critical a,
+  .status-red .icon-indicator,
+  .incident-history .impact-critical,
+  .components-container .component-inner-container.status-red .component-status,
+  .components-container .component-inner-container.status-red .icon-indicator {
+    color:#E74C3C;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-critical .updates {
+    border-color:#E74C3C;
+  }
+
+
+
+
+  /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */ /* CSS ORANGES */
+  .layout-content.status.status-index .status-day .update-title.impact-major a,
+  .layout-content.status.status-index .status-day .update-title.impact-major a:hover,
+  .layout-content.status.status-index .page-status.status-major,
+  .layout-content.status.status-index .unresolved-incident.impact-major .incident-title {
+    background-color:#E46216;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-orange:after,
+  .layout-content.status-full-history .month .incident-container .impact-major,
+  .layout-content.status-incident .incident-name.impact-major,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-major a,
+  .status-orange .icon-indicator,
+  .incident-history .impact-major,
+  .components-container .component-inner-container.status-orange .component-status,
+  .components-container .component-inner-container.status-orange .icon-indicator {
+    color:#E46216;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-major .updates {
+    border-color:#E46216;
+  }
+
+
+
+
+  /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */ /* CSS YELLOWS */
+  .layout-content.status.status-index .status-day .update-title.impact-minor a,
+  .layout-content.status.status-index .status-day .update-title.impact-minor a:hover,
+  .layout-content.status.status-index .page-status.status-minor,
+  .layout-content.status.status-index .unresolved-incident.impact-minor .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#A18700;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-yellow:after,
+  .layout-content.status-full-history .month .incident-container .impact-minor,
+  .layout-content.status-incident .incident-name.impact-minor,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-minor a,
+  .status-yellow .icon-indicator,
+  .incident-history .impact-minor,
+  .components-container .component-inner-container.status-yellow .component-status,
+  .components-container .component-inner-container.status-yellow .icon-indicator,
+  .layout-content.status.manage-subscriptions .confirmation-infobox .fa {
+    color:#A18700;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-minor .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#A18700;
+  }
+
+
+
+
+  /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */ /* CSS BLUES */
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a,
+  .layout-content.status.status-index .status-day .update-title.impact-maintenance a:hover,
+  .layout-content.status.status-index .page-status.status-maintenance,
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .incident-title,
+  .layout-content.status.status-index .scheduled-incidents-container .tab {
+    background-color:#3498DB;
+  }
+
+  .layout-content.status-index .components-statuses .component-container.status-blue:after,
+  .layout-content.status-full-history .month .incident-container .impact-maintenance,
+  .layout-content.status-incident .incident-name.impact-maintenance,
+  .layout-content.status.status-index .incidents-list .incident-title.impact-maintenance a,
+  .status-blue .icon-indicator,
+  .incident-history .impact-maintenance,
+  .components-container .component-inner-container.status-blue .component-status,
+  .components-container .component-inner-container.status-blue .icon-indicator {
+    color:#3498DB;
+  }
+
+  .layout-content.status.status-index .unresolved-incident.impact-maintenance .updates,
+  .layout-content.status.status-index .scheduled-incidents-container {
+    border-color:#3498DB;
+  }
+
+
+
+
+  /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */ /* CSS GREENS */
+  .layout-content.status.status-index .page-status.status-none {
+    background-color:#2FCC66;
+  }
+  .layout-content.status-index .components-statuses .component-container.status-green:after,
+  .status-green .icon-indicator,
+  .components-container .component-inner-container.status-green .component-status,
+  .components-container .component-inner-container.status-green .icon-indicator {
+    color:#2FCC66;
+  }
+
+
+
+
+  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */  /* CSS LINK COLOR */
+  a,
+  a:hover,
+  .layout-content.status-index .page-footer span a:hover,
+  .layout-content.status-index .timeframes-container .timeframe:not(.active):hover,
+  .layout-content.status-incident .subheader a:hover {
+    color:#3498DB;
+  }
+
+  .flat-button,
+  .masthead .updates-dropdown-container .show-updates-dropdown,
+  .layout-content.status-full-history .show-filter.open  {
+    background-color:#3498DB;
+  }
+
+
+
+
+  /* CUSTOM COLOR OVERRIDES FOR UPTIME SHOWCASE */
+  .components-section .components-uptime-link {
+    color: #aaaaaa;
+  }
+
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item {
+    color: #aaaaaa;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .legend-item.light {
+    color: #aaaaaa;
+    opacity: 1;
+  }
+  .layout-content.status .shared-partial.uptime-90-days-wrapper .legend .spacer {
+    background: #aaaaaa;
+    opacity: 1;
+  }
+</style>
+
+
+<div class="layout-content status status-incident">
+    <div class="custom-header-container">
+    <link
+          rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+          integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
+          crossorigin="anonymous"
+  />
+<style>
+.bg-mustard { background-color: #d4a017 !important; }
+  /* each group as its own bordered box */
+  ul.outer-box-dot-wrapper { padding: 0 !important; margin-top: 10px; }
+  ul.outer-box-dot-wrapper > li {
+    border: 1px solid #e2e6ed;
+    border-radius: 4px;
+    background: #fff;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+  }
+    ul.outer-box-dot-wrapper .outer-box-heading {
+    text-transform: none !important;
+    font-size: 14px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+  }
+  ul.outer-box-dot-wrapper .inner-box-dot-wrapper { padding-left: 16px !important; padding-top: 4px !important; padding-bottom: 0 !important; }
+  ul.outer-box-dot-wrapper .inner-box-dot-wrapper > li {
+    border-top: none;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 13px;
+  }
+
+  /* status icons on the left */
+  ul.outer-box-dot-wrapper .dot-before { padding-left: 24px !important; padding-right: 0 !important; }
+  ul.outer-box-dot-wrapper .dot-before:after { left: 0; right: auto; width: 16px; height: 16px; }
+  ul.outer-box-dot-wrapper .group-parent-indicator { margin-right: 4px; }
+  /* region tag on the right */
+  ul.outer-box-dot-wrapper .region-tag {
+    margin-left: auto;
+    padding-left: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8896a5;
+    white-space: nowrap;
+  }
+
+</style>
+
+
+  <link rel="stylesheet" href="/docs/static/css/fonts.min.e1c84d368.css" />
+  <script src="https://cdn.jsdelivr.net/npm/luxon@1.23.0/build/global/luxon.min.js"></script>
+  <script>
+      var BASE_URL = "/api/v2";
+      var URL_SUFFIX = "";
+      function get_time_tz(givenTime, timeZone) {
+          var dateTime = luxon.DateTime.fromISO(givenTime, { zone: "UTC" });
+  
+          if (timeZone == "PST") {
+              dateTime = dateTime.setZone("America/Los_Angeles");
+          } else if (timeZone == "CST") {
+              dateTime = dateTime.setZone("America/Chicago");
+          } else if (timeZone == "ET") {
+              dateTime = dateTime.setZone("America/New_York");
+          }
+  
+          return dateTime.toFormat("MMM d, HH:mm");
+      }
+      function get_incident_message(incident, message_body) {
+          if (!incident || !message_body) {
+              return message_body;
+          }
+          var product_string = "";
+          incident.components.forEach((component, index) => {
+              var product_name = component.name;
+              if (index === incident.components.length - 1) {
+                  product_string = product_string.concat(product_name);
+              } else if (incident.components.length === 2) {
+                  product_string = product_string.concat(product_name, " and ");
+              } else if (index === incident.components.length - 2) {
+                  product_string = product_string.concat(product_name, ", and ");
+              } else {
+                  product_string = product_string.concat(product_name, ", ");
+              }
+          });
+  
+          if (product_string !== "") {
+              message_body =
+                  message_body +
+                  " Potentially impacted products: " +
+                  product_string +
+                  ".";
+          }
+          return message_body;
+      }
+
+      function strip_separators(s) {
+          var end = s.length;
+          while (end > 0 && " \t,-".includes(s.charAt(end - 1))) end--;
+          return s.slice(0, end);
+      }
+      function dot_class_for(status) {
+          if (status == "major_outage") return "red-dot-own";
+          if (status == "partial_outage" || status == "degraded_performance") return "orange-dot-own";
+          if (status == "under_maintenance") return "blue-dot-own";
+          return "green-dot-own";
+      }
+
+      function mark_parent_carrier(group_id) {
+          var $parentHeading = $("#" + group_id).prev("div.outer-box-heading");
+          if ($parentHeading.hasClass("green-dot-own")) {
+              $parentHeading.removeClass("green-dot-own").addClass("green-outline-dot-own");
+          }
+      }
+
+      
+      $(window).on("load", function () {
+          if (navigator.userAgent.search("MSIE")) {
+              $("body").addClass("ie");
+          }
+  
+          $.getJSON(BASE_URL + "/summary.json" + URL_SUFFIX, function (summaryData) {
+              var incidentHtml;
+              var incidentUpdate;
+              var componentHtml;
+              var down_servies = 0;
+              var total_incidents = 0;
+              var componentUl;
+              var dot_class;
+              var incident_header_bg_class;
+              var make_hollow_green_sms = false;
+              var make_hollow_green_mms = false;
+              var make_hollow_green_voice = false;
+              var external_services_group1 = "CARRIER NETWORK";
+              var external_services_group2 = "CHANNELS";
+              var zipwhip_group1 = "ZIPWHIP MESSAGING";
+              var zipwhip_group2 = "ZIPWHIP TOOLS";
+              var segment_groups = new Set([
+                  "data ingestion (tracking) api",
+                  "data processing pipeline",
+                  "web interface",
+                  "analytics.js cdn",
+                  "streaming destinations",
+                  "cloud sources",
+                  "engage",
+                  "journeys",
+                  "libraries",
+                  "public api",
+                  "blobstore destinations",
+                  "reverse etl",
+                  "data lakes",
+                  "data deletions",
+                  "linked events",
+                  "linked audiences",
+                  "profiles sync",
+                  "warehouses",
+                  "warehouse destinations"
+              ]);
+              var sendgrid_groups = new Set([
+                  "mail sending",
+                  "marketing campaigns",
+                  "webhooks",
+                  "api",
+                  "website",
+                  "statistics",
+                  "email activity",
+                  "partners",
+                  "billing",
+                  "legacy marketing campaigns"
+              ]);
+var regionWords = "Middle East & Africa|North America|Latin America|US East|US West|Americas|Australia|Ireland|Europe|APAC|US1|US2|IE1|AU1|US|EU|AU";
+var regionRegex = new RegExp(String.raw`(?:\((${regionWords})\)|\b(${regionWords}))$`, "i");
+function region_base(name) {
+    return $.trim(strip_separators(name.replace(regionRegex, "")));
+}
+function index_ci(list, name) {
+    var target = $.trim(String(name)).toLowerCase();
+    for (var i = 0; i < list.length; i++) {
+        if (typeof list[i] === "string" && $.trim(list[i]).toLowerCase() === target) return i;
+    }
+    return -1;
+}
+function has_ci(list, name) {
+    return index_ci(list, name) !== -1;
+}
+function column_for(name) {
+    var base = region_base(name);
+    var upper = base.toUpperCase();
+    var lower = base.toLowerCase();
+    if (upper == external_services_group1 || upper == external_services_group2) return "external";
+    if (segment_groups.has(lower)) return "segment";
+    if (name.toUpperCase().indexOf("SENDGRID") === 0 || sendgrid_groups.has(lower)) return "sendgrid";
+    if (upper == zipwhip_group1 || upper == zipwhip_group2) return "zipwhip";
+    return "twilio";
+}
+function render_top_component(c) {
+    var col = column_for(c.name);
+    var list = "#" + col + "_components";
+    $(list).append('<li class=""><div class="green-dot-own ' + dot_class_for(c.status) + ' dot-before outer-box-heading text-uppercase">' + c.name + "</div></li>");
+    if (c.components) {
+        $(list + " li:last-child").append('<ul class="list-unstyled pl-4 inner-box-dot-wrapper pb-2 pt-3" id="' + c.id + '"></ul>');
+    }
+}
+
+function is_carrier_impacted(c) {
+    if (has_ci(external_services, c.name)) return false;
+    var base = region_base(c.name).toUpperCase();
+    return (make_hollow_green_sms && base == "SMS") ||
+           (make_hollow_green_mms && base == "MMS") ||
+           (make_hollow_green_voice && base == "PSTN");
+}
+function child_dot_class(c) {
+    if (c.status != "operational") return dot_class_for(c.status);
+    return is_carrier_impacted(c) ? "green-outline-dot-own" : "green-dot-own";
+}
+function render_child_component(c) {
+    var cls = child_dot_class(c);
+    $("#" + c.group_id).append('<li class="dot-before ' + cls + '"> ' + c.name + ' <span class="color-yellow" id="' + c.id + '"> </span></li>');
+    if (cls == "green-outline-dot-own") mark_parent_carrier(c.group_id);
+}
+
+              var asset_url =
+                  "https://assets.twilio.com/public_assets/status-page/0.0.2/img";
+              var external_services = [
+                  "SMS Long Code, North America",
+                  "MMS Long Code, North America",
+                  "SMS Short Code, North America",
+                  "MMS Short Code, North America",
+                  "SMS Toll-Free, North America",
+                  "SMS, Latin America",
+                  "SMS, APAC",
+                  "SMS, Europe",
+                  "SMS, Middle East & Africa",
+                  "SMS Delivery Notifications & Status Callbacks",
+                  "Voice, North America",
+                  "Voice, Latin America",
+                  "Voice, APAC",
+                  "Voice, Europe",
+                  "Voice, Middle East & Africa",
+                  "Alexa",
+                  "Google Assistant",
+                  "Line",
+                  "Messenger",
+                  "WhatsApp",
+              ];
+              var e_services_with_group1a = [
+                  "CARRIER NETWORK - SMS Long Code, North America",
+                  "CARRIER NETWORK - SMS Short Code, North America",
+                  "CARRIER NETWORK - SMS Toll-Free, North America",
+                  "CARRIER NETWORK - SMS, Latin America",
+                  "CARRIER NETWORK - SMS, APAC",
+                  "CARRIER NETWORK - SMS, Europe",
+                  "CARRIER NETWORK - SMS, Middle East & Africa",
+                  "CARRIER NETWORK - SMS Delivery Notifications & Status Callbacks",
+              ];
+              var e_services_with_group1b = [
+                  "CARRIER NETWORK - MMS Long Code, North America",
+                  "CARRIER NETWORK - MMS Short Code, North America",
+              ];
+              var e_services_with_group1c = [
+                  "CARRIER NETWORK - Voice, North America",
+                  "CARRIER NETWORK - Voice, Latin America",
+                  "CARRIER NETWORK - Voice, APAC",
+                  "CARRIER NETWORK - Voice, Europe",
+                  "CARRIER NETWORK - Voice, Middle East & Africa",
+              ];
+              var e_services_sms = [
+                  "SMS Short Code, North America",
+                  "SMS Long Code, North America",
+                  "SMS Toll-Free, North America",
+                  "SMS, Latin America",
+                  "SMS, APAC",
+                  "SMS, Europe",
+                  "SMS, Middle East & Africa",
+                  "SMS Delivery Notifications & Status Callbacks",
+              ];
+              var e_services_mms = [
+                  "MMS Long Code, North America",
+                  "MMS Short Code, North America",
+              ];
+              var e_services_voice = [
+                  ,
+                  "Voice, North America",
+                  "Voice, Latin America",
+                  "Voice, APAC",
+                  "Voice, Europe",
+                  "Voice, Middle East & Africa",
+              ];
+  
+              var Months = [
+                  "Jan",
+                  "Feb",
+                  "Mar",
+                  "Apr",
+                  "May",
+                  "Jun",
+                  "Jul",
+                  "Aug",
+                  "Sep",
+                  "Oct",
+                  "Nov",
+                  "Dec",
+              ];
+  
+              //for page status
+              if (summaryData.status.indicator == "critical") {
+                  dot_class = "red-dot";
+              } else if (
+                  summaryData.status.indicator == "major" ||
+                  summaryData.status.indicator == "minor"
+              ) {
+                  dot_class = "orange-dot";
+              } else {
+                  dot_class = "green-dot";
+              }
+  
+              total_incidents = summaryData.incidents.length;
+  
+              // Current maintenance are those with status in_progress
+              total_maintenance_alerts = $.grep(
+                  summaryData.scheduled_maintenances,
+                  function (sm_value, sm_index) {
+                      return (sm_value.status == "in_progress");
+                  }
+              );
+  
+              // Only show banner if there are any incidents or in progress maintenance
+              if (total_incidents === 0 && total_maintenance_alerts === 0) {
+                  $("#hud-alerts").remove();
+              }
+  
+              $.each(summaryData.incidents, function (incident_index, incident_value) {
+                  if (
+                      incident_value.impact == "none" &&
+                      incident_value.status == "investigating"
+                  ) {
+                      total_incidents = total_incidents - 1;
+  
+                      return true;
+                  }
+
+                  $.each(incident_value.components, function (ic_index, ic_value) {
+                      if (has_ci(external_services, ic_value.name)) {
+  
+                          var foundIndex_sms = index_ci(e_services_sms, ic_value.name);
+                          var foundIndex_mms = index_ci(e_services_mms, ic_value.name);
+                          var foundIndex_voice = index_ci(e_services_voice, ic_value.name);
+                          if (foundIndex_sms != -1 && !make_hollow_green_sms) {
+                              make_hollow_green_sms = true;
+                              down_servies++;
+                          }
+                          if (foundIndex_mms != -1 && !make_hollow_green_mms) {
+                              make_hollow_green_mms = true;
+                              down_servies++;
+                          }
+                          if (foundIndex_voice != -1 && !make_hollow_green_voice) {
+                              make_hollow_green_voice = true;
+                              down_servies++;
+                          }
+                      }
+                  });
+              });
+  
+              if (total_incidents == 0) {
+                  $("#page_status_bar").html(
+                      '<span class="' + dot_class + '"></span>All Systems Operational'
+                  );
+              } else if (total_incidents == 1) {
+                  $("#page_status_bar").html(
+                      '<span class="' +
+                      dot_class +
+                      '"></span>' +
+                      total_incidents +
+                      " INCIDENT REPORTED</a>"
+                  );
+              } else {
+                  $("#page_status_bar").html(
+                      '<span class="' +
+                      dot_class +
+                      '"></span>' +
+                      total_incidents +
+                      " - INCIDENTS REPORTED</a>"
+                  );
+              }
+  
+              if (window.location.pathname != "/") {
+                  url_path = window.location.pathname;
+                  if (url_path.substring(1, 10) == "incidents") {
+                      incident_id = url_path.substring(11, url_path.length);
+                      $.getJSON(
+                          BASE_URL + "/incidents.json" + URL_SUFFIX,
+                          function (allIncidents) {
+                              $.each(allIncidents.incidents, function (i_index, i_value) {
+                                  var componentsArray = [];
+                                  var affected_component;
+                                  var foundIndex_sms;
+                                  var foundIndex_mms;
+                                  var foundIndex_voice;
+                                  var affected_class;
+                                  if (i_value.id == incident_id) {
+                                      $(".components-affected").html(
+                                          '<div class="components-affected-wrapper"><span \ class="color-light-grey font-14">This incident affected: </span></div>'
+                                      );
+                                      if (
+                                          i_value.impact === "none" &&
+                                          i_value.status === "investigating"
+                                      ) {
+                                          i_value.components.forEach((component, index) => {
+                                              $(".components-affected-wrapper").append(
+                                                  "<span>" + component.name + "</span>"
+                                              );
+                                          });
+                                      }
+                                      $.each(
+                                          i_value.incident_updates,
+                                          function (iu_index, iu_value) {
+                                              if (iu_value.affected_components !== null) {
+                                                  $.each(
+                                                      iu_value.affected_components,
+                                                      function (ac_index, ac_value) {
+                                                          if (
+                                                              ac_value.new_status != "operational" &&
+                                                              !componentsArray.includes(ac_value.name)
+                                                          ) {
+                                                              if (ac_value.new_status == "major_outage") {
+                                                                  affected_class = "red-dot-own";
+                                                              } else if (
+                                                                  ac_value.new_status == "partial_outage" ||
+                                                                  ac_value.new_status == "degraded_performance"
+                                                              ) {
+                                                                  affected_class = "orange-dot-own";
+                                                              } else if (
+                                                                  ac_value.new_status == "under_maintenance"
+                                                              ) {
+                                                                  affected_class = "yellow-dot-own";
+                                                              } else {
+                                                                  affected_class = "green-dot-own";
+                                                              }
+                                                              comp_name = ac_value.name.substring(
+                                                                  ac_value.name.indexOf("-") + 1
+                                                              );
+                                                              $(".components-affected-wrapper").append(
+                                                                  '<span class="' +
+                                                                  affected_class +
+                                                                  ' dot-before font-15 color-blue">' +
+                                                                  comp_name +
+                                                                  "</span>"
+                                                              );
+                                                              componentsArray.push(ac_value.name);
+                                                              affected_component = ac_value.name;
+                                                              foundIndex_sms =
+                                                                  e_services_with_group1a.indexOf(
+                                                                      affected_component
+                                                                  );
+                                                              foundIndex_mms =
+                                                                  e_services_with_group1b.indexOf(
+                                                                      affected_component
+                                                                  );
+                                                              foundIndex_voice =
+                                                                  e_services_with_group1c.indexOf(
+                                                                      affected_component
+                                                                  );
+                                                              if (
+                                                                  foundIndex_sms != -1 &&
+                                                                  !componentsArray.includes("SMS")
+                                                              ) {
+                                                                  $(".components-affected-wrapper").append(
+                                                                      '<span class="dot-before green-outline-dot-own font-15 color-blue">SMS</span>'
+                                                                  );
+                                                                  componentsArray.push("SMS");
+                                                              } else if (
+                                                                  foundIndex_mms != -1 &&
+                                                                  !componentsArray.includes("MMS")
+                                                              ) {
+                                                                  $(".components-affected-wrapper").append(
+                                                                      '<span class="dot-before green-outline-dot-own font-15 color-blue">MMS</span>'
+                                                                  );
+                                                                  componentsArray.push("MMS");
+                                                              } else if (
+                                                                  foundIndex_voice != -1 &&
+                                                                  !componentsArray.includes("PSTN")
+                                                              ) {
+                                                                  $(".components-affected-wrapper").append(
+                                                                      '<span class="dot-before green-outline-dot-own font-15 color-blue">PSTN</span>'
+                                                                  );
+                                                                  componentsArray.push("PSTN");
+                                                              }
+                                                          }
+                                                      }
+                                                  );
+                                              }
+                                          }
+                                      );
+                                  }
+                              });
+                          }
+                      );
+                  }
+                  setTimeout(function () {
+                      $(".loader-wrapper").fadeOut();
+                  }, 500);
+                  $(".main-page").hide();
+                  $("#above_footer").hide();
+              } else {
+                                  var current_maintenances = [];
+                  summaryData.scheduled_maintenances = $.grep(
+                      summaryData.scheduled_maintenances,
+                      function (sm_value, sm_index) {
+                          if (sm_value.status == "in_progress" || sm_value.status == "verifying") {
+                              current_maintenances.push(sm_value);
+                              if (sm_value.status == "in_progress") {
+                                  summaryData.incidents.push(sm_value);
+                              }
+                              return false;
+                          }
+                          return true;
+                      }
+                  );
+                  summaryData.scheduled_maintenances.sort(function (a, b) {
+                      return new Date(a.scheduled_for) - new Date(b.scheduled_for);
+                  });
+  
+  
+                  // for incidents
+                  $.each(summaryData.incidents, function (index, value) {
+                      if (value.impact == "critical" || value.impact == "major" || value.impact == "minor") {
+                          incident_header_bg_class = "bg-orange";
+                      } else if (value.impact == "maintenance") {
+                          incident_header_bg_class = "bg-blue";
+                      } else {
+                          incident_header_bg_class = "bg-green";
+                      }
+  
+                      incidentHtml =
+                          '<div class="col-md-12 mb-5"> \
+                              <div class="box-wrapper"> \
+                                <div class="box-heading ' +
+                          incident_header_bg_class +
+                          ' color-white-own py-3 px-4"> \
+                                  <div class="d-flex flex-wrap align-items-center"> \
+                                    <div class="flex-one"><a class="color-white-own" href="/incidents/' +
+                          value.id +
+                          '">' +
+                          value.name +
+                          '</a></div> \
+                                  <div class="small-btn-wrapper" id="services_' +
+                          value.id +
+                          '"> \
+                                  </div> \
+                                </div> \
+                              </div> \
+                              <ul class="list-unstyled status-list p-4" id="' +
+                          value.id +
+                          '"></ul> \
+                              </div> \
+                            </div>';
+  
+                      if (value.impact == "none" && value.status == "investigating") {
+                          var message_body = get_incident_message(
+                              value,
+                              value.incident_updates[0].body
+                          );
+                          incidentHtml =
+                              '<div class="alert-box col-md-12">' +
+                              '<div class="info-icon"><svg width="16px" height="16px" viewBox="0 0 16 16" <g id="Final" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g id="final" transform="translate(-216.000000, -363.000000)" fill="#282A2B"><g id="Interface-/-WarningIcon" transform="translate(224.000000, 371.000000) scale(-1, 1) rotate(-360.000000) translate(-224.000000, -371.000000) translate(212.000000, 359.000000)"><path d="M12,4 C16.418278,4 20,7.581722 20,12 C20,16.418278 16.418278,20 12,20 C7.581722,20 4,16.418278 4,12 C4,7.581722 7.581722,4 12,4 Z M12,14.6666667 C11.2636203,14.6666667 10.6666667,15.2636203 10.6666667,16 C10.6666667,16.7363797 11.2636203,17.3333333 12,17.3333333 C12.7363797,17.3333333 13.3333333,16.7363797 13.3333333,16 C13.3333333,15.2636203 12.7363797,14.6666667 12,14.6666667 Z M13,7 L11,7 L11,13 L13,13 L13,7 Z" id="WarningIcon"></path></g></g></g></svg></div>' +
+                              '<div class="alert-text">' +
+                              message_body +
+                              " " +
+                              get_time_tz(value.updated_at, "PST") +
+                              " PST </div></div>";
+  
+                          $("#green_alerted_container").append(incidentHtml);
+                      } else if (value.impact == "critical") {
+                          $("#red_incident_container").append(incidentHtml);
+                      } else if (value.impact == "major") {
+                          $("#major_incident_container").append(incidentHtml);
+                      } else if (value.impact == "maintenance") {
+                          $("#maintenance_incident").append(incidentHtml);
+                      } else {
+                          $("#orange_incident_container").append(incidentHtml);
+                      }
+  
+                      $.each(value.incident_updates, function (iu_index, iu_value) {
+                          var iu_status = iu_value.status.replace(/_/g, " ");
+                          incidentUpdate =
+                              '<li> \
+                                <div class="status-details"> \
+                                  <b>' +
+                              iu_status +
+                              "</b> \
+                                  <span> - " +
+                              iu_value.body +
+                              '</span> \
+                                </div> \
+                                <div class="status-upload-date text-uppercase"> \
+                                  Posted: ' +
+                              get_time_tz(iu_value.display_at, "PST") +
+                              " PST \
+                                </div> \
+                              </li>";
+                          $("#" + iu_value.incident_id).append(incidentUpdate);
+                      });
+  
+                      if (
+                          value.incident_updates[0] &&
+                          value.incident_updates[0].affected_components
+                      ) {
+                          $.each(
+                              value.incident_updates[0].affected_components,
+                              function (iuac_index, iuac_value) {
+                                  var affected_service = iuac_value.name.substring(
+                                      iuac_value.name.indexOf("-") + 1
+                                  );
+                                  incidentUpdate_ac =
+                                      '<div class="btn btn-transparent text-uppercase">' +
+                                      affected_service +
+                                      "</div>";
+                                  $("#services_" + value.id).append(incidentUpdate_ac);
+                              }
+                          );
+                      }
+                  });
+  
+                  var containers = [
+                      "#major_incident_container",
+                      "#red_incident_container",
+                      "#orange_incident_container",
+                      "#maintenance_incident",
+                      "#green_alerted_container",
+                  ];
+                  var children = $(containers.join(",")).map(function () {
+                      return $(this).children().length;
+                  });
+                  var totalNumChildren = children.get().reduce(function (total, count) {
+                      return total + count;
+                  },0);
+  
+                  if (totalNumChildren === 0) {
+                      $("#component_top_hr").hide();
+                  } else {
+                      $("#above_footer").hide();
+                  }
+  
+                                    //for components
+                  $.each(summaryData.components, function (componentsIndex, componentsValue) {
+                      if (componentsValue.group || componentsValue.group_id == null) {
+                        render_top_component(componentsValue);
+                      }
+                  });
+  
+  var component_by_id = {};
+$.each(summaryData.components, function (i, c) { component_by_id[c.id] = c; });
+
+function column_of(c) {
+    var top = c.group_id && component_by_id[c.group_id] ? component_by_id[c.group_id] : c;
+    return column_for(top.name);
+}
+
+var column_incidents = { twilio: 0, sendgrid: 0, segment: 0, zipwhip: 0, external: 0 };
+var column_statuses = { twilio: [], sendgrid: [], segment: [], zipwhip: [], external: [] };
+var column_impacted = { twilio: 0, sendgrid: 0, segment: 0, zipwhip: 0, external: 0 };
+
+$.each(summaryData.incidents, function (i, inc) {
+    if (inc.impact == "maintenance" || (inc.impact == "none" && inc.status == "investigating")) return;
+    var seen = {};
+    $.each(inc.components || [], function (j, ic) {
+        var col = column_of(component_by_id[ic.id] || ic);
+        if (!seen[col]) { seen[col] = true; column_incidents[col]++; }
+    });
+});
+$.each(summaryData.components, function (i, c) {
+    column_statuses[column_of(c)].push(c.status);
+    if (!c.group && c.status != "operational" && c.status != "under_maintenance") column_impacted[column_of(c)]++;
+});
+
+function set_column_banner(selector, col, services) {
+    var n = column_incidents[col];
+    var statuses = column_statuses[col];
+    var has_outage = statuses.includes("major_outage") || statuses.includes("partial_outage") || statuses.includes("degraded_performance");
+    var cls = "green";
+    var text = "All Systems Operational";
+    var inc_text = n + (n == 1 ? " INCIDENT" : " INCIDENTS");
+    var svc_text = services + (services == 1 ? " SERVICE" : " SERVICES");
+
+    if (n > 0 || has_outage) {
+        cls = "orange";
+        if (n > 0 && services > 0) text = inc_text + ", " + svc_text + " MAY BE IMPACTED";
+        else if (n > 0) text = inc_text + " REPORTED";
+        else if (services > 0) text = svc_text + " MAY BE IMPACTED";
+        else text = "Service Disruption";
+    } else if (statuses.includes("under_maintenance")) {
+        cls = "blue";
+        text = "Under Maintenance";
+    } else if (services > 0) {
+        cls = "mustard";
+        text = svc_text + " MAY BE IMPACTED";
+    }
+    $(selector).removeClass("bg-green bg-orange bg-red bg-blue bg-mustard").addClass("bg-" + cls).html(text);
+}
+
+set_column_banner("#i_component_status_bar", "twilio", down_servies);
+set_column_banner("#sg_component_status_bar", "sendgrid", column_impacted.sendgrid);
+set_column_banner("#sg2_component_status_bar", "segment", column_impacted.segment);
+set_column_banner("#z_component_status_bar", "zipwhip", column_impacted.zipwhip);
+set_column_banner("#e_component_status_bar", "external", column_impacted.external);
+
+                  $.each(summaryData.components, function (componentsIndex, componentsValue) {
+                      if (!componentsValue.group) render_child_component(componentsValue);
+                  });        
+  
+                  $("ul.status-list").each(function () {
+                      $(this).children("li:not(:first-child)").hide("slow");
+                      if ($(this).children().length > 1) {
+                          $(this).append(
+                              '<span class="show-more twilio-link ml-auto cursor">Show more</span>'
+                          );
+                      }
+                  });
+  
+                  $(".show-more").on("click", function () {
+                      if ($(this).text() == "Show more") {
+                          $(this).parent().children().show("slow");
+                      } else {
+                          $(this).parent().children("li:not(:first-child)").hide("slow");
+                      }
+                      $(this).text() === "Show more"
+                          ? $(this).text("Show less")
+                          : $(this).text("Show more");
+                  });
+  
+                  // Make EVERY parent group foldable. Previously only PROGRAMMABLE
+                  // VOICE / ELASTIC SIP TRUNKING got a fold toggle; now any group
+                  // heading that actually has children gets one. To avoid disrupting
+                  // the current look, the regional groups keep prod's collapsed
+                  // default (a "+" toggle) while every other group stays expanded
+                  // (a "−" toggle) — nothing that's currently visible gets hidden.
+                                  $("div.outer-box-heading").each(function () {
+                    var $heading = $(this);
+                                                        var fullName = $.trim($heading.text());
+
+var region = fullName.match(regionRegex);
+var code = region ? (region[1] || region[2]) : null;
+                    $heading.attr("data-name", fullName);
+                    if (region) {
+    $heading.text(strip_separators(fullName.slice(0, region.index)));
+    $heading.append('<span class="region-tag">' + code + '</span>');
+}
+
+                    $heading.css("color", "#000");
+                    var $children = $heading.next("ul.inner-box-dot-wrapper");
+                    if (!$children.length) return; // standalone component, nothing to fold
+                    $children.children("li").css("color", "#606b85");
+if (region) {
+    $children.children("li").each(function () {
+        var node = this.firstChild;
+        if (node && node.nodeType === 3) {
+            var childName = $.trim(node.nodeValue);
+var childRegion = childName.match(regionRegex);
+var childBase = childRegion ? strip_separators(childName.slice(0, childRegion.index)) : childName;
+var childCode = childRegion ? (childRegion[1] || childRegion[2]) : code;
+node.nodeValue = " " + childBase + " (" + childCode + ") ";
+
+        }
+    });
+}
+                    var notOperational = ".red-dot-own, .orange-dot-own, .blue-dot-own, .green-outline-dot-own";
+                    var startCollapsed = !($heading.is(notOperational) || $children.children("li").is(notOperational));
+
+                    var iconClass = startCollapsed ? "fa-plus-square-o" : "fa-minus-square-o";
+                    $heading.prepend('<span class="fa group-parent-indicator color-secondary font-small ' + iconClass + '" role="button" aria-expanded="' + (!startCollapsed) + '"></span>');
+                    if (startCollapsed) { $children.hide(); }
+                });
+
+  
+                  $("div.outer-box-heading").click(function (e) {
+                      var $children = $(this).next("ul.inner-box-dot-wrapper");
+                      if (!$children.length) return; // not a foldable group
+                      $children.toggle();
+                      var $ind = $(this).find("span.group-parent-indicator");
+                      if ($ind.hasClass("fa-plus-square-o")) {
+                          $ind.removeClass("fa-plus-square-o").addClass("fa-minus-square-o");
+                          $(this).attr("aria-expanded", "true");
+                      } else {
+                          $ind.addClass("fa-plus-square-o").removeClass("fa-minus-square-o");
+                          $(this).attr("aria-expanded", "false");
+                      }
+                  })
+                
+                    function tz_range(sm_value, tz) {
+                      return get_time_tz(sm_value.scheduled_for, tz) + " - " + get_time_tz(sm_value.scheduled_until, tz);
+                  }
+                  function maintenance_box(sm_value) {
+                      return '<div class="box-wrapper mb-5">' +
+                          '<div class="round-small-heading bg-blue color-white-own py-3 px-4">' +
+                              '<div class="heading-second pb-2"> ' + sm_value.name + '</div>' +
+                              '<div class="heading-date">' + tz_range(sm_value, "PST") + ' </div>' +
+                          '</div>' +
+                          '<div class="inc-box-wrapper">' +
+                              '<div class="inc-txt"> ' + sm_value.incident_updates[0].body + '</div>' +
+                              '<div class="border-own my-4"></div>' +
+                              '<div class="inc-list-heading pb-3"> MAINTENANCE PERIOD</div>' +
+                              '<div class="row">' +
+                                  '<div class="col-sm-7 col-12">' +
+                                      '<ul class="list-unstyled inc-list-wrapper pl-4">' +
+                                          '<li>US Pacific: ' + tz_range(sm_value, "PST") + '</li>' +
+                                          '<li>US Central: ' + tz_range(sm_value, "CST") + '</li>' +
+                                          '<li>US Eastern: ' + tz_range(sm_value, "ET") + '</li>' +
+                                          '<li>UTC: ' + tz_range(sm_value, "UTC") + ' </li>' +
+                                      '</ul>' +
+                                  '</div>' +
+                                  '<div class="col-12 col-md-5 text-right d-flex align-items-end">' +
+                                      '<div class="inc-list-time w-100">' + get_time_tz(sm_value.incident_updates[0].display_at, "PST") + ' PST</div>' +
+                                  '</div>' +
+                              '</div>' +
+                          '</div>' +
+                      '</div>';
+                  }
+  
+                  function render_maintenances(list, selector, empty_text) {
+                      if (list.length == 0) {
+                          $(selector).append("<p>" + empty_text + "</p>");
+                          return;
+                      }
+                      $.each(list, function (sm_index, sm_value) {
+                          $(selector).append(maintenance_box(sm_value));
+                      });
+                  }
+  
+                  render_maintenances(current_maintenances, "#current_maintenances_div", "No maintenance in progress.");
+                  render_maintenances(summaryData.scheduled_maintenances, "#scheduled_maintenances_div", "No upcoming maintenance scheduled.");  
+  
+                  setTimeout(function () {
+                      $(".loader-wrapper").fadeOut();
+                      $("[data-js-hook=show-updates-dropdown]").addClass("btn btn-blue");
+                  }, 500);
+var regionKeywords = {
+  americas: ['north america', 'latin america', 'americas', 'us east', 'us west', 'us1', 'us2', '(us)'],
+  emea:     ['europe', 'ireland', 'middle east', 'ie1', '(eu)'],
+  apac:     ['apac', 'australia', 'au1', '(au)']
+};
+var allKeywords = [].concat(regionKeywords.americas, regionKeywords.emea, regionKeywords.apac);
+  
+  function name_has_any(name, keywords) {
+    return keywords.some(function (k) { return name.includes(k); });
+  }
+
+  function filter_children($children, region) {
+    var matchCount = 0;
+    $children.children('li').each(function () {
+      var cname = $(this).text().toLowerCase();
+      var keep = !name_has_any(cname, allKeywords) || name_has_any(cname, regionKeywords[region]);
+      $(this).toggle(keep);
+      if (keep) matchCount++;
+    });
+    return matchCount;
+  }
+
+  var regionCodes = {
+    americas: ['north america', 'latin america', 'americas', 'us east', 'us west', 'us1', 'us2', 'us'],
+    emea:     ['europe', 'ireland', 'middle east & africa', 'ie1', 'eu'],
+    apac:     ['apac', 'australia', 'au1', 'au']
+  };
+  function name_region(name) {
+    var m = name.match(regionRegex);
+    if (!m) return null;
+    var code = (m[1] || m[2]).toLowerCase();
+    for (var r in regionCodes) {
+      if (regionCodes[r].includes(code)) return r;
+    }
+    return null;
+  }
+
+  function filterRegion(region) {
+    $('div.outer-box-heading').each(function () {
+      var $heading  = $(this);
+      var $li       = $heading.closest('li');
+      var $children = $heading.next('ul.inner-box-dot-wrapper');
+      var name      = ($heading.attr('data-name') || $heading.text()).toLowerCase();
+
+      if (region === 'global') {
+        $li.show();
+        if ($children.length) { $children.children('li').show(); }
+        return;
+      }
+
+      var nameRegion = name_region(name);
+      if (nameRegion) {
+        $li.toggle(nameRegion === region);
+        return;
+      }
+
+      if (name_has_any(name, allKeywords)) {
+        $li.toggle(name_has_any(name, regionKeywords[region]));
+        return;
+      }
+
+      if ($children.length) {
+        $li.toggle(filter_children($children, region) > 0);
+      } else {
+        $li.show();
+      }
+    });
+  }
+
+  
+  $(document).on('click', '.rtab', function () {
+    $('.rtab').removeClass('active');
+    $(this).addClass('active');
+    filterRegion($(this).data('region'));
+  });
+  
+  
+                  $(".page-footer").hide();
+              }
+          });
+      });
+  </script>
+  <div class="loader-wrapper">
+      <div class="loader"></div>
+  </div>
+  <header class="own-custom-header">
+      <div class="container-fluid">
+          <div
+                  class="row justify-content-md-between px-3 align-items-center py-4 justify-content-center"
+          >
+              <div class="header-logo">
+                  <a href="/">
+                      <img src="https://www.twilio.com/content/dam/twilio-com/core-assets/customer-logos/t-z/twilio.svg"
+                           alt="Twilio"
+                           onerror="this.onerror=null;this.src='https://assets.twilio.com/public_assets/status-page/0.0.2/img/twilio-round-blue.png'" />
+                  </a>
+              </div>
+              <ul class="list-inline menu-list flex-one text-center">
+                  <li class="list-inline-item active-link">
+                      <a href="/">Current Status</a>
+                  </li>
+                  <li class="list-inline-item">
+                      <a href="https://status.twilio.com/#maintenance_section"
+                      >Scheduled Maintenance</a
+                      >
+                  </li>
+                  <li class="list-inline-item">
+                      <a href="https://status.twilio.com/#system_metrics"
+                      >System Metrics</a
+                      >
+                  </li>
+                  <li class="list-inline-item">
+                      <a href="/history">Past Incidents</a>
+                  </li>
+              </ul>
+              <div
+                      class="header-button-wrapper updates-dropdown-container"
+                      style="display: inline-block"
+              >
+                  <a target="_blank" href="http://twilio.com/help/contact"
+                  ><button class="btn btn-grey mr-3">Contact Support</button></a
+                  >
+                  <div id="replace-with-subscribe"></div>
+              </div>
+          </div>
+      </div>
+      <div class="container-fluid">
+          <div class="row">
+              <div class="col-12 py-3 bg-gray">
+                  <div
+                          class="incidents-count d-flex flex-wrap text-uppercase flex-one text-center"
+                  >
+                      <div class="flex-one text-center" id="page_status_bar"></div>
+                      <a
+                              target="_blank"
+                              href="https://help.twilio.com/"
+                              class="twilio-link ml-auto cursor"
+                      >
+                          Report an Incident
+                          <svg
+                                  role="img"
+                                  aria-hidden="false"
+                                  width="20"
+                                  height="20"
+                                  viewBox="0 0 20 20"
+                                  aria-labelledby="LinkExternalIcon-885"
+                          >
+                              <path
+                                      fill="currentColor"
+                                      fill-rule="evenodd"
+                                      d="M8.4 4.5a.5.5 0 01.5.5v.1a.5.5 0 01-.5.5H5.6v8.8h8.8v-2.8a.5.5 0 01.41-.492l.09-.008h.1a.5.5 0 01.492.41l.008.09V15a.5.5 0 01-.41.492L15 15.5H5a.5.5 0 01-.492-.41L4.5 15V5a.5.5 0 01.41-.492L5 4.5h3.4zm6.6 0a.5.5 0 01.5.5v.1l-.001.01.001 3.29a.5.5 0 01-.5.5h-.1a.5.5 0 01-.5-.5l-.001-1.935-3.967 3.967a.611.611 0 01-.78.07l-.084-.07a.611.611 0 01-.07-.78l.07-.084L13.534 5.6H11.6a.5.5 0 01-.5-.5V5a.5.5 0 01.5-.5H15z"
+                              ></path>
+                          </svg>
+                      </a>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </header>
+  <div class="container main-page position-relative z-index-own">
+      <div class="row mt-5" id="hud-alerts">
+          <div class="col-md-12 col-12">
+              <div class="row mb-5" id="green_alerted_container"></div>
+              <div class="row" id="red_incident_container"></div>
+              <div class="row" id="major_incident_container"></div>
+              <div class="row" id="orange_incident_container"></div>
+              <div class="row" id="maintenance_incident"></div>
+          </div>
+      </div>
+  <div class="big-txt-info">Service Health</div>
+  <nav class="region-tabs-nav">
+    <button class="rtab active" data-region="global">Global</button>
+    <button class="rtab" data-region="americas">Americas</button>
+    <button class="rtab" data-region="emea">EMEA</button>
+    <button class="rtab" data-region="apac">APAC</button>
+  </nav>
+  <div class="status-legend">
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#36d576" stroke-width="1.5"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="#36d576" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Operational</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#008cff" stroke-width="1.5"/><path d="M8 7.5v4" stroke="#008cff" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r="0.9" fill="#008cff"/></svg>Maintenance</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#d4a017" stroke-width="1.5"/><path d="M8 4.5v4" stroke="#d4a017" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11" r="0.9" fill="#d4a017"/></svg>Potential carrier outage</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#e46216" stroke-width="1.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#e46216" stroke-width="1.5" stroke-linecap="round"/></svg>Service Outage</span>
+  </div>
+  
+          <div class="row mt-5">
+          <div class="col-md-4 col-12">
+              <div class="sp-col-head">
+                  <div class="sp-col-title">Twilio Services</div>
+                  <div class="sp-col-sub">Conversations, Communications, and Authentication</div>
+              </div>
+              <div class="box-wrapper">
+                  <div class="round-small-heading color-white-own py-2 text-uppercase text-center" id="i_component_status_bar"></div>
+                  <ul class="list-unstyled outer-box-dot-wrapper pl-4 pt-3 pr-3 pb-3" id="twilio_components"></ul>
+              </div>
+          </div>
+          <div class="col-md-4 col-12">
+              <div class="sp-col-head">
+                  <div class="sp-col-title">Twilio SendGrid Services</div>
+                  <div class="sp-col-sub">Email and Marketing Campaigns</div>
+              </div>
+              <div class="box-wrapper">
+                  <div class="round-small-heading color-white-own py-2 text-uppercase text-center" id="sg_component_status_bar"></div>
+                  <ul class="list-unstyled outer-box-dot-wrapper pl-4 pt-3 pr-3 pb-3" id="sendgrid_components"></ul>
+              </div>
+          </div>
+          <div class="col-md-4 col-12">
+              <div class="sp-col-head">
+                  <div class="sp-col-title">Twilio Segment Services</div>
+                  <div class="sp-col-sub">Customer Data Platform</div>
+              </div>
+              <div class="box-wrapper">
+                  <div class="round-small-heading color-white-own py-2 text-uppercase text-center" id="sg2_component_status_bar"></div>
+                  <ul class="list-unstyled outer-box-dot-wrapper pl-4 pt-3 pr-3 pb-3" id="segment_components"></ul>
+              </div>
+          </div>
+      </div>
+  
+      <div class="row mt-5">
+          <div class="col-md-4 col-12">
+              <div class="sp-col-head">
+                  <div class="sp-col-title">External Connectivity</div>
+              </div>
+              <div class="box-wrapper">
+                  <div class="round-small-heading color-white-own py-2 text-uppercase text-center" id="e_component_status_bar"></div>
+                  <ul class="list-unstyled outer-box-dot-wrapper pl-4 pt-3 pr-3 pb-3" id="external_components"></ul>
+              </div>
+          </div>
+          <div class="col-md-4 col-12">
+              <div class="sp-col-head">
+                  <div class="sp-col-title">Zipwhip</div>
+              </div>
+              <div class="box-wrapper">
+                  <div class="round-small-heading color-white-own py-2 text-uppercase text-center" id="z_component_status_bar"></div>
+                  <ul class="list-unstyled outer-box-dot-wrapper pl-4 pt-3 pr-3 pb-3" id="zipwhip_components"></ul>
+              </div>
+          </div>
+      </div>
+                  <ul
+                          class="list-unstyled outer-box-dot-wrapper pl-4 pt-3 pr-3 pb-3"
+                          id="zipwhip_components"
+                  ></ul>
+              </div>
+  
+          </div>
+      </div>
+  </div>
+  <div class="container main-page" id="maintenance_section">
+      <div class="row position-relative">
+          <div class="col-lg-12 col-md-12 col-12">
+              <div class="divider-own col-12 width-8375"></div>	
+              <div class="big-txt-info-second">
+                  <div>Scheduled maintenance</div>
+              </div>
+                          <div class="maint-sub">Current</div>
+              <div id="current_maintenances_div"></div>
+              <div class="maint-sub">Upcoming</div>
+              <div id="scheduled_maintenances_div"></div>
+  
+              <div class="divider-own col-12 width-8375"></div>
+          </div>
+      </div>
+  </div>
+  <div class="container main-page" id="system_metrics">
+      <div class="ro	w">
+          <div class="col-12">
+              <div class="big-txt-info-second">
+                  <div>System Metrics</div>
+              </div>
+              <!-- <div class="chart-wrapper big-txt-info  py-5 text-center text-uppercase">chart-here</div> -->
+          </div>
+      </div>
+  </div>
+      
+  <div class="updates-dropdown-container" data-js-hook="updates-dropdown-container">
+    <a href="#" data-js-hook="show-updates-dropdown" id="show-updates-dropdown" class="show-updates-dropdown" aria-label="Subscribe to updates" aria-expanded="false" aria-haspopup="dialog" role="button">
+      <span class="subscribe-text-full">Subscribe to Updates</span><span class="subscribe-text-short">Subscribe</span>
+    </a>
+
+<!--    Accessibility guidelines for tabs: https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html -->
+    <div class="updates-dropdown" data-js-hook="updates-dropdown" id="updates-dropdown" style="display:none" role="dialog" aria-modal="false" aria-label="Subscribe to updates">
+      <div class="updates-dropdown-nav nav-items-7" role="tablist" aria-label="Subscribe to updates">
+          <a href="#updates-dropdown-email" aria-controls="updates-dropdown-email" aria-label="Subscribe via email" role="tab" aria-selected="true" id="updates-dropdown-email-btn">
+            <span class="icon-container email">
+          </a>
+          <a href="#updates-dropdown-sms" aria-controls="updates-dropdown-sms" aria-label="Subscribe via SMS" role="tab" id="updates-dropdown-sms-btn">
+            <span class="icon-container sms">
+          </a>
+          <a href="#updates-dropdown-slack" aria-controls="updates-dropdown-slack" aria-label="Subscribe via slack" role="tab" id="updates-dropdown-slack-btn">
+            <span class="icon-container slack">
+          </a>
+          <a href="#updates-dropdown-webhook" aria-controls="updates-dropdown-webhook" aria-label="Subscribe via webhook" role="tab" id="updates-dropdown-webhook-btn">
+            <span class="icon-container webhook">
+          </a>
+          <a href="#updates-dropdown-support" aria-controls="updates-dropdown-support" aria-label="Contact support" role="tab" id="updates-dropdown-support-btn">
+            <span class="icon-container support">
+          </a>
+          <a href="#updates-dropdown-atom" aria-controls="updates-dropdown-atom" aria-label="Subscribe via RSS" role="tab" id="updates-dropdown-atom-btn">
+            <span class="icon-container rss">
+          </a>
+        <button data-js-hook="updates-dropdown-close" aria-label="Close subscribe form" id="updates-dropdown-close-btn">
+          x
+        </button>
+      </div>
+      <div class="updates-dropdown-sections-container">
+          <div class="updates-dropdown-section email" id="updates-dropdown-email" style="display:none" role="tabpanel" aria-labelledby="updates-dropdown-email-btn">
+            <div class="directions">
+              Get email notifications whenever Twilio <strong>creates</strong>,  <strong>updates</strong> or <strong>resolves</strong> an incident.
+            </div>
+            <form id="subscribe-form-email" action="/subscriptions/new-email" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="oVK6VsCaCMS_6-Wru_Q76SorfQu6mlu4E4ZquDSOxrMRHux9Qw6BjSruzT0PTpRAvGHb2SNVJPGYNE_UV5CSkg" autocomplete="off" />
+              <input type="hidden" name="email_otp_verify_flow" id="email_otp_verify_flow" value="false" autocomplete="off" />
+                <!-- make sure not to put cookie values in here since this gets cached -->
+                <label for="email">Email address:</label>
+                <input name="email" id="email" type="text" class="full-width" data-js-hook="email-notification-field" autocomplete="email">
+                <input name="email_otp_auth_token" type='hidden' id="email-otp-token-field">
+                <div class="opt-container-section" id="email-otp-container", style="display:none" >
+                  <label for="email-otp">Enter OTP:</label>
+                  <input name="otp" id="email-otp" type="text" value="" class="prepend full-width">
+                  <p id="email-otp-timer">Resend OTP in: <span id="email-otp-countdown"></span> seconds </p>
+                  <p id="resend-email-otp">
+                    Didn't receive the OTP?
+                    <a href="#" id="resend-email-otp-btn" >Resend OTP </a>
+                  </p>
+                </div>
+                  <input type="hidden" name="captcha_error" id="captcha_error" value="false" autocomplete="off" />
+                  <input type="submit" value="Subscribe via Email" class="flat-button full-width g-recaptcha" id="subscribe-btn-email" data-disabled-text="Subscribing..." data-sitekey=6LdTS8AUAAAAAOIbCKoCAP4LQku1olYGrywPTaZz data-callback="submitNewEmailSubscriber" data-error-callback="emailSubscriberCaptchaError" >
+                  <div class="terms_and_privacy_information bottom small"> This site is protected by reCAPTCHA and the Google <a target="_blank" rel="noopener" class="accessible-link" href="https://policies.google.com/privacy">Privacy Policy</a> and <a target="_blank" rel="noopener" class="accessible-link" data-js-hook="captcha-terms-of-service-link" href="https://policies.google.com/terms">Terms of Service</a> apply.</div>
+</form>          </div>
+
+          <div class="updates-dropdown-section phone" id="updates-dropdown-sms" style="display:none" role="tabpanel" aria-labelledby="updates-dropdown-sms-btn">
+            <div class="directions">
+                Get text message notifications whenever Twilio <strong>creates</strong> or <strong>resolves</strong> an incident.
+            </div>
+            <form id="subscribe-form-sms" action="/subscriptions/new-sms" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="921H63D55va-KxysbDkERw5E94SFtPcL1vZcJkKWbINHIRHA821vvysuNDrYg6vumA5RVhx7iEJdRHlKIYg4og" autocomplete="off" />
+              <input type="hidden" name="otp_verify_flow" id="otp_verify_flow" value="false" autocomplete="off" />
+              <input type="hidden" name="subscriber_code" id="subscriber_code" value="" autocomplete="off" />
+              <div class="control-group">
+                <div class="controls externalities-sms-container">
+                  <!-- make sure not to put cookie values in here since this gets cached -->
+                  <label for="phone-country">Country code:</label>
+                  <div id="phone-number-country-code" class="phone-country-wrapper"
+                      data-otp-enabled="false">
+                      <select name="phone_country" id="phone-country" data-js-hook="phone-country" class="phone-country"><option value="af" data-otp-enabled="false" >Afghanistan (+93)</option>
+<option value="al" data-otp-enabled="false" >Albania (+355)</option>
+<option value="dz" data-otp-enabled="false" >Algeria (+213)</option>
+<option value="as" data-otp-enabled="false" >American Samoa (+1)</option>
+<option value="ad" data-otp-enabled="false" >Andorra (+376)</option>
+<option value="ao" data-otp-enabled="false" >Angola (+244)</option>
+<option value="ai" data-otp-enabled="false" >Anguilla (+1)</option>
+<option value="ag" data-otp-enabled="false" >Antigua and Barbuda (+1)</option>
+<option value="ar" data-otp-enabled="false" >Argentina (+54)</option>
+<option value="am" data-otp-enabled="false" >Armenia (+374)</option>
+<option value="aw" data-otp-enabled="false" >Aruba (+297)</option>
+<option value="au" data-otp-enabled="false" >Australia/Cocos/Christmas Island (+61)</option>
+<option value="at" data-otp-enabled="false" >Austria (+43)</option>
+<option value="az" data-otp-enabled="false" >Azerbaijan (+994)</option>
+<option value="bs" data-otp-enabled="false" >Bahamas (+1)</option>
+<option value="bh" data-otp-enabled="false" >Bahrain (+973)</option>
+<option value="bd" data-otp-enabled="false" >Bangladesh (+880)</option>
+<option value="bb" data-otp-enabled="false" >Barbados (+1)</option>
+<option value="by" data-otp-enabled="false" >Belarus (+375)</option>
+<option value="be" data-otp-enabled="false" >Belgium (+32)</option>
+<option value="bz" data-otp-enabled="false" >Belize (+501)</option>
+<option value="bj" data-otp-enabled="false" >Benin (+229)</option>
+<option value="bm" data-otp-enabled="false" >Bermuda (+1)</option>
+<option value="bo" data-otp-enabled="false" >Bolivia (+591)</option>
+<option value="ba" data-otp-enabled="false" >Bosnia and Herzegovina (+387)</option>
+<option value="bw" data-otp-enabled="false" >Botswana (+267)</option>
+<option value="br" data-otp-enabled="false" >Brazil (+55)</option>
+<option value="bn" data-otp-enabled="false" >Brunei (+673)</option>
+<option value="bg" data-otp-enabled="false" >Bulgaria (+359)</option>
+<option value="bf" data-otp-enabled="false" >Burkina Faso (+226)</option>
+<option value="bi" data-otp-enabled="false" >Burundi (+257)</option>
+<option value="kh" data-otp-enabled="false" >Cambodia (+855)</option>
+<option value="cm" data-otp-enabled="false" >Cameroon (+237)</option>
+<option value="ca" data-otp-enabled="false" >Canada (+1)</option>
+<option value="cv" data-otp-enabled="false" >Cape Verde (+238)</option>
+<option value="ky" data-otp-enabled="false" >Cayman Islands (+1)</option>
+<option value="cf" data-otp-enabled="false" >Central Africa (+236)</option>
+<option value="td" data-otp-enabled="false" >Chad (+235)</option>
+<option value="cl" data-otp-enabled="false" >Chile (+56)</option>
+<option value="cn" data-otp-enabled="false" >China (+86)</option>
+<option value="co" data-otp-enabled="false" >Colombia (+57)</option>
+<option value="km" data-otp-enabled="false" >Comoros (+269)</option>
+<option value="cg" data-otp-enabled="false" >Congo (+242)</option>
+<option value="cd" data-otp-enabled="false" >Congo, Dem Rep (+243)</option>
+<option value="cr" data-otp-enabled="false" >Costa Rica (+506)</option>
+<option value="hr" data-otp-enabled="false" >Croatia (+385)</option>
+<option value="cy" data-otp-enabled="false" >Cyprus (+357)</option>
+<option value="cz" data-otp-enabled="false" >Czech Republic (+420)</option>
+<option value="dk" data-otp-enabled="false" >Denmark (+45)</option>
+<option value="dj" data-otp-enabled="false" >Djibouti (+253)</option>
+<option value="dm" data-otp-enabled="false" >Dominica (+1)</option>
+<option value="do" data-otp-enabled="false" >Dominican Republic (+1)</option>
+<option value="eg" data-otp-enabled="false" >Egypt (+20)</option>
+<option value="sv" data-otp-enabled="false" >El Salvador (+503)</option>
+<option value="gq" data-otp-enabled="false" >Equatorial Guinea (+240)</option>
+<option value="ee" data-otp-enabled="false" >Estonia (+372)</option>
+<option value="et" data-otp-enabled="false" >Ethiopia (+251)</option>
+<option value="fo" data-otp-enabled="false" >Faroe Islands (+298)</option>
+<option value="fj" data-otp-enabled="false" >Fiji (+679)</option>
+<option value="fi" data-otp-enabled="false" >Finland/Aland Islands (+358)</option>
+<option value="fr" data-otp-enabled="false" >France (+33)</option>
+<option value="gf" data-otp-enabled="false" >French Guiana (+594)</option>
+<option value="pf" data-otp-enabled="false" >French Polynesia (+689)</option>
+<option value="ga" data-otp-enabled="false" >Gabon (+241)</option>
+<option value="gm" data-otp-enabled="false" >Gambia (+220)</option>
+<option value="ge" data-otp-enabled="false" >Georgia (+995)</option>
+<option value="de" data-otp-enabled="false" >Germany (+49)</option>
+<option value="gh" data-otp-enabled="false" >Ghana (+233)</option>
+<option value="gi" data-otp-enabled="false" >Gibraltar (+350)</option>
+<option value="gr" data-otp-enabled="false" >Greece (+30)</option>
+<option value="gl" data-otp-enabled="false" >Greenland (+299)</option>
+<option value="gd" data-otp-enabled="false" >Grenada (+1)</option>
+<option value="gp" data-otp-enabled="false" >Guadeloupe (+590)</option>
+<option value="gu" data-otp-enabled="false" >Guam (+1)</option>
+<option value="gt" data-otp-enabled="false" >Guatemala (+502)</option>
+<option value="gn" data-otp-enabled="false" >Guinea (+224)</option>
+<option value="gy" data-otp-enabled="false" >Guyana (+592)</option>
+<option value="ht" data-otp-enabled="false" >Haiti (+509)</option>
+<option value="hn" data-otp-enabled="false" >Honduras (+504)</option>
+<option value="hk" data-otp-enabled="false" >Hong Kong (+852)</option>
+<option value="hu" data-otp-enabled="false" >Hungary (+36)</option>
+<option value="is" data-otp-enabled="false" >Iceland (+354)</option>
+<option value="in" data-otp-enabled="false" >India (+91)</option>
+<option value="id" data-otp-enabled="false" >Indonesia (+62)</option>
+<option value="iq" data-otp-enabled="false" >Iraq (+964)</option>
+<option value="ie" data-otp-enabled="false" >Ireland (+353)</option>
+<option value="il" data-otp-enabled="false" >Israel (+972)</option>
+<option value="it" data-otp-enabled="false" >Italy (+39)</option>
+<option value="jm" data-otp-enabled="false" >Jamaica (+1)</option>
+<option value="jp" data-otp-enabled="false" >Japan (+81)</option>
+<option value="jo" data-otp-enabled="false" >Jordan (+962)</option>
+<option value="ke" data-otp-enabled="false" >Kenya (+254)</option>
+<option value="kr" data-otp-enabled="false" >Korea, Republic of (+82)</option>
+<option value="xk" data-otp-enabled="false" >Kosovo (+383)</option>
+<option value="kw" data-otp-enabled="false" >Kuwait (+965)</option>
+<option value="kg" data-otp-enabled="false" >Kyrgyzstan (+996)</option>
+<option value="la" data-otp-enabled="false" >Laos (+856)</option>
+<option value="lv" data-otp-enabled="false" >Latvia (+371)</option>
+<option value="lb" data-otp-enabled="false" >Lebanon (+961)</option>
+<option value="ls" data-otp-enabled="false" >Lesotho (+266)</option>
+<option value="lr" data-otp-enabled="false" >Liberia (+231)</option>
+<option value="ly" data-otp-enabled="false" >Libya (+218)</option>
+<option value="li" data-otp-enabled="false" >Liechtenstein (+423)</option>
+<option value="lt" data-otp-enabled="false" >Lithuania (+370)</option>
+<option value="lu" data-otp-enabled="false" >Luxembourg (+352)</option>
+<option value="mo" data-otp-enabled="false" >Macao (+853)</option>
+<option value="mk" data-otp-enabled="false" >Macedonia (+389)</option>
+<option value="mg" data-otp-enabled="false" >Madagascar (+261)</option>
+<option value="mw" data-otp-enabled="false" >Malawi (+265)</option>
+<option value="my" data-otp-enabled="false" >Malaysia (+60)</option>
+<option value="mv" data-otp-enabled="false" >Maldives (+960)</option>
+<option value="ml" data-otp-enabled="false" >Mali (+223)</option>
+<option value="mt" data-otp-enabled="false" >Malta (+356)</option>
+<option value="mq" data-otp-enabled="false" >Martinique (+596)</option>
+<option value="mr" data-otp-enabled="false" >Mauritania (+222)</option>
+<option value="mu" data-otp-enabled="false" >Mauritius (+230)</option>
+<option value="mx" data-otp-enabled="false" >Mexico (+52)</option>
+<option value="mc" data-otp-enabled="false" >Monaco (+377)</option>
+<option value="mn" data-otp-enabled="false" >Mongolia (+976)</option>
+<option value="me" data-otp-enabled="false" >Montenegro (+382)</option>
+<option value="ms" data-otp-enabled="false" >Montserrat (+1)</option>
+<option value="ma" data-otp-enabled="false" >Morocco/Western Sahara (+212)</option>
+<option value="mz" data-otp-enabled="false" >Mozambique (+258)</option>
+<option value="na" data-otp-enabled="false" >Namibia (+264)</option>
+<option value="np" data-otp-enabled="false" >Nepal (+977)</option>
+<option value="nl" data-otp-enabled="false" >Netherlands (+31)</option>
+<option value="nz" data-otp-enabled="false" >New Zealand (+64)</option>
+<option value="ni" data-otp-enabled="false" >Nicaragua (+505)</option>
+<option value="ne" data-otp-enabled="false" >Niger (+227)</option>
+<option value="ng" data-otp-enabled="false" >Nigeria (+234)</option>
+<option value="no" data-otp-enabled="false" >Norway (+47)</option>
+<option value="om" data-otp-enabled="false" >Oman (+968)</option>
+<option value="pk" data-otp-enabled="false" >Pakistan (+92)</option>
+<option value="ps" data-otp-enabled="false" >Palestinian Territory (+970)</option>
+<option value="pa" data-otp-enabled="false" >Panama (+507)</option>
+<option value="py" data-otp-enabled="false" >Paraguay (+595)</option>
+<option value="pe" data-otp-enabled="false" >Peru (+51)</option>
+<option value="ph" data-otp-enabled="false" >Philippines (+63)</option>
+<option value="pl" data-otp-enabled="false" >Poland (+48)</option>
+<option value="pt" data-otp-enabled="false" >Portugal (+351)</option>
+<option value="pr" data-otp-enabled="false" >Puerto Rico (+1)</option>
+<option value="qa" data-otp-enabled="false" >Qatar (+974)</option>
+<option value="re" data-otp-enabled="false" >Reunion/Mayotte (+262)</option>
+<option value="ro" data-otp-enabled="false" >Romania (+40)</option>
+<option value="ru" data-otp-enabled="false" >Russia/Kazakhstan (+7)</option>
+<option value="rw" data-otp-enabled="false" >Rwanda (+250)</option>
+<option value="ws" data-otp-enabled="false" >Samoa (+685)</option>
+<option value="sm" data-otp-enabled="false" >San Marino (+378)</option>
+<option value="sa" data-otp-enabled="false" >Saudi Arabia (+966)</option>
+<option value="sn" data-otp-enabled="false" >Senegal (+221)</option>
+<option value="rs" data-otp-enabled="false" >Serbia (+381)</option>
+<option value="sc" data-otp-enabled="false" >Seychelles (+248)</option>
+<option value="sl" data-otp-enabled="false" >Sierra Leone (+232)</option>
+<option value="sg" data-otp-enabled="false" >Singapore (+65)</option>
+<option value="sk" data-otp-enabled="false" >Slovakia (+421)</option>
+<option value="si" data-otp-enabled="false" >Slovenia (+386)</option>
+<option value="za" data-otp-enabled="false" >South Africa (+27)</option>
+<option value="es" data-otp-enabled="false" >Spain (+34)</option>
+<option value="lk" data-otp-enabled="false" >Sri Lanka (+94)</option>
+<option value="kn" data-otp-enabled="false" >St Kitts and Nevis (+1)</option>
+<option value="lc" data-otp-enabled="false" >St Lucia (+1)</option>
+<option value="vc" data-otp-enabled="false" >St Vincent Grenadines (+1)</option>
+<option value="sd" data-otp-enabled="false" >Sudan (+249)</option>
+<option value="sr" data-otp-enabled="false" >Suriname (+597)</option>
+<option value="sz" data-otp-enabled="false" >Swaziland (+268)</option>
+<option value="se" data-otp-enabled="false" >Sweden (+46)</option>
+<option value="ch" data-otp-enabled="false" >Switzerland (+41)</option>
+<option value="tw" data-otp-enabled="false" >Taiwan (+886)</option>
+<option value="tj" data-otp-enabled="false" >Tajikistan (+992)</option>
+<option value="tz" data-otp-enabled="false" >Tanzania (+255)</option>
+<option value="th" data-otp-enabled="false" >Thailand (+66)</option>
+<option value="tg" data-otp-enabled="false" >Togo (+228)</option>
+<option value="to" data-otp-enabled="false" >Tonga (+676)</option>
+<option value="tt" data-otp-enabled="false" >Trinidad and Tobago (+1)</option>
+<option value="tn" data-otp-enabled="false" >Tunisia (+216)</option>
+<option value="tr" data-otp-enabled="false" >Turkey (+90)</option>
+<option value="tc" data-otp-enabled="false" >Turks and Caicos Islands (+1)</option>
+<option value="ug" data-otp-enabled="false" >Uganda (+256)</option>
+<option value="ua" data-otp-enabled="false" >Ukraine (+380)</option>
+<option value="ae" data-otp-enabled="false" >United Arab Emirates (+971)</option>
+<option value="gb" data-otp-enabled="false" >United Kingdom (+44)</option>
+<option value="us" data-otp-enabled="false" selected>United States (+1)</option>
+<option value="uy" data-otp-enabled="false" >Uruguay (+598)</option>
+<option value="uz" data-otp-enabled="false" >Uzbekistan (+998)</option>
+<option value="ve" data-otp-enabled="false" >Venezuela (+58)</option>
+<option value="vn" data-otp-enabled="false" >Vietnam (+84)</option>
+<option value="vg" data-otp-enabled="false" >Virgin Islands, British (+1)</option>
+<option value="vi" data-otp-enabled="false" >Virgin Islands, U.S. (+1)</option>
+<option value="ye" data-otp-enabled="false" >Yemen (+967)</option>
+<option value="zm" data-otp-enabled="false" >Zambia (+260)</option>
+<option value="zw" data-otp-enabled="false" >Zimbabwe (+263)</option></select>
+                  </div>
+                  <label for="phone-number">Phone number:</label>
+                  <input name="phone_number" id="phone-number" type="text" class="prepend full-width" data-js-hook="sms-notification-field">
+                  <div class="sms-atl-error" id="sms-atl-error"></div>
+                  <div class="clearfix"></div>
+                  <div class="opt-container-section" id="otp-container" style="display:none">
+                    <a href="#" id="btn-subcriber-change-number">Change number</a>
+                    <label for="otp">Enter OTP:</label>
+                    <input name="otp" id="otp" type="text" class="prepend full-width">
+                    <p id="timer">Resend OTP in: <span id="countdown">30</span> seconds </p>
+                    <p id="resend">
+                      Didn't receive the OTP?
+                      <a href="#" id="resend-otp-btn" >Resend OTP </a>
+                    </p>
+                    </div>
+                </div>
+              </div>
+
+                <input type="hidden" name="captcha_error" id="captcha_error" value="false" autocomplete="off" />
+                <input type="submit" value="Subscribe via Text Message" class="flat-button full-width g-recaptcha" id="subscribe-btn-sms" data-disabled-text="Subscribing..." data-sitekey=6LcH-b0UAAAAACVQtMb14LBhflMA9y0Nmu7l_W6d data-callback="submitNewSmsSubscriber" data-error-callback="smsSubscriberCaptchaError">
+              <div class="terms_and_privacy_information bottom small">Message and data rates may apply. By subscribing you agree to the Atlassian <a target="_blank" rel="noopener" class="accessible-link" href="https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms">Terms of Service</a>, and the Atlassian <a target="_blank" rel="noopener" class="accessible-link" href="https://www.atlassian.com/legal/privacy-policy">Privacy Policy</a>. This site is protected by reCAPTCHA and the Google <a target="_blank" rel="noopener" class="accessible-link" href="https://policies.google.com/privacy">Privacy Policy</a> and <a target="_blank" rel="noopener" class="accessible-link" data-js-hook="captcha-terms-of-service-link" href="https://policies.google.com/terms">Terms of Service</a> apply.</div>
+</form>          </div>
+
+          <div class="updates-dropdown-section slack" id="updates-dropdown-slack" style="display:none" role="tabpanel" aria-labelledby="updates-dropdown-slack-btn">
+            <div class="directions">
+              Get incident updates and maintenance status messages in Slack.
+            </div>
+            <a value="Subscribe via Slack" class="flat-button full-width" id="subscribe-btn-slack" data-disabled-text="Subscribing..." data-revert-on-success="true" style="margin-top:.75rem" href="https://subscriptions.statuspage.io/slack_authentication/kickoff?page_code=gpkpyklzq55q">Subscribe via Slack</a>
+            <div class="terms_and_privacy_information bottom small">By subscribing you agree to the Atlassian <a target="_blank" rel="noopener" class="accessible-link" href="https://www.atlassian.com/legal/cloud-terms-of-service">Cloud Terms of Service</a> and acknowledge Atlassian's <a target="_blank" rel="noopener" class="accessible-link" href="https://www.atlassian.com/legal/privacy-policy">Privacy Policy</a>.</div>
+          </div>
+
+
+          <div class="updates-dropdown-section webhook" id="updates-dropdown-webhook" style="display:none" role="tabpanel" aria-labelledby="updates-dropdown-webhook-btn">
+            <div class="directions">
+              Get webhook notifications whenever Twilio <strong>creates</strong> an incident, <strong>updates</strong> an incident, <strong>resolves</strong> an incident or <strong>changes</strong> a component status.
+            </div>
+            <form id="subscribe-form-webhook" action="/subscriptions/webhook.json" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="IomC4JQ7KZNTlEMyxSk_uFD1wjw39zLUw7HpJxM8-nuSxdTLF6-g2saRa6Rxk5ARxr9k7q44TZ1IA8xLcCKuWg" autocomplete="off" />
+              <div class="control-group">
+                <div class="controls">
+                  <label for="endpoint-webhooks">Webhook URL:</label>
+                  <input type="text" name="endpoint" id="endpoint-webhooks" data-js-hook="endpoint" class="full-width" aria-describedby="url-help-block" />
+                  <p class="help-block" id="url-help-block">The URL we should send the webhooks to</p>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="controls">
+                  <label for="email-webhooks">Email address:</label>
+                  <input type="text" name="email" id="email-webhooks" data-js-hook="email" class="full-width" aria-describedby="email-help-block" />
+                  <p class="help-block" id="email-help-block">We'll send you email if your endpoint fails</p>
+                </div>
+              </div>
+
+                <input type="hidden" name="captcha_error" id="captcha_error" value="false" autocomplete="off" />
+                <input type="submit" value=Subscribe To Notifications class="flat-button full-width g-recaptcha" id="subscribe-btn-webhook" data-disabled-text="Subscribing..." data-sitekey=6LcQ-b0UAAAAAJjfdwO_-ozGC-CzWDj4Pm1kJ2Ah data-callback="submitNewWebhookSubscriber" data-error-callback="webhookSubscriberCaptchaError">
+                <div class="terms_and_privacy_information bottom small"> This site is protected by reCAPTCHA and the Google <a target="_blank" rel="noopener" class="accessible-link" href="https://policies.google.com/privacy">Privacy Policy</a> and <a target="_blank" rel="noopener" class="accessible-link" data-js-hook="captcha-terms-of-service-link" href="https://policies.google.com/terms">Terms of Service</a> apply.</div>
+
+</form>          </div>
+
+
+          <div class="updates-dropdown-section support" id="updates-dropdown-support" style="display:none" role="tabpanel" aria-labelledby="updates-dropdown-support-btn">
+            Visit our <a href="https://www.twilio.com/help/contact">support site</a>.
+          </div>
+
+          <div class="updates-dropdown-section atom" id="updates-dropdown-atom" role="tabpanel" aria-labelledby="updates-dropdown-atom-btn">
+            Get the <a href="https://status.twilio.com/history.atom" target="_blank">Atom Feed</a> or <a href="https://status.twilio.com/history.rss" target="_blank">RSS Feed</a>.
+          </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  $(function () {
+    const phoneNumberInput = $('#phone-number');
+    const errorDiv = $('#sms-atl-error')
+    if(errorDiv.length){
+      function checkSelectedCountry() {
+        const selectedCountry = $('#phone-country').val();
+        const isOtpEnabled = $('#phone-number-country-code').attr('data-otp-enabled') === 'true';
+        const form = document.getElementById('subscribe-form-sms');
+        form.action = '/subscriptions/new-sms';
+        const isOtpFlow = document.getElementById('otp_verify_flow');
+        document.getElementById('otp-container').style.display = "none";
+        if(false && selectedCountry === 'sg') { // Replace 'SG' with the actual value representing Singapore in your select tag
+          phoneNumberInput.prop('disabled', true);
+          errorDiv.html(`Due to new Singapore government regulations, we're currently not supporting text subscriptions in Singapore.<a href="https://community.atlassian.com/t5/Statuspage-articles/Attention-SMS-notifications-will-be-disabled-on-August-1st-2023/ba-p/2424398" target="_blank"> Learn more.</a> <br> Select another method to subscribe.`);
+        } else {
+          phoneNumberInput.prop('readonly', false);
+          errorDiv.html('');
+          if(false){
+            if(isOtpEnabled){
+              document.getElementById('subscribe-btn-sms').value = "Send OTP";
+            }
+            else {
+              isOtpFlow.value = false;
+              document.getElementById('subscribe-btn-sms').value = "Subscribe via Text Message";
+            }
+          }
+        }
+      }
+
+      $('#phone-country').on('change', checkSelectedCountry);
+      checkSelectedCountry();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const dropdown = document.querySelector('#phone-number-country-code .phone-country');
+    if (dropdown){
+      const wrapperDiv = document.getElementById('phone-number-country-code');
+      const selectedOption = dropdown.options[dropdown.selectedIndex];
+      const otpEnabled = selectedOption.getAttribute('data-otp-enabled');
+
+      wrapperDiv.setAttribute('data-otp-enabled', otpEnabled);
+
+      dropdown.addEventListener('change', function() {
+        const selectedOption = dropdown.options[dropdown.selectedIndex];
+        const otpEnabled = selectedOption.getAttribute('data-otp-enabled');
+
+        wrapperDiv.setAttribute('data-otp-enabled', otpEnabled);
+      });
+    }
+  });
+
+  var countdownTimer;
+  var resendBtn = document.getElementById('resend');
+  var timer = document.getElementById('timer');
+  var form = document.getElementById('subscribe-form-sms');
+  var RESEND_TIMER = 30;
+  $(function() {
+    $('#subscribe-form-sms').on('ajax:success', function(e, data, status, xhr){
+      const form = this;
+      const action = form.getAttribute('action');
+      if (data.type === 'success' && data.otp_flow === true) {
+        document.getElementById('subscriber_code').value = data.subscriber_code
+        document.getElementById('otp-container').style.display = "block";
+        $('#phone-number').prop('readonly', true);
+        var display = document.getElementById('countdown');
+        disableResend();
+        startTimer(RESEND_TIMER, display)
+        document.getElementById('subscribe-btn-sms').value = "Verify OTP and Subscribe";
+        document.getElementById('otp_verify_flow').value = true;
+        form.action = '/subscriptions/verify-otp';
+      } else if (data.type === 'success' && action.includes('verify')){
+        document.getElementById('otp-container').style.display = "none";
+        $('#phone-number').val('').prop('readonly', false);
+        $('#otp').val('');
+        document.getElementById('subscribe-btn-sms').value = "Send OTP";
+        document.getElementById('otp_verify_flow').value = false;
+        form.action = '/subscriptions/new-sms';
+        SP.currentPage.updatesDropdown.hide();
+      }
+    });
+    $("#btn-subcriber-change-number").on('click', () => {
+      document.getElementById('otp-container').style.display = "none";
+      $('#phone-number').prop('readonly', false);
+      document.getElementById('subscribe-btn-sms').value = "Send OTP";
+      form.action = '/subscriptions/new-sms';
+      return false
+    })
+    $('#resend-otp-btn').on('click', function(e) {
+      e.preventDefault();
+      let phoneNumber = $('#phone-number').val();
+      let countryCode = $('.phone-country').val();
+      $.ajax({
+        type: 'POST',
+        url: "/subscriptions/new-sms",
+        data: {
+          phone_number: phoneNumber,
+          phone_country: countryCode,
+          type: 'resend'
+        },
+      }).done(function(data) {
+        var messageOptions = (data.type !== undefined && data.type !== null) ? { cssClass: data.type } : {};
+        HRB.utils.notify(data.text, messageOptions);
+        var display = document.getElementById('countdown');
+        disableResend();
+        timer.style.display = "none"
+        if (data.type === 'success') {
+          startTimer(RESEND_TIMER, display);
+        }
+      })
+    });
+  })
+
+  function startTimer(duration, display){
+    var timer = duration, seconds;
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(function () {
+      seconds = parseInt(timer % 60, 10);
+      display.textContent = seconds;
+      if(--timer < 0){
+        enableResend();
+        clearInterval(countdownTimer);
+      }
+    }, 1000);
+    disableResend();
+  }
+  function enableResend(){
+    resendBtn.style.display = "block";
+    timer.style.display = "none"
+  }
+  function disableResend(){
+    resendBtn.style.display = "none";
+    timer.style.display = "block"
+  }
+
+  $(function() {
+    $('#subscribe-form-email').on('submit', function() {
+      var tokenField = document.getElementById('email-otp-token-field');
+      if (!tokenField) {
+        return;
+      }
+      let page_code = "gpkpyklzq55q"
+      let key = keyForEmailOtpToken($('#email').val(), page_code);
+      tokenField.value = localStorage.getItem(key);
+    });
+  });
+
+  var emailOtpCountdownTimer;
+  var emailOtpResendBtn = document.getElementById('resend-email-otp');
+  var emailOtpTimer = document.getElementById('email-otp-timer');
+  var emailOtpForm = document.getElementById('subscribe-form-email');
+  var EMAIL_OTP_RESEND_TIMER = 600;
+  $(function() {
+    $('#subscribe-form-email').on('ajax:success', function(e, data, status, xhr){
+      const form = this;
+      const action = form.getAttribute('action');
+      if (data.type === 'success' && data.email_otp_verify_flow === true) {
+        document.getElementById('email-otp-container').style.display = "block";
+        var display = document.getElementById('email-otp-countdown');
+        display.textContent = EMAIL_OTP_RESEND_TIMER;
+        disableEmailOtpResend();
+        startEmailOtpTimer(EMAIL_OTP_RESEND_TIMER, display)
+        document.getElementById('subscribe-btn-email').value = "Verify OTP and Subscribe";
+        document.getElementById('email_otp_verify_flow').value = true;
+        form.action = '/subscriptions/verify-email-otp';
+      } else if (data.type === 'success' && action.includes('verify')){
+        let email =  $('#email')
+        let page_code = "gpkpyklzq55q"
+        let key = keyForEmailOtpToken(email.val(), page_code);
+        localStorage.setItem(key, data.email_otp_auth_token);
+
+        document.getElementById('email-otp-container').style.display = "none";
+        email.val('').prop('readonly', false);
+        $('#email-otp').val('');
+        document.getElementById('subscribe-btn-email').value = "Send OTP";
+        document.getElementById('email_otp_verify_flow').value = false;
+        form.action = '/subscriptions/new-email';
+        SP.currentPage.updatesDropdown.hide();
+      }
+    });
+    $('#resend-email-otp-btn').on('click', function(e) {
+      e.preventDefault();
+      let email = $('#email').val();
+      $.ajax({
+        type: 'POST',
+        url: "/subscriptions/new-email",
+        data: {
+          email: email
+        },
+      }).done(function(data) {
+        var messageOptions = (data.type !== undefined && data.type !== null) ? { cssClass: data.type } : {};
+        HRB.utils.notify(data.text, messageOptions);
+        if (data.type === 'success') {
+          var display = document.getElementById('email-otp-countdown');
+          display.textContent = EMAIL_OTP_RESEND_TIMER;
+          disableEmailOtpResend();
+          emailOtpTimer.style.display = "none"
+          startEmailOtpTimer(EMAIL_OTP_RESEND_TIMER, display);
+        }
+      })
+    });
+  })
+
+  function startEmailOtpTimer(duration, display){
+    var timer = duration, seconds;
+    clearInterval(emailOtpCountdownTimer);
+    emailOtpCountdownTimer = setInterval(function () {
+      seconds = parseInt(timer, 10);
+      display.textContent = seconds;
+      if(--timer < 0){
+        enableEmailOtpResend();
+        clearInterval(emailOtpCountdownTimer);
+      }
+    }, 1000);
+    disableEmailOtpResend();
+  }
+
+  function enableEmailOtpResend(){
+    emailOtpResendBtn.style.display = "block";
+    emailOtpTimer.style.display = "none"
+  }
+  function disableEmailOtpResend(){
+    emailOtpResendBtn.style.display = "none";
+    emailOtpTimer.style.display = "block"
+  }
+  function keyForEmailOtpToken(email, pageCode) {
+    return email + '|' + pageCode+ '|SUBSCRIBE_VIA_EMAIL';
+  }
+</script>
+
+  </div>
+
+
+  <div class="container">
+    <div class="page-title">
+      <h1 class="color-primary incident-name whitespace-pre-wrap impact-minor">High Filtering On SMS Towards AT&amp;T Network In United States</h1>
+      <div class="font-largest color-secondary subheader ">
+            Incident
+
+          Report for <a class="color-secondary" href="/">Twilio</a>
+      </div>
+    </div>
+
+    <div class="incident-updates-container">
+      <!-- postmortem if it's published -->
+
+      <!-- incident updates in reverse order -->
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Resolved
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are no longer experiencing high filtering on SMS towards AT&amp;T network in the United States for all senders. This incident has been resolved.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1635369885000"></span>Oct <var data-var='date'>27</var>, <var data-var='year'>2021</var> - <var data-var='time'>14:24</var> PDT
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Monitoring
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are observing recovery with high filtering on SMS towards AT&amp;T network in the United States for all senders. We will continue monitoring the service to ensure a full recovery. We will provide another update in 2 hours or as soon as more information becomes available.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1635363098000"></span>Oct <var data-var='date'>27</var>, <var data-var='year'>2021</var> - <var data-var='time'>12:31</var> PDT
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are observing recovery with high filtering on SMS towards AT&amp;T network in the United States for all senders. We will continue to monitor to ensure full service recovery. We expect to provide another update in 2 hours or as soon as more information becomes available.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1635357053000"></span>Oct <var data-var='date'>27</var>, <var data-var='year'>2021</var> - <var data-var='time'>10:50</var> PDT
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Identified
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are experiencing filtering on SMS towards AT&amp;T network in United States. We have seen recovery for short codes and long codes, but are continuing to see some increased filtering for toll-free. Our engineers are continuing to work with our carrier partner to resolve the issue. We expect to provide another update in 4 hours or as soon as more information becomes available.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1635351508000"></span>Oct <var data-var='date'>27</var>, <var data-var='year'>2021</var> - <var data-var='time'>09:18</var> PDT
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Monitoring
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are observing recovery with high filtering on SMS towards AT&amp;T network in the United States.  We will continue to monitor to ensure full service recovery. We expect to provide another update in 2 hours or as soon as more information becomes available.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1635346249000"></span>Oct <var data-var='date'>27</var>, <var data-var='year'>2021</var> - <var data-var='time'>07:50</var> PDT
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Update
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are experiencing high filtering on SMS towards AT&amp;T network in United States. Our engineers are continuing to work with our carrier partner to resolve the issue. We expect to provide another update in 2 hours or as soon as more information becomes available.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1635342412000"></span>Oct <var data-var='date'>27</var>, <var data-var='year'>2021</var> - <var data-var='time'>06:46</var> PDT
+            </div>
+          </div>
+        </div>
+        <div class="row update-row">
+          <h2 class="update-title span3 font-large">
+            Investigating
+          </h2>
+          <div class="update-container span9">
+            <div class="update-body font-regular">
+              <span class="whitespace-pre-wrap">We are experiencing high filtering on SMS towards AT&amp;T network in Unites states. Our engineers are working with our carrier partner to resolve the issue. We expect to provide another update in 1 hour or as soon as more information becomes available.</span>
+            </div>
+            <div class="update-timestamp font-small color-secondary">
+              Posted <span class="ago" data-datetime-unix="1635338858000"></span>Oct <var data-var='date'>27</var>, <var data-var='year'>2021</var> - <var data-var='time'>05:47</var> PDT
+            </div>
+          </div>
+        </div>
+
+      <!-- affected components -->
+        <div class="components-affected font-small color-secondary border-color">
+          This incident affected: CARRIER NETWORK Americas (SMS Long Code, North America, SMS Short Code, North America, SMS Toll-Free, North America) and PROGRAMMABLE MESSAGING US East (SMS).
+        </div>
+    </div>
+
+    <div class="page-footer border-color font-small">
+      <a href="/"><span style="font-family:arial">&larr;</span> Current Status</a>
+      <span class="color-secondary powered-by"><a class="color-secondary" target="_blank" rel="noopener noreferrer nofollow" href="https://www.atlassian.com/software/statuspage?utm_campaign=status.twilio.com&amp;utm_content=SP-notifications&amp;utm_medium=powered-by&amp;utm_source=inapp">Powered by Atlassian Statuspage</a></span>
+    </div>
+  </div>
+
+    <div class="custom-footer-container">
+    <!-- <div class="components-affected-wrapper">
+	<span class="color-light-grey font-14">This incident affected: </span>
+	<span class="yellow-dot-own dot-before font-15 color-blue">SMS Toll Free, North America</span>
+	<span class="yellow-dot-own dot-before font-15 color-blue">SMS Toll Free, North America</span>
+	<span class="dot-before green-outline-dot-own font-15 color-blue">SMS Toll Free, North America</span>
+	<span class="color-yellow font-13">
+	<img src="" width="20">
+	May be impacted by a connectivity issue</span>
+	
+	</div> -->
+<div style="height:50px"></div>
+<footer class="footer-blue">
+	<div class="container">
+		<div class="row">
+			<div class="col-12 text-center pb-4 mb-2">
+				<a target="_blank" href="https://www.twilio.com/">
+<svg xmlns="http://www.w3.org/2000/svg" height="80" width="80" viewBox="0 0 60 60"><defs><style>.cls-1{fill:#fff;}</style></defs><title>twilio-logomark-whiteArtboard 1</title><path class="cls-1" d="M30,15A15,15,0,1,0,45,30,15,15,0,0,0,30,15Zm0,26A11,11,0,1,1,41,30,11,11,0,0,1,30,41Zm6.8-14.7a3.1,3.1,0,1,1-3.1-3.1A3.12,3.12,0,0,1,36.8,26.3Zm0,7.4a3.1,3.1,0,1,1-3.1-3.1A3.12,3.12,0,0,1,36.8,33.7Zm-7.4,0a3.1,3.1,0,1,1-3.1-3.1A3.12,3.12,0,0,1,29.4,33.7Zm0-7.4a3.1,3.1,0,1,1-3.1-3.1A3.12,3.12,0,0,1,29.4,26.3Z"/></svg>
+				</a>
+			</div>
+			<div class="col-12">
+				<ul class="list-unstyled text-center footer-menu-list mb-3">
+					<li><a target="_blank" href="https://www.twilio.com/company">About</a></li>
+					<li><a target="_blank" href="https://www.twilio.com/legal">Legal</a></li>
+					<li><a target="_blank" href="https://www.twilio.com/legal/privacy">Privacy</a></li>
+					<li><a target="_blank" href="http://twilio.org/">Twilio.org</a></li>
+					<li><a target="_blank" href="https://www.twilio.com/press">Press & Media</a></li>
+					<li><a target="_blank" href="https://signal.twilio.com/?_ga=2.74723355.869717318.1544421432-1682112744.1543404214">Signal</a></li>
+					<li><a target="_blank" href="https://investors.twilio.com/?_ga=2.74723355.869717318.1544421432-1682112744.1543404214">Investors</a></li>
+					<li><a target="_blank" href="https://www.twilio.com/company/jobs">Jobs</a></li>
+					<li><a target="_blank" href="https://www.statuspage.io/powered-by?utm_source=inapp&utm_medium=powered-by&utm_campaign=status.twilio.com&utm_content=status-pages">Powered by Statuspage</a></li>
+				</ul>
+			</div>
+			<div class="col-12 copyright-text">
+				<span>Copyright © 2023 Twilio Inc., All Rights Reserved.</span>
+			</div>
+		</div>
+	</div>
+</footer>
+  </div>
+
+</div>
+
+
+
+  <div class="modal hide fade modal-open-incident-subscribe" id="subscribe-modal-wdrlk4qps0z1" style="display: none" data-sms-stop-disclosure-enabled="false"
+       data-js-hook="incident-subscription-modal" role="dialog" aria-labelledby="incident-subscription-dialog-header"
+       aria-describedby="incident-subscription-dialog-description" aria-modal="true">
+    <form class="modal-content" id="subscribe-form-wdrlk4qps0z1" action="/subscriptions/incident.json" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="AmTyTXdenfv1P3RbsnVMqbE5HET3daF4lm20o-qIns2yKKRm9MoUsmA6XM0Gz-MAJ3O6lm663jEd35HPiZbK7A" autocomplete="off" />
+      <input type="hidden" name="incident_code" id="incident_code" value="wdrlk4qps0z1" autocomplete="off" />
+      <div class="modal-header">
+        <a href="#" data-dismiss="modal" class="close" data-js-hook="incident-modal-close" aria-label="close" role="button">×</a>
+<h1 id="incident-subscription-dialog-header"> Subscribe to Incident </h1>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:25px" id="incident-subscription-dialog-description">
+          Subscribe to updates for <strong>High Filtering On SMS Towards AT&amp;T Network In United States</strong> via email and/or text message. You'll receive email notifications when incidents are updated, and text message notifications whenever Twilio <strong>creates</strong> or <strong>resolves</strong> an incident.
+        </p>
+          <div class="control-group">
+            <label for="email-wdrlk4qps0z1">VIA EMAIL:</label>
+              <div class="controls">
+                  <input type="text" name="email" id="email-wdrlk4qps0z1" data-js-hook="email" class="full-width" />
+              </div>
+          </div>
+
+          <div class="control-group">
+            <label class="phone-country-code" for=phone-country-wdrlk4qps0z1>VIA SMS:</label>
+            <div class="controls phone-number">
+              <div class="row">
+                <div id='phone-number-code-wdrlk4qps0z1' class="phone-country-wrapper">
+                  <select name="phone_country" id="phone-country-wdrlk4qps0z1" data-js-hook="phone-country" class="span6 phone-country-dropdown"><option value="af" data-otp-enabled="false" >Afghanistan (+93)</option>
+<option value="al" data-otp-enabled="false" >Albania (+355)</option>
+<option value="dz" data-otp-enabled="false" >Algeria (+213)</option>
+<option value="as" data-otp-enabled="false" >American Samoa (+1)</option>
+<option value="ad" data-otp-enabled="false" >Andorra (+376)</option>
+<option value="ao" data-otp-enabled="false" >Angola (+244)</option>
+<option value="ai" data-otp-enabled="false" >Anguilla (+1)</option>
+<option value="ag" data-otp-enabled="false" >Antigua and Barbuda (+1)</option>
+<option value="ar" data-otp-enabled="false" >Argentina (+54)</option>
+<option value="am" data-otp-enabled="false" >Armenia (+374)</option>
+<option value="aw" data-otp-enabled="false" >Aruba (+297)</option>
+<option value="au" data-otp-enabled="false" >Australia/Cocos/Christmas Island (+61)</option>
+<option value="at" data-otp-enabled="false" >Austria (+43)</option>
+<option value="az" data-otp-enabled="false" >Azerbaijan (+994)</option>
+<option value="bs" data-otp-enabled="false" >Bahamas (+1)</option>
+<option value="bh" data-otp-enabled="false" >Bahrain (+973)</option>
+<option value="bd" data-otp-enabled="false" >Bangladesh (+880)</option>
+<option value="bb" data-otp-enabled="false" >Barbados (+1)</option>
+<option value="by" data-otp-enabled="false" >Belarus (+375)</option>
+<option value="be" data-otp-enabled="false" >Belgium (+32)</option>
+<option value="bz" data-otp-enabled="false" >Belize (+501)</option>
+<option value="bj" data-otp-enabled="false" >Benin (+229)</option>
+<option value="bm" data-otp-enabled="false" >Bermuda (+1)</option>
+<option value="bo" data-otp-enabled="false" >Bolivia (+591)</option>
+<option value="ba" data-otp-enabled="false" >Bosnia and Herzegovina (+387)</option>
+<option value="bw" data-otp-enabled="false" >Botswana (+267)</option>
+<option value="br" data-otp-enabled="false" >Brazil (+55)</option>
+<option value="bn" data-otp-enabled="false" >Brunei (+673)</option>
+<option value="bg" data-otp-enabled="false" >Bulgaria (+359)</option>
+<option value="bf" data-otp-enabled="false" >Burkina Faso (+226)</option>
+<option value="bi" data-otp-enabled="false" >Burundi (+257)</option>
+<option value="kh" data-otp-enabled="false" >Cambodia (+855)</option>
+<option value="cm" data-otp-enabled="false" >Cameroon (+237)</option>
+<option value="ca" data-otp-enabled="false" >Canada (+1)</option>
+<option value="cv" data-otp-enabled="false" >Cape Verde (+238)</option>
+<option value="ky" data-otp-enabled="false" >Cayman Islands (+1)</option>
+<option value="cf" data-otp-enabled="false" >Central Africa (+236)</option>
+<option value="td" data-otp-enabled="false" >Chad (+235)</option>
+<option value="cl" data-otp-enabled="false" >Chile (+56)</option>
+<option value="cn" data-otp-enabled="false" >China (+86)</option>
+<option value="co" data-otp-enabled="false" >Colombia (+57)</option>
+<option value="km" data-otp-enabled="false" >Comoros (+269)</option>
+<option value="cg" data-otp-enabled="false" >Congo (+242)</option>
+<option value="cd" data-otp-enabled="false" >Congo, Dem Rep (+243)</option>
+<option value="cr" data-otp-enabled="false" >Costa Rica (+506)</option>
+<option value="hr" data-otp-enabled="false" >Croatia (+385)</option>
+<option value="cy" data-otp-enabled="false" >Cyprus (+357)</option>
+<option value="cz" data-otp-enabled="false" >Czech Republic (+420)</option>
+<option value="dk" data-otp-enabled="false" >Denmark (+45)</option>
+<option value="dj" data-otp-enabled="false" >Djibouti (+253)</option>
+<option value="dm" data-otp-enabled="false" >Dominica (+1)</option>
+<option value="do" data-otp-enabled="false" >Dominican Republic (+1)</option>
+<option value="eg" data-otp-enabled="false" >Egypt (+20)</option>
+<option value="sv" data-otp-enabled="false" >El Salvador (+503)</option>
+<option value="gq" data-otp-enabled="false" >Equatorial Guinea (+240)</option>
+<option value="ee" data-otp-enabled="false" >Estonia (+372)</option>
+<option value="et" data-otp-enabled="false" >Ethiopia (+251)</option>
+<option value="fo" data-otp-enabled="false" >Faroe Islands (+298)</option>
+<option value="fj" data-otp-enabled="false" >Fiji (+679)</option>
+<option value="fi" data-otp-enabled="false" >Finland/Aland Islands (+358)</option>
+<option value="fr" data-otp-enabled="false" >France (+33)</option>
+<option value="gf" data-otp-enabled="false" >French Guiana (+594)</option>
+<option value="pf" data-otp-enabled="false" >French Polynesia (+689)</option>
+<option value="ga" data-otp-enabled="false" >Gabon (+241)</option>
+<option value="gm" data-otp-enabled="false" >Gambia (+220)</option>
+<option value="ge" data-otp-enabled="false" >Georgia (+995)</option>
+<option value="de" data-otp-enabled="false" >Germany (+49)</option>
+<option value="gh" data-otp-enabled="false" >Ghana (+233)</option>
+<option value="gi" data-otp-enabled="false" >Gibraltar (+350)</option>
+<option value="gr" data-otp-enabled="false" >Greece (+30)</option>
+<option value="gl" data-otp-enabled="false" >Greenland (+299)</option>
+<option value="gd" data-otp-enabled="false" >Grenada (+1)</option>
+<option value="gp" data-otp-enabled="false" >Guadeloupe (+590)</option>
+<option value="gu" data-otp-enabled="false" >Guam (+1)</option>
+<option value="gt" data-otp-enabled="false" >Guatemala (+502)</option>
+<option value="gn" data-otp-enabled="false" >Guinea (+224)</option>
+<option value="gy" data-otp-enabled="false" >Guyana (+592)</option>
+<option value="ht" data-otp-enabled="false" >Haiti (+509)</option>
+<option value="hn" data-otp-enabled="false" >Honduras (+504)</option>
+<option value="hk" data-otp-enabled="false" >Hong Kong (+852)</option>
+<option value="hu" data-otp-enabled="false" >Hungary (+36)</option>
+<option value="is" data-otp-enabled="false" >Iceland (+354)</option>
+<option value="in" data-otp-enabled="false" >India (+91)</option>
+<option value="id" data-otp-enabled="false" >Indonesia (+62)</option>
+<option value="iq" data-otp-enabled="false" >Iraq (+964)</option>
+<option value="ie" data-otp-enabled="false" >Ireland (+353)</option>
+<option value="il" data-otp-enabled="false" >Israel (+972)</option>
+<option value="it" data-otp-enabled="false" >Italy (+39)</option>
+<option value="jm" data-otp-enabled="false" >Jamaica (+1)</option>
+<option value="jp" data-otp-enabled="false" >Japan (+81)</option>
+<option value="jo" data-otp-enabled="false" >Jordan (+962)</option>
+<option value="ke" data-otp-enabled="false" >Kenya (+254)</option>
+<option value="kr" data-otp-enabled="false" >Korea, Republic of (+82)</option>
+<option value="xk" data-otp-enabled="false" >Kosovo (+383)</option>
+<option value="kw" data-otp-enabled="false" >Kuwait (+965)</option>
+<option value="kg" data-otp-enabled="false" >Kyrgyzstan (+996)</option>
+<option value="la" data-otp-enabled="false" >Laos (+856)</option>
+<option value="lv" data-otp-enabled="false" >Latvia (+371)</option>
+<option value="lb" data-otp-enabled="false" >Lebanon (+961)</option>
+<option value="ls" data-otp-enabled="false" >Lesotho (+266)</option>
+<option value="lr" data-otp-enabled="false" >Liberia (+231)</option>
+<option value="ly" data-otp-enabled="false" >Libya (+218)</option>
+<option value="li" data-otp-enabled="false" >Liechtenstein (+423)</option>
+<option value="lt" data-otp-enabled="false" >Lithuania (+370)</option>
+<option value="lu" data-otp-enabled="false" >Luxembourg (+352)</option>
+<option value="mo" data-otp-enabled="false" >Macao (+853)</option>
+<option value="mk" data-otp-enabled="false" >Macedonia (+389)</option>
+<option value="mg" data-otp-enabled="false" >Madagascar (+261)</option>
+<option value="mw" data-otp-enabled="false" >Malawi (+265)</option>
+<option value="my" data-otp-enabled="false" >Malaysia (+60)</option>
+<option value="mv" data-otp-enabled="false" >Maldives (+960)</option>
+<option value="ml" data-otp-enabled="false" >Mali (+223)</option>
+<option value="mt" data-otp-enabled="false" >Malta (+356)</option>
+<option value="mq" data-otp-enabled="false" >Martinique (+596)</option>
+<option value="mr" data-otp-enabled="false" >Mauritania (+222)</option>
+<option value="mu" data-otp-enabled="false" >Mauritius (+230)</option>
+<option value="mx" data-otp-enabled="false" >Mexico (+52)</option>
+<option value="mc" data-otp-enabled="false" >Monaco (+377)</option>
+<option value="mn" data-otp-enabled="false" >Mongolia (+976)</option>
+<option value="me" data-otp-enabled="false" >Montenegro (+382)</option>
+<option value="ms" data-otp-enabled="false" >Montserrat (+1)</option>
+<option value="ma" data-otp-enabled="false" >Morocco/Western Sahara (+212)</option>
+<option value="mz" data-otp-enabled="false" >Mozambique (+258)</option>
+<option value="na" data-otp-enabled="false" >Namibia (+264)</option>
+<option value="np" data-otp-enabled="false" >Nepal (+977)</option>
+<option value="nl" data-otp-enabled="false" >Netherlands (+31)</option>
+<option value="nz" data-otp-enabled="false" >New Zealand (+64)</option>
+<option value="ni" data-otp-enabled="false" >Nicaragua (+505)</option>
+<option value="ne" data-otp-enabled="false" >Niger (+227)</option>
+<option value="ng" data-otp-enabled="false" >Nigeria (+234)</option>
+<option value="no" data-otp-enabled="false" >Norway (+47)</option>
+<option value="om" data-otp-enabled="false" >Oman (+968)</option>
+<option value="pk" data-otp-enabled="false" >Pakistan (+92)</option>
+<option value="ps" data-otp-enabled="false" >Palestinian Territory (+970)</option>
+<option value="pa" data-otp-enabled="false" >Panama (+507)</option>
+<option value="py" data-otp-enabled="false" >Paraguay (+595)</option>
+<option value="pe" data-otp-enabled="false" >Peru (+51)</option>
+<option value="ph" data-otp-enabled="false" >Philippines (+63)</option>
+<option value="pl" data-otp-enabled="false" >Poland (+48)</option>
+<option value="pt" data-otp-enabled="false" >Portugal (+351)</option>
+<option value="pr" data-otp-enabled="false" >Puerto Rico (+1)</option>
+<option value="qa" data-otp-enabled="false" >Qatar (+974)</option>
+<option value="re" data-otp-enabled="false" >Reunion/Mayotte (+262)</option>
+<option value="ro" data-otp-enabled="false" >Romania (+40)</option>
+<option value="ru" data-otp-enabled="false" >Russia/Kazakhstan (+7)</option>
+<option value="rw" data-otp-enabled="false" >Rwanda (+250)</option>
+<option value="ws" data-otp-enabled="false" >Samoa (+685)</option>
+<option value="sm" data-otp-enabled="false" >San Marino (+378)</option>
+<option value="sa" data-otp-enabled="false" >Saudi Arabia (+966)</option>
+<option value="sn" data-otp-enabled="false" >Senegal (+221)</option>
+<option value="rs" data-otp-enabled="false" >Serbia (+381)</option>
+<option value="sc" data-otp-enabled="false" >Seychelles (+248)</option>
+<option value="sl" data-otp-enabled="false" >Sierra Leone (+232)</option>
+<option value="sg" data-otp-enabled="false" >Singapore (+65)</option>
+<option value="sk" data-otp-enabled="false" >Slovakia (+421)</option>
+<option value="si" data-otp-enabled="false" >Slovenia (+386)</option>
+<option value="za" data-otp-enabled="false" >South Africa (+27)</option>
+<option value="es" data-otp-enabled="false" >Spain (+34)</option>
+<option value="lk" data-otp-enabled="false" >Sri Lanka (+94)</option>
+<option value="kn" data-otp-enabled="false" >St Kitts and Nevis (+1)</option>
+<option value="lc" data-otp-enabled="false" >St Lucia (+1)</option>
+<option value="vc" data-otp-enabled="false" >St Vincent Grenadines (+1)</option>
+<option value="sd" data-otp-enabled="false" >Sudan (+249)</option>
+<option value="sr" data-otp-enabled="false" >Suriname (+597)</option>
+<option value="sz" data-otp-enabled="false" >Swaziland (+268)</option>
+<option value="se" data-otp-enabled="false" >Sweden (+46)</option>
+<option value="ch" data-otp-enabled="false" >Switzerland (+41)</option>
+<option value="tw" data-otp-enabled="false" >Taiwan (+886)</option>
+<option value="tj" data-otp-enabled="false" >Tajikistan (+992)</option>
+<option value="tz" data-otp-enabled="false" >Tanzania (+255)</option>
+<option value="th" data-otp-enabled="false" >Thailand (+66)</option>
+<option value="tg" data-otp-enabled="false" >Togo (+228)</option>
+<option value="to" data-otp-enabled="false" >Tonga (+676)</option>
+<option value="tt" data-otp-enabled="false" >Trinidad and Tobago (+1)</option>
+<option value="tn" data-otp-enabled="false" >Tunisia (+216)</option>
+<option value="tr" data-otp-enabled="false" >Turkey (+90)</option>
+<option value="tc" data-otp-enabled="false" >Turks and Caicos Islands (+1)</option>
+<option value="ug" data-otp-enabled="false" >Uganda (+256)</option>
+<option value="ua" data-otp-enabled="false" >Ukraine (+380)</option>
+<option value="ae" data-otp-enabled="false" >United Arab Emirates (+971)</option>
+<option value="gb" data-otp-enabled="false" >United Kingdom (+44)</option>
+<option value="us" data-otp-enabled="false" selected>United States (+1)</option>
+<option value="uy" data-otp-enabled="false" >Uruguay (+598)</option>
+<option value="uz" data-otp-enabled="false" >Uzbekistan (+998)</option>
+<option value="ve" data-otp-enabled="false" >Venezuela (+58)</option>
+<option value="vn" data-otp-enabled="false" >Vietnam (+84)</option>
+<option value="vg" data-otp-enabled="false" >Virgin Islands, British (+1)</option>
+<option value="vi" data-otp-enabled="false" >Virgin Islands, U.S. (+1)</option>
+<option value="ye" data-otp-enabled="false" >Yemen (+967)</option>
+<option value="zm" data-otp-enabled="false" >Zambia (+260)</option>
+<option value="zw" data-otp-enabled="false" >Zimbabwe (+263)</option></select>
+                </div>
+              </div>
+            </div>
+            <label class="sub-label" for="phone-number-wdrlk4qps0z1">Enter mobile number</label>
+            <div class="controls phone-number" data-js-hook="modal-open-incident-subscribe-phone-number">
+              <div class="flex-container">
+                <input type="text" name="phone_number" id="phone-number-wdrlk4qps0z1" data-js-hook="phone-number" />
+                <input type="hidden" name="incident-code-wdrlk4qps0z1" id="incident-code-wdrlk4qps0z1" value="wdrlk4qps0z1" autocomplete="off" />
+                <a class="btn-change-number-incident" id="btn-change-number-incident-wdrlk4qps0z1" style="display: none;" data-incident-code="wdrlk4qps0z1" href="#">
+                  Edit number
+</a>                <a class="btn-subcriber-send-otp" id="btn-subcriber-send-otp-wdrlk4qps0z1" style="display: none;" data-incident-code="wdrlk4qps0z1" href="#">
+                  Send OTP
+</a>              </div>
+            </div>
+            <div class="sms-atl-error" id='sms-atl-error-wdrlk4qps0z1'></div>
+            <div class="opt-container-section" id='otp-container-incident-wdrlk4qps0z1' style="display:none">
+              <label class="sub-label" for="otp">Enter the OTP sent</label>
+              <div class="flex-container">
+                <input name="otp" id='otp-field-wdrlk4qps0z1' type="text" class="prepend" disabled>
+                <a class="resend-otp" id="resend-otp-wdrlk4qps0z1" style="display: none;" data-incident-code="wdrlk4qps0z1" href="#">
+                  Resend OTP
+</a>                <span class="timer-incident" id='timer-incident-wdrlk4qps0z1' style="display:none">&nbsp;in <span id='countdown-incident-wdrlk4qps0z1'>30</span> seconds</span>
+              </div>
+              <div class="info-row flex-container">
+                <div class="info-icon"><svg width="2vh" height="2vh" viewBox="0 0 21 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="status-embed-svg-info-icon">
+    <defs>
+        <path d="M2,12 C2,6.47666667 6.47666667,2 12,2 C17.5233333,2 22,6.47666667 22,12 C22,17.5233333 17.5233333,22 12,22 C6.47666667,22 2,17.5233333 2,12 Z M4,12 C4,16.4187638 7.58123617,20 12,20 C16.4187638,20 20,16.4187638 20,12 C20,7.58123617 16.4187638,4 12,4 C7.58123617,4 4,7.58123617 4,12 Z M11,11.0029293 C11,10.4490268 11.4438648,10 12,10 C12.5522847,10 13,10.4378814 13,11.0029293 L13,15.9970707 C13,16.5509732 12.5561352,17 12,17 C11.4477153,17 11,16.5621186 11,15.9970707 L11,11.0029293 Z M12,9 C11.4477153,9 11,8.55228475 11,8 C11,7.44771525 11.4477153,7 12,7 C12.5522847,7 13,7.44771525 13,8 C13,8.55228475 12.5522847,9 12,9 Z" id="path-info"></path>
+    </defs>
+    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g transform="translate(-702.000000, -945.000000)">
+            <g id="global/info" transform="translate(700.500000, 943.500000)">
+                <mask id="mask-info" fill="white">
+                    <use xlink:href="#path-info"></use>
+                </mask>
+                <use id="Combined-Shape" fill="#42526E" fill-rule="nonzero" xlink:href="#path-info"></use>
+                <g id="Neutral-/-N000" mask="url(#mask-info)" fill-rule="evenodd">
+                    <polygon points="0 24 24 24 24 0 0 0"></polygon>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
+</div>
+                <div>To receive SMS updates, please verify your number. To proceed with just email click ‘Subscribe’ </div>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <div class="modal-footer incident-subscribe">
+        <!-- tests fail if static width isn't present  ¯\_(ツ)_/¯ -->
+          <button name="button" type="submit" class="flat-button cpt-button incident-subscribe-btn-captcha" id="subscribe-btn-wdrlk4qps0z1" onclick="submitCaptchaIncidentSubscribe(event)">Subscribe to Incident</button>
+          <input type="hidden" name="captcha_error" id="captcha_error" value="false" autocomplete="off" />
+          <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response" value="false" autocomplete="off" />
+          <div class="terms_and_privacy_information left small">Message and data rates may apply. By subscribing you agree to the Atlassian <a target="_blank" rel="noopener" class="accessible-link" href="https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms">Terms of Service</a>, and the Atlassian <a target="_blank" rel="noopener" class="accessible-link" href="https://www.atlassian.com/legal/privacy-policy">Privacy Policy</a>. This site is protected by reCAPTCHA and the Google <a target="_blank" rel="noopener" class="accessible-link" href="https://policies.google.com/privacy">Privacy Policy</a> and <a target="_blank" rel="noopener" class="accessible-link" data-js-hook="captcha-terms-of-service-link" href="https://policies.google.com/terms">Terms of Service</a> apply.</div>
+      </div>
+</form>  </div>
+
+<script>
+  $(function () {
+    const phoneNumberInputIncident = $('#phone-number-wdrlk4qps0z1');
+    const phoneCountrySelect = $('#phone-country-wdrlk4qps0z1');
+    const errorDiv = $('#sms-atl-error-wdrlk4qps0z1');
+    const phoneCountryDiv = $('#phone-number-code-wdrlk4qps0z1');
+    if(errorDiv.length){
+      function checkSelectedCountry() {
+        const selectedCountry = phoneCountrySelect.val();
+        const isOtpEnabled = phoneCountryDiv.attr('data-otp-enabled') === 'true';
+        if(false && selectedCountry === 'sg') { // Replace 'SG' with the actual value representing Singapore in your select tag
+          phoneNumberInputIncident.prop('disabled', true);
+          errorDiv.html(`Due to new Singapore government regulations, we're currently not supporting text subscriptions in Singapore.<a href="https://community.atlassian.com/t5/Statuspage-articles/Attention-SMS-notifications-will-be-disabled-on-August-1st-2023/ba-p/2424398" target="_blank"> Learn more.</a> <br> Select another method to subscribe.`);
+        } else {
+          phoneNumberInputIncident.prop('readOnly', false);
+          errorDiv.html('');
+          if(false){
+            $('#btn-change-number-incident-wdrlk4qps0z1').css('display', 'none');
+            $('#resend-otp-wdrlk4qps0z1').css('display', 'none');
+            $('#timer-incident-wdrlk4qps0z1').css('display', 'none');
+            if(isOtpEnabled){
+              $('#otp-container-incident-wdrlk4qps0z1').css('display', 'block');
+              $('#btn-subcriber-send-otp-wdrlk4qps0z1').css('display', 'block');
+            }
+            else {
+              $('#otp-container-incident-wdrlk4qps0z1').css('display', 'none');
+              $('#btn-subcriber-send-otp-wdrlk4qps0z1').css('display', 'none');
+            }
+          }
+        }
+      }
+      phoneCountrySelect.on('change', checkSelectedCountry);
+      checkSelectedCountry();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const dropdowns = document.querySelectorAll('.phone-country-dropdown');
+    if (dropdowns.length > 0) {
+      dropdowns.forEach(function(dropdown) {
+        const dropdownId = dropdown.id;
+        const incidentCode = dropdownId.split('-').pop();
+        const wrapperDiv = $('#phone-number-code-' + incidentCode);
+        function updateOtpEnabledAttribute() {
+          const selectedOption = dropdown.options[dropdown.selectedIndex];
+          const otpEnabled = selectedOption.getAttribute('data-otp-enabled');
+          wrapperDiv.attr('data-otp-enabled', otpEnabled);
+        }
+        dropdown.addEventListener('change', updateOtpEnabledAttribute);
+        updateOtpEnabledAttribute();
+      });
+    }
+  });
+
+  var countdownTimers = {};
+  var phoneNumberInputIncident = $('#phone-number-wdrlk4qps0z1');
+  var RESEND_TIMER = 30;
+  $(function() {
+    $('#subscribe-form-wdrlk4qps0z1').on('ajax:success', function(e, data, status, xhr){
+      var $form = $(this);
+      var formId = $form.attr('id');
+      var incidentCode = formId.split('-').pop();
+      $('#btn-change-number-incident-' + incidentCode).css('display', 'block');
+      if ( $('#btn-change-number-incident-'+ incidentCode).css('display') !== 'none') {
+        $('#btn-change-number-incident-'+ incidentCode).css('display', 'none');
+        $('#btn-subcriber-send-otp-'+ incidentCode).css('display', 'block');
+        $('#otp-container-incident-'+ incidentCode).css('display', 'block');
+        $('#resend-otp-'+ incidentCode).css('display', 'none');
+        $('#timer-incident-'+ incidentCode).css('display', 'none');
+        $('#phone-number-' + incidentCode).prop('readOnly', false);
+        $('#otp-field-' + incidentCode).val('').prop('disabled', true);
+      }
+      if(countdownTimers){
+        clearInterval(countdownTimers[incidentCode]);
+      }
+    });
+
+    $('#btn-change-number-incident-wdrlk4qps0z1').on('click', function (e) {
+      var incidentCode = $(this).data('incident-code');
+      showSendOTP(incidentCode);
+      return false;
+    });
+
+    $('#btn-subcriber-send-otp-wdrlk4qps0z1').on('click', function (e) {
+      let incidentCode = $(this).data('incident-code');
+      let phoneNumber = $('#phone-number-' + incidentCode).val();
+      let countryCode = $('#phone-country-' + incidentCode).val();
+      let incidentCodeField = $('#incident-code-' + incidentCode).val();
+
+      sendOtpRequest(phoneNumber, countryCode, incidentCodeField, function (data, status) {
+        var messageOptions = (data.type !== undefined && data.type !== null) ? { cssClass: data.type } : {};
+        HRB.utils.notify(data.text, messageOptions);
+        e.preventDefault();
+        if (data.type === 'success') {
+          showChangeNumber(incidentCode);
+        }
+      });
+    });
+
+    $('#resend-otp-wdrlk4qps0z1').on('click', function(e) {
+      let incidentCode = $(this).data('incident-code');
+      let phoneNumber = $('#phone-number-' + incidentCode).val();
+      let countryCode = $('#phone-country-' + incidentCode).val();
+      let incidentCodeField = $('#incident-code-' + incidentCode).val();
+      sendOtpRequest(phoneNumber, countryCode, incidentCodeField, function (data, status) {
+        var messageOptions = (data.type !== undefined && data.type !== null) ? { cssClass: data.type } : {};
+        HRB.utils.notify(data.text, messageOptions);
+        e.preventDefault();
+        disableResendIncident(incidentCode);
+        if (data.type === 'success') {
+          var display =  $('#countdown-incident-' + incidentCode);
+          startTimerIncident(RESEND_TIMER, display, incidentCode );
+        }
+      });
+    });
+  })
+
+  function sendOtpRequest(phoneNumber, countryCode, incidentCode, onSuccess) {
+    $.ajax({
+      type: 'POST',
+      url: "/subscriptions/new-sms",
+      data: {
+        phone_number: phoneNumber,
+        phone_country: countryCode,
+        incident_code: incidentCode,
+        type: 'resend'
+      },
+    }).done(onSuccess);
+  }
+
+  function showChangeNumber(incidentCode) {
+    $('#btn-change-number-incident-' + incidentCode).css('display', 'block');
+    $('#btn-subcriber-send-otp-' + incidentCode).css('display', 'none');
+    $('#otp-field-' + incidentCode).val('').prop('disabled', false);
+    $('#phone-number-' + incidentCode).prop('readOnly', true);
+    $('#resend-otp-'+ incidentCode).css('display', 'block');
+    var display =  $('#countdown-incident-' + incidentCode);
+    startTimerIncident(RESEND_TIMER, display, incidentCode)
+  }
+
+  function showSendOTP(incidentCode) {
+    $('#btn-change-number-incident-' + incidentCode).css('display', 'none');
+    $('#btn-subcriber-send-otp-' + incidentCode).css('display', 'block');
+    $('#otp-field-' + incidentCode).val('').prop('disabled', true);
+    $('#phone-number-' + incidentCode).prop('readOnly', false);
+    $('#resend-otp-'+ incidentCode).css('display', 'none');
+    $('#timer-incident-'+ incidentCode).css('display', 'none');
+    clearInterval(countdownTimers[incidentCode]);
+  }
+
+  function startTimerIncident(duration, display, incidentCode){
+    var timerIncident = duration, seconds;
+    clearInterval(countdownTimers[incidentCode]);
+    countdownTimers[incidentCode] = setInterval(function () {
+      seconds = parseInt(timerIncident % 60, 10);
+      display.text(seconds);
+      $('#timer-incident-'+ incidentCode).css('display', 'block');
+      if(--timerIncident < 0){
+        enableResendIncident(incidentCode);
+        clearInterval(countdownTimers[incidentCode]);
+      }
+    }, 1000);
+    disableResendIncident(incidentCode);
+  }
+
+  function enableResendIncident(incidentCode){
+    $('#resend-otp-' + incidentCode).css('color', '');
+    $('#resend-otp-' + incidentCode).css('pointer-events', '');
+    $('#timer-incident-'+ incidentCode).css('display', 'none');
+  }
+
+  function disableResendIncident(incidentCode){
+    $('#resend-otp-' + incidentCode).css('color', 'grey');
+    $('#resend-otp-' + incidentCode).css('pointer-events', 'none');
+  }
+</script>
+
+
+
+
+
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/assets/status_manifest-ab467a80be343aa9e3b6649e9ebc5ca7061dc1445f70ea19f652adaeb9294c5f.js"></script>
+    <div id="cpt-notification-container" role="status" aria-live="polite" aria-atomic="true"></div>
+    
+
+
+
+
+    <!-- all of the content_for stuff -->
+      <script src="https://dka575ofm4ao0.cloudfront.net/assets/register_subscription_form-589b657fec607087fc5c740c568270907310bc4f6aaa20256e70f01b103025ca.js"></script>
+
+  <script type="text/javascript">
+      $(function() {
+          SP.currentPage.registerSubscriptionForm('email');
+
+          SP.currentPage.registerSubscriptionForm('sms');
+
+          SP.currentPage.registerSubscriptionForm('webhook');
+
+      });
+
+
+
+        $(function() {
+          SP.currentPage.registerSubscriptionForm('wdrlk4qps0z1');
+        });
+
+
+  </script>
+  <script src="https://dka575ofm4ao0.cloudfront.net/assets/status_common-36e1f93264b3b3c01ece0f57482daed320c8c89a71ce969a9b85f0a483eb2cfc.js"></script>
+
+
+  <script>
+    $(function() { // docks custom footer
+      var content = $('.layout-content > .container')
+        , header = $('.custom-header-container')
+        , footer = $('.custom-footer-container')
+
+      if (!footer.length) {
+        content.addClass('default-spacing');
+      }
+      else {
+        var screenHeight = $(window).outerHeight()
+          , containerHeight = $('.layout-content > .container').outerHeight(true) || null
+          , headerHeight = $('.custom-header-container').outerHeight(true) || null
+          , footerHeight = $('.custom-footer-container').outerHeight(true) || null;
+
+        if (screenHeight > containerHeight + footerHeight + headerHeight) {
+          $('.layout-content > .container').css('padding-bottom', screenHeight - containerHeight - footerHeight - headerHeight);
+        }
+      }
+    });
+
+    $(function() {
+      $(document).on('ajax:complete', '.modal.in', function(e) {
+        // Close the active modal.
+        $('.modal.in').modal('hide');
+      });
+    });
+
+    $(function() {
+        var timeDifference = function(previous) {
+            var msPerMinute = 60 * 1000;
+            var msPerHour = msPerMinute * 60;
+            var msPerDay = msPerHour * 24;
+            var msPerMonth = msPerDay * 30;
+            var msPerYear = msPerDay * 365;
+            var now = Date.now();
+            var elapsedMs = now - previous;
+
+            var elapsed = Math.round(elapsedMs/msPerMinute);
+            if (elapsed === 0) {
+                return elapsedString(1) + ' minute ago. ';
+            }
+            else if (elapsed < 60) {
+                return elapsedString(elapsed) + ' minute' + plural(elapsed) + ' ago. ';
+            }
+
+            elapsed = Math.round(elapsedMs/msPerHour);
+            if (elapsed < 24) {
+                return elapsedString(elapsed) + ' hour' + plural(elapsed) + ' ago. ';
+            }
+
+            elapsed = Math.round(elapsedMs/msPerDay);
+            if (elapsed < 31) {
+                return elapsedString(elapsed) + ' day' + plural(elapsed) + ' ago. ';
+            }
+
+            elapsed = Math.round(elapsedMs/msPerMonth);
+            if (elapsed < 12) {
+                return elapsedString(elapsed) + ' month' + plural(elapsed) + ' ago. ';
+            }
+
+            elapsed = Math.round(elapsedMs/msPerYear);
+            return elapsedString(elapsed) + ' year' + plural(elapsed) + ' ago. ';
+        };
+
+        var elapsedString = function(elapsed) {
+            return '<var data-var="num">' + elapsed + '</var>'
+        };
+
+        var plural = function(x) {
+            return (x <= 1) ? '' : 's';
+        };
+
+        var relative_dates = $('span.ago');
+        relative_dates.each(function() {
+            var $el = $(this);
+            var time = $el.data("datetime-unix");
+            $el.html(timeDifference(time));
+        })
+    });
+
+  </script>
+
+
+      <script>
+  /** INITIALIZATION **/
+  var recaptchaIds = {}
+
+  // Unfortunately there's no unique selectors on the parent divs that recaptcha adds. The first unique selector
+  // is the iframe rendered 2 levels deep. So this waits until the iframes are added to the page, then finds
+  // the parent div and sets the z index so that it'll render above our modals & dropdowns from the start.
+  function setZIndex(captchaCount, startTime) {
+    // bail after 10s just in case so we don't do this forever if something whaky happens
+    if (new Date() - startTime > 10000) {
+      return;
+    }
+
+    var iframes = document.querySelectorAll('iframe[title="recaptcha challenge"]');
+    if (iframes.length != captchaCount) {
+      setTimeout(function() {
+        setZIndex(captchaCount, startTime);
+      }, 500);
+    }
+
+    for (var i = 0; i < iframes.length; i++) {
+      // incident subscribe modal is 1050, so this has to be above that
+      iframes[i].parentElement.parentElement.style.zIndex = "1100";
+    }
+  }
+
+  function updateCaptchaIframeTitle(captchaCount, startTime, updates=0) {
+
+    if (new Date() - startTime > 10000 || captchaCount === updates) {
+      return;
+    }
+    var iframesWithTitle = document.querySelectorAll('iframe[title="recaptcha challenge expires in two minutes"]');
+
+    if (iframesWithTitle.length != captchaCount) {
+      setTimeout(function() {
+        updateCaptchaIframeTitle(captchaCount, startTime, iframesWithTitle.length + updates);
+      }, 500);
+    }
+
+    for (var i = 0; i < iframesWithTitle.length; i++) {
+      iframesWithTitle[i].title = "recaptcha";
+    }
+  }
+
+  function addIncidentCaptcha() {
+    var incidentCaptcha = document.createElement('div');
+    incidentCaptcha.setAttribute('id', 'subscribe-incident-recaptcha');
+    incidentCaptcha.setAttribute('class', 'g-recaptcha');
+    incidentCaptcha.setAttribute('data-sitekey', '6LcZ-b0UAAAAAENi956aWzynTT2ZJ80dGU3F80Op');
+    incidentCaptcha.setAttribute('data-callback', 'submitIncidentSubscriberSuccess');
+    incidentCaptcha.setAttribute('data-error-callback', 'submitIncidentSubscriberError');
+    incidentCaptcha.setAttribute('data-size', 'invisible');
+    document.body.appendChild(incidentCaptcha);
+    var incidentCode = document.createElement('input');
+    incidentCode.setAttribute('type', 'hidden');
+    incidentCode.setAttribute('id', 'submit_incident_code');
+    document.body.appendChild(incidentCode);
+  }
+
+  var onloadCallback = function() {
+    // if there is an incident, then add incident captcha element
+    if (document.getElementsByClassName('modal-open-incident-subscribe').length > 0) {
+      addIncidentCaptcha();
+    }
+
+    var captchas = document.getElementsByClassName("g-recaptcha");
+
+    for(var i = 0; i < captchas.length; i++) {
+      var elId = captchas[i].id;
+      recaptchaIds[elId] = grecaptcha.enterprise.render(elId);
+    }
+
+    setZIndex(captchas.length, new Date());
+    updateCaptchaIframeTitle(captchas.length, new Date());
+  }
+
+
+  /** SUBSCRIBE DROPDOWN */
+
+  // callbacks for captcha success
+  function submitNewSubscriber(type, error) {
+    if (error) document.querySelector('#subscribe-form-' + type + ' #captcha_error').value = 'true';
+
+    document.getElementById('subscribe-form-' + type).dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}));
+    grecaptcha.enterprise.reset(recaptchaIds['subscribe-btn-' + type]);
+  }
+  function submitNewEmailSubscriber(token) {
+    submitNewSubscriber('email');
+  }
+  function submitNewSmsSubscriber(token) {
+    submitNewSubscriber('sms');
+  }
+  function submitNewWebhookSubscriber(token) {
+    submitNewSubscriber('webhook');
+  }
+  function submitIncidentSubscriber(token, error, incidentCodeOverride) {
+    var incidentCode = incidentCodeOverride;
+    if (!incidentCode) {
+      var incidentCodeEl = document.getElementById('submit_incident_code');
+      incidentCode = incidentCodeEl && incidentCodeEl.value;
+    }
+    var incidentForm = incidentCode && document.getElementById('subscribe-form-' + incidentCode);
+    if (!incidentForm) {
+      return;
+    }
+
+    var captchaError = incidentForm.querySelector('input[name="captcha_error"]');
+    var recaptchaResponse = incidentForm.querySelector('input[name="g-recaptcha-response"]');
+    if (captchaError) {
+      captchaError.value = error;
+    }
+    if (recaptchaResponse) {
+      recaptchaResponse.value = token;
+    }
+    incidentForm.dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}));
+    if (window.grecaptcha && grecaptcha.enterprise && recaptchaIds['subscribe-incident-recaptcha'] != null) {
+      grecaptcha.enterprise.reset(recaptchaIds['subscribe-incident-recaptcha']);
+    }
+  }
+  function submitIncidentSubscriberSuccess(token) {
+    submitIncidentSubscriber(token, 'false');
+  }
+
+  // callbacks if we get captcha network errors
+  function emailSubscriberCaptchaError(token) {
+    submitNewSubscriber('email', true);
+  }
+  function smsSubscriberCaptchaError(token) {
+    submitNewSubscriber('sms', true);
+  }
+  function webhookSubscriberCaptchaError(token) {
+    submitNewSubscriber('webhook', true);
+  }
+  function submitIncidentSubscriberError(token) {
+    submitIncidentSubscriber(token, 'true');
+  }
+
+  // tracking clicks
+  ['email', 'sms', 'webhook'].forEach(function(type) {
+    var el = document.getElementById('subscribe-btn-' + type);
+    el && el.addEventListener("click", function() {
+      $.ajax({
+        type: "POST",
+        url: "/subscriptions/track_attempt",
+        data: {
+          type: type
+        }
+      })
+    })
+  })
+
+  // form submission success callbacks
+  $('#subscribe-form-email').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success') {
+      SP.currentPage.updatesDropdown.hide();
+      var emailField = document.getElementById('email');
+      if (emailField) {
+        emailField.value = '';
+      }
+    }
+  });
+  $('#subscribe-form-sms').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success' && data.otp_flow !== true) {
+      SP.currentPage.updatesDropdown.hide();
+      var phoneField = document.getElementById('phone-number');
+      if (phoneField) {
+        phoneField.value = '';
+      }
+    }
+  });
+  $('#subscribe-form-webhook').on('ajax:success', function(e, data, status, xhr){
+    if (data.type === 'success') {
+      SP.currentPage.updatesDropdown.hide();
+      document.getElementById('endpoint-webhooks').value = '';
+      document.getElementById('email-webhooks').value = '';
+    }
+  });
+
+  $('a.subscribe').on('click', function() {
+    document.body.style.overflow = "hidden";
+    document.body.style.height = "100vh";
+  });
+
+  $('div.modal-open-incident-subscribe').on('hidden', function(){
+    document.body.style.overflow = "";
+    document.body.style.height = "";
+  });
+
+  function submitCaptchaIncidentSubscribe(event) {
+    var incidentCode = event.target.id.split('-')[2];
+    event.preventDefault();
+
+    $.ajax({
+      type: "POST",
+      url: "/subscriptions/track_attempt",
+      data: {
+        type: 'incident'
+      }
+    })
+
+    var incidentCodeField = document.getElementById('submit_incident_code');
+    if (incidentCodeField) {
+      incidentCodeField.value = incidentCode;
+    }
+
+    // Recaptcha's onloadCallback is what creates #submit_incident_code and the
+    // widget id. If the enterprise.js script is blocked (ad blockers, CI url
+    // blacklist), execute() and .value on a null node throw and the subscribe
+    // click never reaches the server.
+    var recaptchaId = recaptchaIds['subscribe-incident-recaptcha'];
+    if (window.grecaptcha && grecaptcha.enterprise && typeof grecaptcha.enterprise.execute === 'function' && recaptchaId != null) {
+      grecaptcha.enterprise.execute(recaptchaId);
+    } else {
+      submitIncidentSubscriber('', 'true', incidentCode);
+    }
+  }
+</script>
+
+<script src='https://www.recaptcha.net/recaptcha/enterprise.js?onload=onloadCallback&render=explicit' async defer></script>
+
+
+    
+  <script src="https://dka575ofm4ao0.cloudfront.net/packs/common-5b977bc2160d69fcd4c2.chunk.js"></script>
+  <script src="https://dka575ofm4ao0.cloudfront.net/packs/globals-3ca12d1cd1adab63860c.chunk.js"></script>
+
+    <script src="https://dka575ofm4ao0.cloudfront.net/packs/runtime-373ec16e1852985ccfde.js"></script>
+    
+    
+
+
+    <script>
+  window.addEventListener('load', function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const messageToken = urlParams.get('slack_message_token');
+    const channelName = escape(urlParams.get('channel_name'));
+
+    if(!!messageToken) {
+      switch(messageToken) {
+        case 'slack_auth_error':
+          HRB.utils.notify('The Slack authorization attempt was unsuccessful. Try again.', {cssClass:'error'});
+          break;
+        case 'subscribers_disabled_error':
+          HRB.utils.notify('Slack subscriptions are not enabled on this page.', {cssClass:'error'});
+          break;
+        case 'direct_message_channel_error':
+          HRB.utils.notify('Subscriptions aren’t supported in direct messages. Try subscribing again and choose a channel instead.', {cssClass:'error'});
+          break
+        case 'duplicate_error':
+          HRB.utils.notify("You're already subscribed to get Slack notifications in that channel.", {cssClass:'error'});
+          break;
+        case 'duplicate_private_channel_error':
+          HRB.utils.notify(`You're already subscribed to get Slack notifications in #${channelName}. Invite the @Statuspage app to that channel to start getting status updates.`, {cssClass: 'error'});
+          break;
+        case 'default_success':
+          HRB.utils.notify("You're now subscribed to get Statuspage updates in Slack!", {cssClass:'success'});
+          break;
+        case 'private_channel_success':
+          HRB.utils.notify(`IMPORTANT: Invite the @Statuspage app to your Slack channel #${channelName} to start getting status updates.`, {cssClass:'success'});
+          break;
+      }
+    }
+  });
+</script>
+
+    
+<!-- FOR FLASH NOTICES -->
+
+<!-- FOR ERROR -->
+
+
+    <script>
+  $(function() {
+    var $link = $('<span class="color-secondary powered-by"><a class="color-secondary" target="_blank" rel="noopener noreferrer nofollow" href="https://www.atlassian.com/software/statuspage?utm_campaign=status.twilio.com&amp;utm_content=SP-notifications&amp;utm_medium=powered-by&amp;utm_source=inapp">Powered by Atlassian Statuspage</a></span>');
+
+  	var setPoweredByStyles = function() {
+  		if (!$('.powered-by').length) {
+  			$link.appendTo($('.page-footer'))
+  		}
+  		$('.powered-by').attr('style', 'display: inline !important; visibility:visible !important; opacity: 1 !important; position:static !important; text-indent:0px !important; transform:scale(1) !important');
+  	}
+
+  	setInterval(setPoweredByStyles, 1000);
+  });
+</script>
+
+
+
+
+
+  </body>
+</html>

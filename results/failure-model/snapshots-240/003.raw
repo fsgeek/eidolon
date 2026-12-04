@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none';
+                    connect-src https://D9HG3G8GS4-dsn.algolia.net https://D9HG3G8GS4-1.algolianet.com https://D9HG3G8GS4-2.algolianet.com https://D9HG3G8GS4-3.algolianet.com;
+                    font-src data: https://fonts.gstatic.com;
+                    img-src 'self' https://avatars2.githubusercontent.com https://avatars.githubusercontent.com https://brew.sh https://github.com;
+                    object-src 'none';
+                    form-action 'self' https://buttondown.email;
+                    
+                    script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com ;
+                    style-src 'self' 'unsafe-inline' https://brew.sh https://cdnjs.cloudflare.com;
+                    
+                    ">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Homebrew: Security Incident Disclosure</title>
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1">
+<meta property="og:title" content="Security Incident Disclosure">
+<meta name="author" content="MikeMcQuaid">
+<meta property="og:locale" content="en_US">
+<meta name="description" content="On 31st July 2018 a security researcher identified that a GitHub personal access token with recently elevated scopes had leaked from Homebrew’s Jenkins, giving them access to git push on Homebrew/brew and Homebrew/homebrew-core. They reported this to our HackerOne. Within a few hours the credentials had been revoked, replaced and sanitised within Jenkins so they would not be revealed in future. Homebrew/brew and Homebrew/homebrew-core were updated so non-administrators on those repositories cannot push directly to master. Most repositories in the Homebrew organisation (notably not Homebrew/homebrew-core due to their current workflow and maintainer requests) were also updated to require CI checks…">
+<meta name="twitter:description" property="og:description" content="On 31st July 2018 a security researcher identified that a GitHub personal access token with recently elevated scopes had leaked from Homebrew’s Jenkins, giving them access to git push on Homebrew/brew and Homebrew/homebrew-core. They reported this to our HackerOne. Within a few hours the credentials had been revoked, replaced and sanitised within Jenkins so they would not be revealed in future. Homebrew/brew and Homebrew/homebrew-core were updated so non-administrators on those repositories cannot push directly to master. Most repositories in the Homebrew organisation (notably not Homebrew/homebrew-core due to their current workflow and maintainer requests) were also updated to require CI checks…">
+<link rel="canonical" href="https://brew.sh/2018/08/05/security-incident-disclosure/">
+<meta property="og:url" content="https://brew.sh/2018/08/05/security-incident-disclosure/">
+<meta property="og:site_name" content="Homebrew">
+<meta property="og:image" content="https://brew.sh/assets/img/homebrew-social-card.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2018-08-05T00:00:00+00:00">
+<meta property="article:modified_time" content="2018-08-05T00:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://brew.sh/assets/img/homebrew-social-card.png">
+<meta name="twitter:title" content="Security Incident Disclosure">
+<meta name="twitter:site" content="@MacHomebrew">
+<meta name="twitter:creator" content="@MikeMcQuaid">
+<meta property="article:publisher" content="https://www.facebook.com/machomebrew/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"MikeMcQuaid"},"dateModified":"2018-08-05T00:00:00+00:00","datePublished":"2018-08-05T00:00:00+00:00","description":"On 31st July 2018 a security researcher identified that a GitHub personal access token with recently elevated scopes had leaked from Homebrew’s Jenkins, giving them access to git push on Homebrew/brew and Homebrew/homebrew-core. They reported this to our HackerOne. Within a few hours the credentials had been revoked, replaced and sanitised within Jenkins so they would not be revealed in future. Homebrew/brew and Homebrew/homebrew-core were updated so non-administrators on those repositories cannot push directly to master. Most repositories in the Homebrew organisation (notably not Homebrew/homebrew-core due to their current workflow and maintainer requests) were also updated to require CI checks…","headline":"Security Incident Disclosure","image":"https://brew.sh/assets/img/homebrew-social-card.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://brew.sh/2018/08/05/security-incident-disclosure/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://brew.sh/assets/img/homebrew.svg"},"name":"MikeMcQuaid"},"url":"https://brew.sh/2018/08/05/security-incident-disclosure/"}</script>
+<!-- End Jekyll SEO tag -->
+    <link type="application/atom+xml" rel="alternate" href="https://brew.sh/atom.xml" title="Homebrew">
+    <meta name="viewport" content="width=device-width">
+    <link rel="icon" href="/assets/img/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/assets/img/homebrew.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/style.css" type="text/css" media="screen">
+    <link rel="preconnect" href="https://D9HG3G8GS4-dsn.algolia.net" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/docsearch-css/3.9.0/style.min.css" integrity="sha512-sIgq4M6w/5zPkFzkEpaTuKtZnko/4fsTWj/4XcsVLfpj5q68YkybfOxxLidjo5yZ16dsidABSz4RaapCvzbntQ==" crossorigin="anonymous" referrerpolicy="no-referrer" as="style" media="screen" onload="this.onload=null;this.rel='stylesheet'">
+    </head>
+  <body>
+    <div id="wrap">
+      <header id="header">
+        <div id="brand">
+          <img alt="Homebrew logo" src="/assets/img/homebrew.svg" width="128" height="128">
+          <h1><a href="/">Homebrew</a></h1>
+        </div>
+        <div id="header-controls">
+          <div id="search-container"></div>
+
+          </div>
+        </header>
+
+      <main> 
+        <article id="post">
+  <h2>Security Incident Disclosure</h2>
+  <h3>05 August 2018</h3>
+  <h3 class="author"><a href="https://github.com/MikeMcQuaid"><img class="avatar" src="https://github.com/MikeMcQuaid.png?size=80" alt="" width="40" height="40">MikeMcQuaid</a></h3>
+  <div class="postcontent singlepostcontent">
+    <p>On 31st July 2018 a security researcher identified that a GitHub personal access token with recently elevated scopes had leaked from Homebrew’s Jenkins, giving them access to <code class="language-plaintext highlighter-rouge">git push</code> on Homebrew/brew and Homebrew/homebrew-core. They reported this to our HackerOne. Within a few hours the credentials had been revoked, replaced and sanitised within Jenkins so they would not be revealed in future. Homebrew/brew and Homebrew/homebrew-core were updated so non-administrators on those repositories cannot push directly to <code class="language-plaintext highlighter-rouge">master</code>. Most repositories in the Homebrew organisation (notably not Homebrew/homebrew-core due to their current workflow and maintainer requests) were also updated to require CI checks from a pull request to pass before changes can be pushed to <code class="language-plaintext highlighter-rouge">master</code>.</p>
+
+<h3 id="what-was-impacted">What was impacted</h3>
+
+<p>GitHub Support was contacted and they verified the relevant token had not been used to perform any pushes to Homebrew/brew or Homebrew/homebrew-core during the period of elevated scopes. <strong>To be explicit: no packages were compromised and no action is required by users due to this incident.</strong></p>
+
+<h3 id="what-were-doing-about-it">What we’re doing about it</h3>
+
+<ul>
+  <li>We have for several years enabled 2FA and third-party application restrictions for the entire Homebrew GitHub organisation. This was also recommended by the security researcher.</li>
+  <li>We enabled branch protection and required reviews on additional repositories as mentioned above.</li>
+  <li>We requested all Homebrew maintainers review and prune their personal access tokens and disable SMS fallback for 2FA.</li>
+  <li>The security researcher also recommended we consider using GPG signing for Homebrew/homebrew-core. The Homebrew project leadership committee took a vote on this and it was rejected non-unanimously due to workflow concerns.</li>
+</ul>
+
+<p>We did, do and will continue to take the security of the project and our users very seriously. We try our best to behave as a for-profit company would do in terms of timely response to security issues but this is heavily limited by our lack of resources. For example, in this case the Homebrew maintainer who resolved the above issues was on paternity leave from work and the primary carer for their child and had to reach a quick resolution while their child had a nap.</p>
+
+<p>We need more help to improve Homebrew’s security. Please consider contributing your code and code reviews to our GitHub projects, get in touch to volunteer to be on-call for security and/or system administration emergencies or <a href="https://www.patreon.com/homebrew">donate through Patreon</a>.</p>
+
+<p>Thanks for using Homebrew!</p>
+
+
+    <div class="bottomborder"></div>
+
+    <div id="latest-posts">
+      <h3>Latest Posts</h3>
+      <ul>
+        
+
+        
+
+        <li>
+          <a href="https://brew.sh/2026/09/13/homebrew-7.0.0/">7.0.0</a>
+          <span>13 Sep 2026</span>
+          <p>Today, I’m proud to announce Homebrew 7.0.0. The most significant changes since 6.0.0 are faster installations and upgrades, stronger sandboxing, a native macOS app, b...</p>
+        </li>
+        
+
+        
+
+        <li>
+          <a href="https://brew.sh/2026/06/11/homebrew-6.0.0/">6.0.0</a>
+          <span>11 Jun 2026</span>
+          <p>Today, I’m proud to announce Homebrew 6.0.0. The most significant changes since 5.1.0 are a new tap trust security mechanism, the new faster, smaller, default internal...</p>
+        </li>
+        
+
+        
+
+        <li>
+          <a href="https://brew.sh/2026/03/10/homebrew-5.1.0/">5.1.0</a>
+          <span>10 Mar 2026</span>
+          <p>Homebrew 5.1.0 has been released. Homebrew’s most significant changes since 5.0.0 are expanded brew bundle support, brew version-install, new -full formula handling an...</p>
+        </li>
+        
+
+        
+
+        <li>
+          <a href="https://brew.sh/2025/11/12/homebrew-5.0.0/">5.0.0</a>
+          <span>12 Nov 2025</span>
+          <p>Today, I’d like to announce Homebrew 5.0.0. The most significant changes since 4.6.0 are download concurrency by default, official support for Linux ARM64/AArch64, tim...</p>
+        </li>
+        
+
+        
+
+        <li>
+          <a href="https://brew.sh/2025/08/05/homebrew-4.6.0/">4.6.0</a>
+          <span>05 Aug 2025</span>
+          <p>Today, I’d like to announce Homebrew 4.6.0. The most significant changes since 4.5.0 are opt-in concurrent downloads with HOMEBREW_DOWNLOAD_CONCURRENCY, preliminary ma...</p>
+        </li>
+        
+      </ul>
+    </div><form id="newsletter"
+action="https://buttondown.email/api/emails/embed-subscribe/homebrew" method="post"
+target="popupwindow"
+  onsubmit="const popup = window.open('https://buttondown.email/homebrew', 'popupwindow'); if (popup) popup.opener = null;"
+  class="embeddable-buttondown-form">
+  <h3>Subscribe to be notified about new posts</h3>
+  <label class="hidden" for="bd-email">Email</label>
+  <input type="email" name="email" id="bd-email" placeholder="Email address">
+
+  <input id="newsletter-submit" type="submit" value="Subscribe">
+</form>
+</div>
+</article>
+
+        </main>
+    </div>
+
+    <aside>
+      <a href="https://github.com/Homebrew/brew">
+        <img id="forkme" src="/assets/img/forkme_right_gray_6d6d6d.svg" alt="Fork me on GitHub">
+      </a>
+    </aside>
+    <script>
+      function loadLanguage(lang) {
+        if (lang === null) {
+          return;
+        } else if (lang === 'en') {
+          window.location.assign('/');
+        } else {
+          window.location.assign('/' + lang);
+        }
+      }
+
+      function loadAnchors() {
+        anchors.options = {
+          placement: 'left',
+          visible: 'hover',
+        };
+        anchors.add([
+          '#page > h2, #page > h3, #page > h4, #page > h5, #page > h6',
+          '.postcontent > h2, .postcontent > h3, .postcontent > h4, .postcontent > h5, .postcontent > h6',
+        ].join(', '));
+      };
+
+      function loadSearch(lang, site) {
+        docsearch(Object.assign(
+          { searchParameters: { facetFilters: ['site:' + site] } },
+          { initialQuery: new URLSearchParams(window.location.search).get('search') },
+          { placeholder: "Search Homebrew" },
+          {"apiKey":"e3369d62b2366b374c54b2c5a2835a00","indexName":"brew_all","appId":"D9HG3G8GS4","container":"#search-container"}
+        ));
+      };
+
+      async function setupCopyables() {
+        if (navigator.clipboard) {
+          for (const element of document.getElementsByClassName('copyable')) {
+            let text = element.innerText.trim();
+            if (text.startsWith('$')) {
+              text = text.slice(1).trimStart();
+            }
+
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = '⧉';
+            button.setAttribute('aria-label', 'Copy to clipboard');
+            button.onclick = () => {
+              navigator.clipboard.writeText(text);
+              button.textContent = '✓';
+              setTimeout(() => button.textContent = '⧉', 1000);
+            }
+            element.appendChild(button);
+          }
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", function() {
+        setupCopyables();
+      });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/5.0.0/anchor.min.js" 
+            integrity="sha512-byAcNWVEzFfu+tZItctr+WIMUJvpzT2kokkqcBq+VsrM3OrC5Aj9E2gh+hHpU0XNA3wDmX4sDbV5/nkhvTrj4w==" 
+            crossorigin="anonymous" 
+            referrerpolicy="no-referrer"
+            onload="loadAnchors()"
+            async></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docsearch-js/3.9.0/umd/index.min.js" 
+            integrity="sha512-GQvKUarIhGPpbful5R03aNwrhDKd/b+KdasOD9Uq0SFTZHJV14rly+Uss2pKazgeZz+G3JQ0wk1ximS6crma/w==" 
+            crossorigin="anonymous" 
+            referrerpolicy="no-referrer"
+            onload="loadSearch('', '')"
+            async></script>
+  </body>
+</html>
