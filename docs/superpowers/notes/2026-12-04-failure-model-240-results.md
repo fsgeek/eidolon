@@ -87,12 +87,11 @@ the run still to be measured.
 
 ## Measured cost (Tony, 2026-12-09)
 
-The Claude weekly gauge read 2% before tranche 1, 3% after it, and **19%**
-after the full run, then stayed flat. That puts the run at about **16 points**
-of the weekly limit, against the steward's estimate of about 7. Codex:
-0%. **The likely cause of the gap is orchestration, not the agents:** about
-40 completion notifications each re-invoked a steward session whose context
-had grown very long. Tranche 1 had about 6 such turns, so it could not
-reveal this. Next time, use fewer, larger agents (about 40 reports each)
-and run the batch from a fresh, short session or a workflow, not from a
-long-lived steward session.
+~~The run cost about 16 points (3% to 19%) against an estimate of about 7,
+probably because of orchestration context.~~ **Retracted the same day.** I
+misread Tony's report. What he said: the Claude weekly gauge was **at 19%
+before the run and still at 19% after it**. The rise from 3% (after
+tranche 1) to 19% happened earlier, from other usage. So the full run
+produced **no measurable change** in the gauge: either it cost little
+against the weekly limit, or the gauge lags. The orchestration-cost
+explanation had no evidence behind it and is withdrawn. Codex: 0%.
