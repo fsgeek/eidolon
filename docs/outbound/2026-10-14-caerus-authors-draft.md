@@ -1,6 +1,6 @@
 # DRAFT: email to the Caerus authors (Tony sends; Cloudflare thread edits)
 
-Status: draft, not sent. Single-region result filled 2026-10-14. Edited by the cloudflare instance 2026-10-14 (see 'Edits' at the end). Recipients: Joshua Hildred, Khuzaima Daudjee;
+Status: draft, not sent. Updated 2026-12-09 by the Eidolon steward: the AI collaborators are named, and a reply-by date is given (HotOS, Feb 1). Single-region result filled 2026-10-14. Edited by the cloudflare instance 2026-10-14 (see 'Edits' at the end). Recipients: Joshua Hildred, Khuzaima Daudjee;
 cc Michael Abebe.
 
 ---
@@ -13,7 +13,7 @@ I have been working on a project that looks at how replicated systems behave whe
 
 What we did was fairly simple: we ran six regions, one machine each, on a single host with the inter-region delays from your Table 1 emulated, using the MovR workload at the settings in your README, and then killed regions and watched what the survivors did. (We did have to make two changes to run it this way: we removed the thread pinning, since six co-located processes otherwise share 23 cores, and we raised RUNTIME so that the runs lasted long enough to observe; neither touches sequencing, merging, or admission.) When two of the six regions die, every surviving region stops committing within a few seconds, regardless of the fraction of multi-region transactions, *including* a workload with no multi-region transactions at all, and does not resume over the following ten minutes. When only one region dies, which we understand to be within what the design tolerates with K = 1, the result is the same: in three runs with no multi-region transactions, all five survivors stopped within about five seconds. The conflict graph is empty after the stop, so this does not appear to be stuck transactions; attaching gdb shows the connection multiplexer thread blocked in a ZMQ send (connection.cc:225, with no ZMQ_DONTWAIT), which, since that one thread carries all of a process's traffic, would stop everything. We have not confirmed which peer the blocked send is addressed to, and we have only tested killed processes, not a silent network failure, so we may be misreading what we see.
 
-Reading the source, we also could not find the region-level replication and recovery described in Section 4.7.1 (we did find the within-region acknowledgement quorum), and storage, including the input log, appears to be in memory only, so a restart begins from freshly initialized state. Our questions, which a colleague and I put together, are these:
+Reading the source, we also could not find the region-level replication and recovery described in Section 4.7.1 (we did find the within-region acknowledgement quorum), and storage, including the input log, appears to be in memory only, so a restart begins from freshly initialized state. Our questions, which I put together with AI collaborators (Claude and Codex instances) and have reviewed and stand behind, are these:
 
 1. Is the region-level recovery of Section 4.7.1 implemented anywhere, for instance in an unreleased branch, and is there a durable input log in that version?
 2. Is the blocking-send behaviour on a dead peer known to you, and is it what you would expect from the released prototype?
@@ -23,7 +23,7 @@ Reading the source, we also could not find the region-level replication and reco
 6. Can a recovered region rejoin, and how are its late messages rejected?
 7. Did the latency experiments in Section 5 include the wait for acknowledgements from K other regions? Section 4.7 argues that this wait overlaps with ordering, and we could not find it in the released code, so we would like to understand which configuration the reported numbers reflect.
 
-Our scripts, logs, and the pre-registration we wrote before each experiment are available, and I would be happy to share them or to run anything you suggest; if we have configured something incorrectly, we would much rather know now. Since I spend a fair amount of my time thinking about how recovery paths get exercised (or more often, do not), I should say that none of this is meant as a criticism of the work; recovery is almost never evaluated in systems papers, which is precisely the reason we are looking at it.
+We expect to describe these results in a workshop submission due on February 1, with the system named only after you have had the chance to respond, so a reply by mid-January would let us reflect your answers. Our scripts, logs, and the pre-registration we wrote before each experiment are available, and I would be happy to share them or to run anything you suggest; if we have configured something incorrectly, we would much rather know now. Since I spend a fair amount of my time thinking about how recovery paths get exercised (or more often, do not), I should say that none of this is meant as a criticism of the work; recovery is almost never evaluated in systems papers, which is precisely the reason we are looking at it.
 
 Thank you for your time, and for releasing the code in the first place, which is what made any of this possible.
 
