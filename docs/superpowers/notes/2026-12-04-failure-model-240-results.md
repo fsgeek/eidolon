@@ -84,3 +84,15 @@ extractor B is Codex, sandboxed with no network.
 Claude subagents, all of stages 2 and 3: about 3.2 M tokens. Codex: about
 0.9 M. Weekly usage moved about 1 point for the first 30 reports; total for
 the run still to be measured.
+
+## Measured cost (Tony, 2026-12-09)
+
+The Claude weekly gauge read 2% before tranche 1, 3% after it, and **19%**
+after the full run, then stayed flat. That puts the run at about **16 points**
+of the weekly limit, against the steward's estimate of about 7. Codex:
+0%. **The likely cause of the gap is orchestration, not the agents:** about
+40 completion notifications each re-invoked a steward session whose context
+had grown very long. Tranche 1 had about 6 such turns, so it could not
+reveal this. Next time, use fewer, larger agents (about 40 reports each)
+and run the batch from a fresh, short session or a workflow, not from a
+long-lived steward session.
