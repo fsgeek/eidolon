@@ -18,6 +18,7 @@ that the steward read it before registration.
 | Engineer believed it was the secondary | "errantly thinking they were doing so on the secondary" | confirmed |
 | pg_dump version mismatch | "pg_dump 9.2, while our database is running PostgreSQL 9.6"; ran on an application server, so Omnibus "defaults to PostgreSQL 9.2" | confirmed |
 | Alerts lost to DMARC | "DMARC was not enabled for the cronjob emails, resulting in them being rejected by the receiver" | confirmed |
+| Failures unnoticed | "This means we were never aware of the backups failing, until it was too late." (Database backups using pg_dump; from the same 2026-11-02 fetch report, added 2026-12-09 for traceability from the HotOS draft) | confirmed |
 | No Azure snapshots for DBs | "not enabled for any of the database servers" | confirmed |
 | Replication not a DR rung | "primarily used for failover purposes and not for disaster recovery"; "data had already been wiped from both the primary and secondary" | confirmed |
 | The surviving rung was not designed as one | LVM snapshots "are not really meant to be used for disaster recovery"; the one used was "created manually by one of the engineers roughly 6 hours before the outage" | **sharper than the handoff** |
