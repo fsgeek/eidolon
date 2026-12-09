@@ -298,3 +298,20 @@ and Tony; not acted on until both have seen it.
   restart arm fails safety trivially and the table reads as "prototypes are
   prototypes". The honest answer is to report it and draw a production system
   for balance. Do not drop the rows.
+
+## Status and decisions (2026-12-09)
+
+- **Caerus isolation round: parked, by steward decision.** It has been
+  stalled since Codex's first control failed on 2026-10-27, and that Codex
+  instance has not returned. HotOS uses the Caerus row without the
+  pmr-30 recovery cell. The round stays registered and unrun. A new Codex
+  instance may resume it after 2027-02-01, starting with the region-4
+  leak diagnostic (`docs/requests/2026-10-28-to-codex-control-failure-read.md`).
+  The audit (G1 blocking) still applies.
+- **Table scope for HotOS:** Raft (authority), Caerus (Eidolon), Consul
+  (authority) and Patroni (authority, gazelle, about 12-15 to 01-05).
+  **FDBKeeper, libDSE, Sonata and etcd come after 2027-02-01.** Gazelle is
+  authority's until 01-05, and the drawn rows can't be built and measured in
+  the time left. The drawn stratum is reported as "registered, not yet measured".
+- **Caerus authors emailed** by Tony on 2026-12-09, asking for a reply by
+  mid-January. Caerus stays unnamed until then.
