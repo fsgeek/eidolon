@@ -1,6 +1,6 @@
 # DRAFT: email to the Caerus authors (Tony sends; Cloudflare thread edits)
 
-Status: draft, not sent. Updated 2026-12-09 by the Eidolon steward: the AI collaborators are named, and a reply-by date is given (HotOS, Feb 1). Single-region result filled 2026-10-14. Edited by the cloudflare instance 2026-10-14 (see 'Edits' at the end). Recipients: Joshua Hildred, Khuzaima Daudjee;
+Status: **SENT by Tony on 2026-12-09, in his own rewritten wording (this file is the draft, not the sent text).** Previously: draft, not sent. Updated 2026-12-09 by the Eidolon steward: the AI collaborators are named, and a reply-by date is given (HotOS, Feb 1). Single-region result filled 2026-10-14. Edited by the cloudflare instance 2026-10-14 (see 'Edits' at the end). Recipients: Joshua Hildred, Khuzaima Daudjee;
 cc Michael Abebe.
 
 ---
