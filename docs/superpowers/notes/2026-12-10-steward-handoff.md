@@ -102,3 +102,30 @@ the pen is ours.**
 - **New feedback memories:** write crisper; Tony sees only snippets of
   files, so put substance in the reply; don't whittle claims into
   toothpicks; check prose against the verified-facts files.
+
+## Corrections from the biographer (2026-12-11; read `docs/handoff/2026-12-11-biographer.md` alongside this note)
+
+A Codex biographer wrote Phase 1 from the record before reading this
+note, then compared the two. Its Phase 2 governs where it and this note
+disagree. In short:
+- **Cross-tab:** authority answered on **12-09**
+  (`docs/requests/2026-12-09-from-authority-cross-tab-and-spine.md`). Its
+  fields are `resolution_primary`, `resolution_all`, `executed_by`,
+  `auto_recovery` and `override`, with the proposed table operator-executed
+  retreat × unusable rung. Authority's next steward drafts the joint
+  registration unless Eidolon volunteers. The 12-14 fallback was moot.
+- **Done, not pending:** X1 failed (11/37, kappa 0.26; text commits
+  `177aaca`, `65a0063`, `9c97ee1`); packet 01 landed (`b35ca4a`); the
+  Caerus email was sent 12-09.
+- **Caerus, precisely:** 32-36 s is the six-region restart reaching 90%.
+  The five-region restart *missed* 90% in 6/6 trials (plateau about 0.82).
+  The recovery stall was observed through 600 s at pmr 0. Safety rests on
+  code; there was no ack ledger.
+- **The 240 run:** 108/165 and 21/153 are report-level. There were 13
+  manual captures, 2 unrecoverable sources, 10 Codex recodes and 8 quote
+  exceptions, with 354/362 quotes verified.
+- **Uncorroborated in the record:** Tony's "a good base", the context
+  readings, and Vaastav's "figure out the exact story". These are the
+  steward's account only.
+- **Lesson repeated, and caught by this practice:** I checked neither
+  authority's requests nor khipumaq before writing the handoff.
