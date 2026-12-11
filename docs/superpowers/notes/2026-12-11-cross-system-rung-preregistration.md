@@ -37,3 +37,22 @@ Kappa and a Wilson interval are reported.
 If X1 holds, the paper says a rung counts only if it doesn't depend on
 what failed. If it fails, Vaastav's claim gets no support from this corpus.
 That is stated as such, together with the undeterminable count.
+
+## Amendment A (2026-12-11, before any coding)
+
+Vaastav pointed to Tang et al., "Fail through the Cracks: Cross-System
+Interaction Failures in Modern Cloud Systems", EuroSys '23
+(doi 10.1145/3552326.3587448; copy in `tmp/`).
+- **Definition adopted:** a CSI failure "manifests through interactions
+  between independent and interacting systems, instead of within a single
+  system". The registration's definition above is applied in that sense:
+  the cause sits in an interaction with a separate system.
+- **Baseline from that paper (root causes, not rungs):** "Among 55 cloud
+  incidents, 11 (20%) were caused by CSI failures"; in open-source systems,
+  37%. So the cited paper supports "common and severe", not "most".
+- **X1 is unchanged and asks a different question:** why the *recovery
+  rung* failed, not what caused the incident. A recovery path can break on
+  an outside dependency even when the incident began inside one system
+  (GitLab's alerts and the mail server). If X1 holds while root-cause CSI
+  sits near 20-37%, that gap is the finding: **recovery is more exposed to
+  cross-system dependencies than normal operation is.**
