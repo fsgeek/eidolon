@@ -1,0 +1,6 @@
+{
+ "idx": 177,
+ "x1": "within-system",
+ "quote": "Due to human error, we both reversed these changes and inadvertently introduced a new change that caused our API and SMTP services to move from using the secondaries to the primary.",
+ "reason": "Human error introduced a configuration change in the system itself."
+}

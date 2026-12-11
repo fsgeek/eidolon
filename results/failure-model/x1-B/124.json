@@ -1,0 +1,1 @@
+{"idx": 124, "x1": "within-system", "quote": "Between 20:00 and 21:00 UTC, we decided to restart node-local-dns-cache and core-dns, which caused DNS resolution to fail completely.", "reason": "Restarting the DNS cache and core resolver took down DNS resolution within that stack."}

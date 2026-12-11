@@ -1,0 +1,6 @@
+{
+ "idx": 148,
+ "x1": "within-system",
+ "quote": "We have verification systems that detect these sorts of version misconfigurations, but the WorldServer crashes and subsequent manual restarts caused the servers to also skip the verification process.",
+ "reason": "Manual restarts skipped the system's own verification process."
+}

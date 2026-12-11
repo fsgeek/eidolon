@@ -1,0 +1,6 @@
+{
+ "idx": 67,
+ "x1": "cross-system",
+ "quote": "Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.",
+ "reason": "Scale-out failed because of EC2 provisioning issues, the cloud control plane."
+}

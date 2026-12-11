@@ -1,0 +1,1 @@
+{"idx": 108, "x1": "undeterminable", "quote": "While these devices were not correctly forwarding traffic, they were not being removed from the network through the normal automated processes that monitor and remove failed network devices.", "reason": "The quote states that automation left nonforwarding devices in service without explaining why it failed to remove them."}

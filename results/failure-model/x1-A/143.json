@@ -1,0 +1,6 @@
+{
+ "idx": 143,
+ "x1": "cross-system",
+ "quote": "In one of the facilities, our power redundancy didn't work as designed, and we lost power to a significant number of instances in that Availability Zone.",
+ "reason": "Power redundancy failed when line-ups did not transfer load to generators, the hardware power layer."
+}

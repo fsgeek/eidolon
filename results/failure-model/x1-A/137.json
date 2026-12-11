@@ -1,0 +1,6 @@
+{
+ "idx": 137,
+ "x1": "undeterminable",
+ "quote": "handle 2F+1 failures of any stateful system, rebooting the data center resulted in complete failure of all these components, and they",
+ "reason": "The truncated quote says components failed on data-center reboot but not why."
+}

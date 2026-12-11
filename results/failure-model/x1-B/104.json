@@ -1,0 +1,1 @@
+{"idx": 104, "x1": "within-system", "quote": "We ran out of spare capacity before all of the volumes were able to successfully re-mirror.", "reason": "The storage system exhausted its reserve capacity before it could re-mirror all volumes."}

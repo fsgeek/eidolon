@@ -1,0 +1,1 @@
+{"idx": 5, "x1": "undeterminable", "quote": "We could see from our monitoring that we hadn’t immediately recovered, suggesting we’d crashed quickly after the first restart, so we triggered a manual reboot at 15:42.", "reason": "Monitoring suggested another crash after the restart but did not identify its cause."}

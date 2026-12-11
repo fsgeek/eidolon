@@ -1,0 +1,6 @@
+{
+ "idx": 86,
+ "x1": "within-system",
+ "quote": "when the VMs are moved to available servers the leap day bug will reproduce during GA initialization, resulting in a cascade of servers that move to HI.",
+ "reason": "Moving VMs re-triggered the leap-day bug in the system's own guest agent code."
+}

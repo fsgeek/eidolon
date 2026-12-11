@@ -1,0 +1,1 @@
+{"idx": 199, "x1": "within-system", "quote": "We immediately saw errors and alerts related to the failure, and rolled back the change. With the revert, the data written between deploys became unreadable and caused distribution to fail.", "reason": "The reverted software could not read data its newer version had written between deployments."}

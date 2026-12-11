@@ -1,0 +1,6 @@
+{
+ "idx": 154,
+ "x1": "within-system",
+ "quote": "This resource is configured for geo-replication, but the replication configuration prevented resiliency when one region was unavailable.",
+ "reason": "The resource's own replication configuration prevented resiliency."
+}

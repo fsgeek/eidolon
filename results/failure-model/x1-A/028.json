@@ -1,0 +1,6 @@
+{
+ "idx": 28,
+ "x1": "within-system",
+ "quote": "Since we considered any data past December 1st to be shared between those databases, any writes done after that point were discarded.",
+ "reason": "Writes were discarded because of divergence in the system's own databases."
+}

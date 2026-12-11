@@ -1,0 +1,1 @@
+{"idx": 143, "x1": "cross-system", "quote": "The rapid, unexpected loss of power from DRUPS resulted in DRUPS shutting down, meaning the generators which had started up could not be engaged and connected to the datacenter racks.", "reason": "The generators started, but the loss of DRUPS prevented them from supplying power to the racks."}

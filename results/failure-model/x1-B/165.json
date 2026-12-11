@@ -1,0 +1,1 @@
+{"idx": 165, "x1": "undeterminable", "quote": "31% of regional (HA) instances whose primaries were located in europe-west2-a experienced extended downtime because they were unable to successfully fail over to another zone.", "reason": "The quote reports failed failover for the regional instances without identifying what prevented it."}

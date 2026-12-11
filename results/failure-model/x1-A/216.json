@@ -1,0 +1,6 @@
+{
+ "idx": 216,
+ "x1": "cross-system",
+ "quote": "The team attempted to activate purge in the affected areas of the datacenter, but this also failed.",
+ "reason": "Purge failed in the datacenter cooling system, a separate hardware infrastructure layer."
+}

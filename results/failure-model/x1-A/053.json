@@ -1,0 +1,6 @@
+{
+ "idx": 53,
+ "x1": "within-system",
+ "quote": "However, due to a bug, application-level failovers were disabled, so Stack Overflow and the rest of the Stack Exchange network went offline completely when the primary SQL server failed.",
+ "reason": "Application-level failover was disabled by a bug in the system's own code."
+}

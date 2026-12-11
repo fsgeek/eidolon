@@ -1,0 +1,27 @@
+{
+ "n": 108,
+ "A": {
+  "within-system": 61,
+  "undeterminable": 25,
+  "cross-system": 22
+ },
+ "B": {
+  "within-system": 37,
+  "undeterminable": 40,
+  "cross-system": 31
+ },
+ "kappa": 0.259,
+ "agreed": {
+  "within-system": 26,
+  "undeterminable": 18,
+  "cross-system": 11
+ },
+ "cross": 11,
+ "determinable": 37,
+ "frac": 0.297,
+ "wilson": [
+  0.175,
+  0.458
+ ],
+ "X1": "fails"
+}

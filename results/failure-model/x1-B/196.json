@@ -1,0 +1,1 @@
+{"idx": 196, "x1": "undeterminable", "quote": "Our Site Reliability and Infrastructure teams thought that removing that dependency via a hotfix would solve the problem. But we were wrong.", "reason": "Removing the dependency did not resolve the problem, and the failed hotfix’s actual cause is unstated."}

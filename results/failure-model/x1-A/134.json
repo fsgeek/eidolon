@@ -1,0 +1,6 @@
+{
+ "idx": 134,
+ "x1": "within-system",
+ "quote": "We then discovered that a third feature, Server-Side Excludes, was also vulnerable and did not have a global kill switch (it was so old it preceded the implementation of global kills).",
+ "reason": "The feature lacked a kill switch in the system's own code."
+}

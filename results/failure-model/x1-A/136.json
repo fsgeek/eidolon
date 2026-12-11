@@ -1,0 +1,6 @@
+{
+ "idx": 136,
+ "x1": "within-system",
+ "quote": "However, since those backups are all filesystem snapshots, they’re also subject to the 2TB file size limit.",
+ "reason": "Backups were unusable because they inherited the same 2TB file size limit of the system's own storage."
+}

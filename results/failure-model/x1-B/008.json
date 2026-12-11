@@ -1,0 +1,1 @@
+{"idx": 8, "x1": "cross-system", "quote": "some of those commands were not delivered due to the compromised network.", "reason": "The storage cluster depended on the compromised network to deliver its fencing commands."}

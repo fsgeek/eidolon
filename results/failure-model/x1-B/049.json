@@ -1,0 +1,1 @@
+{"idx": 49, "x1": "within-system", "quote": "07:42: The last of the reverts has been completed. This was delayed as network engineers walked over each other's changes, reverting the previous reverts, causing the problem to re-appear sporadically.", "reason": "The operators restoring the network inadvertently reapplied its bad configuration by reverting each other’s changes."}

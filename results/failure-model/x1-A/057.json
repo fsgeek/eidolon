@@ -1,0 +1,6 @@
+{
+ "idx": 57,
+ "x1": "within-system",
+ "quote": "The moment we disconnected one of the access/aggregation links in a redundant pair, the access switch would disable its redundant link as well.",
+ "reason": "The access switch's own behavior disabled the redundant link."
+}

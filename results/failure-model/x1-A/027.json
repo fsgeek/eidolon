@@ -1,0 +1,6 @@
+{
+ "idx": 27,
+ "x1": "within-system",
+ "quote": "The database reboot did not have the desired effect as connections and IO were quickly exhausted due to the volume of DB queries.",
+ "reason": "The database reboot failed because its own query volume exhausted connections and IO."
+}

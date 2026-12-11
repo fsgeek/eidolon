@@ -1,0 +1,1 @@
+{"idx": 47, "x1": "undeterminable", "quote": "For customers whose backend is running on Google App Engine Flex, there is no mitigation for the delayed config pushes available at this time.", "reason": "The quote identifies customers on App Engine Flex as having no mitigation but gives no reason for its unavailability."}

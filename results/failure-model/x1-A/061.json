@@ -1,0 +1,6 @@
+{
+ "idx": 61,
+ "x1": "within-system",
+ "quote": "We manually added even more instances, but the resource reservations created previously prevented us from scaling up as far as to decrease response times significantly.",
+ "reason": "Scaling failed because of the system's own resource reservations and autoscaler."
+}

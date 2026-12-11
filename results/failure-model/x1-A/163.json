@@ -1,0 +1,6 @@
+{
+ "idx": 163,
+ "x1": "cross-system",
+ "quote": "We reverted the config change and attempted a rollback within a few minutes, but the rollback failed due to an internal infrastructure error.",
+ "reason": "The rollback failed due to an internal infrastructure error, a separate layer."
+}

@@ -1,0 +1,6 @@
+{
+ "idx": 194,
+ "x1": "undeterminable",
+ "quote": "Unfortunately, the initial method used by the team to restore the ELB state data consumed several hours and failed to provide a usable snapshot of the data. This delayed recovery until an alternate recovery process was found.",
+ "reason": "The restore method failed to produce a usable snapshot, with no cause stated."
+}

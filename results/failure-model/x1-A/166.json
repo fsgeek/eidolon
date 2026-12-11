@@ -1,0 +1,6 @@
+{
+ "idx": 166,
+ "x1": "cross-system",
+ "quote": "the networking congestion impaired our Service Health Dashboard tooling from appropriately failing over to our standby region.",
+ "reason": "Dashboard failover was impaired by networking congestion, a separate network layer."
+}

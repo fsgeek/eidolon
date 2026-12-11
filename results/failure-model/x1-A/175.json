@@ -1,0 +1,6 @@
+{
+ "idx": 175,
+ "x1": "within-system",
+ "quote": "Unfortunately, we did not have a pre-configured way to block these requests and it took us a while to deploy a change to block them.",
+ "reason": "The system lacked a pre-configured way to block requests."
+}

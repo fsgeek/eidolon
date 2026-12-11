@@ -1,0 +1,1 @@
+{"idx": 151, "x1": "cross-system", "quote": "with our Access service down we couldn’t authenticate to our internal control panel", "reason": "The internal control panel depended on the unavailable Access service for authentication."}

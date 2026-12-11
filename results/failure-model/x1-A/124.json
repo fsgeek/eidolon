@@ -1,0 +1,6 @@
+{
+ "idx": 124,
+ "x1": "within-system",
+ "quote": "we decided to restart node-local-dns-cache and core-dns, which caused DNS resolution to fail completely.",
+ "reason": "Restarting the system's own DNS caches broke DNS resolution entirely."
+}

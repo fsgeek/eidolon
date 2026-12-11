@@ -1,0 +1,6 @@
+{
+ "idx": 139,
+ "x1": "within-system",
+ "quote": "13:44:30 Flipping StackEgg into Employee overloads the web tier",
+ "reason": "Flipping traffic overloaded the system's own web tier."
+}

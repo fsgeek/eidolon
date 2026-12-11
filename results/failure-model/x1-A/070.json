@@ -1,0 +1,6 @@
+{
+ "idx": 70,
+ "x1": "within-system",
+ "quote": "Unfortunately, the rec_disable_static tag is not included in the queries being forwarded to other nodes, which caused the static_zone app to continue replying with stale information until we eventually disabled the app entirely.",
+ "reason": "The rec_disable_static tag was not forwarded by the system's own code."
+}

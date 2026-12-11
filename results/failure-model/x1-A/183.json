@@ -1,0 +1,6 @@
+{
+ "idx": 183,
+ "x1": "undeterminable",
+ "quote": "Previously, when beagle would warn of falling behind, we’d manually scale it up, which fixed the problem with minimal effort. Through the month, we ended up scaling up more aggressively than usual, and it kept improving at a rate below our expectations.",
+ "reason": "Scale-up improved things below expectation, with no cause stated."
+}

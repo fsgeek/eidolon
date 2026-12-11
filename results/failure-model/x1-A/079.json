@@ -1,0 +1,6 @@
+{
+ "idx": 79,
+ "x1": "within-system",
+ "quote": "This caused redis-master to read an incorrect configuration file, which in turn caused Redis to attempt to recover from a non-existent AOF file, instead of the binary snapshot.",
+ "reason": "Redis recovery read an incorrect configuration file, the system's own configuration."
+}

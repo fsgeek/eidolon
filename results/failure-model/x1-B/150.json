@@ -1,0 +1,1 @@
+{"idx": 150, "x1": "cross-system", "quote": "While this mitigation was effective at restoring connectivity within the site, it caused issues with connectivity from healthy sites back to the degraded site", "reason": "Repointing the degraded DNS site restored local access but broke connectivity between healthy sites and the degraded site."}

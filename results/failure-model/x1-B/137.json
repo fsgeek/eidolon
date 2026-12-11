@@ -1,0 +1,1 @@
+{"idx": 137, "x1": "within-system", "quote": "rebooting the data center resulted in complete failure of all these components, and they did not maintain enough history to bring themselves online.", "reason": "The restarting components lacked sufficient retained state to bring themselves back online."}

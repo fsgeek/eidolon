@@ -1,0 +1,6 @@
+{
+ "idx": 233,
+ "x1": "cross-system",
+ "quote": "In the other, the generators started successfully, but each generator independently failed to provide stable voltage as they were brought into service.",
+ "reason": "Generators failed to provide stable voltage, the hardware power layer."
+}

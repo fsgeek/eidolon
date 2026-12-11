@@ -1,0 +1,6 @@
+{
+ "idx": 77,
+ "x1": "within-system",
+ "quote": "Because the database clusters in both data centers now contained writes that were not present in the other data center, we were unable to fail the primary back over to the US East Coast data center safely.",
+ "reason": "Failback was unsafe because of divergent writes in the system's own databases."
+}

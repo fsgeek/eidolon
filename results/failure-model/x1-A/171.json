@@ -1,0 +1,6 @@
+{
+ "idx": 171,
+ "x1": "within-system",
+ "quote": "We then tried to save the database host, but it was hard locked.",
+ "reason": "The database host itself was hard locked."
+}

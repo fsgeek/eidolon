@@ -1,0 +1,1 @@
+{"idx": 217, "x1": "within-system", "quote": "The failover performed as expected, but a latent configuration issue meant the failover left the cluster in a state with no writable primary.", "reason": "A latent cluster configuration issue left the cluster without a writable primary after failover."}

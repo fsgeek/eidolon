@@ -1,0 +1,1 @@
+{"idx": 62, "x1": "within-system", "quote": "However, the Blob Front-Ends had entered into an infinite loop triggered by the update, and couldn’t refresh the configuration without a restart.", "reason": "The configuration update trapped the Blob Front-Ends in an infinite loop that blocked their own configuration refresh."}

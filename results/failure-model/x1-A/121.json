@@ -1,0 +1,6 @@
+{
+ "idx": 121,
+ "x1": "within-system",
+ "quote": "Unfortunately, many of the routers crashed in such a way that they did not reboot automatically and we were not able to access the routers' management ports.",
+ "reason": "The routers themselves crashed and did not reboot, so their management ports were unreachable."
+}

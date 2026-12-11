@@ -1,0 +1,6 @@
+{
+ "idx": 133,
+ "x1": "cross-system",
+ "quote": "However, when we tried to start the machine again, it failed to start – in the sense that AWS did not appear to be provisioning new hardware for it at all.",
+ "reason": "Restart failed because AWS did not provision new hardware, the cloud provider."
+}

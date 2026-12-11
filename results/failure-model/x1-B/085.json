@@ -1,0 +1,1 @@
+{"idx": 85, "x1": "cross-system", "quote": "As the Netbackup solution did not work correctly, shared drive data was lost and had to be recreated from other sources.", "reason": "Shared drive recovery depended on the NetBackup system, which failed to provide usable backups."}

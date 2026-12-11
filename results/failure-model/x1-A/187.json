@@ -1,0 +1,6 @@
+{
+ "idx": 187,
+ "x1": "cross-system",
+ "quote": "We logged into the AWS Console and tried upgrading the database, but due to IAM issues AWS was experiencing, the interface wouldn’t let us make the changes.",
+ "reason": "Database upgrade was blocked by AWS IAM issues, the cloud identity/control plane."
+}

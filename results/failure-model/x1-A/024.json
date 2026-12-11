@@ -1,0 +1,6 @@
+{
+ "idx": 24,
+ "x1": "within-system",
+ "quote": "When this failover happened and no replicas were available, the primary was overloaded, as it had to take all of the load.",
+ "reason": "Failover overloaded the primary because no replicas were available, the system's own capacity state."
+}

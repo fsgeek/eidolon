@@ -1,0 +1,6 @@
+{
+ "idx": 63,
+ "x1": "within-system",
+ "quote": "This was due to a cluster failover that connected to a read-only database.",
+ "reason": "Failover connected to a read-only database, the system's own configuration."
+}

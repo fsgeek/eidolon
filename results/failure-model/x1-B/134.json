@@ -1,0 +1,1 @@
+{"idx": 134, "x1": "within-system", "quote": "We then discovered that a third feature, Server-Side Excludes, was also vulnerable and did not have a global kill switch", "reason": "The affected feature lacked a built-in global kill switch."}

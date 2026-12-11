@@ -1,0 +1,6 @@
+{
+ "idx": 211,
+ "x1": "undeterminable",
+ "quote": "we discovered that the new instances with worker v2.5.0 were not actually making it into service",
+ "reason": "New instances did not make it into service and no cause is given."
+}

@@ -1,0 +1,6 @@
+{
+ "idx": 129,
+ "x1": "cross-system",
+ "quote": "Unfortunately, the prolonged issue with Kinesis Data Streams triggered a latent bug in this buffering code that caused the Cognito webservers to begin to block on the backlogged Kinesis Data Stream buffers.",
+ "reason": "Cognito webservers blocked on buffers because of a prolonged issue in Kinesis Data Streams, a separate service."
+}

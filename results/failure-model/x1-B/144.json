@@ -1,0 +1,1 @@
+{"idx": 144, "x1": "within-system", "quote": "Initially, we were unable to add capacity to the metadata service because it was under such high load, preventing us from successfully making the requisite administrative requests.", "reason": "The metadata service was too overloaded to handle the administrative requests needed to add capacity to itself."}

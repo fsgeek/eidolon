@@ -1,0 +1,6 @@
+{
+ "idx": 104,
+ "x1": "cross-system",
+ "quote": "In this case, one of the PLCs did not complete the connection of a portion of the generators to bring them online.",
+ "reason": "Backup power failed because a PLC did not connect generators, a hardware power layer."
+}

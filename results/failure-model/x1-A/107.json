@@ -1,0 +1,6 @@
+{
+ "idx": 107,
+ "x1": "cross-system",
+ "quote": "the storage systems are designed with battery backup, some recently written data was located on storage systems which were more susceptible to power failure from extended or repeated battery drain.",
+ "reason": "Recently written data was lost because storage battery backup was drained by extended power failure, the power layer."
+}

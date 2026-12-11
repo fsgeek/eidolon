@@ -1,0 +1,6 @@
+{
+ "idx": 210,
+ "x1": "within-system",
+ "quote": "After re-launching daemons, the system did not start automatically, due to loss of settings.",
+ "reason": "Daemons did not start due to the system's own lost settings."
+}

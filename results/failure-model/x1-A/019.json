@@ -1,0 +1,6 @@
+{
+ "idx": 19,
+ "x1": "within-system",
+ "quote": "It was found that cross-organizational access for some users still occurred as the user IDs generated in #2 were still in the cache.",
+ "reason": "Cross-organization access persisted because of the application's own cached user IDs and corrupted table."
+}

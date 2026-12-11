@@ -1,0 +1,6 @@
+{
+ "idx": 199,
+ "x1": "within-system",
+ "quote": "the new nodes took longer than expected to join the fleet, which led to many of them being marked unhealthy and terminating.",
+ "reason": "New nodes joined too slowly and were marked unhealthy by the system's own health checks."
+}

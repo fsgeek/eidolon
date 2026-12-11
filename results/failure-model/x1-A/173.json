@@ -1,0 +1,6 @@
+{
+ "idx": 173,
+ "x1": "within-system",
+ "quote": "At the time of the incident, we did not have the ability to select a large set of customer sites and restore all of their inter-connected products from backups to a previous point in time.",
+ "reason": "The system lacked its own capability to restore inter-connected products."
+}

@@ -1,0 +1,1 @@
+{"idx": 46, "x1": "cross-system", "quote": "However, the daemon still made (failing) HEAD requests to Docker, even for cached images.", "reason": "The deployment path still depended on successful requests to the external Docker registry despite cached images."}

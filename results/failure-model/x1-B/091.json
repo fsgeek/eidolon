@@ -1,0 +1,1 @@
+{"idx": 91, "x1": "undeterminable", "quote": "We began to dump and restore the database while the vacuum was in progress. The dump and restore operation looked likely to complete at a faster rate but was still disastrously slow.", "reason": "The quote describes the dump and restore as too slow without identifying what made it slow."}

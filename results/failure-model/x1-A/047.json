@@ -1,0 +1,6 @@
+{
+ "idx": 47,
+ "x1": "within-system",
+ "quote": "configuration data had been lost and needed to be rebuilt and redistributed. Doing this during such a significant network configuration event, for multiple locations, proved to be time-consuming.",
+ "reason": "Recovery was slowed by lost configuration data, the system's own data."
+}

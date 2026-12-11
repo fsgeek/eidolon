@@ -1,0 +1,6 @@
+{
+ "idx": 192,
+ "x1": "within-system",
+ "quote": "We did not have a backup copy of the Gentoo GitHub Organization detail.",
+ "reason": "Restore was unavailable because the project kept no backup of its own organization data."
+}

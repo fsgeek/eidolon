@@ -1,0 +1,6 @@
+{
+ "idx": 156,
+ "x1": "within-system",
+ "quote": "forcing the cluster to rebalance and trigger known issues with the way our API instances handle Redis failover.",
+ "reason": "Known issues in the system's own API handling of Redis failover caused the problem."
+}

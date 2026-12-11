@@ -1,0 +1,6 @@
+{
+ "idx": 22,
+ "x1": "undeterminable",
+ "quote": "We still do not understand why the first autovacuum did not work to clear this problem",
+ "reason": "The authors say they do not understand why autovacuum failed."
+}

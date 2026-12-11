@@ -1,0 +1,6 @@
+{
+ "idx": 238,
+ "x1": "within-system",
+ "quote": "we initially attempted to resolve it by killing the offending PGAudit processes, but they wouldn't respond to timeout signals, preventing the locks from being released",
+ "reason": "The system's own PGAudit processes did not respond to timeout signals."
+}

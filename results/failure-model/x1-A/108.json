@@ -1,0 +1,6 @@
+{
+ "idx": 108,
+ "x1": "within-system",
+ "quote": "While these devices were not correctly forwarding traffic, they were not being removed from the network through the normal automated processes that monitor and remove failed network devices.",
+ "reason": "The system's own automated monitoring did not remove failed devices."
+}

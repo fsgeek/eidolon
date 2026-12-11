@@ -1,0 +1,1 @@
+{"idx": 156, "x1": "within-system", "quote": "Engineers identify that some API instances are not properly handling the failover", "reason": "The recovery failed in the API instances’ own handling of the failover."}

@@ -1,0 +1,6 @@
+{
+ "idx": 153,
+ "x1": "cross-system",
+ "quote": "Of multi-AZ database instances in the US East Region, 2.5% did not automatically failover after experiencing “stuck” I/O.",
+ "reason": "RDS failover did not occur after stuck I/O from the EBS storage it depended on."
+}

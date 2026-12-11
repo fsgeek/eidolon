@@ -1,0 +1,6 @@
+{
+ "idx": 46,
+ "x1": "cross-system",
+ "quote": "This deployment change triggered a restart of our Buildkite containers, which couldn't start: they also needed access to Docker registry images.",
+ "reason": "The pipeline failed because containers needed images from the Docker registry, a separate service."
+}

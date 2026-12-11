@@ -1,0 +1,1 @@
+{"idx": 22, "x1": "within-system", "quote": "Then we restarted PostgreSQL. This did restore service for about 5-10 minutes, but another autovacuum kicked off that shortly resulted in the same situation: all queries blocked on locks, with only the autovacuum operation actually running.", "reason": "PostgreSQL’s own autovacuum resumed after restart and blocked queries on locks."}

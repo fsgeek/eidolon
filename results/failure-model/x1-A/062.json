@@ -1,0 +1,6 @@
+{
+ "idx": 62,
+ "x1": "within-system",
+ "quote": "However, the Blob Front-Ends had entered into an infinite loop triggered by the update, and couldn’t refresh the configuration without a restart. This caused the recovery to take longer.",
+ "reason": "The Blob Front-Ends' own infinite loop prevented config refresh."
+}

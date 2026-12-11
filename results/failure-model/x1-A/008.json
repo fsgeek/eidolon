@@ -1,0 +1,6 @@
+{
+ "idx": 8,
+ "x1": "within-system",
+ "quote": "the problems that led to the failure of MLAG to failover in the way that we expected.",
+ "reason": "MLAG failover failed through the switches' own failover logic and heartbeat race, not a separate dependency."
+}

@@ -1,0 +1,1 @@
+{"idx": 207, "x1": "within-system", "quote": "Relying on our normal code to manage promotion from one queue to the next led to flooding the queue", "reason": "The system’s normal queue promotion logic flooded the receiving queue during mitigation."}

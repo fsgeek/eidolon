@@ -1,0 +1,6 @@
+{
+ "idx": 16,
+ "x1": "within-system",
+ "quote": "The IMPs which were restarted worked well until they were connected to the rest of the net, after which they exhibited the same complex of symptoms as the IMPs which had not been restarted.",
+ "reason": "Restarted IMPs re-acquired the fault from the rest of the same network, the system's own state."
+}

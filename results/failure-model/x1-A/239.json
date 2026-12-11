@@ -1,0 +1,6 @@
+{
+ "idx": 239,
+ "x1": "within-system",
+ "quote": "If hosts are still crashing and unable to stay online to receive the Channel File update, the remediation steps below can be used.",
+ "reason": "Hosts kept crashing so they could not receive the update; no separate system is named."
+}

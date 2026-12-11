@@ -1,0 +1,6 @@
+{
+ "idx": 84,
+ "x1": "within-system",
+ "quote": "During the post-mortem analysis, our engineers also determined that a misconfiguration on our coordinator service prevented us from recovering quickly.",
+ "reason": "A misconfiguration on the system's own coordinator service prevented recovery."
+}

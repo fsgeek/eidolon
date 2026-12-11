@@ -1,0 +1,6 @@
+{
+ "idx": 15,
+ "x1": "undeterminable",
+ "quote": "This is when we realised that we had lost some data at the time of failover.",
+ "reason": "Data loss at failover is reported without a cause."
+}

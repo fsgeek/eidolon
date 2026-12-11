@@ -1,0 +1,1 @@
+{"idx": 153, "x1": "within-system", "quote": "We rapidly developed throttles that turned out to be too coarse-grained to permit the right requests to pass through and stabilize the system.", "reason": "The recovery throttles were too coarse to admit the requests needed to stabilize the system."}

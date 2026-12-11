@@ -1,0 +1,1 @@
+{"idx": 51, "x1": "cross-system", "quote": "At 16:04 engineers attempt to reboot and recover the presence service, however this causes further issues within the sessions cluster, effectively repeating the same issues from the first incident.", "reason": "Rebooting the presence service caused problems in the separate sessions cluster."}

@@ -1,0 +1,6 @@
+{
+ "idx": 59,
+ "x1": "within-system",
+ "quote": "Every time, it brings the replica back with its original recovery.conf, and we are left with no primary.",
+ "reason": "Promotion failed due to the cluster software and recovery.conf, the system's own configuration."
+}

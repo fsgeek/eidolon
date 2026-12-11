@@ -1,0 +1,6 @@
+{
+ "idx": 217,
+ "x1": "within-system",
+ "quote": "With writes failing and failover not available as a mitigation, we had to correct the state manually to mitigate.",
+ "reason": "A latent configuration issue in the system's own failover left no writable primary."
+}

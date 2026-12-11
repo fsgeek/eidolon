@@ -1,0 +1,6 @@
+{
+ "idx": 202,
+ "x1": "cross-system",
+ "quote": "When Flexential attempted to power back up Cloudflare's circuits, the circuit breakers were discovered to be faulty.",
+ "reason": "Recovery failed on faulty circuit breakers at the colocation vendor and non-obvious dependencies."
+}

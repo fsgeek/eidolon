@@ -1,0 +1,6 @@
+{
+ "idx": 36,
+ "x1": "undeterminable",
+ "quote": "We expected that restoring from a snapshot taken when the system was healthy would bring the cluster into a healthy state",
+ "reason": "Restoring from snapshot and new hardware did not help, but no cause is given."
+}

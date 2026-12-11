@@ -1,0 +1,6 @@
+{
+ "idx": 152,
+ "x1": "cross-system",
+ "quote": "A quick Google search revealed that Azure Active Directory security groups could not be restored.",
+ "reason": "Restore was impossible because Azure Active Directory, a separate vendor identity service, cannot restore security groups."
+}

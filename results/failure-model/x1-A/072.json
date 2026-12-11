@@ -1,0 +1,6 @@
+{
+ "idx": 72,
+ "x1": "cross-system",
+ "quote": "With service discovery and dynamic configuration down, a lot of the tools we have to mitigate failures became unavailable.",
+ "reason": "Mitigation tools were unavailable because they depended on service discovery and dynamic configuration, a separate infrastructure layer that was down."
+}

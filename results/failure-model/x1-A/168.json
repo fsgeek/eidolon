@@ -1,0 +1,6 @@
+{
+ "idx": 168,
+ "x1": "within-system",
+ "quote": "Unfortunately, this caused a new load pattern that introduced connectivity issues on the new failed-over primary",
+ "reason": "A new load pattern caused connectivity issues on the system's own new primary."
+}

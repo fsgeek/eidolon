@@ -1,0 +1,1 @@
+{"idx": 10, "x1": "cross-system", "quote": "The backup leased line automatically went live. But the backup line also started going up and down (“flapping”), not once but multiple times over the next 60 minutes.", "reason": "The fallback depended on a backup leased line that repeatedly went up and down."}

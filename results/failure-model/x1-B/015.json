@@ -1,0 +1,1 @@
+{"idx": 15, "x1": "undeterminable", "quote": "While the application stopped throwing errors and started working, we received another set of alerts stating that the replication on all the replicas had failed.", "reason": "The quote reports replication failure after the application recovered but gives no cause for it."}

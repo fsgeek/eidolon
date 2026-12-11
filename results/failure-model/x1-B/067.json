@@ -1,0 +1,1 @@
+{"idx": 67, "x1": "cross-system", "quote": "Our infrastructure couldn’t scale out due to ongoing EC2 provisioning issues and it led to an extended outage.", "reason": "LaunchDarkly could not scale its infrastructure because EC2 provisioning was impaired."}

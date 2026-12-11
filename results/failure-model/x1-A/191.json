@@ -1,0 +1,6 @@
+{
+ "idx": 191,
+ "x1": "within-system",
+ "quote": "Google’s internal automation correctly kicked in and attempted to resolve the issue by increasing memory and scaling up more instances. But because of the bug in the Write API, the existing instances remained stuck",
+ "reason": "Automated scaling failed because of a bug in the Write API itself."
+}

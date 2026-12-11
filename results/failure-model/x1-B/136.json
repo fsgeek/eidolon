@@ -1,0 +1,1 @@
+{"idx": 136, "x1": "cross-system", "quote": "A filesystem-based limitation we weren’t aware of and had no visibility into rendered not only our production database useless, but all our backups, too.", "reason": "The database recovery relied on backups that an underlying filesystem limitation had also rendered unusable."}

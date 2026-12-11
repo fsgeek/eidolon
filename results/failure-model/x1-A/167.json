@@ -1,0 +1,6 @@
+{
+ "idx": 167,
+ "x1": "within-system",
+ "quote": "the number of leaked VMs was simply too high for our cleanup process to handle with other builds running",
+ "reason": "The cleanup process could not handle the system's own leaked VMs."
+}

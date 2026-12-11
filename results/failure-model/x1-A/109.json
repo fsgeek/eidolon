@@ -1,0 +1,6 @@
+{
+ "idx": 109,
+ "x1": "within-system",
+ "quote": "However, because many of the servers became memory-exhausted at the same time, the system was unable to find enough healthy servers to failover to, and more volumes became stuck.",
+ "reason": "Failover failed because the system's own servers were simultaneously memory-exhausted."
+}

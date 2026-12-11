@@ -56,3 +56,22 @@ Interaction Failures in Modern Cloud Systems", EuroSys '23
   (GitLab's alerts and the mail server). If X1 holds while root-cause CSI
   sits near 20-37%, that gap is the finding: **recovery is more exposed to
   cross-system dependencies than normal operation is.**
+
+## Result (2026-12-11; `results/failure-model/x1-score.json`)
+
+- 108 reports were coded by both. Claude: within 61, cross 22,
+  undeterminable 25. Codex: within 37, cross 31, undeterminable 40.
+- **Agreement was poor: kappa 0.26** (observed 0.51). The quotes often do
+  not state why a rung failed, and the two coders filled that gap differently.
+- Agreed: within 26, cross 11, undeterminable 18. **X1: 11 / 37 determinable
+  = 0.30 [0.17, 0.46]. FAILS** (predicted at least half).
+- **Reading:** no support from this corpus for "recovery rungs fail across
+  system boundaries more than incidents start there". 30% sits inside Tang
+  et al.'s 20-37% root-cause range. Because agreement is poor, the
+  measurement itself is weak: the extracted quotes were not written to
+  answer this question. A better test would reread the reports with the
+  question in view, which belongs to the follow-on (tupay), not HotOS.
+- **For the paper:** no sentence claims that recovery is more exposed to
+  cross-system dependencies. The method sentence ("a lower rung only counts
+  if it does not share a dependency with the failure") stands on logic and
+  GitLab, not on this number.

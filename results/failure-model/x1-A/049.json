@@ -1,0 +1,6 @@
+{
+ "idx": 49,
+ "x1": "cross-system",
+ "quote": "Due to this withdrawal, Cloudflare engineers experienced added difficulty in reaching the affected locations to revert the problematic change.",
+ "reason": "Reverting the change was hindered because the network path engineers used to reach locations was withdrawn."
+}

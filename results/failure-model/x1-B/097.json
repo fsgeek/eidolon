@@ -1,0 +1,1 @@
+{"idx": 97, "x1": "cross-system", "quote": "Their first attempt to mitigate using a configuration push was applied at 08:40 US/Pacific, but it was not successfully applied to all nodes, due in part to the reduced network performance.", "reason": "Reduced network performance prevented the configuration push from reaching all nodes successfully."}

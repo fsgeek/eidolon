@@ -1,0 +1,6 @@
+{
+ "idx": 150,
+ "x1": "within-system",
+ "quote": "Starting at 18:05 UTC, we attempted to resolve the issue by repointing the degraded DNS site to a different site but were unsuccessful. While this mitigation was effective at restoring connectivity within the site, it caused issues with connectivity from healthy sites back to the degraded site, so we started planning a different remediation effort.",
+ "reason": "Repointing DNS broke connectivity among the system's own sites."
+}

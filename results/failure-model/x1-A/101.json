@@ -1,0 +1,6 @@
+{
+ "idx": 101,
+ "x1": "within-system",
+ "quote": "Kubernetes has no supported downgrade procedure.",
+ "reason": "No downgrade path exists in Kubernetes, the recovering system itself."
+}

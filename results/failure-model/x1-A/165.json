@@ -1,0 +1,6 @@
+{
+ "idx": 165,
+ "x1": "within-system",
+ "quote": "At the start of the incident, we inadvertently modified traffic routing for internal services to avoid all three zones in the europe-west2 region, rather than just the impacted europe-west2-a zone.",
+ "reason": "Failover failed after the team's own routing change avoided all zones."
+}

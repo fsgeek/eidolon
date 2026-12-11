@@ -1,0 +1,6 @@
+{
+ "idx": 64,
+ "x1": "within-system",
+ "quote": "Upon attempting to disable maintenance-mode, a Pacemaker segfault occurred that resulted in a cluster state partition.",
+ "reason": "A segfault in the cluster's own Pacemaker stack partitioned cluster state."
+}

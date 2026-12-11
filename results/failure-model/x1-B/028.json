@@ -1,0 +1,1 @@
+{"idx": 28, "x1": "within-system", "quote": "When some databases failed to scale back to one, recreation happened from a shared location, the null ID. This caused both the data loss and data leak mentioned above.", "reason": "The recreation step used the database system’s shared null identifier, leading to data loss and leakage."}

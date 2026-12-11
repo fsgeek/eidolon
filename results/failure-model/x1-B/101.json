@@ -1,0 +1,1 @@
+{"idx": 101, "x1": "cross-system", "quote": "The next hitch: The new nodes wouldn’t join. Every single time, they’d get stuck, with no error, due to being unable to connect to etcd on the first node.", "reason": "The new Kubernetes nodes could not join because they could not connect to the etcd datastore on the first node."}

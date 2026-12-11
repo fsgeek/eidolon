@@ -1,0 +1,1 @@
+{"idx": 167, "x1": "cross-system", "quote": "when we began resuming builds we discovered, and very quickly started to see power-on failures for new build VMs, due to errors about a lack of the ability to satisfy the resource reservations of the new VMs.", "reason": "Resuming the builds depended on starting VMs that the underlying hypervisor could not reserve resources for."}

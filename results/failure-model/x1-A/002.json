@@ -1,0 +1,6 @@
+{
+ "idx": 2,
+ "x1": "within-system",
+ "quote": "In some cases the computer was not able to recover on the next startup and would not start until the file had been fixed.",
+ "reason": "The boot failure stems from the machine's own missing boot file (data), with no separate system named."
+}

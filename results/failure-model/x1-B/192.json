@@ -1,0 +1,1 @@
+{"idx": 192, "x1": "cross-system", "quote": "All past pull requests were apparently disconnected from their original commits and closed. GitHub can't fix it for us, so users have to open new pull requests.", "reason": "Restoring the closed pull requests depended on GitHub’s ability to reconnect them, and GitHub could not fix them for the repository operators."}

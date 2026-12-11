@@ -1,0 +1,6 @@
+{
+ "idx": 112,
+ "x1": "within-system",
+ "quote": "Despite having pinned versions, a deployment went through and the shark fin pattern resumed. While build artifacts get pinned through a manifest, service definitions are exempt from that mechanism.",
+ "reason": "The scaling recipes failed because of the system's own metastable loop, deployment exemption and autoscaler behavior."
+}

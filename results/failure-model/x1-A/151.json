@@ -1,0 +1,6 @@
+{
+ "idx": 151,
+ "x1": "cross-system",
+ "quote": "We use our own products and with our Access service down we couldn’t authenticate to our internal control panel (and once we were back we’d discover that some members of the team had lost access because of a security feature that disables their credentials if they don’t use the internal control panel frequently).",
+ "reason": "The control panel was unreachable because the Access identity service it depended on was down."
+}

@@ -1,0 +1,6 @@
+{
+ "idx": 159,
+ "x1": "cross-system",
+ "quote": "Our primary and out-of-band network access was down",
+ "reason": "Recovery tools failed because primary and out-of-band network access and DNS were down."
+}
