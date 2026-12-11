@@ -72,3 +72,33 @@ the pen is ours.**
 - "I can" and "I'm drafting" are not work. Do it in the same turn or don't
   say it.
 - Write crisper. Tony rewrote my email.
+
+## Update 2026-12-11 (about 72% context; hand over to a fresh session soon)
+
+- **The paper's story is agreed** (top of `rung-below/OUTLINE.md`; Tony
+  sent it to Vaastav). HotOS challenges complexity for its own sake.
+  Contracts, dependencies, modelling and simulation are for when the
+  complexity *is* justified (the tupay/NINeS follow-on). That gets one
+  closing sentence, no more.
+- **Workflow: Tony writes all the prose.** Stewards supply packets (claims
+  at full strength, numbers with sources, verified quotes, a sketch, and
+  narrowing proposals listed separately). The `main.tex` text is sketch
+  material only. Vaastav rejects AI-written text.
+- **Vaastav's reads:** v1 → "is it just that restart is better than
+  recovery?"; then "figure out the exact story". Recorded in
+  `rung-below/readers/`.
+- **Verified sources** in `rung-below/sources/`: chain replication (master
+  replicated with Paxos), GFS (single master, chunk-lease primary), Kafka
+  ("quorum algorithms … less common for primary data storage"), and Tang
+  et al. EuroSys '23 (CSI failures caused 20% of incidents and 37% of
+  open-source failures; recovery mechanisms "rarely protect their
+  interactions"; the paper does **not** support "most").
+- **X1 running** (registered 5674920, Amendment A 71cc3a9): of 108
+  unusable rungs, how many failed on another system? Coders: Claude
+  (`x1-A/`) and Codex (`x1-B/`). Score only where they agree; report kappa,
+  a Wilson interval, and undeterminable separately.
+- **Next after X1:** the packet for the abstract and introduction, anchored
+  on the story.
+- **New feedback memories:** write crisper; Tony sees only snippets of
+  files, so put substance in the reply; don't whittle claims into
+  toothpicks; check prose against the verified-facts files.
