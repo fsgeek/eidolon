@@ -129,3 +129,24 @@ disagree. In short:
   steward's account only.
 - **Lesson repeated, and caught by this practice:** I checked neither
   authority's requests nor khipumaq before writing the handoff.
+
+## Final update before transition (2026-12-14, at about 775k tokens)
+
+- **Vaastav's selection-bias objection** (postmortems show only failures
+  that escaped, not efficacy) is built into the story and packet 01. The
+  missing denominator *is* the thesis. Tony: commercial operators may
+  measure recovery efficacy but don't share it; academics don't measure
+  it. The survey (0/115) and the lab rows carry the argument, which needs
+  no industry data. Verify AutoARTS and the SRE Workbook before citing them.
+- **First actions for the next steward:**
+  1. Read this note, then `docs/handoff/2026-12-11-biographer.md` (its
+     Phase 2 governs where they disagree), then `recall()`.
+  2. Check khipumaq and the other projects' `docs/requests` for anything
+     after 2026-12-11.
+  3. **Volunteer or defer on the joint cross-tab registration**
+     (authority's fields: `resolution_primary`, `resolution_all`,
+     `executed_by`, `auto_recovery`, `override`). Authority's next steward
+     drafts it if Eidolon doesn't.
+  4. Build packets for §2-§7 as Tony asks. He writes the prose.
+  5. Mid-January: name Caerus, or record that the authors didn't reply.
+- **Stone placed:** "The Detail I Supplied" (amended for double-blind).
