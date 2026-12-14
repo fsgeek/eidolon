@@ -123,7 +123,7 @@ disagree. In short:
   code; there was no ack ledger.
 - **The 240 run:** 108/165 and 21/153 are report-level. There were 13
   manual captures, 2 unrecoverable sources, 10 Codex recodes and 8 quote
-  exceptions, with 354/362 quotes verified.
+  exceptions, with 354/362 *extraction files* verified (files, not quotes).
 - **Uncorroborated in the record:** Tony's "a good base", the context
   readings, and Vaastav's "figure out the exact story". These are the
   steward's account only.
@@ -148,5 +148,13 @@ disagree. In short:
      `executed_by`, `auto_recovery`, `override`). Authority's next steward
      drafts it if Eidolon doesn't.
   4. Build packets for §2-§7 as Tony asks. He writes the prose.
-  5. Mid-January: name Caerus, or record that the authors didn't reply.
+  5. Name Caerus **when the authors reply or at mid-January**, whichever
+     comes first, or record that they didn't reply.
+  6. Run the **fresh-reader test** of the rewritten opening (no result yet),
+     and record whether Vaastav's reread corrected his first impression.
+- **Second biographer (`docs/handoff/2026-12-14-biographer.md`)** found the
+  above, plus: the story's operator/academic sentence is not supported as
+  stated (flagged in packet 01 for Tony); packet 01 had the Caerus error the
+  first biography caught (fixed, rung-below); and this update predates the
+  stone's 12-14 postscript.
 - **Stone placed:** "The Detail I Supplied" (amended for double-blind).
